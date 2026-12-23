@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Zaman Bükücü — 3 Aşamalı Zaman Algısı Laboratuvarı</title>
+<meta name="description" content="Yaklaşık 2 dakikada üç kısa deneyle zaman algısını ölçen interaktif laboratuvar: iç saat, sürprizlerin zamanı uzatması ve ritmin tempoyu çarpıtması.">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1a2e; --panel:#131f36; --line:#243656;
+    --text:#e8edf5; --muted:#9aa8c2; --dim:#6b7a96;
+    --amber:#f5b544; --amber2:#ffd27a; --cyan:#3fd6d0; --cyan2:#8af0ea;
+    --danger:#ff7a7a; --ok:#7ee2a8; --pink:#ff5fb0;
+    --r:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh; color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(245,181,68,.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 10%, rgba(63,214,208,.09), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 60%);
+    background-attachment:fixed;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 40%, transparent 85%);
+    mask-image:radial-gradient(ellipse at center, #000 40%, transparent 85%);
+  }
+  button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+  button:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
+  .wrap{max-width:860px; margin:0 auto; padding:18px 18px 40px; position:relative}
+
+  header.top{display:flex; align-items:center; gap:14px; padding:10px 4px 18px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; white-space:nowrap}
+  .brand .logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(from 210deg,var(--amber),var(--cyan),var(--amber));
+    box-shadow:0 0 22px rgba(245,181,68,.25)}
+  .brand .logo span{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:15px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.4px}
+  .spacer{flex:1}
+  .steps{display:flex; align-items:center; gap:8px}
+  .steps .st{display:flex; align-items:center; color:var(--dim); font-size:13px}
+  .steps .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:12px;font-weight:700;transition:.35s}
+  .steps .st.active .dot{border-color:var(--amber); color:var(--amber); box-shadow:0 0 0 4px rgba(245,181,68,.12)}
+  .steps .st.done .dot{border-color:var(--cyan); background:rgba(63,214,208,.15); color:var(--cyan)}
+  .steps .bar{width:18px;height:2px;background:var(--line);border-radius:2px}
+  .steps .lbl{margin-left:6px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;min-width:44px}
+  .snd{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;transition:.25s}
+  .snd:hover{border-color:var(--cyan); transform:translateY(-1px)}
+  .snd svg{width:20px;height:20px;fill:none;stroke:var(--text);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .snd.off svg{stroke:var(--dim)}
+  .snd.off .wave{display:none}
+  .snd:not(.off) .mute{display:none}
+
+  .card{
+    background:linear-gradient(180deg,rgba(24,39,68,.92),rgba(19,31,54,.92));
+    border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow);
+    padding:30px 28px; animation:rise .45s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);font-weight:700}
+  .kicker.cyan{color:var(--cyan)}
+  h1{font-size:clamp(28px,5vw,44px); line-height:1.08; margin:10px 0 12px; letter-spacing:-.5px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber2),var(--cyan2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:clamp(22px,3.4vw,30px); margin:8px 0 10px; letter-spacing:-.3px}
+  h3{margin:0 0 8px;font-size:16px}
+  p{line-height:1.6; color:#c9d3e6; margin:8px 0}
+  .muted{color:var(--muted)}
+  .lead{font-size:17px}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 24px; border-radius:14px; font-weight:700; font-size:16px;
+    transition:transform .15s, box-shadow .25s, background .25s, border-color .25s, color .25s;
+    user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(180deg,var(--amber2),var(--amber)); color:#1b1303; box-shadow:0 10px 30px rgba(245,181,68,.28)}
+  .btn.primary:hover{box-shadow:0 14px 36px rgba(245,181,68,.4)}
+  .btn.stop{background:linear-gradient(180deg,#ff9a9a,var(--danger)); color:#2a0707; box-shadow:0 10px 30px rgba(255,122,122,.25)}
+  .btn.ghost{border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text)}
+  .btn.ghost:hover{border-color:var(--cyan); background:rgba(63,214,208,.06)}
+  .btn.cyan{background:linear-gradient(180deg,var(--cyan2),var(--cyan)); color:#04201f; box-shadow:0 10px 30px rgba(63,214,208,.25)}
+  .btn[disabled]{opacity:.5; cursor:default}
+  .kbd{display:inline-block; padding:2px 8px; border-radius:7px; border:1px solid var(--line); border-bottom-width:2px; font-size:12px; color:var(--muted); background:rgba(0,0,0,.25); font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px}
+  .hint{margin-top:12px; text-align:center; color:var(--dim); font-size:13px}
+
+  .exp-list{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 6px}
+  .exp{padding:16px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.02)}
+  .exp .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(245,181,68,.14);color:var(--amber);margin-bottom:10px}
+  .exp:nth-child(2) .n{background:rgba(63,214,208,.14);color:var(--cyan)}
+  .exp b{display:block;margin-bottom:4px}
+  .exp span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block}
+  .hero-clock{position:relative;width:120px;height:120px;margin:4px auto 8px}
+  .hero-clock svg{width:100%;height:100%}
+  .hero-clock .hand{transform-origin:60px 60px; transform-box:view-box; animation:spin 12s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .stage{
+    position:relative; height:300px; margin:18px 0 6px; border-radius:16px;
+    border:1px solid var(--line);
+    background:radial-gradient(circle at 50% 50%, rgba(63,214,208,.07), transparent 60%), rgba(5,10,20,.55);
+    display:grid; place-items:center; overflow:hidden;
+  }
+  .stage .cross{position:absolute; left:50%; top:50%; width:16px;height:16px; margin:-8px 0 0 -8px; opacity:.4}
+  .stage .cross::before,.stage .cross::after{content:"";position:absolute;background:var(--muted)}
+  .stage .cross::before{left:7px;top:0;width:2px;height:16px}
+  .stage .cross::after{top:7px;left:0;height:2px;width:16px}
+  .stage-msg{position:absolute; bottom:14px; left:0; right:0; text-align:center; color:var(--muted); font-size:14px; padding:0 12px}
+  .stage-top{position:absolute; top:12px; left:0; right:0; text-align:center; color:var(--dim); font-size:12.5px; letter-spacing:1px; text-transform:uppercase}
+
+  .orb{width:120px;height:120px;border-radius:50%;position:relative;transition:opacity .3s, transform .3s;
+    background:radial-gradient(circle at 35% 30%, #fff3d6, var(--amber) 45%, #b8741a 100%);
+    box-shadow:0 0 40px rgba(245,181,68,.45), inset 0 -8px 20px rgba(0,0,0,.25)}
+  .orb.idle{opacity:.35; transform:scale(.85); filter:saturate(.6)}
+  .orb.run::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(245,181,68,.35);animation:halo 2.9s ease-in-out infinite}
+  @keyframes halo{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1.06);opacity:.8}}
+  .orb.saved{background:radial-gradient(circle at 35% 30%, #eafff3, var(--ok) 50%, #2c8a57 100%); box-shadow:0 0 40px rgba(126,226,168,.4)}
+
+  .stim{position:absolute; left:50%; top:50%; width:130px; height:130px; margin:-65px 0 0 -65px; opacity:0; transition:opacity .025s linear}
+  .stim.on{opacity:1}
+  .stim.std{border-radius:50%;background:radial-gradient(circle at 35% 30%, #dffffd, var(--cyan) 50%, #1c8f8b 100%); box-shadow:0 0 44px rgba(63,214,208,.5)}
+  .stim.odd{background:radial-gradient(circle at 50% 40%, #ffe1f3, var(--pink) 50%, #a3226a 100%);
+    filter:drop-shadow(0 0 22px rgba(255,95,176,.6));
+    clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)}
+  .legend{display:flex; gap:26px; justify-content:center; align-items:center; margin-top:16px; flex-wrap:wrap}
+  .legend div{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px}
+  .legend i{display:block; width:34px; height:34px; position:relative}
+  .legend i.std{border-radius:50%;background:radial-gradient(circle at 35% 30%, #dffffd, var(--cyan) 50%, #1c8f8b 100%)}
+  .legend i.odd{background:radial-gradient(circle at 50% 40%, #ffe1f3, var(--pink) 50%, #a3226a 100%); clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)}
+
+  .pulse{width:140px;height:140px;border-radius:50%;border:3px solid rgba(245,181,68,.45);position:relative;display:grid;place-items:center;transition:opacity .3s}
+  .pulse .core{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff3d6, var(--amber) 50%, #b8741a 100%); opacity:.3; transform:scale(.8); transition:transform .07s, opacity .07s}
+  .pulse.beat .core{opacity:1; transform:scale(1.12); box-shadow:0 0 36px rgba(245,181,68,.6)}
+  .pulse .ring{position:absolute; inset:-3px; border-radius:50%; border:2px solid var(--amber); opacity:0}
+  .pulse.beat .ring{animation:ripple .42s ease-out}
+  @keyframes ripple{from{opacity:.8; transform:scale(1)}to{opacity:0; transform:scale(1.4)}}
+  .pulse.idle{opacity:.4}
+
+  .trial-dots{display:flex; gap:8px; justify-content:center; margin-top:12px}
+  .trial-dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.3s}
+  .trial-dots i.cur{background:var(--amber); box-shadow:0 0 0 4px rgba(245,181,68,.15)}
+  .trial-dots i.ok{background:var(--cyan)}
+  .saved-msg{font-size:20px;font-weight:700;color:var(--ok); animation:pop .35s ease both; display:inline-block}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+
+  .answers{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; transition:opacity .25s}
+  .answers.hidden{visibility:hidden; opacity:0}
+  .answers .btn{padding:16px 10px}
+
+  .modes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0 4px}
+  .mode{padding:16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.02);text-align:left;transition:.2s}
+  .mode:hover{border-color:var(--muted)}
+  .mode.sel{border-color:var(--amber); background:rgba(245,181,68,.08); box-shadow:0 0 0 4px rgba(245,181,68,.08)}
+  .mode b{display:block; margin-bottom:4px}
+  .mode span{font-size:13.5px;color:var(--muted)}
+  .mode .ic{font-size:22px; display:block; margin-bottom:6px}
+
+  .profile{display:flex; gap:18px; align-items:center; padding:20px; border-radius:16px; margin:16px 0 20px;
+    background:linear-gradient(120deg, rgba(245,181,68,.14), rgba(63,214,208,.10)); border:1px solid rgba(245,181,68,.3)}
+  .profile .badge{flex:0 0 74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:34px;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.18), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.15)}
+  .profile h2{margin:0 0 6px}
+  .profile p{margin:0}
+  .res-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  .res{border:1px solid var(--line); border-radius:16px; padding:18px; background:rgba(5,10,20,.35)}
+  .res .head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .tag{font-size:12.5px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+  .tag.good{color:var(--ok); border-color:rgba(126,226,168,.4)}
+  .tag.warn{color:var(--amber2); border-color:rgba(245,181,68,.4)}
+  .metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0 6px}
+  .metric{padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.05)}
+  .metric span{display:block; font-size:12px; color:var(--muted)}
+  .metric b{font-size:19px; font-variant-numeric:tabular-nums}
+  .chart{margin-top:10px}
+  .chart.withref{padding-top:16px}
+  .row{display:grid; grid-template-columns:124px 1fr 110px; align-items:center; gap:10px; margin:10px 0; font-size:13.5px}
+  .row .lab{color:var(--muted)}
+  .row .val{text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
+  .track{position:relative; height:16px; border-radius:8px; background:rgba(255,255,255,.05)}
+  .fill{position:absolute; left:0; top:0; bottom:0; border-radius:8px; width:0; transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .fill.amber{background:linear-gradient(90deg,#c98a22,var(--amber2))}
+  .fill.cyan{background:linear-gradient(90deg,#1f9e9a,var(--cyan2))}
+  .fill.pink{background:linear-gradient(90deg,#b0327a,#ff8cc8)}
+  .ref{position:absolute; top:-5px; bottom:-5px; width:2px; background:#fff; opacity:.75; border-radius:2px}
+  .ref::after{content:attr(data-l); position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:10.5px; color:#fff; opacity:.7; white-space:nowrap}
+  .sci{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+  .sci .box{padding:16px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.02)}
+  .sci .box h3{color:var(--cyan2); font-size:15px}
+  .sci .box p{font-size:13.5px; margin:0; color:#bcc8dd}
+  .note{font-size:12.5px; color:var(--dim); margin-top:14px; text-align:center}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); opacity:0; transition:.3s; padding:10px 18px; border-radius:12px; background:#1d2d4d; border:1px solid var(--cyan); color:var(--text); font-size:14px; pointer-events:none; z-index:10; max-width:90vw}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:680px){
+    .wrap{padding:12px 12px 30px}
+    .card{padding:22px 16px}
+    .exp-list,.sci{grid-template-columns:1fr}
+    .brand small{display:none}
+    .brand{font-size:15px}
+    .steps .bar{width:8px}
+    .steps .lbl{display:none}
+    .stage{height:250px}
+    .answers{grid-template-columns:1fr}
+    .answers .btn{padding:14px}
+    .modes{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr}
+    .row{grid-template-columns:92px 1fr 92px; font-size:12.5px; gap:8px}
+    .profile{flex-direction:column; text-align:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><span>⏳</span></div>
+      <div>Zaman Bükücü<small>Zaman Algısı Laboratuvarı</small></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="steps" id="steps" aria-label="İlerleme">
+      <div class="st" data-s="1"><span class="dot">1</span></div><div class="bar"></div>
+      <div class="st" data-s="2"><span class="dot">2</span></div><div class="bar"></div>
+      <div class="st" data-s="3"><span class="dot">3</span></div>
+      <span class="lbl" id="stepLbl"></span>
+    </div>
+    <button class="snd" id="sndBtn" type="button" aria-label="Sesi kapat" title="Ses aç/kapa">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+        <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+        <path class="mute" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================== Yardımcılar ===================== */
+const $ = (s, r) => (r || document).querySelector(s);
+const app = $('#app');
+const TARGET1 = 5000, TARGET3 = 4000;
+const STD_MS = 650, ISI_MS = 300;
+const ODDBALL_SET = [650, 560, 650, 740];
+
+const timers = new Set();
+const rafs = new Set();
+let runId = 0; // her yeni akışta artar; eski geri çağrılar kendini iptal eder
+
+function later(fn, ms){ const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; }
+function raf(fn){ const id = requestAnimationFrame(t => { rafs.delete(id); fn(t); }); rafs.add(id); return id; }
+function clearAll(){
+  runId++;
+  timers.forEach(clearTimeout); timers.clear();
+  rafs.forEach(cancelAnimationFrame); rafs.clear();
+  stopMetronome();
+}
+const now = () => performance.now();
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+const nf = (n, d) => Number(n).toLocaleString('tr-TR', {minimumFractionDigits:d, maximumFractionDigits:d});
+const sec = ms => nf(ms/1000, 2) + ' sn';
+const ms0 = v => Math.round(v).toLocaleString('tr-TR') + ' ms';
+const pct = (v, d) => (v > 0 ? '+' : (v < 0 ? '−' : '')) + nf(Math.abs(v), d == null ? 1 : d) + '%';
+const mean = a => a.reduce((x,y) => x+y, 0) / a.length;
+const sd = a => { if(a.length < 2) return 0; const m = mean(a); return Math.sqrt(a.reduce((s,x) => s + (x-m)*(x-m), 0) / (a.length-1)); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let toastT = null;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
+
+/* ===================== Ses (Web Audio) ===================== */
+const Sound = {
+  ctx:null, on:true, master:null,
+  unlock(){
+    try{
+      if(!this.ctx){
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = this.on ? 0.9 : 0;
+        this.master.connect(this.ctx.destination);
+      }
+      if(this.ctx.state === 'suspended'){ const p = this.ctx.resume(); if(p && p.catch) p.catch(() => {}); }
+      return this.ctx;
+    }catch(e){ return null; }
+  },
+  setOn(v){
+    this.on = v;
+    try{ if(this.master && this.ctx){ this.master.gain.setTargetAtTime(v ? 0.9 : 0, this.ctx.currentTime, 0.01); } }catch(e){}
+    const b = $('#sndBtn'); b.classList.toggle('off', !v); b.setAttribute('aria-label', v ? 'Sesi kapat' : 'Sesi aç');
+  },
+  // Kısa, temiz tık: hızlı sönen üçgen dalga
+  click(when){
+    const ctx = this.ctx; if(!ctx || !this.master) return;
+    try{
+      const t = (when == null) ? ctx.currentTime : when;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(1400, t);
+      o.frequency.exponentialRampToValueAtTime(700, t + 0.03);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.5, t + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      o.connect(g); g.connect(this.master);
+      o.start(t); o.stop(t + 0.06);
+    }catch(e){}
+  },
+  tone(freq, dur){
+    const ctx = this.ctx; if(!ctx || !this.master) return;
+    try{
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(this.master);
+      o.start(t); o.stop(t + dur + 0.02);
+    }catch(e){}
+  },
+  saved(){ this.tone(660, .12); later(() => this.tone(990, .16), 90); }
+};
+
+/* Metronom: ses için ileriye dönük planlama (lookahead), görsel vuruşlar ses saatine hizalı */
+const Metro = { active:false, sched:null, visual:null, pending:[], sources:[] };
+function startMetronome(bpm, withSound, onBeat){
+  stopMetronome();
+  Metro.active = true;
+  Metro.pending = []; Metro.sources = [];
+  const interval = 60 / bpm; // saniye
+  const ctx = withSound ? Sound.unlock() : null;
+  let k = 0;
+
+  if(ctx){
+    let nextT = ctx.currentTime + 0.08;
+    const schedule = () => {
+      if(!Metro.active) return;
+      try{
+        while(nextT < ctx.currentTime + 0.15){
+          Sound.click(nextT);
+          Metro.pending.push(nextT);
+          nextT += interval;
+        }
+      }catch(e){}
+    };
+    schedule();
+    Metro.sched = setInterval(schedule, 25);
+    const loop = () => {
+      if(!Metro.active) return;
+      const ct = ctx.currentTime;
+      while(Metro.pending.length && Metro.pending[0] <= ct){ Metro.pending.shift(); onBeat(k++); }
+      Metro.visual = requestAnimationFrame(loop);
+    };
+    Metro.visual = requestAnimationFrame(loop);
+  } else {
+    const t0 = now();
+    const loop = () => {
+      if(!Metro.active) return;
+      const el = now() - t0;
+      while(el >= k * interval * 1000){ onBeat(k++); }
+      Metro.visual = requestAnimationFrame(loop);
+    };
+    Metro.visual = requestAnimationFrame(loop);
+  }
+}
+function stopMetronome(){
+  Metro.active = false;
+  if(Metro.sched){ clearInterval(Metro.sched); Metro.sched = null; }
+  if(Metro.visual){ cancelAnimationFrame(Metro.visual); Metro.visual = null; }
+  Metro.pending = [];
+}
+
+/* ===================== Durum ===================== */
+const S = {
+  screen: 'intro',
+  s1: { trials: [], phase: 'ready', t0: 0, trial: 0, lockUntil: 0 },
+  s2: { order: [], round: 0, phase: 'intro', answers: [] },
+  s3: { mode: 'sound', order: [], round: 0, phase: 'intro', t0: 0, results: [], lockUntil: 0 },
+};
+
+function setSteps(n){
+  document.querySelectorAll('#steps .st').forEach(el => {
+    const s = +el.dataset.s;
+    el.classList.toggle('active', s === n);
+    el.classList.toggle('done', n > 3 || (n >= 1 && s < n));
+  });
+  $('#stepLbl').textContent = (n >= 1 && n <= 3) ? (n + '/3') : (n > 3 ? 'Sonuç' : '');
+}
+function render(html){ app.innerHTML = html; const tt = $('#toast'); if(tt) tt.classList.remove('show'); try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } }
+
+/* ===================== Giriş ===================== */
+function showIntro(){
+  clearAll(); S.screen = 'intro'; setSteps(0);
+  render(
+  '<section class="card" style="text-align:center">' +
+    '<div class="hero-clock" aria-hidden="true">' +
+      '<svg viewBox="0 0 120 120">' +
+        '<circle cx="60" cy="60" r="52" fill="none" stroke="#243656" stroke-width="2"/>' +
+        '<circle cx="60" cy="60" r="44" fill="none" stroke="#f5b544" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 6"/>' +
+        '<g class="hand"><line x1="60" y1="60" x2="60" y2="22" stroke="#f5b544" stroke-width="3" stroke-linecap="round"/></g>' +
+        '<line x1="60" y1="60" x2="84" y2="70" stroke="#3fd6d0" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="60" cy="60" r="4" fill="#e8edf5"/>' +
+      '</svg>' +
+    '</div>' +
+    '<div class="kicker">3 Aşamalı Zaman Algısı Laboratuvarı</div>' +
+    '<h1>İç saatin ne kadar <em>dürüst?</em></h1>' +
+    '<p class="lead">Yaklaşık 2 dakikada üç kısa deneyle zamanı nasıl hissettiğini ölçeceğiz: kendi iç saatin, sürprizlerin zamanı nasıl uzattığı ve ritmin tempoyu nasıl çarpıttığı.</p>' +
+    '<div class="exp-list" style="text-align:left">' +
+      '<div class="exp"><div class="n">1</div><b>İç Saat Testi</b><span>Sayaç olmadan 5 saniyeyi üç kez tahmin et.</span></div>' +
+      '<div class="exp"><div class="n">2</div><b>Oddball Etkisi</b><span>Tekrar eden şekiller ve aradaki sürpriz uyaran: hangisi daha uzun sürdü?</span></div>' +
+      '<div class="exp"><div class="n">3</div><b>Tempo Çarpıtması</b><span>Yavaş ve hızlı metronom eşliğinde 4 saniyeyi tahmin et.</span></div>' +
+    '</div>' +
+    '<p class="muted" style="font-size:14px">Sessiz bir ortam seç ve mümkünse içinden sayarak değil, hissederek yanıtla. Tüm aşamalar <span class="kbd">Space</span> tuşu ya da dokunma/tıklama ile ilerler.</p>' +
+    '<div class="actions"><button class="btn primary" id="startBtn" type="button">Deneye Başla</button></div>' +
+    '<div class="hint">Bu deney merak ve eğlence amaçlıdır; klinik bir ölçüm değildir.</div>' +
+  '</section>');
+  $('#startBtn').onclick = () => { Sound.unlock(); showS1Intro(); };
+}
+
+/* ===================== Aşama 1 ===================== */
+function showS1Intro(){
+  clearAll(); S.screen = 's1'; setSteps(1);
+  S.s1 = { trials: [], phase: 'intro', t0: 0, trial: 0, lockUntil: 0 };
+  render(
+  '<section class="card">' +
+    '<div class="kicker">Aşama 1 / 3 · İç Saat Testi</div>' +
+    '<h2>5 saniyeyi hissedebilir misin?</h2>' +
+    '<p><b>Başlat</b>\'a bastığında kehribar küre yanmaya başlar. Ekranda sayaç yoktur. İçinden <b>5,00 saniye</b> geçtiğini hissettiğin anda <b>Durdur</b>\'a bas.</p>' +
+    '<p class="muted">Toplam 3 deneme yapacağız. Her denemeden sonra yalnızca "Kaydedildi" göreceksin; gerçek süreleri en sonda birlikte inceleyeceğiz.</p>' +
+    '<div class="actions"><button class="btn primary" id="go" type="button">1. Denemeye Geç</button></div>' +
+    '<div class="hint"><span class="kbd">Space</span> ile devam et</div>' +
+  '</section>');
+  $('#go').onclick = () => { Sound.unlock(); showS1Trial(); };
+}
+function dots1(){
+  let h = '<div class="trial-dots" aria-hidden="true">';
+  for(let i = 0; i < 3; i++){
+    h += '<i class="' + (i < S.s1.trials.length ? 'ok' : (i === S.s1.trials.length ? 'cur' : '')) + '"></i>';
+  }
+  return h + '</div>';
+}
+function showS1Trial(){
+  clearAll();
+  const s = S.s1; s.phase = 'ready'; s.trial = s.trials.length;
+  render(
+  '<section class="card">' +
+    '<div class="kicker">Aşama 1 / 3 · Deneme ' + (s.trial + 1) + ' / 3</div>' +
+    '<h2>Hedef: 5,00 saniye</h2>' +
+    '<div class="stage" id="stage">' +
+      '<div class="stage-top">İç Saat</div>' +
+      '<div class="orb idle" id="orb"></div>' +
+      '<div class="stage-msg" id="msg">Hazır olduğunda başlat.</div>' +
+    '</div>' +
+    dots1() +
+    '<div class="actions"><button class="btn primary" id="act" type="button">Başlat</button></div>' +
+    '<div class="hint"><span class="kbd">Space</span> ile başlat, tekrar <span class="kbd">Space</span> ile durdur</div>' +
+  '</section>');
+  $('#act').onclick = () => s1Action();
+}
+function s1Action(){
+  const s = S.s1;
+  if(S.screen !== 's1') return;
+  Sound.unlock();
+  if(s.phase === 'ready'){
+    s.phase = 'running';
+    s.t0 = now();
+    s.lockUntil = s.t0 + 300; // çift tıklama / hızlı Space koruması
+    const orb = $('#orb'); if(orb){ orb.classList.remove('idle'); orb.classList.add('run'); }
+    const msg = $('#msg'); if(msg) msg.textContent = 'Süre akıyor… 5 saniye dolunca durdur.';
+    const act = $('#act'); if(act){ act.textContent = 'Durdur'; act.classList.remove('primary'); act.classList.add('stop'); }
+    Sound.click();
+    const my = runId;
+    later(() => { if(my === runId && s.phase === 'running') s1Stop(true); }, 30000);
+  } else if(s.phase === 'running'){
+    if(now() < s.lockUntil) return;
+    s1Stop(false);
+  }
+}
+function s1Stop(timedOut){
+  const s = S.s1;
+  if(s.phase !== 'running') return;
+  const t = now();
+  s.phase = 'saved';
+  s.trials.push(timedOut ? 30000 : (t - s.t0));
+  clearAll();
+  Sound.saved();
+  const orb = $('#orb'); if(orb){ orb.className = 'orb saved'; }
+  const msg = $('#msg'); if(msg) msg.innerHTML = '<span class="saved-msg">✓ Kaydedildi</span>' + (timedOut ? '<br><span class="muted">Süre sınırı aşıldı, deneme kaydedildi.</span>' : '');
+  const act = $('#act'); if(act){ act.disabled = true; act.textContent = 'Kaydedildi'; act.classList.remove('stop'); act.classList.add('ghost'); }
+  const dots = $('.trial-dots'); if(dots) dots.outerHTML = dots1();
+  const my = runId;
+  later(() => {
+    if(my !== runId) return;
+    if(s.trials.length >= 3) showS1Done(); else showS1Trial();
+  }, 1300);
+}
+function showS1Done(){
+  clearAll(); S.screen = 's1done'; setSteps(1);
+  render(
+  '<section class="card" style="text-align:center">' +
+    '<div class="kicker">Aşama 1 tamamlandı</div>' +
+    '<h2>Üç deneme de kaydedildi ✓</h2>' +
+    '<div class="trial-dots"><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>' +
+    '<p class="muted">Sonuçlarını merak ediyorsan biraz daha sabret; sırada sürprizlerin zamanı nasıl büktüğünü ölçeceğiz.</p>' +
+    '<div class="actions"><button class="btn cyan" id="go" type="button">Aşama 2\'ye Geç</button></div>' +
+    '<div class="hint"><span class="kbd">Space</span> ile devam et</div>' +
+  '</section>');
+  $('#go').onclick = () => showS2Intro();
+}
+
+/* ===================== Aşama 2 ===================== */
+function showS2Intro(){
+  clearAll(); S.screen = 's2'; setSteps(2);
+  S.s2 = { order: shuffle(ODDBALL_SET), round: 0, phase: 'intro', answers: [] };
+  render(
+  '<section class="card">' +
+    '<div class="kicker cyan">Aşama 2 / 3 · Oddball Etkisi</div>' +
+    '<h2>Sürprizler zamanı uzatır mı?</h2>' +
+    '<p>Her turda aynı <b style="color:var(--cyan2)">camgöbeği çember</b> birkaç kez yanıp sönecek. Ardından aniden farklı renkte ve biçimde bir <b style="color:#ff8cc8">sürpriz uyaran</b> (pembe yıldız) belirecek.</p>' +
+    '<p>Tur bitince, sürpriz uyaranın ekranda <b>ne kadar kaldığını</b> önceki çemberlerle karşılaştırıp tek tıkla yanıtla: daha kısa, aynı ya da daha uzun.</p>' +
+    '<p class="muted">4 hızlı tur var. Yanıt verirken ilk izlenimine güven.</p>' +
+    '<div class="legend" aria-hidden="true"><div><i class="std"></i>Standart çember</div><div><i class="odd"></i>Sürpriz uyaran</div></div>' +
+    '<div class="actions"><button class="btn cyan" id="go" type="button">1. Turu Başlat</button></div>' +
+    '<div class="hint"><span class="kbd">Space</span> ile başlat</div>' +
+  '</section>');
+  $('#go').onclick = () => { Sound.unlock(); s2RunRound(); };
+}
+function s2RunRound(){
+  clearAll();
+  const s = S.s2;
+  s.phase = 'running';
+  const my = runId;
+  const nStd = 3 + (s.round % 2); // 3, 4, 3, 4 standart
+  const oddDur = s.order[s.round];
+  render(
+  '<section class="card">' +
+    '<div class="kicker cyan">Aşama 2 / 3 · Tur ' + (s.round + 1) + ' / 4</div>' +
+    '<h2>Dikkatle izle</h2>' +
+    '<div class="stage" id="stage">' +
+      '<div class="stage-top" id="top">Tur başlıyor…</div>' +
+      '<div class="cross" id="cross"></div>' +
+      '<div class="stim std" id="std"></div>' +
+      '<div class="stim odd" id="odd"></div>' +
+      '<div class="stage-msg" id="msg">Gözlerini ortada tut.</div>' +
+    '</div>' +
+    '<div class="trial-dots">' + [0,1,2,3].map(i => '<i class="' + (i < s.round ? 'ok' : (i === s.round ? 'cur' : '')) + '"></i>').join('') + '</div>' +
+    '<div class="answers hidden" id="answers">' +
+      '<button class="btn ghost" type="button" data-a="short">Daha kısaydı</button>' +
+      '<button class="btn ghost" type="button" data-a="same">Aynıydı</button>' +
+      '<button class="btn ghost" type="button" data-a="long">Daha uzundu</button>' +
+    '</div>' +
+  '</section>');
+  const std = $('#std'), odd = $('#odd'), top = $('#top');
+  odd.style.display = 'none';
+
+  // Zaman çizelgesi: performance.now tabanlı, rAF döngüsüyle yürütülür
+  const events = [];
+  let t = 900;
+  for(let i = 0; i < nStd; i++){
+    const on = t, off = t + STD_MS;
+    events.push({ at: on, fn: () => { std.classList.add('on'); top.textContent = 'Standart uyaran'; } });
+    events.push({ at: off, fn: () => { std.classList.remove('on'); } });
+    t = off + ISI_MS;
+  }
+  const oddOn = t, oddOff = t + oddDur;
+  events.push({ at: oddOn, fn: () => { std.style.display = 'none'; odd.style.display = ''; odd.classList.add('on'); top.textContent = 'Sürpriz uyaran!'; } });
+  events.push({ at: oddOff, fn: () => { odd.classList.remove('on'); } });
+  events.push({ at: oddOff + 450, fn: () => { s2Ask(); } });
+
+
+  let idx = 0;
+  const start = now();
+  const tick = () => {
+    if(my !== runId) return;
+    const el = now() - start;
+    while(idx < events.length && el >= events[idx].at){ events[idx].fn(); idx++; }
+    if(idx < events.length) raf(tick);
+  };
+  raf(tick);
+}
+function s2Ask(){
+  const s = S.s2; s.phase = 'answer';
+  const odd = $('#odd'); if(odd) odd.style.display = 'none';
+  const top = $('#top'); if(top) top.textContent = 'Tur bitti';
+  const msg = $('#msg'); if(msg) msg.textContent = 'Sürpriz uyaran, standart çemberlere göre ne kadar sürdü?';
+  const a = $('#answers'); if(!a) return;
+  a.classList.remove('hidden');
+  a.querySelectorAll('button').forEach(b => { b.onclick = () => s2Answer(b.dataset.a); });
+}
+function s2Answer(ans){
+  const s = S.s2;
+  if(s.phase !== 'answer') return;
+  s.phase = 'saved';
+  s.answers.push({ dur: s.order[s.round], ans: ans });
+  Sound.tone(720, .1);
+  const a = $('#answers'); if(a){ a.querySelectorAll('button').forEach(b => { b.disabled = true; if(b.dataset.a === ans){ b.style.borderColor = 'var(--cyan)'; b.style.color = 'var(--cyan2)'; } }); }
+  const msg = $('#msg'); if(msg) msg.innerHTML = '<span class="saved-msg">✓ Kaydedildi</span>';
+  const my = runId;
+  later(() => {
+    if(my !== runId) return;
+    s.round++;
+    if(s.round >= 4) showS2Done(); else s2RunRound();
+  }, 950);
+}
+function showS2Done(){
+  clearAll(); S.screen = 's2done'; setSteps(2);
+  render(
+  '<section class="card" style="text-align:center">' +
+    '<div class="kicker cyan">Aşama 2 tamamlandı</div>' +
+    '<h2>Dört tur da kaydedildi ✓</h2>' +
+    '<p class="muted">Son aşamada ritmin zaman algını nasıl etkilediğine bakacağız. Ses açabiliyorsan metronomu duyman önerilir; açamıyorsan görsel nabız modu da var.</p>' +
+    '<div class="actions"><button class="btn primary" id="go" type="button">Aşama 3\'e Geç</button></div>' +
+    '<div class="hint"><span class="kbd">Space</span> ile devam et</div>' +
+  '</section>');
+  $('#go').onclick = () => showS3Intro();
+}
+
+/* ===================== Aşama 3 ===================== */
+function showS3Intro(){
+  clearAll(); S.screen = 's3'; setSteps(3);
+  const order = Math.random() < .5 ? [55, 145] : [145, 55];
+  S.s3 = { mode: Sound.on ? 'sound' : 'visual', order: order, round: 0, phase: 'intro', t0: 0, results: [], lockUntil: 0 };
+  render(
+  '<section class="card">' +
+    '<div class="kicker">Aşama 3 / 3 · Tempo Çarpıtması</div>' +
+    '<h2>Ritim iç saatini hızlandırır mı?</h2>' +
+    '<p>İki tur oynayacağız: birinde <b>yavaş</b>, diğerinde <b>hızlı</b> bir ritim akacak. <b>Başlat</b>\'a bastığında ritim başlar; içinden <b>4,00 saniye</b> geçtiğini hissettiğinde <b>Durdur</b>\'a bas.</p>' +
+    '<div class="modes" role="radiogroup" aria-label="Ritim modu">' +
+      '<button class="mode" type="button" data-m="sound" role="radio"><span class="ic">🔊</span><b>Sesli metronom</b><span>Web Audio ile sentezlenen temiz tıklamalar + görsel nabız.</span></button>' +
+      '<button class="mode" type="button" data-m="visual" role="radio"><span class="ic">👁️</span><b>Sessiz görsel nabız</b><span>Ses yok; yalnızca yanıp sönen görsel ritim.</span></button>' +
+    '</div>' +
+    '<div class="actions"><button class="btn primary" id="go" type="button">1. Turu Başlat</button></div>' +
+  '</section>');
+  const sync = () => document.querySelectorAll('.mode').forEach(m => { const sel = m.dataset.m === S.s3.mode; m.classList.toggle('sel', sel); m.setAttribute('aria-checked', sel ? 'true' : 'false'); });
+  document.querySelectorAll('.mode').forEach(m => { m.onclick = () => {
+    S.s3.mode = m.dataset.m;
+    if(m.dataset.m === 'sound'){ Sound.unlock(); if(!Sound.on) Sound.setOn(true); }
+    sync();
+  }; });
+  sync();
+  $('#go').onclick = () => { Sound.unlock(); s3ShowRound(); };
+}
+function s3ShowRound(){
+  clearAll();
+  const s = S.s3; s.phase = 'ready';
+  render(
+  '<section class="card">' +
+    '<div class="kicker">Aşama 3 / 3 · Tur ' + (s.round + 1) + ' / 2</div>' +
+    '<h2>Hedef: 4,00 saniye</h2>' +
+    '<div class="stage">' +
+      '<div class="stage-top">' + (s.mode === 'sound' ? 'Sesli metronom + görsel nabız' : 'Sessiz görsel nabız') + '</div>' +
+      '<div class="pulse idle" id="pulse"><div class="ring"></div><div class="core"></div></div>' +
+      '<div class="stage-msg" id="msg">Başlat\'a bastığında ritim akmaya başlar.</div>' +
+    '</div>' +
+    '<div class="trial-dots"><i class="' + (s.round > 0 ? 'ok' : 'cur') + '"></i><i class="' + (s.round > 0 ? 'cur' : '') + '"></i></div>' +
+    '<div class="actions"><button class="btn primary" id="act" type="button">Başlat</button></div>' +
+    '<div class="hint"><span class="kbd">Space</span> ile başlat, tekrar <span class="kbd">Space</span> ile durdur</div>' +
+  '</section>');
+  $('#act').onclick = () => s3Action();
+}
+function s3Action(){
+  const s = S.s3;
+  if(S.screen !== 's3') return;
+  Sound.unlock();
+  if(s.phase === 'ready'){
+    s.phase = 'running';
+    const bpm = s.order[s.round];
+    const pulse = $('#pulse'); if(pulse) pulse.classList.remove('idle');
+    startMetronome(bpm, s.mode === 'sound', () => {
+      const p = $('#pulse'); if(!p) return;
+      p.classList.remove('beat'); void p.offsetWidth; p.classList.add('beat');
+      const my = runId;
+      later(() => { if(my === runId){ const q = $('#pulse'); if(q) q.classList.remove('beat'); } }, Math.min(150, 60000 / bpm * 0.38));
+    });
+    s.t0 = now();
+    s.lockUntil = s.t0 + 300;
+    const msg = $('#msg'); if(msg) msg.textContent = 'Ritim akıyor… 4 saniye dolunca durdur.';
+    const act = $('#act'); if(act){ act.textContent = 'Durdur'; act.classList.remove('primary'); act.classList.add('stop'); }
+    const my = runId;
+    later(() => { if(my === runId && s.phase === 'running') s3Stop(true); }, 25000);
+  } else if(s.phase === 'running'){
+    if(now() < s.lockUntil) return;
+    s3Stop(false);
+  }
+}
+function s3Stop(timedOut){
+  const s = S.s3;
+  if(s.phase !== 'running') return;
+  const t = now();
+  s.phase = 'saved';
+  s.results.push({ bpm: s.order[s.round], ms: timedOut ? 25000 : (t - s.t0) });
+  clearAll();
+  Sound.saved();
+  const msg = $('#msg'); if(msg) msg.innerHTML = '<span class="saved-msg">✓ Kaydedildi</span>';
+  const act = $('#act'); if(act){ act.disabled = true; act.textContent = 'Kaydedildi'; act.classList.remove('stop'); act.classList.add('ghost'); }
+  const my = runId;
+  later(() => {
+    if(my !== runId) return;
+    s.round++;
+    if(s.round >= 2) showResults(); else s3ShowRound();
+  }, 1300);
+}
+
+/* ===================== Sonuçlar ===================== */
+function analyze(){
+  const t1 = S.s1.trials.slice(0, 3);
+  const avg1 = t1.length ? mean(t1) : 0;
+  const dev1 = avg1 ? (avg1 - TARGET1) / TARGET1 * 100 : 0;
+  const sd1 = sd(t1);
+  const cv1 = avg1 ? sd1 / avg1 * 100 : 0;
+
+  const ans = S.s2.answers;
+  const le = ans.filter(a => a.dur <= STD_MS);
+  const longLE = le.filter(a => a.ans === 'long').length;
+  const longAll = ans.filter(a => a.ans === 'long').length;
+  const shortAll = ans.filter(a => a.ans === 'short').length;
+
+  const r = S.s3.results;
+  const slow = (r.find(x => x.bpm === 55) || {}).ms || 0;
+  const fast = (r.find(x => x.bpm === 145) || {}).ms || 0;
+  const tempoDiff = slow ? (fast - slow) / slow * 100 : 0; // negatif: hızlıda daha erken durdu
+  return { t1, avg1, dev1, sd1, cv1, ans, le, longLE, longAll, shortAll, slow, fast, tempoDiff, mode: S.s3.mode, order3: S.s3.order.slice() };
+}
+
+function profile(A){
+  const early1 = A.dev1 < -8, late1 = A.dev1 > 8;
+  const odd = A.longLE >= 2;
+  const tempo = A.tempoDiff < -8;
+  if(odd && tempo) return { title:'Çift Bükümlü Zaman Yolcusu', emoji:'🌀',
+    text:'Hem sürpriz uyaranlar hem de hızlı tempo iç saatini belirgin biçimde etkiledi. Beynin yeni ve yoğun uyaranları "daha uzun" olarak etiketlemeye, hızlı tempoda ise süreyi erken dolmuş saymaya yatkın görünüyor.' };
+  if(odd) return { title:'Sürprize Kapılan Gözlemci', emoji:'✨',
+    text:'Beklenmedik uyaranlar senin için zamanı esnetti. Tekrar eden şeyler arasından sıyrılan sürprizler, dikkatini çektiği için daha uzun sürmüş gibi hissedildi.' };
+  if(tempo) return { title:'Tempoyla Hızlanan Saat', emoji:'🥁',
+    text:'Hızlı ritim iç saatini hızlandırdı; 4 saniyeyi hızlı tempoda belirgin biçimde erken bitirdin. Ritmin nabzı, zaman tahmininin nabzına karışmış görünüyor.' };
+  if(early1) return { title:'Sabırsız İç Saat', emoji:'⚡',
+    text:'İç saatin gerçek zamandan hızlı akıyor: 5 saniyenin dolduğunu erken hissettin. Sürpriz ve tempoya karşı ise görece dirençli kaldın.' };
+  if(late1) return { title:'Sakin Akan Zaman', emoji:'🌙',
+    text:'İç saatin gerçek zamandan yavaş işliyor: 5 saniyeyi biraz geç tamamladın. Sürpriz ve tempo etkilerine karşı ise dengeli kaldın.' };
+  if(Math.abs(A.dev1) <= 8 && A.cv1 < 8) return { title:'Kalibreli Kronometre', emoji:'🎯',
+    text:'İç saatin şaşırtıcı derecede isabetli ve tutarlı. Sürprizler ve tempo değişimleri de zaman algını kolay kolay bükemedi.' };
+  return { title:'Dengeli Zaman Ustası', emoji:'🧭',
+    text:'Zaman algın genel olarak dengeli; illüzyonlara yer yer kapılsan da iç saatin rotasını koruyor.' };
+}
+
+function barRow(label, value, max, cls, refVal, refLabel, extra){
+  const w = Math.max(0, Math.min(100, value / max * 100));
+  const ref = refVal != null ? '<span class="ref" style="left:' + Math.min(100, refVal / max * 100) + '%" data-l="' + esc(refLabel || '') + '"></span>' : '';
+  return '<div class="row"><div class="lab">' + label + '</div><div class="track">' + ref + '<div class="fill ' + cls + '" data-w="' + w + '"></div></div><div class="val">' + (extra || '') + '</div></div>';
+}
+
+let lastSummary = '';
+function showResults(){
+  clearAll(); S.screen = 'results'; setSteps(4);
+  const A = analyze();
+  const P = profile(A);
+  Sound.tone(523, .15); later(() => Sound.tone(659, .15), 120); later(() => Sound.tone(784, .25), 240);
+
+  const ansLabel = { short:'Daha kısaydı', same:'Aynıydı', long:'Daha uzundu' };
+  const ansColor = { short:'var(--cyan2)', same:'var(--muted)', long:'#ff8cc8' };
+
+  let tag1, tag1c;
+  if(A.dev1 < -8){ tag1 = 'İç saatin hızlı'; tag1c = 'warn'; }
+  else if(A.dev1 > 8){ tag1 = 'İç saatin yavaş'; tag1c = 'warn'; }
+  else { tag1 = 'İsabetli'; tag1c = 'good'; }
+  const cons = A.cv1 < 6 ? 'çok tutarlı' : A.cv1 < 12 ? 'orta tutarlılık' : 'değişken';
+
+  const max1 = Math.max(7000, ...A.t1, 0) * 1.08;
+  const rows1 = A.t1.map((v, i) => barRow((i + 1) + '. deneme', v, max1, 'amber', TARGET1, i === 0 ? '5,00 sn' : '', sec(v))).join('');
+
+  let tag2, tag2c;
+  if(A.longLE >= 2){ tag2 = 'Oddball genişlemesi belirgin'; tag2c = 'warn'; }
+  else if(A.longLE === 1){ tag2 = 'Hafif oddball etkisi'; tag2c = 'warn'; }
+  else { tag2 = 'Sürprize dirençli'; tag2c = 'good'; }
+  const rows2 = A.ans.map((a, i) => barRow((i + 1) + '. tur · ' + ms0(a.dur), a.dur, 1000, a.dur === STD_MS ? 'cyan' : 'pink', STD_MS, i === 0 ? 'standart 650 ms' : '',
+      '<span style="color:' + ansColor[a.ans] + '">' + ansLabel[a.ans] + '</span>')).join('');
+
+  let tag3, tag3c;
+  if(A.tempoDiff < -8){ tag3 = 'Hızlı tempo saati hızlandırdı'; tag3c = 'warn'; }
+  else if(A.tempoDiff > 8){ tag3 = 'Hızlı tempoda daha geç durdun'; tag3c = 'warn'; }
+  else { tag3 = 'Tempoya dayanıklı'; tag3c = 'good'; }
+  const max3 = Math.max(6000, A.slow, A.fast) * 1.08;
+  const rows3 = barRow('Yavaş · 55 BPM', A.slow, max3, 'amber', TARGET3, '4,00 sn', sec(A.slow)) +
+                barRow('Hızlı · 145 BPM', A.fast, max3, 'cyan', TARGET3, '', sec(A.fast));
+
+  render(
+  '<section class="card">' +
+    '<div class="kicker">Sonuç · Kişisel Zaman Profilin</div>' +
+    '<h2 style="margin-bottom:4px">Zaman Bükücü Raporu</h2>' +
+    '<div class="profile">' +
+      '<div class="badge" aria-hidden="true">' + P.emoji + '</div>' +
+      '<div><h2>' + esc(P.title) + '</h2><p>' + esc(P.text) + '</p></div>' +
+    '</div>' +
+
+    '<div class="res-grid">' +
+      '<div class="res">' +
+        '<div class="head"><h3>1 · İç Saat Testi (hedef 5,00 sn)</h3><span class="tag ' + tag1c + '">' + tag1 + '</span></div>' +
+        '<div class="metrics">' +
+          '<div class="metric"><span>Ortalama tahmin</span><b>' + sec(A.avg1) + '</b></div>' +
+          '<div class="metric"><span>5,00 sn\'den sapma</span><b>' + pct(A.dev1) + '</b></div>' +
+          '<div class="metric"><span>Tutarlılık (std. sapma)</span><b>± ' + ms0(A.sd1) + '</b></div>' +
+        '</div>' +
+        '<div class="chart withref">' + rows1 + '</div>' +
+        '<p class="muted" style="font-size:13.5px;margin-top:10px">' + (A.dev1 < 0 ? 'Ortalama olarak hedef dolmadan durdurdun; bu, iç saatinin gerçek zamandan hızlı aktığına işaret eder.' : 'Ortalama olarak hedeften sonra durdurdun; bu, iç saatinin gerçek zamandan yavaş aktığına işaret eder.') + ' Denemeler arası değişim katsayısı %' + nf(A.cv1, 1) + ' (' + cons + ').</p>' +
+      '</div>' +
+
+      '<div class="res">' +
+        '<div class="head"><h3>2 · Oddball Etkisi</h3><span class="tag ' + tag2c + '">' + tag2 + '</span></div>' +
+        '<div class="metrics">' +
+          '<div class="metric"><span>Eşit/kısa turlarda "Daha uzundu"</span><b>' + A.longLE + ' / ' + A.le.length + '</b></div>' +
+          '<div class="metric"><span>Toplam "Daha uzundu"</span><b>' + A.longAll + ' / ' + A.ans.length + '</b></div>' +
+          '<div class="metric"><span>Toplam "Daha kısaydı"</span><b>' + A.shortAll + ' / ' + A.ans.length + '</b></div>' +
+        '</div>' +
+        '<div class="chart withref">' + rows2 + '</div>' +
+        '<p class="muted" style="font-size:13.5px;margin-top:10px">Çubuklar sürpriz uyaranın gerçek ekran süresini, sağdaki etiket senin yanıtını gösterir. Standart çemberler her seferinde 650 ms göründü.</p>' +
+      '</div>' +
+
+      '<div class="res">' +
+        '<div class="head"><h3>3 · Tempo Çarpıtması (hedef 4,00 sn)</h3><span class="tag ' + tag3c + '">' + tag3 + '</span></div>' +
+        '<div class="metrics">' +
+          '<div class="metric"><span>Yavaş ritim (55 BPM)</span><b>' + sec(A.slow) + '</b></div>' +
+          '<div class="metric"><span>Hızlı ritim (145 BPM)</span><b>' + sec(A.fast) + '</b></div>' +
+          '<div class="metric"><span>Hızlı − yavaş farkı</span><b>' + pct(A.tempoDiff) + '</b></div>' +
+        '</div>' +
+        '<div class="chart withref">' + rows3 + '</div>' +
+        '<p class="muted" style="font-size:13.5px;margin-top:10px">' + (A.tempoDiff < 0 ? 'Hızlı ritimde, yavaş ritme göre daha erken durdurdun' : 'Hızlı ritimde, yavaş ritme göre daha geç durdurdun') + ' (' + sec(Math.abs(A.fast - A.slow)) + ' fark). Mod: ' + (A.mode === 'sound' ? 'sesli metronom' : 'sessiz görsel nabız') + '.</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<h3 style="margin-top:22px">Bu deneylerin arkasındaki bilim</h3>' +
+    '<div class="sci">' +
+      '<div class="box"><h3>İç Saat ve Süre Üretimi</h3><p>Beyinde saniyeleri sayan tek bir organ yoktur; süre tahmini dikkat, hafıza ve uyarılmışlık düzeyinden etkilenen dağıtık bir süreçtir. Sayaç olmadan süre üretmek, bu iç zamanlayıcının hızını ve kararlılığını dolaylı olarak görünür kılar.</p></div>' +
+      '<div class="box"><h3>Oddball Etkisi</h3><p>Tekrar eden uyaranlar arasında aniden beliren farklı bir uyaran, çoğu kişiye gerçekte olduğundan daha uzun sürmüş gibi gelir (Tse ve arkadaşları, 2004). Yaygın açıklamalardan biri, sürprizin dikkati artırması ve beynin bu sürede daha fazla bilgi işlemesidir.</p></div>' +
+      '<div class="box"><h3>Tempo ve Pacemaker Modeli</h3><p>Treisman\'ın iç saat modelinde bir "kalp pili" düzenli darbeler üretir ve bir sayaç bu darbeleri biriktirir. Hızlı ritim ya da yüksek uyarılmışlık bu pilin hızını artırabilir; sayaç hedefe erken ulaşınca kişi süreyi daha erken dolmuş sanır.</p></div>' +
+    '</div>' +
+
+    '<div class="actions">' +
+      '<button class="btn primary" id="copy" type="button">Sonucu Kopyala</button>' +
+      '<button class="btn ghost" id="again" type="button">Deneyi Tekrarla</button>' +
+    '</div>' +
+    '<p class="note">Sonuçlar tek oturumluk küçük bir örnekleme dayanır; ekran yenileme hızı, dikkat ve ortam koşulları ölçümü etkileyebilir.</p>' +
+  '</section>');
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  }));
+
+  lastSummary = [
+    '⏳ Zaman Bükücü — Kişisel Zaman Profilim',
+    'Profil: ' + P.title,
+    '',
+    '1) İç Saat Testi (hedef 5,00 sn)',
+    '   Denemeler: ' + A.t1.map(sec).join(' · '),
+    '   Ortalama: ' + sec(A.avg1) + ' | Sapma: ' + pct(A.dev1) + ' | Tutarlılık (ss): ± ' + ms0(A.sd1),
+    '',
+    '2) Oddball Etkisi',
+    ...A.ans.map((a, i) => '   Tur ' + (i + 1) + ': sürpriz ' + ms0(a.dur) + ' → ' + ansLabel[a.ans]),
+    '   Eşit/kısa turlarda "Daha uzundu": ' + A.longLE + '/' + A.le.length,
+    '',
+    '3) Tempo Çarpıtması (hedef 4,00 sn)',
+    '   Yavaş (55 BPM): ' + sec(A.slow) + ' | Hızlı (145 BPM): ' + sec(A.fast) + ' | Fark: ' + pct(A.tempoDiff)
+  ].join('\n');
+
+  $('#copy').onclick = copySummary;
+  $('#again').onclick = () => { Sound.unlock(); showIntro(); };
+}
+
+function fallbackCopy(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copySummary(){
+  const done = ok => toast(ok ? 'Sonuç panoya kopyalandı ✓' : 'Kopyalanamadı; metni elle seçebilirsin.');
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      navigator.clipboard.writeText(lastSummary).then(() => done(true), () => done(fallbackCopy(lastSummary)));
+      return;
+    }
+  }catch(e){}
+  done(fallbackCopy(lastSummary));
+}
+
+/* ===================== Girdi yönetimi ===================== */
+$('#sndBtn').onclick = () => { Sound.setOn(!Sound.on); if(Sound.on) Sound.unlock(); };
+
+let lastSpace = 0;
+document.addEventListener('keydown', (e) => {
+  if(e.code !== 'Space' && e.key !== ' ') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag === 'TEXTAREA' || tag === 'INPUT') return;
+  e.preventDefault(); // sayfa kaymasını ve odaklı butonun ikinci kez tetiklenmesini engeller
+  if(e.repeat) return;
+  const t = now();
+  if(t - lastSpace < 200) return; // hızlı ardışık basış koruması
+  lastSpace = t;
+  Sound.unlock();
+  switch(S.screen){
+    case 'intro': showS1Intro(); break;
+    case 's1': if(S.s1.phase === 'intro') showS1Trial(); else s1Action(); break;
+    case 's1done': showS2Intro(); break;
+    case 's2': if(S.s2.phase === 'intro') s2RunRound(); break;
+    case 's2done': showS3Intro(); break;
+    case 's3': if(S.s3.phase === 'ready' || S.s3.phase === 'running') s3Action(); break;
+  }
+});
+// Tıklamadan sonra buton odağını bırak: Space'in hem klavye hem buton üzerinden çift tetiklenmesini önler
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button'); if(b && b.id !== 'sndBtn') b.blur(); }, true);
+
+// Sekme arka plana geçerse süren denemeyi güvenle sıfırla (ölçüm bozulmasın)
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden) return;
+  if(S.screen === 's1' && S.s1.phase === 'running'){
+    clearAll(); showS1Trial(); toast('Sekme değiştiği için deneme sıfırlandı.');
+  } else if(S.screen === 's3' && S.s3.phase === 'running'){
+    clearAll(); s3ShowRound(); toast('Sekme değiştiği için tur sıfırlandı.');
+  } else if(S.screen === 's2' && S.s2.phase === 'running'){
+    s2RunRound();
+  } else {
+    stopMetronome();
+  }
+});
+
+showIntro();
+
+// İnceleme/test için durum erişimi
+window.__zamanBukucu = { state: S, analyze: analyze, getSummary: () => lastSummary };
+})();
+</script>
+</body>
+</html>

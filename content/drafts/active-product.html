@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ganzfeld Stüdyo — Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer (v2)</title>
+  <meta name="description" content="Duyusal tekdüzelik altında (0 Hz sabit difüz ışık ve tekdüze ses) beynin sis, sönümleme ve zaman sıkışması üretimini ölçen interaktif stüdyo.">
+  <style>
+    :root {
+      --bg: #0f1317;
+      --panel: #171d23;
+      --panel-border: #27313b;
+      --text: #e8edf2;
+      --muted: #9aa7b4;
+      --accent: #7fa68a;
+      --accent-strong: #98c4a4;
+      --danger: #d97c73;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding:
+        calc(24px + env(safe-area-inset-top, 0px))
+        calc(18px + env(safe-area-inset-right, 0px))
+        calc(48px + env(safe-area-inset-bottom, 0px))
+        calc(18px + env(safe-area-inset-left, 0px));
+    }
+
+    header {
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      background: rgba(127, 166, 138, 0.14);
+      border: 1px solid rgba(127, 166, 138, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #d6e0e8;
+      letter-spacing: 0.01em;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      background: #12171c;
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .opt-btn:hover {
+      border-color: #425364;
+    }
+
+    .opt-btn.active {
+      border-color: var(--accent-strong);
+      background: rgba(127, 166, 138, 0.14);
+    }
+
+    .opt-btn:focus-visible,
+    .btn:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 2px;
+    }
+
+    .opt-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .opt-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .slider-group {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-strong);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Unanchored time estimation slider: thumb hidden until first user touch */
+    input[type="range"].unanchored {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: #222c36;
+      border: 1px solid var(--panel-border);
+      min-height: 10px;
+      margin: 14px 0;
+    }
+
+    input[type="range"].unanchored::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      opacity: 0;
+    }
+
+    input[type="range"].unanchored::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      opacity: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--panel-border);
+      background: #202932;
+      color: var(--text);
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #293541;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent-strong);
+      color: #0d1410;
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 16px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-strong);
+    }
+
+    .hint-box {
+      font-size: 13px;
+      color: var(--muted);
+      background: #12171c;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Zero-HUD Ganzfeld Field */
+    #fieldOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      background: #7fa68a;
+      cursor: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+      overscroll-behavior: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #fieldIntro {
+      color: rgba(15, 19, 23, 0.76);
+      background: rgba(255, 255, 255, 0.38);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #fieldOverlay.dark-mode #fieldIntro {
+      color: rgba(232, 237, 242, 0.82);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Subtle peripheral mobile/desktop exit trigger (2-stage safe exit) */
+    #fieldExitBtn {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      z-index: 10001;
+      appearance: none;
+      border: 1px solid rgba(15, 19, 23, 0.22);
+      background: rgba(255, 255, 255, 0.2);
+      color: rgba(15, 19, 23, 0.7);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      opacity: 0.14;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #fieldExitBtn:hover,
+    #fieldExitBtn:focus-visible,
+    #fieldExitBtn.armed {
+      opacity: 0.82;
+    }
+
+    #fieldOverlay.dark-mode #fieldExitBtn {
+      border-color: rgba(232, 237, 242, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(232, 237, 242, 0.78);
+    }
+
+    #exitConfirmPill {
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10002;
+      appearance: none;
+      border: 1px solid rgba(15, 19, 23, 0.28);
+      background: rgba(15, 19, 23, 0.78);
+      color: #f0f4f8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #exitConfirmPill.visible {
+      opacity: 0.92;
+      pointer-events: auto;
+    }
+
+    /* Post-session estimation & summary */
+    .estimate-val {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin: 8px 0 4px;
+    }
+
+    .estimate-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .scale-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin: -4px 0 12px;
+    }
+
+    .nudge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .nudge-btn {
+      flex: 1;
+      min-width: 64px;
+      padding: 8px 10px;
+      min-height: 40px;
+      font-size: 13px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-num {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .timeline-bar {
+      position: relative;
+      height: 36px;
+      background: #10151a;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+
+    .tl-event {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 4px;
+      min-width: 4px;
+    }
+
+    .tl-event.imge {
+      background: #e3b59b;
+    }
+
+    .tl-event.sonumleme {
+      background: #7fa68a;
+    }
+
+    .tl-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .sci-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .sci-note strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 23px; }
+      .card { padding: 15px 14px; }
+      .option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .opt-btn { padding: 10px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-num { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="setupScreen">
+    <header>
+      <span class="badge">Ganzfeld Stüdyo · v2</span>
+      <h1>Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer</h1>
+      <p class="subtitle">
+        Duyusal yoksunluk değil, <strong>duyusal tekdüzelik</strong>: 0 Hz sabit difüz ışık ve tekdüze ses altında beynin sis, sönümleme ve zaman sıkışması üretimini ölç.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Difüz Işık Alanı (0 Hz · Tamamen Titreşimsiz)</h2>
+      <div class="option-grid" id="colorOptions" role="radiogroup" aria-label="Difüz ışık alanı rengi">
+        <button type="button" class="opt-btn active" aria-pressed="true" data-color="#7fa68a" data-name="Yumuşak Yeşil" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#7fa68a"></span>Yumuşak Yeşil</span>
+          <span class="opt-desc">Gevşeme &amp; ~%20,8 zaman sıkışması</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#ece6d8" data-name="Sıcak Beyaz" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#ece6d8"></span>Sıcak Beyaz</span>
+          <span class="opt-desc">A4 kağıt difüzörü için dengeli ton</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#e3b59b" data-name="Şeftali" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#e3b59b"></span>Şeftali</span>
+          <span class="opt-desc">Yumuşak sıcak alan</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#b95d54" data-name="Yumuşak Kırmızı" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#b95d54"></span>Yumuşak Kırmızı</span>
+          <span class="opt-desc">Klasik Ganzfeld tonu</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#14181d" data-name="Sadece Kulaklık" data-dark="true">
+          <span class="opt-title"><span class="swatch" style="background:#14181d"></span>Sonic Mod</span>
+          <span class="opt-desc">Loş ekran · yalnızca kulaklık</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Ses Alanı (Web Audio API Canlı Gürültü)</h2>
+      <div class="option-grid" id="noiseOptions" role="radiogroup" aria-label="Ses alanı türü">
+        <button type="button" class="opt-btn active" aria-pressed="true" data-noise="brown">
+          <span class="opt-title">Kahverengi Gürültü</span>
+          <span class="opt-desc">Derin, su/rüzgâr benzeri tını</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-noise="pink">
+          <span class="opt-title">Pembe Gürültü</span>
+          <span class="opt-desc">Doğal dengeli spektrum</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-noise="white">
+          <span class="opt-title">Beyaz Gürültü</span>
+          <span class="opt-desc">Eşit frekanslı klasik hışırtı</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-noise="silence">
+          <span class="opt-title">Sessizlik</span>
+          <span class="opt-desc">Yalnızca görsel alan</span>
+        </button>
+      </div>
+      <div class="row">
+        <label class="slider-group" for="volumeSlider">
+          <span>Ses Düzeyi</span>
+          <input type="range" id="volumeSlider" min="0" max="100" value="35" aria-label="Ses düzeyi">
+          <strong id="volumeLabel">%35</strong>
+        </label>
+        <button type="button" class="btn" id="previewAudioBtn">Sesi Önizle</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Oturum Süresi</h2>
+      <div class="option-grid" id="durationOptions" role="radiogroup" aria-label="Oturum süresi">
+        <button type="button" class="opt-btn" aria-pressed="false" data-minutes="3">
+          <span class="opt-title">3 dk</span>
+          <span class="opt-desc">Hızlı / Sonic tur</span>
+        </button>
+        <button type="button" class="opt-btn active" aria-pressed="true" data-minutes="5">
+          <span class="opt-title">5 dk</span>
+          <span class="opt-desc">Klasik hızlı görsel tur</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-minutes="10">
+          <span class="opt-title">10 dk</span>
+          <span class="opt-desc">Orta-derin algı turu</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-minutes="15">
+          <span class="opt-title">15 dk</span>
+          <span class="opt-desc">Derin tur (karmaşık imgeler)</span>
+        </button>
+      </div>
+      <div class="hint-box">
+        <strong>Sıfır ekipmanlı kullanım:</strong> Ekranı gözünden 10–15 cm öne al veya gözlerinin önüne tek yaprak beyaz A4 kağıt tutup ekrana doğru bak.
+        <br><strong>Göz kapalı kayıt:</strong> Kısa <code>Space</code> / <code>Enter</code> / dokunuş = <em>imge veya sis</em> · Basılı tutma (&ge;350 ms) = <em>sönümleme (fade-out / black-out)</em> · 2&times; <code>Esc</code> veya sağ üst <em>Bitir</em> = erken çık.
+      </div>
+    </section>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Ganzfeld Oturumunu Başlat</button>
+  </div>
+
+  <!-- Zero-HUD Active Overlay -->
+  <div id="fieldOverlay" class="hidden" aria-label="Ganzfeld Homojen Alan">
+    <button type="button" id="fieldExitBtn" aria-label="Oturumu erken bitir">Bitir</button>
+    <div id="fieldIntro">Kısa Space / Enter / dokunuş: imge · Basılı tut: sönümleme · 2&times; Esc veya sağ üst: bitir</div>
+    <button type="button" id="exitConfirmPill" aria-live="polite">Bitirmek için tekrar Esc'ye bas veya buraya dokun</button>
+  </div>
+
+  <!-- Post-Session: Step 1 Unanchored Time Estimation -->
+  <div class="wrap hidden" id="estimateScreen">
+    <section class="card">
+      <span class="badge">Oturum Bitti · Adım 1</span>
+      <h2>Sence kaç dakika geçti?</h2>
+      <p class="subtitle">Gerçek süreyi görmeden önce çıpasız içsel hissine göre kaydırıcıda bir noktaya dokun.</p>
+      <div class="estimate-val" id="estimateDisplay" aria-live="polite">— dk</div>
+      <p class="estimate-hint" id="estimateHint">Çıpalama yanlılığını önlemek için başlangıç değeri gizlidir; tahminini seçmek için çubuğa dokun veya ok tuşlarını kullan.</p>
+      <input type="range" id="estimateSlider" class="unanchored" min="0.2" max="20" step="0.1" value="10" aria-label="Öznel süre tahmini (dakika)" style="width:100%;">
+      <div class="scale-axis">
+        <span>0.2 dk</span>
+        <span>5 dk</span>
+        <span>10 dk</span>
+        <span>15 dk</span>
+        <span>20 dk</span>
+      </div>
+      <div class="nudge-row" aria-label="İnce ayar düğmeleri">
+        <button type="button" class="btn nudge-btn" data-nudge="-0.5" disabled>&minus;0.5 dk</button>
+        <button type="button" class="btn nudge-btn" data-nudge="-0.1" disabled>&minus;0.1 dk</button>
+        <button type="button" class="btn nudge-btn" data-nudge="0.1" disabled>+0.1 dk</button>
+        <button type="button" class="btn nudge-btn" data-nudge="0.5" disabled>+0.5 dk</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="confirmEstimateBtn" disabled>Önce Kaydırıcıda Tahminini İşaretle</button>
+    </section>
+  </div>
+
+  <!-- Post-Session: Step 2 Summary -->
+  <div class="wrap hidden" id="summaryScreen">
+    <header>
+      <span class="badge">Oturum Özeti · Ganzfeld v2</span>
+      <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
+      <p class="subtitle" id="summaryMeta"></p>
+    </header>
+
+    <section class="card">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Gerçek Süre</div>
+          <div class="stat-num" id="statActual">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Öznel Tahminin</div>
+          <div class="stat-num" id="statEstimate">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Zaman Sapması</div>
+          <div class="stat-num" id="statCompression">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">İşaretlenen Olay</div>
+          <div class="stat-num" id="statEvents">—</div>
+        </div>
+      </div>
+
+      <h2>Olay Zaman Çizelgesi</h2>
+      <div class="timeline-bar" id="timelineBar"></div>
+      <div class="tl-axis">
+        <span>00:00</span>
+        <span id="tlMid">—</span>
+        <span id="tlEnd">—</span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#e3b59b"></i>İmge / Sis (kısa basış)</span>
+        <span><i style="background:#7fa68a"></i>Sönümleme (basılı tutma &ge;350 ms)</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bilimsel Kalibrasyon (Sıfır Suçluluk)</h2>
+      <p class="sci-note" id="calibrationText"></p>
+    </section>
+
+    <button type="button" class="btn btn-primary" id="restartBtn">Yeni Oturum Ayarla</button>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        color: "#7fa68a",
+        colorName: "Yumuşak Yeşil",
+        darkMode: false,
+        noise: "brown",
+        volume: 0.35,
+        durationMin: 5,
+        running: false,
+        startTimeMs: 0,
+        plannedSec: 300,
+        elapsedSec: 0,
+        endedEarly: false,
+        events: [],
+        activePress: null,
+        timerId: null,
+        introTimeoutId: null,
+        exitArmTimeoutId: null,
+        exitArmed: false,
+        previewing: false,
+        estimateTouched: false
+      };
+
+      // Multi-touch / palm rejection & unified keyboard input sets
+      const activePointers = new Set();
+      const activeKeys = new Set();
+
+      // Wake Lock sentinel & async token guard
+      let wakeLockSentinel = null;
+      let wakeLockToken = 0;
+
+      // DOM refs
+      const setupScreen = document.getElementById("setupScreen");
+      const fieldOverlay = document.getElementById("fieldOverlay");
+      const fieldIntro = document.getElementById("fieldIntro");
+      const fieldExitBtn = document.getElementById("fieldExitBtn");
+      const exitConfirmPill = document.getElementById("exitConfirmPill");
+      const estimateScreen = document.getElementById("estimateScreen");
+      const summaryScreen = document.getElementById("summaryScreen");
+
+      const volumeSlider = document.getElementById("volumeSlider");
+      const volumeLabel = document.getElementById("volumeLabel");
+      const previewAudioBtn = document.getElementById("previewAudioBtn");
+      const startBtn = document.getElementById("startBtn");
+
+      const estimateSlider = document.getElementById("estimateSlider");
+      const estimateDisplay = document.getElementById("estimateDisplay");
+      const estimateHint = document.getElementById("estimateHint");
+      const nudgeBtns = Array.prototype.slice.call(document.querySelectorAll(".nudge-btn"));
+      const confirmEstimateBtn = document.getElementById("confirmEstimateBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      // Web Audio Noise Engine (with iOS Safari "interrupted" recovery)
+      let audioCtx = null;
+      let noiseSource = null;
+      let gainNode = null;
+
+      function ensureAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function recoverAudioIfNeeded() {
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+
+      function createNoiseBuffer(ctx, type) {
+        const sampleRate = ctx.sampleRate;
+        const length = sampleRate * 4;
+        const buffer = ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+
+        if (type === "white") {
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.28;
+          }
+        } else if (type === "pink") {
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
+            b6 = w * 0.115926;
+          }
+        } else {
+          let lastOut = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            lastOut = (lastOut + 0.02 * w) / 1.02;
+            data[i] = lastOut * 1.8;
+          }
+        }
+        return buffer;
+      }
+
+      function startNoise(fadeSec) {
+        stopNoise(0.05);
+        if (state.noise === "silence" || state.volume <= 0) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, state.noise);
+        src.loop = true;
+
+        const gain = ctx.createGain();
+        const now = ctx.currentTime;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(state.volume * 0.65, now + (fadeSec || 1.2));
+
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+
+        noiseSource = src;
+        gainNode = gain;
+      }
+
+      function stopNoise(fadeSec) {
+        if (!audioCtx || !noiseSource || !gainNode) return;
+        const src = noiseSource;
+        const gain = gainNode;
+        noiseSource = null;
+        gainNode = null;
+        const now = audioCtx.currentTime;
+        const dur = fadeSec || 0.4;
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+          gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+          src.stop(now + dur + 0.05);
+        } catch (e) {
+          try { src.stop(); } catch (_) {}
+        }
+      }
+
+      function playGentleBell() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [432, 648];
+        freqs.forEach(function (f, idx) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now + idx * 0.18);
+          g.gain.setValueAtTime(0.0001, now + idx * 0.18);
+          g.gain.linearRampToValueAtTime(0.12, now + idx * 0.18 + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 2.2);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 2.3);
+        });
+      }
+
+      // Screen Wake Lock with async leak guard
+      function requestWakeLock() {
+        if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+        const myToken = ++wakeLockToken;
+        navigator.wakeLock.request("screen").then(function (sentinel) {
+          if (!state.running || myToken !== wakeLockToken) {
+            sentinel.release().catch(function () {});
+            return;
+          }
+          wakeLockSentinel = sentinel;
+          sentinel.addEventListener("release", function () {
+            if (wakeLockSentinel === sentinel) {
+              wakeLockSentinel = null;
+            }
+          });
+        }).catch(function () {});
+      }
+
+      function releaseWakeLock() {
+        wakeLockToken++;
+        if (wakeLockSentinel) {
+          const s = wakeLockSentinel;
+          wakeLockSentinel = null;
+          s.release().catch(function () {});
+        }
+      }
+
+      // Option selectors with aria-pressed sync
+      function bindOptionGroup(containerId, onSelect) {
+        const el = document.getElementById(containerId);
+        el.addEventListener("click", function (e) {
+          const btn = e.target.closest(".opt-btn");
+          if (!btn) return;
+          el.querySelectorAll(".opt-btn").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          onSelect(btn);
+        });
+      }
+
+      bindOptionGroup("colorOptions", function (btn) {
+        state.color = btn.dataset.color;
+        state.colorName = btn.dataset.name;
+        state.darkMode = btn.dataset.dark === "true";
+      });
+
+      bindOptionGroup("noiseOptions", function (btn) {
+        state.noise = btn.dataset.noise;
+        if (state.previewing) {
+          startNoise(0.2);
+        }
+      });
+
+      bindOptionGroup("durationOptions", function (btn) {
+        state.durationMin = Number(btn.dataset.minutes);
+      });
+
+      volumeSlider.addEventListener("input", function () {
+        const pct = Number(volumeSlider.value);
+        state.volume = pct / 100;
+        volumeLabel.textContent = "%" + pct;
+        if (gainNode && audioCtx) {
+          gainNode.gain.setTargetAtTime(state.volume * 0.65, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      previewAudioBtn.addEventListener("click", function () {
+        if (state.previewing) {
+          state.previewing = false;
+          stopNoise(0.2);
+          previewAudioBtn.textContent = "Sesi Önizle";
+        } else {
+          if (state.noise === "silence") {
+            previewAudioBtn.textContent = "Sessizlik seçili";
+            setTimeout(function () {
+              previewAudioBtn.textContent = "Sesi Önizle";
+            }, 1200);
+            return;
+          }
+          state.previewing = true;
+          startNoise(0.25);
+          previewAudioBtn.textContent = "Önizlemeyi Durdur";
+        }
+      });
+
+      // 2-stage safe exit helpers
+      function disarmExit() {
+        state.exitArmed = false;
+        clearTimeout(state.exitArmTimeoutId);
+        fieldExitBtn.classList.remove("armed");
+        exitConfirmPill.classList.remove("visible");
+      }
+
+      function armOrExit() {
+        if (!state.running) return;
+        if (state.exitArmed) {
+          disarmExit();
+          finishSession(true);
+          return;
+        }
+        state.exitArmed = true;
+        fieldExitBtn.classList.add("armed");
+        exitConfirmPill.classList.add("visible");
+        clearTimeout(state.exitArmTimeoutId);
+        state.exitArmTimeoutId = setTimeout(disarmExit, 3200);
+      }
+
+      // Unified press recording with boundary clamping
+      function hasActiveInput() {
+        return activePointers.size > 0 || activeKeys.size > 0;
+      }
+
+      function recordPressStart() {
+        if (!state.running || state.activePress) return;
+        const prevEnd = state.events.length > 0
+          ? state.events[state.events.length - 1].endSec
+          : 0;
+        const rawSec = (performance.now() - state.startTimeMs) / 1000;
+        const startSec = Math.max(prevEnd, Math.min(rawSec, state.plannedSec));
+        state.activePress = { startSec: startSec };
+      }
+
+      function recordPressEnd(clampSec) {
+        if (!state.activePress) return;
+        const ceiling = typeof clampSec === "number" ? clampSec : state.plannedSec;
+        const rawEnd = typeof clampSec === "number"
+          ? clampSec
+          : (performance.now() - state.startTimeMs) / 1000;
+        const startSec = Math.min(state.activePress.startSec, ceiling);
+        const endSec = Math.max(startSec, Math.min(rawEnd, ceiling));
+        const dur = endSec - startSec;
+        state.activePress = null;
+
+        if (dur <= 0) return;
+        const type = dur >= 0.35 ? "sonumleme" : "imge";
+        state.events.push({
+          type: type,
+          startSec: startSec,
+          endSec: Math.min(ceiling, Math.max(endSec, startSec + 0.15)),
+          durationSec: dur
+        });
+      }
+
+      function releaseAllInputs(clampSec) {
+        activePointers.clear();
+        activeKeys.clear();
+        recordPressEnd(clampSec);
+      }
+
+      // Unanchored estimate screen helpers
+      function resetEstimateScreen() {
+        state.estimateTouched = false;
+        estimateSlider.classList.add("unanchored");
+        estimateSlider.value = "10";
+        estimateDisplay.textContent = "— dk";
+        estimateHint.textContent = "Çıpalama yanlılığını önlemek için başlangıç değeri gizlidir; tahminini seçmek için çubuğa dokun veya ok tuşlarını kullan.";
+        confirmEstimateBtn.disabled = true;
+        confirmEstimateBtn.textContent = "Önce Kaydırıcıda Tahminini İşaretle";
+        nudgeBtns.forEach(function (b) { b.disabled = true; });
+      }
+
+      function markEstimateTouched(val) {
+        const clamped = Math.max(0.2, Math.min(20, Math.round(val * 10) / 10));
+        state.estimateTouched = true;
+        estimateSlider.classList.remove("unanchored");
+        estimateSlider.value = String(clamped);
+        estimateDisplay.textContent = clamped.toFixed(1) + " dk";
+        estimateHint.textContent = "İstersen ince ayar düğmeleriyle 0.1 dk adımlarla düzeltebilirsin.";
+        confirmEstimateBtn.disabled = false;
+        confirmEstimateBtn.textContent = "Tahminimi Kilitle & Sonuçları Göster";
+        nudgeBtns.forEach(function (b) { b.disabled = false; });
+      }
+
+      // Session lifecycle
+      function beginSession() {
+        if (state.previewing) {
+          state.previewing = false;
+          previewAudioBtn.textContent = "Sesi Önizle";
+        }
+
+        state.running = true;
+        state.plannedSec = state.durationMin * 60;
+        state.startTimeMs = performance.now();
+        state.elapsedSec = 0;
+        state.endedEarly = false;
+        state.events = [];
+        state.activePress = null;
+        activePointers.clear();
+        activeKeys.clear();
+        disarmExit();
+
+        fieldOverlay.style.background = state.color;
+        fieldOverlay.classList.toggle("dark-mode", state.darkMode);
+        fieldIntro.style.opacity = "1";
+
+        setupScreen.classList.add("hidden");
+        estimateScreen.classList.add("hidden");
+        summaryScreen.classList.add("hidden");
+        fieldOverlay.classList.remove("hidden");
+
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        }
+
+        requestWakeLock();
+        startNoise(1.5);
+
+        clearTimeout(state.introTimeoutId);
+        state.introTimeoutId = setTimeout(function () {
+          fieldIntro.style.opacity = "0";
+        }, 2500);
+
+        clearInterval(state.timerId);
+        state.timerId = setInterval(function () {
+          const sec = (performance.now() - state.startTimeMs) / 1000;
+          if (sec >= state.plannedSec) {
+            finishSession(false);
+          }
+        }, 200);
+      }
+
+      function finishSession(early) {
+        if (!state.running) return;
+        state.running = false;
+        state.endedEarly = Boolean(early);
+        clearInterval(state.timerId);
+        clearTimeout(state.introTimeoutId);
+        disarmExit();
+
+        const rawSec = (performance.now() - state.startTimeMs) / 1000;
+        state.elapsedSec = early ? Math.min(rawSec, state.plannedSec) : state.plannedSec;
+
+        releaseAllInputs(state.elapsedSec);
+        releaseWakeLock();
+        stopNoise(0.8);
+        if (!early) {
+          playGentleBell();
+        }
+
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+
+        fieldOverlay.classList.add("hidden");
+        resetEstimateScreen();
+        estimateScreen.classList.remove("hidden");
+      }
+
+      // Keyboard input during session (Space + Enter + 2-stage Esc)
+      window.addEventListener("keydown", function (e) {
+        if (!state.running) return;
+        recoverAudioIfNeeded();
+        if (e.code === "Escape") {
+          e.preventDefault();
+          if (!e.repeat) armOrExit();
+          return;
+        }
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          if (e.repeat) return;
+          const wasEmpty = !hasActiveInput();
+          activeKeys.add(e.code);
+          if (wasEmpty) recordPressStart();
+        }
+      });
+
+      window.addEventListener("keyup", function (e) {
+        if (!state.running) return;
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          activeKeys.delete(e.code);
+          if (!hasActiveInput()) recordPressEnd();
+        }
+      });
+
+      // Fullscreen exit via browser Esc arms 2nd-stage confirm instead of silently trapping or killing
+      document.addEventListener("fullscreenchange", function () {
+        if (state.running && !document.fullscreenElement && !state.exitArmed) {
+          armOrExit();
+        }
+      });
+
+      // Mobile long-press shield & multi-touch safe pointer handlers
+      fieldOverlay.addEventListener("contextmenu", function (e) {
+        if (state.running) e.preventDefault();
+      });
+      fieldOverlay.addEventListener("selectstart", function (e) {
+        if (state.running) e.preventDefault();
+      });
+      fieldOverlay.addEventListener("dragstart", function (e) {
+        if (state.running) e.preventDefault();
+      });
+
+      fieldExitBtn.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+      });
+      fieldExitBtn.addEventListener("pointerup", function (e) {
+        e.stopPropagation();
+      });
+      fieldExitBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        armOrExit();
+      });
+
+      exitConfirmPill.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+      });
+      exitConfirmPill.addEventListener("pointerup", function (e) {
+        e.stopPropagation();
+      });
+      exitConfirmPill.addEventListener("click", function (e) {
+        e.stopPropagation();
+        disarmExit();
+        finishSession(true);
+      });
+
+      fieldOverlay.addEventListener("pointerdown", function (e) {
+        if (!state.running) return;
+        if (e.target === fieldExitBtn || e.target === exitConfirmPill) return;
+        e.preventDefault();
+        recoverAudioIfNeeded();
+        try {
+          fieldOverlay.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        const wasEmpty = !hasActiveInput();
+        activePointers.add(e.pointerId);
+        if (wasEmpty) recordPressStart();
+      });
+
+      function onPointerRelease(e) {
+        if (!state.running) return;
+        if (!activePointers.has(e.pointerId)) return;
+        e.preventDefault();
+        activePointers.delete(e.pointerId);
+        if (!hasActiveInput()) recordPressEnd();
+      }
+
+      fieldOverlay.addEventListener("pointerup", onPointerRelease);
+      fieldOverlay.addEventListener("pointercancel", onPointerRelease);
+      fieldOverlay.addEventListener("lostpointercapture", onPointerRelease);
+
+      // Focus loss & visibility safety (prevents stuck holds, recovers iOS audio & Wake Lock)
+      window.addEventListener("blur", function () {
+        if (state.running) {
+          releaseAllInputs();
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!state.running) return;
+        if (document.hidden) {
+          releaseAllInputs();
+        } else {
+          recoverAudioIfNeeded();
+          requestWakeLock();
+        }
+      });
+
+      // Unanchored estimation slider & fine-tune buttons
+      estimateSlider.addEventListener("input", function () {
+        markEstimateTouched(Number(estimateSlider.value));
+      });
+
+      estimateSlider.addEventListener("pointerdown", function (e) {
+        if (!state.estimateTouched) {
+          const rect = estimateSlider.getBoundingClientRect();
+          if (rect.width > 0) {
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const val = 0.2 + ratio * (20 - 0.2);
+            markEstimateTouched(val);
+          }
+        }
+      });
+
+      nudgeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!state.estimateTouched) return;
+          const delta = Number(btn.dataset.nudge);
+          markEstimateTouched(Number(estimateSlider.value) + delta);
+        });
+      });
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.round(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      confirmEstimateBtn.addEventListener("click", function () {
+        if (!state.estimateTouched) return;
+        const estMin = Number(estimateSlider.value);
+        const actualMin = state.elapsedSec / 60;
+        const tooShort = state.elapsedSec < 30;
+        const diffPct = actualMin > 0 ? ((estMin - actualMin) / actualMin) * 100 : 0;
+
+        document.getElementById("statActual").textContent = formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk)";
+        document.getElementById("statEstimate").textContent = estMin.toFixed(1) + " dk";
+
+        let compText = "%0";
+        if (tooShort) {
+          compText = "< 30 sn (ölçüm dışı)";
+        } else if (diffPct <= -2) {
+          compText = "%" + Math.abs(diffPct).toFixed(0) + " sıkışma";
+        } else if (diffPct >= 2) {
+          compText = "+%" + diffPct.toFixed(0) + " uzama";
+        }
+        document.getElementById("statCompression").textContent = compText;
+
+        const imgeCount = state.events.filter(function (ev) { return ev.type === "imge"; }).length;
+        const fadeCount = state.events.filter(function (ev) { return ev.type === "sonumleme"; }).length;
+        document.getElementById("statEvents").textContent = imgeCount + " imge · " + fadeCount + " sönüm";
+
+        const noiseNames = { brown: "Kahverengi gürültü", pink: "Pembe gürültü", white: "Beyaz gürültü", silence: "Sessizlik" };
+        document.getElementById("summaryMeta").textContent =
+          state.colorName + " · " + (noiseNames[state.noise] || state.noise) +
+          (state.endedEarly ? " · Erken bitirildi" : " · Tamamlandı");
+
+        // Render timeline
+        const bar = document.getElementById("timelineBar");
+        bar.innerHTML = "";
+        const total = Math.max(state.elapsedSec, 1);
+        state.events.forEach(function (ev) {
+          const left = Math.min(100, (ev.startSec / total) * 100);
+          const width = Math.max(0.8, ((ev.endSec - ev.startSec) / total) * 100);
+          const div = document.createElement("div");
+          div.className = "tl-event " + ev.type;
+          div.style.left = left + "%";
+          div.style.width = Math.min(100 - left, width) + "%";
+          div.title = (ev.type === "imge" ? "İmge/Sis" : "Sönümleme") + " @ " + formatTime(ev.startSec);
+          bar.appendChild(div);
+        });
+
+        document.getElementById("tlMid").textContent = formatTime(total / 2);
+        document.getElementById("tlEnd").textContent = formatTime(total);
+
+        let cal = "";
+        if (tooShort) {
+          cal = "Oturum <strong>30 saniyeden kısa</strong> sürdüğü için zaman sıkışması yüzdesi kıyaslama dışı bırakıldı. Homojen duyusal alana nöral adaptasyon ve zaman kayması genellikle 2–5 dakika aralığında belirginleşir; dilediğin zaman yeniden kısa bir 3 dakikalık tur deneyebilirsin.";
+        } else {
+          cal = "Pistolas &amp; Wagemans (2025, N = 140) verisinde basit imgeler karmaşık sahnelere göre <strong>4:1</strong> oranında daha yaygındır; karmaşık sahneler ortalama 13,8 dakikada belirir. ";
+          if (state.events.length === 0) {
+            cal += "Hiç olay işaretlememiş veya yalnızca hafif sis görmüş olman tamamen normal bir veridir — Ganzfeld'de <em>trait absorption</em> ve görsel imgelem spektrumu geniş değişim gösterir.";
+          } else {
+            cal += "Kübel et al. (2021, N = 67) yeşil Ganzfeld'de ortalama <strong>~%20,8 zaman sıkışması</strong> raporladı. Homojen uyaran altında beynin dış veri kesinliğini düşürüp içsel tahminlere ağırlık vermesi bu kaymayı tetikler.";
+          }
+        }
+        document.getElementById("calibrationText").innerHTML = cal;
+
+        estimateScreen.classList.add("hidden");
+        summaryScreen.classList.remove("hidden");
+      });
+
+      restartBtn.addEventListener("click", function () {
+        summaryScreen.classList.add("hidden");
+        setupScreen.classList.remove("hidden");
+      });
+
+      startBtn.addEventListener("click", beginSession);
+    })();
+  </script>
+</body>
+</html>
