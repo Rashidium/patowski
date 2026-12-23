@@ -1,0 +1,21 @@
+---
+import { chooseCover } from '../covers/chooseCover';
+import { drawCover } from '../covers/illusions';
+import { formatDate } from '../domain/date';
+import type { Delivery } from '../domain/delivery';
+import { href, SECTION_COPY } from '../sections';
+
+interface Props { deliveries: Delivery[] }
+const { deliveries } = Astro.props;
+---
+<ul class="wall">
+  {deliveries.map((d) => (
+    <li>
+      <a href={href(`${d.section}/${d.slug}/`)}>
+        <div class="cover" set:html={drawCover(chooseCover(d), `cover-${d.section}-${d.slug}`)} />
+        <h3>{d.title}</h3>
+      </a>
+      <p>{SECTION_COPY[d.section].kind}, <time datetime={d.date}>{formatDate(d.date)}</time></p>
+    </li>
+  ))}
+</ul>

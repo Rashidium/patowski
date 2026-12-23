@@ -1,0 +1,20 @@
+---
+import type { Cover } from '../covers/chooseCover';
+import { describeIllusion, drawCover } from '../covers/illusions';
+
+interface Props { cover: Cover }
+const { cover } = Astro.props;
+const { name, claim, proof } = describeIllusion(cover.illusion);
+---
+<figure class="trick-cover" data-trick>
+  <div class="cover" set:html={drawCover(cover, 'main-cover')} />
+  <figcaption>
+    <strong>{name}</strong>
+    <span data-caption data-claim={claim} data-proof={proof} aria-live="polite">{claim}</span>
+    {proof && <button type="button" hidden>Hileyi göster</button>}
+  </figcaption>
+</figure>
+<script>
+  import { enableProofs } from '../covers/proof';
+  enableProofs();
+</script>

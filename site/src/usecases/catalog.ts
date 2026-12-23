@@ -1,5 +1,6 @@
 import { parseDelivery, SECTIONS, type Delivery } from '../domain/delivery';
 import { DRAFT_FILES, parseDraft, PRODUCT_NOTES_FILE, type Draft, type DraftSection } from '../domain/draft';
+import { readMarkdownHeading } from '../domain/title';
 
 export interface ContentFile {
   name: string;
@@ -38,12 +39,12 @@ export function buildCatalog(store: ContentStore): Catalog {
 }
 
 function collectDrafts(files: ContentFile[]): { drafts: Draft[]; unknown: string[] } {
-  const notes = files.find((file) => file.name === PRODUCT_NOTES_FILE)?.text;
+  const notes = files.find((file) => file.name === PRODUCT_NOTES_FILE);
   const drafts = (Object.keys(DRAFT_FILES) as DraftSection[]).flatMap((section) => {
     const file = files.find(({ name }) => name === DRAFT_FILES[section]);
     if (!file) return [];
     const draft: Draft = { ...parseDraft(section, file.text), updatedAt: file.updatedAt };
-    return [section === 'products' ? { ...draft, notes } : draft];
+    return [section === 'products' ? { ...draft, notes: notes && readMarkdownHeading(notes.text).body } : draft];
   });
   const known = [...Object.values(DRAFT_FILES), PRODUCT_NOTES_FILE];
   const unknown = files.filter(({ name }) => !known.includes(name)).map(({ name }) => `drafts/${name}`);

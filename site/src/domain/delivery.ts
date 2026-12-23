@@ -1,4 +1,4 @@
-import { formatDate } from './date';
+import { formatDateWithWeekday } from './date';
 import { readHtmlHeading, readMarkdownHeading } from './title';
 
 export const SECTIONS = ['research', 'publications', 'products', 'reports'] as const;
@@ -18,6 +18,7 @@ export interface Delivery {
 
 const DATED_NAME = /^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)$/;
 const REPORT_NAME = /^(\d{4}-\d{2}-\d{2})$/;
+const FIRST_POINT = /^- (.+)$/m;
 
 /** Returns null when the file name breaks the naming rule for its section. */
 export function parseDelivery(section: Section, fileName: string, source: string): Delivery | null {
@@ -28,9 +29,16 @@ export function parseDelivery(section: Section, fileName: string, source: string
   if (!name || !isCalendarDate(name[1])) return null;
 
   const [, date, topic] = name;
-  const heading = section === 'products' ? readHtmlHeading(source) : readMarkdownHeading(source);
-  const fallbackTitle = topic ? sentenceCase(topic) : `${formatDate(date)} raporu`;
-  return { ...heading, section, slug, date, title: heading.title ?? fallbackTitle };
+  const identity = { section, slug, date };
+  if (section === 'products') {
+    const heading = readHtmlHeading(source);
+    return { ...heading, ...identity, title: heading.title ?? sentenceCase(topic) };
+  }
+  const heading = readMarkdownHeading(source);
+  if (section === 'reports') {
+    return { ...identity, body: heading.body, title: formatDateWithWeekday(date), summary: FIRST_POINT.exec(heading.body)?.[1] };
+  }
+  return { ...heading, ...identity, title: heading.title ?? sentenceCase(topic) };
 }
 
 function isCalendarDate(date: string): boolean {

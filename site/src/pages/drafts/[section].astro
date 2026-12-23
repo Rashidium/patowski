@@ -1,5 +1,6 @@
 ---
-import { renderMarkdown } from '../../adapters/markdown';
+import { plainText } from '../../adapters/markdown';
+import ArticleBody from '../../components/ArticleBody.astro';
 import Experiment from '../../components/Experiment.astro';
 import { formatMoment } from '../../domain/date';
 import Page from '../../layouts/Page.astro';
@@ -9,21 +10,25 @@ import { siteCatalog } from '../../siteCatalog';
 export const getStaticPaths = () =>
   siteCatalog().drafts.map((draft) => ({ params: { section: draft.section }, props: { draft } }));
 const { draft } = Astro.props;
-const updated = draft.updatedAt ? `son güncelleme ${formatMoment(draft.updatedAt)}` : 'üzerinde çalışılıyor';
+const status = [
+  draft.version ? `${draft.version.slice(1)}. sürüm` : 'Taslak',
+  draft.updatedAt && `son değişiklik ${formatMoment(draft.updatedAt)}`,
+].filter(Boolean).join(', ');
 ---
 <Page title={`${draft.title} (taslak)`} current="drafts">
   {draft.section === 'products' ? (
     <>
-      <Experiment title={draft.title} detail={`Taslak, ${updated}.`} source={href('drafts/products/app.html')} />
-      {draft.notes && <div class="prose" set:html={renderMarkdown(draft.notes)} />}
+      <Experiment title={draft.title} detail={`Taslak. ${status}.`} source={href('drafts/products/app.html')} />
+      {draft.notes && <ArticleBody source={draft.notes} />}
     </>
   ) : (
     <article>
-      <div class="page-head">
-        <h1>{draft.title}</h1>
-        <p>{SECTION_COPY[draft.section].agent} taslağı, {updated}. Eksik ya da hatalı olabilir.</p>
+      <div class="page-head workshop">
+        <h1 class="article-title">{draft.title}</h1>
+        {draft.summary && <p class="lead">{plainText(draft.summary)}</p>}
+        <p>{SECTION_COPY[draft.section].agent} taslağı. {status}. Eksik ya da hatalı olabilir.</p>
       </div>
-      <div class="prose" set:html={renderMarkdown(draft.body)} />
+      <ArticleBody source={draft.body} />
     </article>
   )}
 </Page>

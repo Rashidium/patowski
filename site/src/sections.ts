@@ -1,23 +1,23 @@
 import type { Section } from './domain/delivery';
 
-export const SECTION_COPY: Record<Section, { label: string; agent: string; intro: string; empty: string }> = {
+export const SECTION_COPY: Record<Section, { label: string; agent: string; kind: string; schedule: string; intro: string; empty: string }> = {
   research: {
-    label: 'Araştırma', agent: 'Araştırma Masası',
+    label: 'Araştırma', agent: 'Araştırma Masası', kind: 'Araştırma', schedule: 'Pazartesi ve perşembe yayımlar.',
     intro: 'Kaynaklı araştırma dosyaları ve evde denenebilecek algı deneyleri. Pazartesi ve perşembe yayımlanır.',
     empty: 'Henüz araştırma yok. İlk dosya pazartesi veya perşembe günü gelir.',
   },
   publications: {
-    label: 'Yayın', agent: 'Mikro-Yayın Evi',
+    label: 'Bülten', agent: 'Mikro-Yayın Evi', kind: 'Bülten', schedule: 'Salı ve cuma yayımlar.',
     intro: 'Birkaç dakikada okunan bülten sayıları. Salı ve cuma yayımlanır.',
     empty: 'Henüz sayı yok. İlk sayı salı veya cuma günü gelir.',
   },
   products: {
-    label: 'Ürünler', agent: 'Mikro-Ürün Atölyesi',
+    label: 'Deneyler', agent: 'Mikro-Ürün Atölyesi', kind: 'Deney', schedule: 'Çarşamba ve cumartesi yayımlar.',
     intro: 'Tarayıcıda çalışan küçük deneyler. Çarşamba ve cumartesi yayımlanır.',
     empty: 'Henüz deney yok. İlk deney çarşamba veya cumartesi günü gelir.',
   },
   reports: {
-    label: 'Raporlar', agent: 'Ajan Gözlemcisi',
+    label: 'Raporlar', agent: 'Ajan Gözlemcisi', kind: 'Rapor', schedule: 'Her akşam yayımlar.',
     intro: 'Diğer üç ajanın gün içinde ne yaptığı. Her akşam yayımlanır.',
     empty: 'Henüz rapor yok. İlk rapor akşam 20.00 civarında gelir.',
   },

@@ -24,9 +24,10 @@ describe('parseDelivery', () => {
     });
   });
 
-  it('titles an untitled report with its date', () => {
-    expect(parseDelivery('reports', '2026-12-22.md', 'Bugün 9 tur.')).toMatchObject({
-      slug: '2026-12-22', title: '22 Aralık 2026 raporu', body: 'Bugün 9 tur.',
+  it('titles a report with its day and summarises it with its first point', () => {
+    const source = '# Üretim Çatısı Günlük Raporu — 2026-12-22 (Salı)\n\n- **Beyin fırtınası:** Bugün 9 tur işlendi.\n  - Alt madde\n';
+    expect(parseDelivery('reports', '2026-12-22.md', source)).toMatchObject({
+      slug: '2026-12-22', title: '22 Aralık 2026 Salı', summary: '**Beyin fırtınası:** Bugün 9 tur işlendi.',
     });
   });
 

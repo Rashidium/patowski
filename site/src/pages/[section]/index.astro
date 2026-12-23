@@ -1,5 +1,6 @@
 ---
-import DeliveryList from '../../components/DeliveryList.astro';
+import PosterWall from '../../components/PosterWall.astro';
+import ReportList from '../../components/ReportList.astro';
 import { SECTIONS } from '../../domain/delivery';
 import Page from '../../layouts/Page.astro';
 import { SECTION_COPY } from '../../sections';
@@ -13,9 +14,10 @@ const deliveries = siteCatalog().deliveries.filter((d) => d.section === section)
 <Page title={copy.label} description={copy.intro} current={section}>
   <div class="page-head">
     <h1>{copy.label}</h1>
-    <p>{copy.intro}</p>
+    <p class="lead">{copy.intro}</p>
   </div>
-  <div class="section">
-    {deliveries.length ? <DeliveryList deliveries={deliveries} /> : <p class="empty">{copy.empty}</p>}
+  <div class="band">
+    {deliveries.length === 0 && <p>{copy.empty}</p>}
+    {section === 'reports' ? <ReportList reports={deliveries} /> : <PosterWall deliveries={deliveries} />}
   </div>
 </Page>

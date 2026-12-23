@@ -1,6 +1,10 @@
 ---
-import { renderMarkdown } from '../../adapters/markdown';
+import { plainText, readingMinutes } from '../../adapters/markdown';
+import ArticleBody from '../../components/ArticleBody.astro';
 import Experiment from '../../components/Experiment.astro';
+import PosterWall from '../../components/PosterWall.astro';
+import TrickCover from '../../components/TrickCover.astro';
+import { chooseCover } from '../../covers/chooseCover';
 import { formatDate } from '../../domain/date';
 import Page from '../../layouts/Page.astro';
 import { href, SECTION_COPY } from '../../sections';
@@ -12,21 +16,42 @@ export const getStaticPaths = () =>
     props: { delivery },
   }));
 const { delivery } = Astro.props;
-const { section, slug, title, number, summary } = delivery;
-const numbered = number && { research: `Dosya ${number}, `, publications: `Sayı ${number}, ` }[section as string];
-const plainSummary = summary?.replace(/[*`]/g, '');
+const { section, slug, title, number, date } = delivery;
+const { agent } = SECTION_COPY[section];
+const summary = delivery.summary && plainText(delivery.summary);
+const numberLabel = number ? { research: `dosya ${number}, `, publications: `sayı ${number}, ` }[section as string] : '';
+const others = siteCatalog().deliveries.filter((d) => d.section !== 'reports' && d !== delivery).slice(0, 4);
 ---
-<Page title={title} description={plainSummary} current={section}>
-  {section === 'products' ? (
-    <Experiment title={title} detail={formatDate(delivery.date)} source={href(`products/${slug}/app.html`)} />
-  ) : (
+<Page title={title} description={summary} current={section}>
+  {section === 'products' && (
+    <>
+      <Experiment title={title} detail={formatDate(date)} source={href(`products/${slug}/app.html`)} />
+      {summary && <p class="lead experiment-note">{summary}</p>}
+    </>
+  )}
+  {section === 'reports' && (
     <article>
-      <div class="page-head">
-        <h1>{title}</h1>
-        {section === 'publications' && plainSummary && <p class="deck">{plainSummary}</p>}
-        <p>{SECTION_COPY[section].agent}, {numbered}<time datetime={delivery.date}>{formatDate(delivery.date)}</time></p>
-      </div>
-      <div class="prose" set:html={renderMarkdown(delivery.body)} />
+      <div class="page-head"><h1>{title}</h1><p>{agent}</p></div>
+      <ArticleBody source={delivery.body} />
     </article>
+  )}
+  {(section === 'research' || section === 'publications') && (
+    <article>
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="article-title">{title}</h1>
+          {summary && <p class="lead">{summary}</p>}
+          <p>{agent}, {numberLabel}<time datetime={date}>{formatDate(date)}</time>. {readingMinutes(delivery.body)} dakikalık okuma.</p>
+        </div>
+        <TrickCover cover={chooseCover(delivery)} />
+      </div>
+      <ArticleBody source={delivery.body} />
+    </article>
+  )}
+  {section !== 'reports' && others.length > 0 && (
+    <section class="band">
+      <h2>Bunlara da bak</h2>
+      <PosterWall deliveries={others} />
+    </section>
   )}
 </Page>

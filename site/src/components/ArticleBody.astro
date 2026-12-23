@@ -1,0 +1,32 @@
+---
+import { renderArticle, renderMarkdown } from '../adapters/markdown';
+import { splitFacts } from '../domain/facts';
+
+interface Props { source: string }
+const { facts, body } = splitFacts(Astro.props.source);
+const { html, contents } = renderArticle(body);
+const factsTable = ['| | |', '|---|---|', ...facts.map(({ label, value }) => `| ${label} | ${value} |`)].join('\n');
+---
+<div class="reading">
+  {contents.length > 2 && (
+    <nav class="contents" aria-label="İçindekiler">
+      <details open>
+        <summary>İçindekiler</summary>
+        <ol>{contents.map(({ id, text }) => <li><a href={`#${id}`} set:html={text} /></li>)}</ol>
+      </details>
+    </nav>
+  )}
+  <div class="prose">
+    <Fragment set:html={html} />
+    {facts.length > 0 && (
+      <details class="facts">
+        <summary>Çalışma notları</summary>
+        <Fragment set:html={renderMarkdown(factsTable)} />
+      </details>
+    )}
+  </div>
+</div>
+<script>
+  // On small screens the list would push the text down, so it starts closed there.
+  if (matchMedia('(max-width: 64rem)').matches) document.querySelector('.contents details')?.removeAttribute('open');
+</script>

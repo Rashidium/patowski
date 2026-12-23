@@ -1,0 +1,16 @@
+---
+import type { Delivery } from '../domain/delivery';
+import { plainText } from '../adapters/markdown';
+import { href } from '../sections';
+
+interface Props { reports: Delivery[] }
+const { reports } = Astro.props;
+---
+<ul class="days">
+  {reports.map((r) => (
+    <li>
+      <h3><a href={href(`reports/${r.slug}/`)}>{r.title}</a></h3>
+      {r.summary && <p>{plainText(r.summary)}</p>}
+    </li>
+  ))}
+</ul>
