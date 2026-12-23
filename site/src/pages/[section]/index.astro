@@ -1,0 +1,21 @@
+---
+import DeliveryList from '../../components/DeliveryList.astro';
+import { SECTIONS } from '../../domain/delivery';
+import Page from '../../layouts/Page.astro';
+import { SECTION_COPY } from '../../sections';
+import { siteCatalog } from '../../siteCatalog';
+
+export const getStaticPaths = () => SECTIONS.map((section) => ({ params: { section }, props: { section } }));
+const { section } = Astro.props;
+const copy = SECTION_COPY[section];
+const deliveries = siteCatalog().deliveries.filter((d) => d.section === section);
+---
+<Page title={copy.label} description={copy.intro} current={section}>
+  <div class="page-head">
+    <h1>{copy.label}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  <div class="section">
+    {deliveries.length ? <DeliveryList deliveries={deliveries} /> : <p class="empty">{copy.empty}</p>}
+  </div>
+</Page>

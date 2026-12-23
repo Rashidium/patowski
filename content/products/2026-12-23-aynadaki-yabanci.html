@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aynadaki Yabancı — Algı &amp; Yüz Solma Laboratuvarı (v15)</title>
+  <style>
+    :root {
+      --bg: #07080b;
+      --surface: #11131a;
+      --surface-2: #181c26;
+      --border: #262c3c;
+      --text: #e6e8ef;
+      --muted: #939bb0;
+      --accent: #a78bfa;
+      --accent-dim: rgba(167, 139, 250, 0.16);
+      --warm: #f59e0b;
+      --warm-dim: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 18px calc(48px + env(safe-area-inset-bottom, 0px));
+    }
+
+    header {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-top: 4px;
+      max-width: 660px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .mode-btn:hover { border-color: #464f68; }
+    .mode-btn:active { transform: scale(0.99); }
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: rgba(167, 139, 250, 0.11);
+    }
+
+    .mode-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+    .mode-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: flex-start;
+      margin-top: 16px;
+    }
+
+    .control-group {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .control-group label span {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 28px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      min-height: 36px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .pill:hover { border-color: #464f68; color: var(--text); }
+    .pill.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-dim);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0c12;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 650;
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 46px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      min-height: 38px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-ghost:hover { border-color: #464f68; color: var(--text); }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      min-height: 38px;
+    }
+
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.22); }
+
+    .shortcuts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      margin-right: 3px;
+    }
+
+    .safety-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-left: 2px solid var(--border);
+      padding-left: 12px;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Stage */
+    #stageView.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #030406;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    #stageView.fullscreen-mode .card {
+      background: transparent;
+      border-color: transparent;
+      width: 100%;
+      max-width: 720px;
+      margin: 0;
+      padding: 8px;
+    }
+
+    .stage-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      transition: opacity 0.25s;
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #040507;
+      border: 1px solid #1a1f2c;
+      border-radius: 14px;
+      padding: 10px;
+      min-height: 300px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: crosshair;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .canvas-wrap.recording {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.14);
+    }
+
+    canvas#stimulusCanvas {
+      display: block;
+      width: 100%;
+      max-width: min(500px, 84vw, 56vh);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .mirror-glow {
+      width: 100%;
+      min-height: min(360px, 52vh);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: background 0.3s ease;
+      pointer-events: none;
+    }
+
+    .hud-minimal .stage-topbar,
+    .hud-minimal .phase-cue,
+    .hud-minimal .event-bar,
+    .hud-minimal .live-stats {
+      opacity: 0.12;
+    }
+
+    .hud-minimal .stage-topbar:hover,
+    .hud-minimal .event-bar:hover {
+      opacity: 0.95;
+    }
+
+    .phase-cue {
+      margin-top: 12px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 24px;
+      transition: opacity 0.25s;
+    }
+
+    .event-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      transition: opacity 0.25s;
+    }
+
+    #markBtn {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: min(290px, 100%);
+      min-height: 50px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    #markBtn:active { transform: scale(0.99); }
+
+    #markBtn.recording {
+      background: var(--warm-dim);
+      border-color: var(--warm);
+      color: #fde68a;
+    }
+
+    .live-stats {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      transition: opacity 0.25s;
+    }
+
+    .dim-toast {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(17, 19, 26, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .dim-toast.visible { opacity: 1; }
+
+    /* Checklist & Results */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      min-height: 46px;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric-label { font-size: 0.76rem; color: var(--muted); }
+    .metric-val { font-size: 1.22rem; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Event Timeline */
+    .timeline-section {
+      margin: 14px 0 18px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .timeline-seg {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      background: var(--warm);
+      border-radius: 999px;
+      min-width: 4px;
+      opacity: 0.85;
+    }
+
+    .timeline-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-row { margin-bottom: 10px; }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .bar-fill.user-match { background: var(--ok); }
+
+    /* Local Comparison Table */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .compare-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .compare-col h4 {
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      color: var(--muted);
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .science-note {
+      background: rgba(167, 139, 250, 0.06);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .science-note strong { color: var(--text); }
+    .science-note p + p { margin-top: 8px; }
+
+    
+    /* v3: Feedback, Completion & Export */
+    .completion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .completion-pill.natural {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--ok);
+    }
+
+    .feedback-card {
+      background: rgba(52, 211, 153, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin: 14px 0 16px;
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    .feedback-card .feedback-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ok);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .feedback-card p + p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .export-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .export-status {
+      font-size: 0.8rem;
+      color: var(--ok);
+      margin-left: 4px;
+    }
+
+    .canvas-fallback {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* v4: Calibration, Protocol Details & Accessibility */
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    .canvas-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .calib-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #06070a;
+      border: 1px solid var(--border);
+    }
+
+    .calib-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .calib-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .calib-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .calib-patches {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      background: #040507;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #161a24;
+    }
+
+    .calib-patch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: 8px;
+      background: #040507;
+      border: 1px solid #191e2b;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .calib-patch:hover { border-color: #3f4860; }
+    .calib-patch:active { transform: scale(0.98); }
+    .calib-patch.active {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+    }
+
+    .calib-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .calib-num {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .preflight-strip {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(24, 28, 38, 0.7);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .preflight-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preflight-label strong { color: var(--text); font-weight: 600; }
+
+    .preflight-checks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preflight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      min-height: 30px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .preflight-chip:hover { border-color: #464f68; color: var(--text); }
+    .preflight-chip.active {
+      border-color: rgba(52, 211, 153, 0.55);
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .calib-result {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--ok);
+      min-height: 1.2em;
+    }
+
+    .protocol-details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 10px 13px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .protocol-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .protocol-details summary::-webkit-details-marker { display: none; }
+    .protocol-details summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .protocol-details[open] summary::after { content: "−"; }
+    .protocol-details .protocol-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      gap: 8px;
+    }
+
+    .protocol-details strong { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px calc(32px + env(safe-area-inset-bottom, 0px)); }
+      h1 { font-size: 1.32rem; }
+      .card { padding: 15px; border-radius: 12px; }
+      .control-group { min-width: 0; flex: 1 1 100%; }
+      .stage-topbar { font-size: 0.8rem; }
+      .stage-actions .btn-ghost { padding: 6px 10px; font-size: 0.78rem; }
+      .shortcuts-bar { display: none; }
+      #markBtn { width: 100%; }
+      .btn-primary, #calibToggleBtn { width: 100%; }
+    }
+
+    @media (max-width: 420px) {
+      .container { padding: 12px 10px calc(28px + env(safe-area-inset-bottom, 0px)); }
+      .card { padding: 13px; }
+      .grid-3, .checklist, .compare-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calib-patches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+      .calib-patch { padding: 8px 4px; }
+      .calib-dot { width: 30px; height: 30px; }
+      .export-row .btn-ghost { width: 100%; }
+    }
+
+    /* v6: Last Session Summary Strip & Reduced Motion */
+    .last-session-strip {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(167, 139, 250, 0.07);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .last-session-strip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .last-session-sep {
+      color: rgba(147, 155, 176, 0.45);
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="mainHeader">
+      <div>
+        <span class="badge">Mikro-Ürün Atölyesi · v15 Hayalet Olay Koruması, Tam Ekran Esc Uyumu &amp; Öngörücü İşleme</span>
+        <h1>Aynadaki Yabancı — Algı &amp; Yüz Solma Laboratuvarı</h1>
+        <p class="subtitle">
+          Giovanni Caputo'nun (2010, 2023) loş ışıkta sabit bakış deneylerinden ilhamla:
+          gözünü merkez noktadan ayırmadan <strong>Space</strong> veya <strong>ekrana dokunup basılı tutarak</strong> algı değişimlerini kaydet, Yüz Gestalt ile Troxler Kontrol sonuçlarını karşılaştır.
+        </p>
+      </div>
+    </header>
+
+    <!-- SETUP VIEW -->
+    <section id="setupView">
+      <div class="card">
+        <h2>1. Deney Koşulunu Seç</h2>
+        <div class="grid-3">
+          <button type="button" class="mode-btn active" data-mode="face">
+            <div class="mode-title">Yüz Gestalt Koşulu (Ekran)</div>
+            <div class="mode-desc">Düşük kontrastlı, yumuşak portre üzerinde merkez noktaya sabit bak. Yüz hatlarının solmasını ve yeniden kurgulanmasını gözlemle.</div>
+          </button>
+          <button type="button" class="mode-btn" data-mode="troxler">
+            <div class="mode-title">Troxler Kontrol Koşulu (Soyut)</div>
+            <div class="mode-desc">Caputo (2023) kontrol fikrinden esinle: yüz içermeyen yumuşak lekelerle saf çevresel solmayı karşılaştır.</div>
+          </button>
+          <button type="button" class="mode-btn" data-mode="mirror">
+            <div class="mode-title">Gerçek Ayna Zamanlayıcısı</div>
+            <div class="mode-desc">Gerçek bir aynanın karşısındaysan ekranı loş ortam ışığına ve gözünü ayırmadan çalışan olay kaydediciye dönüştür.</div>
+          </button>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="dimRange">
+              Loşluk / Kontrast Seviyesi
+              <span id="dimValue">Düşük (%38)</span>
+            </label>
+            <input type="range" id="dimRange" min="15" max="85" value="38">
+          </div>
+
+          <div class="control-group">
+            <label>Oturum Süresi</label>
+            <div class="pill-row" id="durationPills">
+              <button type="button" class="pill" data-sec="60">1 dk</button>
+              <button type="button" class="pill active" data-sec="180">3 dk</button>
+              <button type="button" class="pill" data-sec="300">5 dk</button>
+              <button type="button" class="pill" data-sec="600">10 dk (Caputo)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Kayıt Etkileşimi</label>
+            <div class="pill-row" id="inputModePills">
+              <button type="button" class="pill active" data-input="hold">Basılı Tut (Önerilen)</button>
+              <button type="button" class="pill" data-input="toggle">Dokun-Başlat / Bitir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label>Ses &amp; Bitiş Çanı (Web Audio)</label>
+            <div class="pill-row" id="audioModePills">
+              <button type="button" class="pill" data-audio="mute">Sessiz</button>
+              <button type="button" class="pill active" data-audio="chime">Sadece Bitiş Çanı</button>
+              <button type="button" class="pill" data-audio="ambient">Çan + Loş Uğultu</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Düşük Işık Film Greni</label>
+            <div class="pill-row" id="grainModePills">
+              <button type="button" class="pill active" data-grain="on">Açık (Skotopik)</button>
+              <button type="button" class="pill" data-grain="off">Kapalı</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preflight-strip" role="group" aria-label="İsteğe bağlı ortam ön-kontrolü">
+          <div class="preflight-label">
+            <strong>Ön-Kontrol (Opsiyonel):</strong>
+            <span>40–50 cm mesafe · loş oda · ekran parlaklığı %30–50</span>
+          </div>
+          <div class="preflight-checks" id="preflightChecks">
+            <button type="button" class="preflight-chip" data-preflight="dimRoom" aria-pressed="false">○ Oda loş</button>
+            <button type="button" class="preflight-chip" data-preflight="distanceOk" aria-pressed="false">○ 40–50 cm mesafe</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="startBtn">Deneyi Başlat</button>
+          <button type="button" class="btn-ghost" id="calibToggleBtn" aria-expanded="false" aria-controls="calibBox">Işık Kalibrasyonu (5 sn)</button>
+          <span style="font-size: 0.83rem; color: var(--muted);">İpucu: Odanın ışığını biraz kısarsan ve bakışını merkezden ayırmazsan etki belirginleşir.</span>
+        </div>
+
+        <div class="calib-box hidden" id="calibBox" role="region" aria-label="Hızlı ekran loşluk kalibrasyonu">
+          <div class="calib-head">
+            <span class="calib-title">Hızlı Skotopik Loşluk Kalibrasyonu (5 sn)</span>
+            <span style="font-size: 0.75rem; color: var(--muted);">Kısayol: 1–5</span>
+          </div>
+          <p class="calib-desc">
+            Bulunduğun oda ışığında siyah zeminden <strong>zar zor ayırt edebildiğin en silik daireye</strong> tıkla; sürgüyü senin ortamına göre ayarlayalım.
+          </p>
+          <div class="calib-patches" id="calibPatches">
+            <button type="button" class="calib-patch" data-calib="1" aria-pressed="false">
+              <span class="calib-dot" style="background: radial-gradient(circle, #10131b 10%, #040507 78%);"></span>
+              <span class="calib-num">1 · Çok silik</span>
+            </button>
+            <button type="button" class="calib-patch" data-calib="2" aria-pressed="false">
+              <span class="calib-dot" style="background: radial-gradient(circle, #181c28 10%, #040507 78%);"></span>
+              <span class="calib-num">2 · Silik</span>
+            </button>
+            <button type="button" class="calib-patch" data-calib="3" aria-pressed="false">
+              <span class="calib-dot" style="background: radial-gradient(circle, #23293a 10%, #040507 78%);"></span>
+              <span class="calib-num">3 · Loş</span>
+            </button>
+            <button type="button" class="calib-patch" data-calib="4" aria-pressed="false">
+              <span class="calib-dot" style="background: radial-gradient(circle, #323a50 10%, #040507 78%);"></span>
+              <span class="calib-num">4 · Orta</span>
+            </button>
+            <button type="button" class="calib-patch" data-calib="5" aria-pressed="false">
+              <span class="calib-dot" style="background: radial-gradient(circle, #46506b 10%, #040507 78%);"></span>
+              <span class="calib-num">5 · Belirgin</span>
+            </button>
+          </div>
+          <div class="calib-result" id="calibResult" role="status" aria-live="polite"></div>
+        </div>
+
+        <details class="protocol-details">
+          <summary>Bilimsel Protokol &amp; İki Kişilik Göz Göze Bakış Varyantı (Caputo, 2010 / 2013)</summary>
+          <div class="protocol-body">
+            <p><strong>1. Klasik Ayna Protokolü (Caputo, 2010):</strong> Aynadan ~40 cm uzakta otur; sıcak ve çok kısık bir ışık kaynağını (ör. loş lamba) başının arkasına/yanına yerleştir. Yüz hatların seçilecek kadar aydınlık ama detaylar yumuşak olmalı. 10 dakika boyunca gözlerinin arasına sabit bak.</p>
+            <p><strong>2. İki Kişilik Göz Göze Bakış Varyantı (Caputo, 2013):</strong> Ayna olmadan da çalışır! İki kişi loş ışıkta ~1 metre mesafeden karşılıklı oturup 10 dakika boyunca birbirinin gözlerine baktığında, Caputo (2013, N = 40) katılımcıların <strong>~%90'ının</strong> karşıdaki yüzün biçim değiştirdiğini bildirdiğini raporladı. Bu varyantı denemek için yukarıdan <em>Gerçek Ayna Zamanlayıcısı</em> modunu 10 dakikaya ayarlayıp telefonu araya loş ışık olarak koyabilirsiniz.</p>
+          </div>
+        </details>
+
+        <div class="shortcuts-bar" aria-label="Klavye kısayolları">
+          <span><kbd>Space</kbd> Değişim kaydet</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> Canlı loşluk ayarı</span>
+          <span><kbd>F</kbd> Tam ekran</span>
+          <span><kbd>H</kbd> Arayüzü gizle</span>
+          <span><kbd>M</kbd> Ses aç/kapa</span>
+          <span><kbd>G</kbd> Film greni</span>
+          <span><kbd>Esc</kbd> Güvenli çıkış</span>
+        </div>
+
+        <div class="safety-note">
+          <strong>Merak deneyi notu:</strong> Doğru ya da yanlış sonuç yoktur; hiçbir şey değişmemesi de tamamen normal ve geçerli bir sonuçtur.
+          Bazı kişiler ürkütücü veya tuhaf görüntüler bildirebilir — rahatsız hissedersen <kbd>Esc</kbd> ile veya bitir düğmesiyle anında durdurabilirsin. Bu bir tanı ya da terapi aracı değildir.
+        </div>
+      </div>
+
+      <!-- LOCAL HISTORY PREVIEW ON SETUP -->
+      <div class="card hidden" id="setupHistoryCard">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+          <h2 style="margin-bottom: 0;">Kişisel Laboratuvar Geçmişin (Yerel)</h2>
+          <button type="button" class="btn-ghost" id="clearHistoryBtn">Geçmişi Temizle</button>
+        </div>
+        <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
+          Veriler yalnızca bu tarayıcıda saklanır. Yüz Gestalt ve Troxler Kontrol koşullarını yan yana kıyaslayabilirsin.
+        </p>
+        <div class="last-session-strip hidden" id="lastSessionStrip" aria-label="Son oturum kalibrasyon ve ön-kontrol özeti"></div>
+        <div class="compare-grid" id="setupCompareGrid"></div>
+      </div>
+    </section>
+
+    <!-- STAGE VIEW -->
+    <section id="stageView" class="hidden">
+      <div class="card" id="stageCard">
+        <div class="stage-topbar">
+          <span id="activeModeLabel">Yüz Gestalt Koşulu</span>
+          <span class="timer-display" id="timerDisplay">03:00</span>
+          <div class="stage-actions">
+            <button type="button" class="btn-ghost" id="muteBtn" title="Sesi aç/kapa (M)">Ses: Çan</button>
+            <button type="button" class="btn-ghost" id="hudToggleBtn" title="Arayüzü kıs (H)">Sade Mod</button>
+            <button type="button" class="btn-ghost" id="fsBtn" title="Tam ekran (F)">Tam Ekran</button>
+            <button type="button" class="btn-danger" id="stopBtn" title="Bitir (Esc)">Bitir</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap" role="button" tabindex="0" aria-pressed="false" aria-label="Değişim kaydetmek için basılı tut veya dokun">
+          <canvas id="stimulusCanvas" width="520" height="520"></canvas>
+          <div id="mirrorGlow" class="mirror-glow hidden">
+            <div style="font-size: 0.92rem; color: rgba(255,235,205,0.68); max-width: 350px;">
+              Ekran loş arka ışık modunda. Aynadaki gözlerine veya yüzünün ortasına rahatça bak.
+              Bir değişim fark ettiğinde gözünü ayırmadan <strong>Space</strong> tuşuna ya da ekranın herhangi bir yerine basılı tut.
+            </div>
+          </div>
+          <div class="dim-toast" id="dimToast">Loşluk: %38</div>
+        </div>
+
+        <p class="phase-cue" id="phaseCue" role="status" aria-live="polite" aria-atomic="true">
+          Merkezdeki küçük noktaya rahatça odaklan. Göz kırpmak serbest; sadece bakışını merkezde tut.
+        </p>
+
+        <div class="event-bar">
+          <button type="button" id="markBtn" aria-pressed="false">Değişim Olunca Basılı Tut (Space / Dokun)</button>
+        </div>
+
+        <div class="live-stats" id="liveStats">
+          Kaydedilen görünme: 0 · İlk değişim: — · Kayıt: Basılı Tut
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION / RESULTS VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="card">
+        <h2 id="resultHeading" tabindex="-1">Algı Günlüğü — Ne Gözlemledin?</h2>
+        <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 12px;">
+          Gözlemlediğin etkileri işaretle. Hiçbir şey değişmediyse ilk seçeneği işaretlemekten çekinme.
+        </p>
+
+        <div class="checklist" id="symptomChecklist">
+          <label class="check-item"><input type="checkbox" value="none"> <span><strong>Hiçbir şey değişmedi</strong> (geçerli sonuç)</span></label>
+          <label class="check-item"><input type="checkbox" value="fade"> <span>Çevrede solma / bulanıklaşma (Troxler)</span></label>
+          <label class="check-item"><input type="checkbox" value="deform"> <span>Yüz hatlarında büyük deformasyon</span></label>
+          <label class="check-item"><input type="checkbox" value="stranger"> <span>Tanımadığım bir kişi belirdi</span></label>
+          <label class="check-item"><input type="checkbox" value="archetype"> <span>Arketipik yüz (yaşlı, çocuk, ata vb.)</span></label>
+          <label class="check-item"><input type="checkbox" value="monster"> <span>Fantastik / canavarca figür</span></label>
+          <label class="check-item"><input type="checkbox" value="animal"> <span>Hayvan yüzü (kedi, domuz, aslan vb.)</span></label>
+          <label class="check-item"><input type="checkbox" value="dissoc"> <span>"Bu başka biri" / kimlik kopması hissi</span></label>
+        </div>
+
+        <button type="button" class="btn-primary" id="showSummaryBtn">Özet &amp; Bilimsel Karşılaştırmayı Gör</button>
+      </div>
+
+      <div class="card hidden" id="summaryCard">
+        <h2 id="summaryHeading" tabindex="-1">Oturum Özeti &amp; Literatür Karşılaştırması</h2>
+        <div id="completionBadge" class="completion-pill">Oturum özeti</div>
+        <div class="metrics-grid" id="metricsGrid"></div>
+        <div id="feedbackCard" class="feedback-card hidden"></div>
+
+        <div class="timeline-section" id="timelineSection">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;font-size: 0.82rem; color: var(--muted);"><span>Oturum Boyunca Değişim Zaman Çizelgesi</span><span id="timelineSummary" style="font-size:0.78rem;color:var(--text);"></span></div>
+          <div class="timeline-track" id="timelineTrack"></div>
+          <div class="timeline-axis" id="timelineAxis">
+            <span>00:00</span>
+            <span id="timelineMid">01:30</span>
+            <span id="timelineEnd">03:00</span>
+          </div>
+        </div>
+
+        <h3 style="font-size: 0.92rem; margin: 16px 0 10px; color: var(--muted);">
+          Caputo (2010, N=50) 10 Dakikalık Ayna Deneyi Oranları (Eğlencelik Referans)
+        </h3>
+        <div id="comparisonBars"></div>
+
+        <div id="personalCompareWrap" style="margin-top: 18px;">
+          <h3 style="font-size: 0.92rem; margin-bottom: 8px; color: var(--muted);">
+            Kişisel Karşılaştırman: Yüz Gestalt vs. Troxler Kontrol
+          </h3>
+          <div class="compare-grid" id="summaryCompareGrid"></div>
+        </div>
+
+        <div class="science-note">
+          <p>
+            <strong>Ne oluyor?</strong> Sabit bakış sırasında retina ve erken görsel korteks durağan, düşük kontrastlı uyaranlara hızla uyum sağlar (<em>Troxler solması</em>).
+            Ancak Caputo (2010, 2023), yüzlerde sadece "silinme" değil, <em>yeni yüzlerin belirmesi</em> yaşandığını ve bunun göz, burun, ağız gibi parçaların bütünsel yüz algısına (Gestalt) bağlanma sürecindeki geçici bozulmayla ilişkili olabileceğini öne sürer.
+          </p>
+          <p>
+            <strong>Ayna şart mı? (Caputo, 2013):</strong> Etki yalnızca aynalara özgü değildir. Loş ışıkta ~1 metre mesafeden 10 dakika boyunca göz göze bakan çiftlerde (N = 40), katılımcıların ~%90'ı karşıdaki yüzün yabancılaştığını veya biçim değiştirdiğini bildirdi — bu da fenomenin "ayna gizemi" değil, düşük kontrastta yüz algısı ve duyusal uyumla ilişkili olduğunu destekler.
+          </p>
+          <p>
+            <strong>Dürüst bilimsel çerçeve:</strong> Mash ve ark. (2023) 21 çalışmayı (N = 1.132) inceleyen sistematik derlemesinde, klinik olmayan katılımcıların <strong>%58'inin</strong> (%95 GA: 48–68) yabancı yüzler bildirdiğini, ancak çalışma kalitesi yükseldikçe bu oranların düştüğünü raporladı. Yani herkes aynı etkiyi görmez ve mekanizma hâlâ araştırılmaktadır.
+          </p>
+          <p>
+            <strong>Neden dalgalar hâlinde gelip gider? (Mikrosakkadlar &amp; Göz Kırpma):</strong> Göz tamamen sabit dursa bile küçük istemsiz seğirmeler (<em>mikrosakkadlar</em>) ve göz kırpmalar retinadaki görüntüyü kaydırarak duyusal uyumu anında sıfırlar (Martinez-Conde ve ark., 2006). Bu yüzden yabancı yüz veya solma anları donup kalmak yerine genellikle birkaç saniyelik dalgalar hâlinde belirip kaybolur.
+          </p>
+          <p>
+            <strong>Neden soyut lekeler değil de yeni yüzler? (Konfigürasyonel İşleme):</strong> İnsan görsel sistemi dik yüzleri parça parça değil, göz–burun–ağız oranlarını tek bir bütün (<em>konfigürasyon</em>) hâlinde işler. Düşük kontrastta yerel kenarlar solarken yüksek düzey yüz-seçici ağlar eksik duyusal veriyi en olası yüz şablonlarıyla tamamlamaya çalışır (Caputo, 2010; Rhodes ve ark., 2005 yüz adaptasyonu ardıl etkileri). Aynı yüz baş aşağı çevrildiğinde bütünsel işleme bozulduğu için (<em>yüz tersine çevirme etkisi</em>; Valentine, 1988) yeni yüz üretimi belirgin biçimde zayıflar ve geriye ağırlıklı olarak sıradan Troxler solması kalır.
+          </p>
+          <p>
+            <strong>Neden özellikle loş ışık (~0,8–1,5 lx)? (Mezopik / Çubuk Görüş):</strong> Aydınlıkta keskin ayrıntı sağlayan koni hücreleri baskınken, loş ortamda düşük uzamsal çözünürlüklü çubuk reseptörler (<em>rods</em>) devreye girer. Fovea çevresindeki kenar netliği düştükçe görsel korteks belirsiz yüz sınırlarını içsel şablonlarla doldurmaya daha yatkın hâle gelir (Caputo, 2010).
+          </p>
+          <p>
+            <strong>Bireysel farklılıklar (Neden kimi çok, kimi hiç görmez?):</strong> Araştırmalar, yabancı yüz algısının sıklığının kişinin <em>deneyime dalma eğilimi</em> (<em>trait absorption</em>), görsel imgeleme canlılığı ve göz sabitleme kararlılığıyla ilişkili olduğunu gösterir (Caputo, 2019; Mash ve ark., 2023). Hiçbir değişim yaşamamak "deneyin başarısız olduğu" anlamına değil, duyusal filtrelemenin kararlı kaldığına işaret eder.
+          </p>
+          <p>
+            <strong>Daha geniş tablo (Algısal Tamamlama &amp; Sabit Uyaran İlkesi):</strong> Troxler solması ve Aynadaki Yabancı, görsel sistemin <em>sabit veriden çok değişime</em> tepki vermesi ve zayıflayan duyusal girdiyi boş bırakmak yerine içsel beklentilerle doldurması (<em>algısal tamamlama / perceptual filling-in</em>; Komatsu, 2006) ilkesinin bir örneğidir. Aynı ilke tekrarlayan tek bir kelimede <em>Kelime Dönüşüm İllüzyonu</em> (Warren, 1961), tüm görüş alanı tekdüze ışıkla doldurulduğunda ise <em>Ganzfeld etkisi</em> (sisleşme ve ani görsel kararma / <em>blank-out</em>; Wackermann ve ark., 2008) olarak da karşımıza çıkar.
+          </p>
+          <p>
+            <strong>Neden bir anlığına "gerçek" gibi hissettirir? (Öngörücü İşleme &amp; Duyusal Kesinlik):</strong> Öngörücü işleme (<em>predictive processing</em>) yaklaşımına göre algı, aşağıdan gelen duyusal kanıt ile yukarıdan gelen içsel tahminlerin <em>kesinlik ağırlığı</em> (<em>precision weighting</em>) dengesidir (Friston, 2005; Clark, 2013). Düşük kontrast ve sabit bakış duyusal girdinin kesinliğini düşürdüğünde beyin içsel yüz tahminlerine daha fazla ağırlık verir; göz kırpıp ışığı açtığında duyusal kesinlik anında geri döner ve illüzyon dağılır.
+          </p>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="restartBtn">Yeni Koşulla Tekrar Dene</button>
+          <button type="button" class="btn-ghost" id="switchModeBtn">Diğer Koşula Geç</button>
+        </div>
+
+        <div class="export-row">
+          <button type="button" class="btn-ghost" id="copyLogBtn">Algı Günlüğünü Kopyala (Metin)</button>
+          <button type="button" class="btn-ghost" id="exportJsonBtn">JSON İndir</button>
+          <span class="export-status" id="exportStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "aynadaki_yabanci_history_v2";
+
+      const state = {
+        mode: "face", // "face" | "troxler" | "mirror"
+        inputMode: "hold", // "hold" | "toggle"
+        audioMode: "chime", // "mute" | "chime" | "ambient"
+        audioMutedLive: false,
+        grainEnabled: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+        reducedMotion: Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+        dimLevel: 38, // 15..85
+        durationSec: 180,
+        running: false,
+        hudMinimal: false,
+        isFullscreenFallback: false,
+        completedNaturally: false,
+        currentSessionId: null,
+        lastSummaryPayload: null,
+        startTimeMs: 0,
+        elapsedSec: 0,
+        timerId: null,
+        animId: null,
+        toastTimerId: null,
+        exportTimerId: null,
+        activeEventStartMs: null,
+        lastPhaseCue: "",
+        calibOpen: false,
+        calibLevel: null, // "1".."5" | null (manuel)
+        preflight: { dimRoom: false, distanceOk: false },
+        spaceHeld: false,
+        enterHeld: false,
+        activePointerIds: new Set(),
+        events: [] // { startSec, endSec, durationSec }
+      };
+
+      const el = {
+        setupView: document.getElementById("setupView"),
+        stageView: document.getElementById("stageView"),
+        stageCard: document.getElementById("stageCard"),
+        resultView: document.getElementById("resultView"),
+        summaryCard: document.getElementById("summaryCard"),
+        completionBadge: document.getElementById("completionBadge"),
+        feedbackCard: document.getElementById("feedbackCard"),
+        dimRange: document.getElementById("dimRange"),
+        dimValue: document.getElementById("dimValue"),
+        durationPills: document.getElementById("durationPills"),
+        inputModePills: document.getElementById("inputModePills"),
+        audioModePills: document.getElementById("audioModePills"),
+        grainModePills: document.getElementById("grainModePills"),
+        startBtn: document.getElementById("startBtn"),
+        stopBtn: document.getElementById("stopBtn"),
+        muteBtn: document.getElementById("muteBtn"),
+        fsBtn: document.getElementById("fsBtn"),
+        hudToggleBtn: document.getElementById("hudToggleBtn"),
+        markBtn: document.getElementById("markBtn"),
+        canvasWrap: document.getElementById("canvasWrap"),
+        dimToast: document.getElementById("dimToast"),
+        timerDisplay: document.getElementById("timerDisplay"),
+        activeModeLabel: document.getElementById("activeModeLabel"),
+        phaseCue: document.getElementById("phaseCue"),
+        liveStats: document.getElementById("liveStats"),
+        canvas: document.getElementById("stimulusCanvas"),
+        mirrorGlow: document.getElementById("mirrorGlow"),
+        symptomChecklist: document.getElementById("symptomChecklist"),
+        showSummaryBtn: document.getElementById("showSummaryBtn"),
+        metricsGrid: document.getElementById("metricsGrid"),
+        timelineTrack: document.getElementById("timelineTrack"),
+        timelineSummary: document.getElementById("timelineSummary"),
+        timelineMid: document.getElementById("timelineMid"),
+        timelineEnd: document.getElementById("timelineEnd"),
+        comparisonBars: document.getElementById("comparisonBars"),
+        setupHistoryCard: document.getElementById("setupHistoryCard"),
+        setupCompareGrid: document.getElementById("setupCompareGrid"),
+        lastSessionStrip: document.getElementById("lastSessionStrip"),
+        summaryCompareGrid: document.getElementById("summaryCompareGrid"),
+        clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+        restartBtn: document.getElementById("restartBtn"),
+        switchModeBtn: document.getElementById("switchModeBtn"),
+        copyLogBtn: document.getElementById("copyLogBtn"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        exportStatus: document.getElementById("exportStatus"),
+        calibToggleBtn: document.getElementById("calibToggleBtn"),
+        calibBox: document.getElementById("calibBox"),
+        calibPatches: document.getElementById("calibPatches"),
+        calibResult: document.getElementById("calibResult"),
+        preflightChecks: document.getElementById("preflightChecks"),
+        resultHeading: document.getElementById("resultHeading"),
+        summaryHeading: document.getElementById("summaryHeading")
+      };
+
+      const ctx = el.canvas && typeof el.canvas.getContext === "function"
+        ? el.canvas.getContext("2d")
+        : null;
+
+      if (!ctx && el.canvasWrap) {
+        const msg = document.createElement("div");
+        msg.className = "canvas-fallback";
+        msg.textContent = "Tarayıcın 2D canvas çizimini desteklemiyor. Gerçek Ayna Zamanlayıcısı modunu kullanabilirsin.";
+        el.canvasWrap.appendChild(msg);
+      }
+
+      const MODE_LABELS = {
+        face: "Yüz Gestalt Koşulu (Ekran)",
+        troxler: "Troxler Kontrol Koşulu (Soyut)",
+        mirror: "Gerçek Ayna Zamanlayıcısı"
+      };
+
+      const SYMPTOM_LABELS = {
+        none: "Hiçbir şey değişmedi",
+        fade: "Çevrede solma / bulanıklaşma (Troxler)",
+        deform: "Yüz hatlarında büyük deformasyon",
+        stranger: "Tanımadığım bir kişi belirdi",
+        archetype: "Arketipik yüz (yaşlı, çocuk, ata vb.)",
+        monster: "Fantastik / canavarca figür",
+        animal: "Hayvan yüzü",
+        dissoc: "Kimlik kopması / 'bu başka biri' hissi"
+      };
+
+      const CAPUTO_BENCHMARKS = [
+        { key: "deform", label: "Kendi yüzünde büyük deformasyonlar", pct: 66 },
+        { key: "monster", label: "Fantastik / canavarca varlıklar", pct: 48 },
+        { key: "stranger", label: "Tanımadığı bir kişi", pct: 28 },
+        { key: "archetype", label: "Arketipik yüz (yaşlı, çocuk, ata)", pct: 28 },
+        { key: "animal", label: "Hayvan yüzü (kedi, domuz, aslan)", pct: 18 }
+      ];
+
+      // --- Web Audio API Engine (zero external assets, fail-safe) ---
+      const audioEngine = (function () {
+        let audioCtx = null;
+        let ambientNodes = null;
+
+        function ensureContext() {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) {
+              audioCtx = new Ctx();
+            }
+            if ((audioCtx.state === "suspended" || audioCtx.state === "interrupted") && typeof audioCtx.resume === "function") {
+              audioCtx.resume().catch(function () {});
+            }
+            return audioCtx;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function startAmbient() {
+          if (state.audioMutedLive || state.audioMode !== "ambient") return;
+          stopAmbient();
+          const ac = ensureContext();
+          if (!ac) return;
+          try {
+            const sampleRate = ac.sampleRate || 44100;
+            const length = sampleRate * 3;
+            const buffer = ac.createBuffer(1, length, sampleRate);
+            const data = buffer.getChannelData(0);
+            let lastOut = 0;
+            for (let i = 0; i < length; i++) {
+              const white = Math.random() * 2 - 1;
+              lastOut = (lastOut + 0.02 * white) / 1.02;
+              data[i] = lastOut * 2.2;
+            }
+
+            const noise = ac.createBufferSource();
+            noise.buffer = buffer;
+            noise.loop = true;
+
+            const filter = ac.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = 145;
+
+            const noiseGain = ac.createGain();
+            noiseGain.gain.value = 0.045;
+
+            const droneOsc1 = ac.createOscillator();
+            droneOsc1.type = "sine";
+            droneOsc1.frequency.value = 72;
+
+            const droneOsc2 = ac.createOscillator();
+            droneOsc2.type = "triangle";
+            droneOsc2.frequency.value = 108;
+
+            const droneGain = ac.createGain();
+            droneGain.gain.value = 0.012;
+
+            const masterGain = ac.createGain();
+            const now = ac.currentTime;
+            masterGain.gain.setValueAtTime(0.0001, now);
+            masterGain.gain.linearRampToValueAtTime(1.0, now + 1.2);
+
+            noise.connect(filter);
+            filter.connect(noiseGain);
+            noiseGain.connect(masterGain);
+
+            droneOsc1.connect(droneGain);
+            droneOsc2.connect(droneGain);
+            droneGain.connect(masterGain);
+
+            masterGain.connect(ac.destination);
+
+            noise.start(now);
+            droneOsc1.start(now);
+            droneOsc2.start(now);
+
+            ambientNodes = { noise: noise, droneOsc1: droneOsc1, droneOsc2: droneOsc2, masterGain: masterGain };
+          } catch (_) {
+            ambientNodes = null;
+          }
+        }
+
+        function stopAmbient() {
+          if (!ambientNodes || !audioCtx) return;
+          const nodes = ambientNodes;
+          ambientNodes = null;
+          try {
+            const now = audioCtx.currentTime;
+            nodes.masterGain.gain.cancelScheduledValues(now);
+            nodes.masterGain.gain.setValueAtTime(Math.max(0.0001, nodes.masterGain.gain.value), now);
+            nodes.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+            setTimeout(function () {
+              try { nodes.noise.stop(); } catch (_) {}
+              try { nodes.droneOsc1.stop(); } catch (_) {}
+              try { nodes.droneOsc2.stop(); } catch (_) {}
+              try { nodes.masterGain.disconnect(); } catch (_) {}
+            }, 520);
+          } catch (_) {
+            try { nodes.noise.stop(); } catch (_) {}
+            try { nodes.droneOsc1.stop(); } catch (_) {}
+            try { nodes.droneOsc2.stop(); } catch (_) {}
+          }
+        }
+
+        function playCompletionChime() {
+          if (state.audioMutedLive || state.audioMode === "mute") return;
+          const ac = ensureContext();
+          if (!ac) return;
+          try {
+            const now = ac.currentTime;
+            const freqs = [528, 792];
+            freqs.forEach(function (freq, idx) {
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = idx === 0 ? "sine" : "triangle";
+              osc.frequency.setValueAtTime(freq, now);
+
+              const peak = idx === 0 ? 0.08 : 0.03;
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.linearRampToValueAtTime(peak, now + 0.045);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+
+              osc.connect(gain);
+              gain.connect(ac.destination);
+              osc.start(now);
+              osc.stop(now + 2.0);
+            });
+          } catch (_) {
+            // Ignore audio playback errors
+          }
+        }
+
+        return {
+          ensureContext: ensureContext,
+          startAmbient: startAmbient,
+          stopAmbient: stopAmbient,
+          playCompletionChime: playCompletionChime
+        };
+      })();
+
+      // --- Pre-generated Scotopic Film Grain Tiles (4 lightweight 128x128 tiles) ---
+
+      // --- Progressive Screen Wake Lock (prevents mobile/desktop dimming during 3-10 min staring) ---
+      const wakeLockManager = (function () {
+        let sentinel = null;
+        let wanted = false;
+        let inFlight = false;
+
+        function request() {
+          wanted = true;
+          if (sentinel || inFlight) return;
+          try {
+            if (!navigator.wakeLock || typeof navigator.wakeLock.request !== "function") return;
+            inFlight = true;
+            navigator.wakeLock.request("screen").then(function (lock) {
+              inFlight = false;
+              if (!wanted || !state.running || document.hidden) {
+                try {
+                  if (lock && typeof lock.release === "function") {
+                    lock.release().catch(function () {});
+                  }
+                } catch (_) {}
+                return;
+              }
+              sentinel = lock;
+              if (sentinel && typeof sentinel.addEventListener === "function") {
+                sentinel.addEventListener("release", function () {
+                  if (sentinel === lock) sentinel = null;
+                });
+              }
+            }).catch(function () {
+              inFlight = false;
+            });
+          } catch (_) {
+            inFlight = false;
+            sentinel = null;
+          }
+        }
+
+        function release() {
+          wanted = false;
+          try {
+            if (sentinel && typeof sentinel.release === "function") {
+              sentinel.release().catch(function () {});
+            }
+          } catch (_) {}
+          sentinel = null;
+        }
+
+        return { request: request, release: release };
+      })();
+
+      const grainTiles = (function () {
+        const tiles = [];
+        try {
+          for (let t = 0; t < 4; t++) {
+            const c = document.createElement("canvas");
+            c.width = 128;
+            c.height = 128;
+            const gctx = c.getContext("2d");
+            if (!gctx) break;
+            const img = gctx.createImageData(128, 128);
+            const buf = img.data;
+            for (let i = 0; i < buf.length; i += 4) {
+              const v = Math.floor(Math.random() * 255);
+              buf[i] = v;
+              buf[i + 1] = v;
+              buf[i + 2] = Math.min(255, v + 8);
+              buf[i + 3] = 255;
+            }
+            gctx.putImageData(img, 0, 0);
+            tiles.push(c);
+          }
+        } catch (_) {
+          // Grain optional
+        }
+        return tiles;
+      })();
+
+      function formatTime(sec) {
+        const clamped = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(clamped / 60);
+        const s = clamped % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function vibrate(ms) {
+        try {
+          if (navigator && typeof navigator.vibrate === "function") {
+            navigator.vibrate(ms);
+          }
+        } catch (_) {
+          // Ignore unsupported vibration
+        }
+      }
+
+      function isValidHistoryItem(item) {
+        return Boolean(
+          item &&
+          typeof item === "object" &&
+          typeof item.mode === "string" &&
+          typeof item.durationSec === "number" &&
+          isFinite(item.durationSec)
+        );
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(isValidHistoryItem);
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function upsertHistoryEntry(entry) {
+        try {
+          const list = loadHistory();
+          const idx = list.findIndex(function (item) { return item.id && item.id === entry.id; });
+          if (idx !== -1) {
+            list[idx] = entry;
+          } else {
+            list.unshift(entry);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+        } catch (_) {
+          // Ignore storage quota or private mode errors
+        }
+      }
+
+      function clearHistory() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {
+          // Ignore
+        }
+        renderCompareCards(el.setupCompareGrid, true);
+      }
+
+      function aggregateByMode(history, modeKey) {
+        const rows = history.filter(function (h) { return h.mode === modeKey; });
+        if (rows.length === 0) return null;
+        const totalSessions = rows.length;
+        const withValidRate = rows.filter(function (r) {
+          return (Number(r.durationSec) || 0) >= 30 && typeof r.ratePerMin === "number" && isFinite(r.ratePerMin);
+        });
+        const avgRate = withValidRate.length > 0
+          ? withValidRate.reduce(function (s, r) { return s + r.ratePerMin; }, 0) / withValidRate.length
+          : null;
+        const withLatency = rows.filter(function (r) { return typeof r.firstLatencySec === "number" && isFinite(r.firstLatencySec); });
+        const avgLatency = withLatency.length > 0
+          ? withLatency.reduce(function (s, r) { return s + r.firstLatencySec; }, 0) / withLatency.length
+          : null;
+        const withDur = rows.filter(function (r) { return typeof r.avgDurSec === "number" && isFinite(r.avgDurSec); });
+        const avgDur = withDur.length > 0
+          ? withDur.reduce(function (s, r) { return s + r.avgDurSec; }, 0) / withDur.length
+          : null;
+        return {
+          count: totalSessions,
+          validRateCount: withValidRate.length,
+          avgRate: avgRate,
+          avgLatency: avgLatency,
+          avgDur: avgDur
+        };
+      }
+
+      function renderLastSessionStrip(history) {
+        if (!el.lastSessionStrip) return;
+        if (!history || history.length === 0) {
+          el.lastSessionStrip.classList.add("hidden");
+          el.lastSessionStrip.textContent = "";
+          return;
+        }
+        const last = history[0];
+        const modeMap = { face: "Yüz Gestalt", troxler: "Troxler Kontrol", mirror: "Gerçek Ayna" };
+        const modeLabel = modeMap[last.mode] || last.mode;
+        const dimText = typeof last.dimLevel === "number" ? "%" + last.dimLevel : "—";
+        const calibText = last.calibLevel && CALIB_PRESETS[last.calibLevel]
+          ? "Kalibrasyon #" + last.calibLevel
+          : "Manuel";
+        const pfParts = [];
+        if (last.preflight && last.preflight.dimRoom) pfParts.push("Oda loş");
+        if (last.preflight && last.preflight.distanceOk) pfParts.push("40–50 cm");
+        const pfText = pfParts.length > 0 ? pfParts.join(" + ") : "İşaretlenmedi";
+
+        el.lastSessionStrip.textContent = "";
+        const segments = [
+          { label: "Son Oturum:", val: modeLabel + " (" + formatTime(last.durationSec) + ", " + (Number(last.count) || 0) + " görünme)" },
+          { label: "Loşluk:", val: dimText + " · " + calibText },
+          { label: "Ön-Kontrol:", val: pfText }
+        ];
+        segments.forEach(function (seg, idx) {
+          if (idx > 0) {
+            const sep = document.createElement("span");
+            sep.className = "last-session-sep";
+            sep.setAttribute("aria-hidden", "true");
+            sep.textContent = "•";
+            el.lastSessionStrip.appendChild(sep);
+          }
+          const span = document.createElement("span");
+          const strong = document.createElement("strong");
+          strong.textContent = seg.label + " ";
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(seg.val));
+          el.lastSessionStrip.appendChild(span);
+        });
+        el.lastSessionStrip.classList.remove("hidden");
+      }
+
+      function renderCompareCards(targetEl, toggleSetupVisibility) {
+        const history = loadHistory();
+        if (toggleSetupVisibility) {
+          if (history.length === 0) {
+            el.setupHistoryCard.classList.add("hidden");
+            renderLastSessionStrip([]);
+            return;
+          }
+          el.setupHistoryCard.classList.remove("hidden");
+          renderLastSessionStrip(history);
+        }
+
+        const modes = [
+          { key: "face", title: "Yüz Gestalt Koşulu" },
+          { key: "troxler", title: "Troxler Kontrol (Soyut)" }
+        ];
+        if (history.some(function (h) { return h.mode === "mirror"; })) {
+          modes.push({ key: "mirror", title: "Gerçek Ayna" });
+        }
+
+        targetEl.innerHTML = modes.map(function (m) {
+          const agg = aggregateByMode(history, m.key);
+          if (!agg) {
+            return (
+              '<div class="compare-col">' +
+                "<h4>" + m.title + "</h4>" +
+                '<p style="font-size:0.8rem;color:var(--muted);">Henüz oturum yok. Karşılaştırma için bu koşulu da 1–3 dk deneyebilirsin.</p>' +
+              "</div>"
+            );
+          }
+          return (
+            '<div class="compare-col">' +
+              "<h4>" + m.title + " (" + agg.count + " oturum)</h4>" +
+              '<div class="compare-row"><span>Ort. ilk değişim</span><strong>' +
+                (agg.avgLatency !== null ? agg.avgLatency.toFixed(1) + " sn" : "—") +
+              "</strong></div>" +
+              '<div class="compare-row"><span>Ort. sıklık</span><strong>' +
+                (agg.avgRate !== null ? agg.avgRate.toFixed(1) + " / dk" : "— (<30 sn)") +
+              "</strong></div>" +
+              '<div class="compare-row"><span>Ort. değişim süresi</span><strong>' +
+                (agg.avgDur !== null ? agg.avgDur.toFixed(1) + " sn" : "—") +
+              "</strong></div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function buildDynamicFeedback(session, history) {
+        const lines = [];
+        const checkedNone = session.symptoms.indexOf("none") !== -1;
+        const hasStrangeFace = session.symptoms.some(function (s) {
+          return s === "deform" || s === "stranger" || s === "archetype" || s === "monster" || s === "animal" || s === "dissoc";
+        });
+
+        // 1. Current session honest interpretation
+        if (session.count === 0 && (checkedNone || session.symptoms.length === 0)) {
+          lines.push(
+            "Bu oturumda algısal değişim kaydedilmedi — bu tamamen normal ve bilimsel olarak değerli bir sonuç. Mash ve ark. (2023) derlemesinde katılımcıların yaklaşık %42'si yabancı yüz etkisi bildirmedi; daha loş bir ortam veya 3–5 dakikalık kesintisiz sabit bakış fark yaratabilir."
+          );
+        } else if (session.count === 0 && session.symptoms.length > 0) {
+          lines.push(
+            "Oturum sırasında tuşla işaret bırakmadın ama günlükte değişim bildirdin. Bir sonraki turda gözünü noktadan ayırmadan Space'e veya ekrana basılı tutarak süreleri yakalayabilirsin."
+          );
+        } else {
+          const latencyNote = session.firstLatencySec !== null
+            ? (session.firstLatencySec < 45
+                ? "İlk değişimin " + session.firstLatencySec.toFixed(1) + " sn ile oldukça hızlı başladı (Caputo 2010 referansı: ~66 sn)."
+                : "İlk değişimin " + session.firstLatencySec.toFixed(1) + " sn civarında ortaya çıktı (Caputo 2010 referansı: ~66 sn).")
+            : "";
+          const rateNote = session.durationSec < 30
+            ? " Oturum 30 saniyeden kısa sürdüğü için dakikalık sıklık hesaplanmadı; güvenilir N=1 ölçümü için en az 1–3 dakikalık kesintisiz tur önerilir."
+            : (session.ratePerMin >= 1.5
+                ? " Dakikada " + session.ratePerMin.toFixed(1) + " görünme ile belirgin bir algısal dalgalanma kaydettin."
+                : " Dakikada " + session.ratePerMin.toFixed(1) + " görünme ile sakin, aralıklı geçişler gözlemledin.");
+          const faceNote = state.mode === "face" && hasStrangeFace
+            ? " Yüz hatlarında yeniden kurgulanma bildirmen, basit solmanın ötesinde Gestalt bağlanma dalgalanmasıyla uyumlu."
+            : "";
+          lines.push((latencyNote + rateNote + faceNote).trim());
+        }
+
+        // 2. Personal Face Gestalt vs Troxler comparison when both exist
+        const faceAgg = aggregateByMode(history, "face");
+        const troxAgg = aggregateByMode(history, "troxler");
+        if (faceAgg && troxAgg && faceAgg.avgRate !== null && troxAgg.avgRate !== null) {
+          const rateDiff = faceAgg.avgRate - troxAgg.avgRate;
+          if (Math.abs(rateDiff) < 0.35) {
+            lines.push(
+              "Kişisel N=1 kıyaslaman: Yüz Gestalt (" + faceAgg.avgRate.toFixed(1) + "/dk) ve Troxler Kontrol (" + troxAgg.avgRate.toFixed(1) + "/dk) koşullarında benzer sıklıkta değişim yaşadın; sende ana itici güç genel çevresel adaptasyon (Troxler solması) olabilir."
+            );
+          } else if (rateDiff > 0) {
+            lines.push(
+              "Kişisel N=1 kıyaslaman: Yüz Gestalt koşulunda (" + faceAgg.avgRate.toFixed(1) + "/dk) soyut Troxler kontrolüne (" + troxAgg.avgRate.toFixed(1) + "/dk) göre daha sık değişim kaydettin — bu yönelim, yüz şemasının ek bir algısal istikrarsızlık eklediği hipoteziyle örtüşüyor."
+            );
+          } else {
+            lines.push(
+              "Kişisel N=1 kıyaslaman: Soyut Troxler kontrolünde (" + troxAgg.avgRate.toFixed(1) + "/dk) Yüz Gestalt'tan (" + faceAgg.avgRate.toFixed(1) + "/dk) daha sık değişim kaydettin — düşük kontrastlı yumuşak lekelerde çevresel solma sende daha baskın görünüyor."
+            );
+          }
+        } else if (faceAgg && troxAgg) {
+          lines.push(
+            "Her iki koşulda da kaydın var; ancak adil bir N=1 dakikalık sıklık kıyaslaması için iki koşulda da en az bir adet 30 saniye üzeri oturum gerekiyor."
+          );
+        } else {
+          const missing = faceAgg ? "Troxler Kontrol (Soyut)" : "Yüz Gestalt (Ekran)";
+          lines.push(
+            "Kişisel karşılaştırma için bir sonraki turda " + missing + " koşulunu da 1–3 dk denersen, yüzlere özgü etki ile saf çevresel solmayı kendi verinde kıyaslayabilirsin."
+          );
+        }
+
+        return lines;
+      }
+
+      function showToast(text) {
+        el.dimToast.textContent = text;
+        el.dimToast.classList.add("visible");
+        if (state.toastTimerId) clearTimeout(state.toastTimerId);
+        state.toastTimerId = setTimeout(function () {
+          el.dimToast.classList.remove("visible");
+        }, 1250);
+      }
+
+      function updateDimLabel() {
+        const v = Number(el.dimRange.value);
+        state.dimLevel = v;
+        let desc = "Orta";
+        if (v < 30) desc = "Çok Loş";
+        else if (v < 48) desc = "Düşük";
+        else if (v > 68) desc = "Belirgin";
+        el.dimValue.textContent = desc + " (%" + v + ")";
+        if (state.running && state.mode === "mirror") {
+          updateMirrorGlow();
+        }
+      }
+
+      function updateMirrorGlow() {
+        const lum = Math.round(12 + state.dimLevel * 0.45);
+        el.mirrorGlow.style.background =
+          "radial-gradient(circle, rgb(" + (lum + 18) + "," + (lum + 10) + "," + lum + ") 0%, #050507 100%)";
+      }
+
+      function adjustDim(delta) {
+        const next = Math.max(15, Math.min(85, state.dimLevel + delta));
+        if (next === state.dimLevel) return;
+        state.dimLevel = next;
+        el.dimRange.value = String(next);
+        updateDimLabel();
+        clearCalibrationSelection();
+        showToast("Loşluk: %" + state.dimLevel);
+      }
+
+      function updateMuteButtonUI() {
+        if (state.audioMutedLive || state.audioMode === "mute") {
+          el.muteBtn.textContent = "Ses: Kapalı";
+        } else if (state.audioMode === "ambient") {
+          el.muteBtn.textContent = "Ses: Uğultu";
+        } else {
+          el.muteBtn.textContent = "Ses: Çan";
+        }
+      }
+
+      function toggleLiveMute() {
+        if (state.audioMode === "mute") {
+          state.audioMode = "chime";
+          state.audioMutedLive = false;
+        } else {
+          state.audioMutedLive = !state.audioMutedLive;
+        }
+        if (state.running) {
+          if (state.audioMutedLive) {
+            audioEngine.stopAmbient();
+          } else if (state.audioMode === "ambient") {
+            audioEngine.startAmbient();
+          }
+          showToast(state.audioMutedLive ? "Ses kapatıldı" : "Ses açıldı");
+        }
+        updateMuteButtonUI();
+      }
+
+      function syncGrainPills() {
+        el.grainModePills.querySelectorAll(".pill").forEach(function (p) {
+          p.classList.toggle("active", (p.getAttribute("data-grain") === "on") === state.grainEnabled);
+        });
+        syncPillAria(el.grainModePills);
+      }
+
+      function toggleGrainLive() {
+        if (state.running && state.mode === "mirror") {
+          showToast("Gerçek Ayna modunda ekran greni kullanılmaz");
+          return;
+        }
+        state.grainEnabled = !state.grainEnabled;
+        syncGrainPills();
+        if (state.running) {
+          showToast("Film greni: " + (state.grainEnabled ? "Açık" : "Kapalı"));
+        }
+      }
+
+      function drawSoftEllipse(x, y, rx, ry, innerColor, outerColor) {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1, ry / rx);
+        const g = ctx.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx);
+        g.addColorStop(0, innerColor);
+        g.addColorStop(1, outerColor);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStimulus(nowMs) {
+        if (!ctx) return;
+        const w = el.canvas.width;
+        const h = el.canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const intensity = state.dimLevel / 100; // 0.15..0.85
+
+        ctx.fillStyle = "#040507";
+        ctx.fillRect(0, 0, w, h);
+
+        const drift = state.reducedMotion ? 0 : Math.sin(nowMs * 0.00035) * 0.03;
+        const alphaBase = Math.max(0.12, Math.min(0.68, intensity * 0.65 + drift));
+
+        if (state.mode === "face") {
+          drawSoftEllipse(cx, cy + 8, 150, 195, "rgba(185, 190, 205, " + (alphaBase * 0.55) + ")", "rgba(4,5,7,0)");
+          drawSoftEllipse(cx, cy - 68, 86, 52, "rgba(215, 220, 232, " + (alphaBase * 0.42) + ")", "rgba(4,5,7,0)");
+          drawSoftEllipse(cx - 64, cy + 16, 48, 36, "rgba(205, 210, 224, " + (alphaBase * 0.34) + ")", "rgba(4,5,7,0)");
+          drawSoftEllipse(cx + 64, cy + 16, 48, 36, "rgba(205, 210, 224, " + (alphaBase * 0.34) + ")", "rgba(4,5,7,0)");
+          drawSoftEllipse(cx, cy + 125, 48, 34, "rgba(195, 200, 215, " + (alphaBase * 0.32) + ")", "rgba(4,5,7,0)");
+
+          drawSoftEllipse(cx - 56, cy - 18, 42, 26, "rgba(4, 5, 8, " + (alphaBase * 1.15) + ")", "rgba(4,5,8,0)");
+          drawSoftEllipse(cx + 56, cy - 18, 42, 26, "rgba(4, 5, 8, " + (alphaBase * 1.15) + ")", "rgba(4,5,8,0)");
+
+          drawSoftEllipse(cx - 54, cy - 17, 13, 10, "rgba(155, 165, 190, " + (alphaBase * 0.32) + ")", "rgba(4,5,8,0)");
+          drawSoftEllipse(cx + 54, cy - 17, 13, 10, "rgba(155, 165, 190, " + (alphaBase * 0.32) + ")", "rgba(4,5,8,0)");
+
+          drawSoftEllipse(cx, cy + 18, 18, 46, "rgba(215, 220, 235, " + (alphaBase * 0.3) + ")", "rgba(4,5,8,0)");
+          drawSoftEllipse(cx, cy + 56, 30, 14, "rgba(4, 5, 8, " + (alphaBase * 0.95) + ")", "rgba(4,5,8,0)");
+
+          drawSoftEllipse(cx, cy + 88, 52, 16, "rgba(4, 5, 8, " + (alphaBase * 1.05) + ")", "rgba(4,5,8,0)");
+          drawSoftEllipse(cx, cy + 98, 36, 10, "rgba(190, 195, 210, " + (alphaBase * 0.24) + ")", "rgba(4,5,8,0)");
+        } else if (state.mode === "troxler") {
+          const ringRadius = 135;
+          const colors = [
+            "rgba(167, 139, 250, ",
+            "rgba(110, 175, 220, ",
+            "rgba(180, 155, 200, ",
+            "rgba(120, 190, 170, "
+          ];
+          for (let i = 0; i < 8; i++) {
+            const angle = (i / 8) * Math.PI * 2;
+            const bx = cx + Math.cos(angle) * ringRadius;
+            const by = cy + Math.sin(angle) * ringRadius;
+            const col = colors[i % colors.length];
+            drawSoftEllipse(bx, by, 54, 54, col + (alphaBase * 0.65) + ")", col + "0)");
+          }
+          drawSoftEllipse(cx, cy, 210, 210, "rgba(140, 150, 180, " + (alphaBase * 0.1) + ")", "rgba(4,5,7,0)");
+        }
+
+        // Optional scotopic film grain overlay (~10 fps tile stepping)
+        if (state.grainEnabled && grainTiles.length > 0) {
+          const tileIdx = state.reducedMotion ? 0 : Math.floor(nowMs / 95) % grainTiles.length;
+          const tile = grainTiles[tileIdx];
+          ctx.save();
+          ctx.globalAlpha = 0.055;
+          for (let gx = 0; gx < w; gx += 128) {
+            for (let gy = 0; gy < h; gy += 128) {
+              ctx.drawImage(tile, gx, gy);
+            }
+          }
+          ctx.restore();
+        }
+
+        // Soft peripheral vignette so stimulus floats naturally in dark space
+        const vig = ctx.createRadialGradient(cx, cy, w * 0.28, cx, cy, w * 0.54);
+        vig.addColorStop(0, "rgba(4,5,7,0)");
+        vig.addColorStop(1, "rgba(4,5,7,0.72)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+
+        // Central 4mm-style fixation point (gentle peripheral cue when recording)
+        const isRec = state.activeEventStartMs !== null;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 12, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = isRec ? "rgba(251, 191, 36, 0.95)" : "rgba(235, 195, 135, 0.85)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy - 12, isRec ? 10 : 8, 0, Math.PI * 2);
+        ctx.strokeStyle = isRec ? "rgba(251, 191, 36, 0.55)" : "rgba(235, 195, 135, 0.22)";
+        ctx.lineWidth = isRec ? 1.5 : 1;
+        ctx.stroke();
+      }
+
+      function renderLoop(nowMs) {
+        if (!state.running) return;
+        if (state.mode !== "mirror") {
+          drawStimulus(nowMs);
+        }
+        state.animId = requestAnimationFrame(renderLoop);
+      }
+
+      function getPhaseCue(elapsedSec, durationSec) {
+        const actionHint = state.inputMode === "hold"
+          ? "Space'e ya da ekrana basılı tut"
+          : "Space'e veya ekrana dokunup kaydı aç/kapa";
+        if (durationSec && durationSec <= 75) {
+          if (elapsedSec < 20) {
+            return "0–20 sn: Rahatça otur. Merkezdeki noktaya sabit bak; göz kırpmak serbest.";
+          }
+          if (elapsedSec < 45) {
+            return "20–45 sn: Çevre hatlarda solma veya kayma fark edersen " + actionHint + ".";
+          }
+          return "Son 15 sn: Bakışını merkezde tut; bu hızlı denemede neler değiştiğini izle.";
+        }
+        if (elapsedSec < 45) {
+          return "0–1 dk: Rahatça otur. Merkezdeki noktaya sabit bak; göz kırpmak serbest.";
+        }
+        if (elapsedSec < 120) {
+          return "1–2 dk: Çevre hatlarda yumuşama, solma veya kontrast kaybı oluyor mu, fark et.";
+        }
+        if (elapsedSec < 240) {
+          return "2–4 dk: Hatlar kayıyor ya da ifade değişiyorsa gözünü ayırmadan " + actionHint + ".";
+        }
+        if (elapsedSec < 480) {
+          return "4–8 dk: Tanımadığın bir yüz, arketipik bir figür veya bambaşka bir biçim beliriyor mu?";
+        }
+        return "Son bölüm: Değişimlerin ne kadar sürdüğüne ve sende uyandırdığı hisse dikkat et.";
+      }
+
+      function setPhaseCueIfChanged(text) {
+        if (text !== state.lastPhaseCue) {
+          state.lastPhaseCue = text;
+          el.phaseCue.textContent = text;
+        }
+      }
+
+      function updateMarkButtonUI() {
+        const isRec = state.activeEventStartMs !== null;
+        el.markBtn.classList.toggle("recording", isRec);
+        el.canvasWrap.classList.toggle("recording", isRec);
+        el.markBtn.setAttribute("aria-pressed", String(isRec));
+        el.canvasWrap.setAttribute("aria-pressed", String(isRec));
+
+        if (state.inputMode === "hold") {
+          el.markBtn.textContent = isRec
+            ? "Değişim Kaydediliyor… (Bırakınca Biter)"
+            : "Değişim Olunca Basılı Tut (Space / Ekrana Dokun)";
+        } else {
+          el.markBtn.textContent = isRec
+            ? "Değişim Sürüyor… (Bitince Tekrar Bas)"
+            : "Değişim Başladı (Space / Dokun)";
+        }
+      }
+
+      function updateLiveStats() {
+        const count = state.events.length + (state.activeEventStartMs ? 1 : 0);
+        let firstText = "—";
+        if (state.events.length > 0) {
+          firstText = state.events[0].startSec.toFixed(1) + " sn";
+        } else if (state.activeEventStartMs) {
+          const sec = (state.activeEventStartMs - state.startTimeMs) / 1000;
+          firstText = sec.toFixed(1) + " sn";
+        }
+        const modeText = state.inputMode === "hold" ? "Basılı Tut" : "Aç/Kapa";
+        el.liveStats.textContent =
+          "Kaydedilen görünme: " + count + " · İlk değişim: " + firstText + " · Kayıt: " + modeText;
+      }
+
+      function beginMarkEvent() {
+        if (!state.running || state.activeEventStartMs !== null) return;
+        state.activeEventStartMs = performance.now();
+        vibrate(14);
+        updateMarkButtonUI();
+        updateLiveStats();
+      }
+
+      function endMarkEvent() {
+        if (!state.running || state.activeEventStartMs === null) return;
+        const now = performance.now();
+        const prevEndSec = state.events.length > 0 ? state.events[state.events.length - 1].endSec : 0;
+        const rawStartSec = Math.min(state.durationSec, Math.max(0, (state.activeEventStartMs - state.startTimeMs) / 1000));
+        const startSec = Math.min(state.durationSec, Math.max(prevEndSec, rawStartSec));
+        const rawEndSec = Math.min(state.durationSec, Math.max(startSec, (now - state.startTimeMs) / 1000));
+        const endSec = Math.min(state.durationSec, Math.max(startSec + 0.15, rawEndSec));
+        const durSec = Math.max(0, endSec - startSec);
+        if (durSec > 0) {
+          state.events.push({
+            startSec: startSec,
+            endSec: endSec,
+            durationSec: durSec
+          });
+        }
+        state.activeEventStartMs = null;
+        vibrate(8);
+        updateMarkButtonUI();
+        updateLiveStats();
+      }
+
+      function toggleMarkEvent() {
+        if (state.activeEventStartMs === null) {
+          beginMarkEvent();
+        } else {
+          endMarkEvent();
+        }
+      }
+
+      function toggleHudMinimal() {
+        state.hudMinimal = !state.hudMinimal;
+        el.stageCard.classList.toggle("hud-minimal", state.hudMinimal);
+        el.hudToggleBtn.textContent = state.hudMinimal ? "Arayüzü Göster" : "Sade Mod";
+        el.hudToggleBtn.setAttribute("aria-pressed", String(state.hudMinimal));
+      }
+
+      function updateFullscreenButtonLabel() {
+        const isNativeFs = Boolean(document.fullscreenElement);
+        const isFs = isNativeFs || state.isFullscreenFallback;
+        el.fsBtn.textContent = isFs ? "Tam Ekrandan Çık" : "Tam Ekran";
+        el.fsBtn.setAttribute("aria-pressed", String(isFs));
+      }
+
+      function toggleFullscreen() {
+        const isNativeFs = Boolean(document.fullscreenElement);
+        if (isNativeFs) {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+          return;
+        }
+        if (state.isFullscreenFallback) {
+          state.isFullscreenFallback = false;
+          el.stageView.classList.remove("fullscreen-mode");
+          updateFullscreenButtonLabel();
+          return;
+        }
+
+        if (el.stageView.requestFullscreen) {
+          el.stageView.requestFullscreen().then(function () {
+            el.stageView.classList.add("fullscreen-mode");
+            updateFullscreenButtonLabel();
+          }).catch(function () {
+            state.isFullscreenFallback = true;
+            el.stageView.classList.add("fullscreen-mode");
+            updateFullscreenButtonLabel();
+          });
+        } else {
+          state.isFullscreenFallback = true;
+          el.stageView.classList.add("fullscreen-mode");
+          updateFullscreenButtonLabel();
+        }
+      }
+
+      function exitFullscreenIfNeeded() {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+        state.isFullscreenFallback = false;
+        el.stageView.classList.remove("fullscreen-mode");
+        updateFullscreenButtonLabel();
+      }
+
+      function startSession() {
+        state.running = true;
+        state.completedNaturally = false;
+        state.currentSessionId = "s_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        state.lastSummaryPayload = null;
+        state.startTimeMs = performance.now();
+        state.elapsedSec = 0;
+        state.activeEventStartMs = null;
+        state.spaceHeld = false;
+        state.enterHeld = false;
+        state.activePointerIds.clear();
+        state.audioMutedLive = false;
+        state.events = [];
+
+        if (state.audioMode !== "mute") {
+          audioEngine.ensureContext();
+        }
+        if (state.audioMode === "ambient") {
+          audioEngine.startAmbient();
+        }
+        updateMuteButtonUI();
+        wakeLockManager.request();
+
+        el.setupView.classList.add("hidden");
+        el.resultView.classList.add("hidden");
+        el.summaryCard.classList.add("hidden");
+        el.stageView.classList.remove("hidden");
+
+        el.activeModeLabel.textContent = MODE_LABELS[state.mode];
+        el.timerDisplay.textContent = formatTime(state.durationSec);
+        state.lastPhaseCue = "";
+        setPhaseCueIfChanged(getPhaseCue(0, state.durationSec));
+        updateMarkButtonUI();
+        updateLiveStats();
+
+        if (state.mode === "mirror") {
+          el.canvas.classList.add("hidden");
+          el.mirrorGlow.classList.remove("hidden");
+          updateMirrorGlow();
+        } else {
+          el.canvas.classList.remove("hidden");
+          el.mirrorGlow.classList.add("hidden");
+        }
+
+        if (el.canvasWrap && typeof el.canvasWrap.focus === "function") {
+          el.canvasWrap.focus({ preventScroll: true });
+        }
+
+        state.timerId = setInterval(function () {
+          state.elapsedSec = (performance.now() - state.startTimeMs) / 1000;
+          const remaining = state.durationSec - state.elapsedSec;
+          el.timerDisplay.textContent = formatTime(remaining);
+          setPhaseCueIfChanged(getPhaseCue(state.elapsedSec, state.durationSec));
+          if (remaining <= 0) {
+            stopSession(true);
+          }
+        }, 250);
+
+        state.animId = requestAnimationFrame(renderLoop);
+      }
+
+      function stopSession(completedNaturally) {
+        if (!state.running) return;
+        const now = performance.now();
+        state.completedNaturally = Boolean(completedNaturally);
+        const rawElapsed = Math.max(1, (now - state.startTimeMs) / 1000);
+        state.elapsedSec = state.completedNaturally
+          ? state.durationSec
+          : Math.min(state.durationSec, rawElapsed);
+
+        const clampedEvents = [];
+        for (let i = 0; i < state.events.length; i++) {
+          const ev = state.events[i];
+          if (ev.startSec > state.elapsedSec) ev.startSec = state.elapsedSec;
+          if (ev.endSec > state.elapsedSec) ev.endSec = state.elapsedSec;
+          ev.durationSec = Math.max(0, ev.endSec - ev.startSec);
+          if (ev.durationSec > 0) {
+            clampedEvents.push(ev);
+          }
+        }
+        state.events = clampedEvents;
+
+        if (state.activeEventStartMs !== null) {
+          const prevEndSec = state.events.length > 0 ? state.events[state.events.length - 1].endSec : 0;
+          const rawStartSec = Math.min(state.elapsedSec, Math.max(0, (state.activeEventStartMs - state.startTimeMs) / 1000));
+          const startSec = Math.min(state.elapsedSec, Math.max(prevEndSec, rawStartSec));
+          const endSec = state.elapsedSec;
+          const durSec = Math.max(0, endSec - startSec);
+          if (durSec > 0) {
+            state.events.push({
+              startSec: startSec,
+              endSec: endSec,
+              durationSec: durSec
+            });
+          }
+          state.activeEventStartMs = null;
+        }
+
+        state.running = false;
+        state.spaceHeld = false;
+        state.enterHeld = false;
+        state.activePointerIds.clear();
+        if (state.timerId) clearInterval(state.timerId);
+        if (state.animId) cancelAnimationFrame(state.animId);
+        state.timerId = null;
+        state.animId = null;
+
+        audioEngine.stopAmbient();
+        wakeLockManager.release();
+        if (state.completedNaturally) {
+          audioEngine.playCompletionChime();
+          vibrate([25, 60, 25]);
+        }
+
+        exitFullscreenIfNeeded();
+        if (state.hudMinimal) toggleHudMinimal();
+
+        el.symptomChecklist.querySelectorAll("input[type='checkbox']").forEach(function (cb) {
+          cb.checked = false;
+        });
+
+        el.exportStatus.textContent = "";
+        el.stageView.classList.add("hidden");
+        el.resultView.classList.remove("hidden");
+        el.summaryCard.classList.add("hidden");
+        if (el.resultHeading && typeof el.resultHeading.focus === "function") {
+          el.resultHeading.focus({ preventScroll: true });
+        }
+      }
+
+      function renderTimeline(totalDistortionSec, distortionRatioPct) {
+        const total = Math.max(1, state.elapsedSec);
+        el.timelineMid.textContent = formatTime(total / 2);
+        el.timelineEnd.textContent = formatTime(total);
+        if (el.timelineSummary) {
+          el.timelineSummary.textContent = state.events.length > 0
+            ? "Toplam değişim: " + totalDistortionSec.toFixed(1) + " sn (oturumun %" + distortionRatioPct.toFixed(1) + "'i)"
+            : "";
+        }
+
+        if (state.events.length === 0) {
+          el.timelineTrack.setAttribute("aria-label", "İşaretlenen değişim yok");
+          el.timelineTrack.innerHTML =
+            '<div style="text-align:center;font-size:0.74rem;line-height:20px;color:var(--muted);">İşaretlenen değişim yok</div>';
+          return;
+        }
+        el.timelineTrack.setAttribute(
+          "aria-label",
+          state.events.length + " değişim kaydı, toplam " + totalDistortionSec.toFixed(1) + " saniye (%" + distortionRatioPct.toFixed(1) + ")"
+        );
+
+        el.timelineTrack.innerHTML = state.events.map(function (ev) {
+          const leftPct = Math.min(99, (ev.startSec / total) * 100);
+          const widthPct = Math.max(1.2, Math.min(100 - leftPct, (ev.durationSec / total) * 100));
+          const title = ev.startSec.toFixed(1) + " sn – " + ev.endSec.toFixed(1) + " sn (" + ev.durationSec.toFixed(1) + " sn)";
+          return '<div class="timeline-seg" style="left:' + leftPct.toFixed(2) + "%;width:" + widthPct.toFixed(2) + '%;" title="' + title + '"></div>';
+        }).join("");
+      }
+
+      function renderSummary(options) {
+        const preserveFocus = Boolean(options && options.preserveFocus);
+        const checked = Array.from(el.symptomChecklist.querySelectorAll("input[type='checkbox']:checked"))
+          .map(function (cb) { return cb.value; });
+
+        const mins = state.elapsedSec / 60;
+        const count = state.events.length;
+        const firstLatencyNum = count > 0 ? state.events[0].startSec : null;
+        const rawTotalDistortionSec = state.events.reduce(function (acc, e) { return acc + e.durationSec; }, 0);
+        const totalDistortionSec = Math.min(state.elapsedSec, rawTotalDistortionSec);
+        const distortionRatioPct = Math.min(100, Math.max(0, (totalDistortionSec / Math.max(1, state.elapsedSec)) * 100));
+        const avgDurNum = count > 0 ? totalDistortionSec / count : null;
+        const rateNum = mins > 0 ? count / mins : 0;
+
+        const sessionEntry = {
+          id: state.currentSessionId || ("s_" + Date.now()),
+          ts: Date.now(),
+          mode: state.mode,
+          completedNaturally: state.completedNaturally,
+          durationSec: Math.round(state.elapsedSec),
+          dimLevel: state.dimLevel,
+          calibLevel: state.calibLevel,
+          preflight: {
+            dimRoom: Boolean(state.preflight.dimRoom),
+            distanceOk: Boolean(state.preflight.distanceOk)
+          },
+          grainEnabled: state.grainEnabled,
+          reducedMotion: state.reducedMotion,
+          count: count,
+          firstLatencySec: firstLatencyNum,
+          avgDurSec: avgDurNum,
+          totalDistortionSec: Number(totalDistortionSec.toFixed(2)),
+          distortionRatioPct: Number(distortionRatioPct.toFixed(1)),
+          ratePerMin: rateNum,
+          symptoms: checked,
+          events: state.events.slice()
+        };
+
+        upsertHistoryEntry(sessionEntry);
+        const history = loadHistory();
+        state.lastSummaryPayload = {
+          exportedAt: new Date().toISOString(),
+          version: "v15",
+          session: sessionEntry,
+          personalComparison: {
+            face: aggregateByMode(history, "face"),
+            troxler: aggregateByMode(history, "troxler"),
+            mirror: aggregateByMode(history, "mirror")
+          }
+        };
+
+        el.completionBadge.className = "completion-pill" + (state.completedNaturally ? " natural" : "");
+        el.completionBadge.textContent = state.completedNaturally
+          ? "Süre tamamlandı · " + formatTime(state.elapsedSec)
+          : "Erken sonlandırıldı · " + formatTime(state.elapsedSec) + " / " + formatTime(state.durationSec);
+
+        el.metricsGrid.innerHTML = [
+          { label: "Koşul", val: state.mode === "face" ? "Yüz Gestalt" : (state.mode === "troxler" ? "Troxler" : "Ayna") },
+          { label: "Oturum Süresi", val: formatTime(state.elapsedSec) },
+          { label: "Toplam Görünme", val: String(count) },
+          { label: "İlk Değişim", val: firstLatencyNum !== null ? firstLatencyNum.toFixed(1) + " sn" : "—" },
+          { label: "Ort. Süre (Ref: ~7 sn)", val: avgDurNum !== null ? avgDurNum.toFixed(1) + " sn" : "—" },
+          { label: "Sıklık (Ref: 1,8/dk)", val: state.elapsedSec < 30 ? "— (<30 sn)" : (rateNum.toFixed(1) + " / dk") }
+        ].map(function (m) {
+          return '<div class="metric-box"><div class="metric-label">' + m.label + '</div><div class="metric-val">' + m.val + "</div></div>";
+        }).join("");
+
+        const feedbackLines = buildDynamicFeedback(sessionEntry, history);
+        el.feedbackCard.innerHTML =
+          '<div class="feedback-title">Deney Geri Bildirimi (Dürüst N=1 Yorum)</div>' +
+          feedbackLines.map(function (line) { return "<p>" + line + "</p>"; }).join("");
+        el.feedbackCard.classList.remove("hidden");
+
+        renderTimeline(totalDistortionSec, distortionRatioPct);
+
+        el.comparisonBars.innerHTML = CAPUTO_BENCHMARKS.map(function (b) {
+          const matched = checked.indexOf(b.key) !== -1;
+          return (
+            '<div class="bar-row">' +
+              '<div class="bar-head">' +
+                "<span>" + b.label + (matched ? ' <strong style="color:var(--ok);">(Sen işaretledin)</strong>' : "") + "</span>" +
+                "<span>%" + b.pct + "</span>" +
+              "</div>" +
+              '<div class="bar-track"><div class="bar-fill' + (matched ? " user-match" : "") + '" style="width:' + b.pct + '%"></div></div>' +
+            "</div>"
+          );
+        }).join("");
+
+        renderCompareCards(el.summaryCompareGrid, false);
+        renderCompareCards(el.setupCompareGrid, true);
+
+        const nextMode = state.mode === "face" ? "troxler" : "face";
+        el.switchModeBtn.textContent = nextMode === "troxler"
+          ? "Troxler Kontrol Koşulunu Dene"
+          : "Yüz Gestalt Koşulunu Dene";
+        el.switchModeBtn.setAttribute("data-next-mode", nextMode);
+
+        el.summaryCard.classList.remove("hidden");
+        if (!preserveFocus && el.summaryHeading) {
+          if (typeof el.summaryHeading.scrollIntoView === "function") {
+            el.summaryHeading.scrollIntoView({ behavior: state.reducedMotion ? "auto" : "smooth", block: "start" });
+          }
+          if (typeof el.summaryHeading.focus === "function") {
+            el.summaryHeading.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function setExportStatus(msg) {
+        el.exportStatus.textContent = msg;
+        if (state.exportTimerId) clearTimeout(state.exportTimerId);
+        state.exportTimerId = setTimeout(function () {
+          el.exportStatus.textContent = "";
+        }, 2800);
+      }
+
+      function buildPlainTextLog() {
+        if (!state.lastSummaryPayload) return "";
+        const s = state.lastSummaryPayload.session;
+        const symText = s.symptoms.length > 0
+          ? s.symptoms.map(function (k) { return SYMPTOM_LABELS[k] || k; }).join(", ")
+          : "İşaretlenmedi";
+        const calibText = s.calibLevel && CALIB_PRESETS[s.calibLevel]
+          ? "Kalibrasyon #" + s.calibLevel + " (" + CALIB_PRESETS[s.calibLevel].label + ")"
+          : "Manuel";
+        const pfParts = [];
+        if (s.preflight && s.preflight.dimRoom) pfParts.push("Oda loş");
+        if (s.preflight && s.preflight.distanceOk) pfParts.push("40–50 cm mesafe");
+        const pfText = pfParts.length > 0 ? pfParts.join(", ") : "İşaretlenmedi";
+        const totalDistText = typeof s.totalDistortionSec === "number" && s.count > 0
+          ? s.totalDistortionSec.toFixed(1) + " sn (oturumun %" + (typeof s.distortionRatioPct === "number" ? s.distortionRatioPct.toFixed(1) : "0.0") + "'i)"
+          : "—";
+        const lines = [
+          "Aynadaki Yabancı — Algı Günlüğü (v15)",
+          "Tarih: " + new Date(s.ts).toLocaleString("tr-TR"),
+          "Koşul: " + (MODE_LABELS[s.mode] || s.mode),
+          "Süre: " + formatTime(s.durationSec) + (s.completedNaturally ? " (tamamlandı)" : " (erken bitirildi)"),
+          "Loşluk: %" + s.dimLevel + " (" + calibText + ") | Film Greni: " + (s.grainEnabled ? "Açık" : "Kapalı") + (s.reducedMotion ? " | Hareket Azaltma: Açık" : ""),
+          "Ortam Ön-Kontrolü: " + pfText,
+          "Toplam Görünme: " + s.count,
+          "Toplam Değişim Süresi: " + totalDistText,
+          "İlk Değişim: " + (s.firstLatencySec !== null ? s.firstLatencySec.toFixed(1) + " sn" : "—"),
+          "Ort. Değişim Süresi: " + (s.avgDurSec !== null ? s.avgDurSec.toFixed(1) + " sn" : "—"),
+          "Sıklık: " + (s.durationSec < 30 ? "— (<30 sn kısa oturum)" : (s.ratePerMin.toFixed(1) + " / dk")),
+          "Gözlemler: " + symText
+        ];
+        return lines.join("\n");
+      }
+
+      function copyLogToClipboard() {
+        const text = buildPlainTextLog();
+        if (!text) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            setExportStatus("Panoya kopyalandı ✓");
+          }).catch(function () {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+          setExportStatus(copied ? "Panoya kopyalandı ✓" : "Kopyalama desteklenmiyor; JSON indirebilirsin.");
+        } catch (_) {
+          setExportStatus("Kopyalama desteklenmiyor; JSON indirebilirsin.");
+        }
+      }
+
+      function downloadJsonLog() {
+        if (!state.lastSummaryPayload) return;
+        try {
+          const jsonStr = JSON.stringify(state.lastSummaryPayload, null, 2);
+          const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const nowDate = new Date();
+          const stamp = nowDate.getFullYear() + "-" + String(nowDate.getMonth() + 1).padStart(2, "0") + "-" + String(nowDate.getDate()).padStart(2, "0");
+          a.href = url;
+          a.download = "aynadaki-yabanci-gunluk-" + stamp + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setExportStatus("JSON indirildi ✓");
+        } catch (_) {
+          setExportStatus("JSON indirilemedi.");
+        }
+      }
+
+      const CALIB_PRESETS = {
+        "1": { label: "Çok silik", dim: 24, msg: "Çok karanlık ortam / yüksek hassasiyet: Loşluk %24'e ayarlandı (Caputo skotopik eşiğine yakın)." },
+        "2": { label: "Silik", dim: 31, msg: "Loş oda: Loşluk %31'e ayarlandı — yüz hatları yumuşak, çevresel solma hızlı başlar." },
+        "3": { label: "Loş", dim: 38, msg: "Dengeli loşluk: Loşluk %38'e ayarlandı (varsayılan tatlı nokta)." },
+        "4": { label: "Orta", dim: 46, msg: "Yarı aydınlık ortam: Loşluk %46'ya çıkarıldı — hatları seçebilmek için hafif kontrast desteği." },
+        "5": { label: "Belirgin", dim: 55, msg: "Aydınlık ortam / parlak ekran: Loşluk %55'e ayarlandı. Mümkünse oda ışığını biraz kısmanı öneririz." }
+      };
+
+      function clearCalibrationSelection() {
+        if (state.calibLevel === null) return;
+        state.calibLevel = null;
+        if (el.calibPatches) {
+          el.calibPatches.querySelectorAll(".calib-patch").forEach(function (btn) {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          });
+        }
+        if (el.calibResult) {
+          el.calibResult.textContent = "Manuel loşluk ayarı seçildi (%" + state.dimLevel + ").";
+        }
+      }
+
+      function applyCalibration(levelKey) {
+        const preset = CALIB_PRESETS[levelKey];
+        if (!preset) return;
+        state.calibLevel = levelKey;
+        el.dimRange.value = String(preset.dim);
+        updateDimLabel();
+        el.calibPatches.querySelectorAll(".calib-patch").forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-calib") === levelKey;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+        el.calibResult.textContent = preset.msg;
+      }
+
+      function toggleCalibrationBox() {
+        state.calibOpen = !state.calibOpen;
+        el.calibBox.classList.toggle("hidden", !state.calibOpen);
+        el.calibToggleBtn.setAttribute("aria-expanded", String(state.calibOpen));
+        el.calibToggleBtn.textContent = state.calibOpen ? "Kalibrasyonu Gizle" : "Işık Kalibrasyonu (5 sn)";
+      }
+
+      function syncPillAria(container) {
+        container.querySelectorAll(".pill").forEach(function (p) {
+          p.setAttribute("aria-pressed", String(p.classList.contains("active")));
+        });
+      }
+
+      function selectMode(modeKey) {
+        state.mode = modeKey;
+        document.querySelectorAll(".mode-btn").forEach(function (b) {
+          const isAct = b.getAttribute("data-mode") === modeKey;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", String(isAct));
+        });
+      }
+
+      // Wire setup controls
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectMode(btn.getAttribute("data-mode"));
+        });
+      });
+
+      el.dimRange.addEventListener("input", function () {
+        updateDimLabel();
+        clearCalibrationSelection();
+      });
+      updateDimLabel();
+
+      el.calibToggleBtn.addEventListener("click", toggleCalibrationBox);
+      el.calibPatches.querySelectorAll(".calib-patch").forEach(function (patch) {
+        patch.addEventListener("click", function () {
+          applyCalibration(patch.getAttribute("data-calib"));
+        });
+      });
+
+      if (el.preflightChecks) {
+        el.preflightChecks.querySelectorAll(".preflight-chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            const key = chip.getAttribute("data-preflight");
+            if (!key || !(key in state.preflight)) return;
+            state.preflight[key] = !state.preflight[key];
+            const on = state.preflight[key];
+            chip.classList.toggle("active", on);
+            chip.setAttribute("aria-pressed", String(on));
+            chip.textContent = (on ? "✓ " : "○ ") + (key === "dimRoom" ? "Oda loş" : "40–50 cm mesafe");
+          });
+        });
+      }
+
+      el.durationPills.querySelectorAll(".pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          el.durationPills.querySelectorAll(".pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          state.durationSec = Number(pill.getAttribute("data-sec"));
+          syncPillAria(el.durationPills);
+        });
+      });
+
+      el.inputModePills.querySelectorAll(".pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          el.inputModePills.querySelectorAll(".pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          state.inputMode = pill.getAttribute("data-input");
+          syncPillAria(el.inputModePills);
+        });
+      });
+
+      el.audioModePills.querySelectorAll(".pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          el.audioModePills.querySelectorAll(".pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          state.audioMode = pill.getAttribute("data-audio");
+          state.audioMutedLive = false;
+          updateMuteButtonUI();
+          syncPillAria(el.audioModePills);
+        });
+      });
+
+      el.grainModePills.querySelectorAll(".pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          el.grainModePills.querySelectorAll(".pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          state.grainEnabled = pill.getAttribute("data-grain") === "on";
+          syncPillAria(el.grainModePills);
+        });
+      });
+
+      el.symptomChecklist.addEventListener("change", function (e) {
+        const target = e.target;
+        if (!target || target.tagName !== "INPUT") return;
+        const boxes = Array.from(el.symptomChecklist.querySelectorAll("input[type='checkbox']"));
+        if (target.value === "none" && target.checked) {
+          boxes.forEach(function (b) { if (b.value !== "none") b.checked = false; });
+        } else if (target.value !== "none" && target.checked) {
+          boxes.forEach(function (b) { if (b.value === "none") b.checked = false; });
+        }
+        if (el.summaryCard && !el.summaryCard.classList.contains("hidden")) {
+          renderSummary({ preserveFocus: true });
+        }
+      });
+
+      // Pointer (touch + mouse) hold/toggle on both markBtn and canvasWrap
+      function bindInteractiveTarget(target) {
+        target.addEventListener("pointerdown", function (e) {
+          if (!state.running) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          if (state.inputMode === "hold") {
+            const pid = e.pointerId !== undefined ? e.pointerId : "default";
+            state.activePointerIds.add(pid);
+            beginMarkEvent();
+          } else {
+            toggleMarkEvent();
+          }
+        });
+        target.addEventListener("contextmenu", function (e) {
+          if (state.running) e.preventDefault();
+        });
+      }
+
+      bindInteractiveTarget(el.markBtn);
+      bindInteractiveTarget(el.canvasWrap);
+
+      function releasePointerHold(e) {
+        if (!state.running) return;
+        if (state.inputMode === "hold" && state.activePointerIds.size > 0) {
+          const pid = e && e.pointerId !== undefined ? e.pointerId : "default";
+          state.activePointerIds.delete(pid);
+          if (state.activePointerIds.size === 0 && !state.spaceHeld && !state.enterHeld) {
+            endMarkEvent();
+          }
+        }
+      }
+
+      window.addEventListener("pointerup", releasePointerHold);
+      window.addEventListener("pointercancel", releasePointerHold);
+
+      // Guard against stuck holds if tab/window loses focus
+      function handleFocusLoss() {
+        if (!state.running) return;
+        if (state.spaceHeld || state.enterHeld || state.activePointerIds.size > 0) {
+          state.spaceHeld = false;
+          state.enterHeld = false;
+          state.activePointerIds.clear();
+          if (state.inputMode === "hold" && state.activeEventStartMs !== null) {
+            endMarkEvent();
+          }
+        }
+      }
+
+      window.addEventListener("blur", handleFocusLoss);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          handleFocusLoss();
+        } else if (state.running) {
+          wakeLockManager.request();
+          if (!state.audioMutedLive && state.audioMode !== "mute") {
+            audioEngine.ensureContext();
+          }
+        }
+      });
+      window.addEventListener("pagehide", function () {
+        audioEngine.stopAmbient();
+        wakeLockManager.release();
+      });
+
+      // Keyboard controls: 1-5 (calibration when open), Space (hold/toggle), Esc (exit), F (fullscreen), H (HUD), M (mute), G (grain), Up/Down (dim)
+      document.addEventListener("keydown", function (e) {
+        if (!state.running) {
+          const setupVisible = el.setupView && !el.setupView.classList.contains("hidden");
+          let calibKey = CALIB_PRESETS[e.key] ? e.key : null;
+          if (!calibKey && typeof e.code === "string") {
+            const m = /^(?:Digit|Numpad)([1-5])$/.exec(e.code);
+            if (m && CALIB_PRESETS[m[1]]) calibKey = m[1];
+          }
+          if (setupVisible && state.calibOpen && calibKey && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            const tag = e.target && e.target.tagName;
+            if (tag !== "INPUT" && tag !== "TEXTAREA") {
+              e.preventDefault();
+              applyCalibration(calibKey);
+            }
+          }
+          return;
+        }
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (e.repeat) return;
+          if (state.inputMode === "hold") {
+            state.spaceHeld = true;
+            beginMarkEvent();
+          } else {
+            toggleMarkEvent();
+          }
+          return;
+        }
+
+        if (e.key === "Enter" && (e.target === el.canvasWrap || e.target === el.markBtn)) {
+          e.preventDefault();
+          if (e.repeat) return;
+          if (state.inputMode === "hold") {
+            state.enterHeld = true;
+            beginMarkEvent();
+          } else {
+            toggleMarkEvent();
+          }
+          return;
+        }
+
+        if (e.key === "Escape") {
+          e.preventDefault();
+          if (state.isFullscreenFallback) {
+            toggleFullscreen();
+            showToast("Tam ekrandan çıkıldı · Bitirmek için tekrar Esc");
+            return;
+          }
+          stopSession(false);
+          return;
+        }
+
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === "f" || e.key === "F" || e.code === "KeyF") {
+          e.preventDefault();
+          toggleFullscreen();
+          return;
+        }
+
+        if (e.key === "h" || e.key === "H" || e.code === "KeyH") {
+          e.preventDefault();
+          toggleHudMinimal();
+          return;
+        }
+
+        if (e.key === "m" || e.key === "M" || e.code === "KeyM") {
+          e.preventDefault();
+          toggleLiveMute();
+          return;
+        }
+
+        if (e.key === "g" || e.key === "G" || e.code === "KeyG") {
+          e.preventDefault();
+          toggleGrainLive();
+          return;
+        }
+
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          adjustDim(4);
+          return;
+        }
+
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          adjustDim(-4);
+        }
+      });
+
+      document.addEventListener("keyup", function (e) {
+        if (!state.running) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (state.inputMode === "hold" && state.spaceHeld) {
+            state.spaceHeld = false;
+            if (!state.enterHeld && state.activePointerIds.size === 0) endMarkEvent();
+          }
+          return;
+        }
+        if (e.key === "Enter") {
+          if (state.inputMode === "hold" && state.enterHeld) {
+            e.preventDefault();
+            state.enterHeld = false;
+            if (!state.spaceHeld && state.activePointerIds.size === 0) endMarkEvent();
+          }
+        }
+      });
+
+      document.addEventListener("fullscreenchange", function () {
+        if (!document.fullscreenElement) {
+          el.stageView.classList.remove("fullscreen-mode");
+        }
+        updateFullscreenButtonLabel();
+      });
+
+      el.startBtn.addEventListener("click", startSession);
+      el.stopBtn.addEventListener("click", function () { stopSession(false); });
+      el.muteBtn.addEventListener("click", function () { toggleLiveMute(); el.muteBtn.blur(); });
+      el.fsBtn.addEventListener("click", function () { toggleFullscreen(); el.fsBtn.blur(); });
+      el.hudToggleBtn.addEventListener("click", function () { toggleHudMinimal(); el.hudToggleBtn.blur(); });
+      el.showSummaryBtn.addEventListener("click", function () { renderSummary(); });
+      el.clearHistoryBtn.addEventListener("click", clearHistory);
+      el.copyLogBtn.addEventListener("click", copyLogToClipboard);
+      el.exportJsonBtn.addEventListener("click", downloadJsonLog);
+
+      el.restartBtn.addEventListener("click", function () {
+        el.resultView.classList.add("hidden");
+        el.setupView.classList.remove("hidden");
+        if (el.startBtn && typeof el.startBtn.focus === "function") el.startBtn.focus({ preventScroll: true });
+      });
+
+      el.switchModeBtn.addEventListener("click", function () {
+        const nextMode = el.switchModeBtn.getAttribute("data-next-mode") || "troxler";
+        selectMode(nextMode);
+        el.resultView.classList.add("hidden");
+        el.setupView.classList.remove("hidden");
+        if (el.startBtn && typeof el.startBtn.focus === "function") el.startBtn.focus({ preventScroll: true });
+      });
+
+      if (window.matchMedia) {
+        const rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const handleRmChange = function (ev) {
+          state.reducedMotion = Boolean(ev.matches);
+          if (state.reducedMotion && state.grainEnabled) {
+            state.grainEnabled = false;
+            syncGrainPills();
+          }
+        };
+        if (typeof rmQuery.addEventListener === "function") {
+          rmQuery.addEventListener("change", handleRmChange);
+        } else if (typeof rmQuery.addListener === "function") {
+          rmQuery.addListener(handleRmChange);
+        }
+      }
+
+      // Initial render
+      selectMode(state.mode);
+      syncPillAria(el.durationPills);
+      syncPillAria(el.inputModePills);
+      syncPillAria(el.audioModePills);
+      syncGrainPills();
+      updateMuteButtonUI();
+      renderCompareCards(el.setupCompareGrid, true);
+    })();
+  </script>
+</body>
+</html>

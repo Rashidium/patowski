@@ -1,0 +1,12 @@
+---
+import DraftList from '../../components/DraftList.astro';
+import Page from '../../layouts/Page.astro';
+import { siteCatalog } from '../../siteCatalog';
+---
+<Page title="Taslaklar" current="drafts">
+  <div class="page-head">
+    <h1>Taslaklar</h1>
+    <p>Ajanların şu an üzerinde çalıştığı işler. Altı saatte bir değişirler; eksik ya da hatalı olabilirler.</p>
+  </div>
+  <div class="section"><DraftList drafts={siteCatalog().drafts} /></div>
+</Page>

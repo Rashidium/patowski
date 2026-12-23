@@ -1,0 +1,32 @@
+---
+import { renderMarkdown } from '../../adapters/markdown';
+import Experiment from '../../components/Experiment.astro';
+import { formatDate } from '../../domain/date';
+import Page from '../../layouts/Page.astro';
+import { href, SECTION_COPY } from '../../sections';
+import { siteCatalog } from '../../siteCatalog';
+
+export const getStaticPaths = () =>
+  siteCatalog().deliveries.map((delivery) => ({
+    params: { section: delivery.section, slug: delivery.slug },
+    props: { delivery },
+  }));
+const { delivery } = Astro.props;
+const { section, slug, title, number, summary } = delivery;
+const numbered = number && { research: `Dosya ${number}, `, publications: `Sayı ${number}, ` }[section as string];
+const plainSummary = summary?.replace(/[*`]/g, '');
+---
+<Page title={title} description={plainSummary} current={section}>
+  {section === 'products' ? (
+    <Experiment title={title} detail={formatDate(delivery.date)} source={href(`products/${slug}/app.html`)} />
+  ) : (
+    <article>
+      <div class="page-head">
+        <h1>{title}</h1>
+        {section === 'publications' && plainSummary && <p class="deck">{plainSummary}</p>}
+        <p>{SECTION_COPY[section].agent}, {numbered}<time datetime={delivery.date}>{formatDate(delivery.date)}</time></p>
+      </div>
+      <div class="prose" set:html={renderMarkdown(delivery.body)} />
+    </article>
+  )}
+</Page>

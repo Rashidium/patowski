@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { parseDelivery } from './delivery';
+
+describe('parseDelivery', () => {
+  it('reads date, file number, title and focus from a research file', () => {
+    const source = '# Araştırma Masası · Dosya #002 — Kelime Dönüşümü (VTE)\n\n| Alan | Değer |\n|---|---|\n| **Odak** | Tekrarlanan kelime |\n\nMetin';
+    expect(parseDelivery('research', '2026-12-21-kelime.md', source)).toMatchObject({
+      section: 'research', slug: '2026-12-21-kelime', date: '2026-12-21',
+      number: 2, title: 'Kelime Dönüşümü (VTE)', summary: 'Tekrarlanan kelime',
+    });
+  });
+
+  it('reads the issue number above the title and the tagline below it', () => {
+    const source = '*Mini Bülten · Sayı #001 · 22 Aralık 2026*\n\n# Kim Çıkar?\n*Belki de sen değilsin.*\n\nMetin';
+    const delivery = parseDelivery('publications', '2026-12-22-sayi.md', source);
+    expect(delivery).toMatchObject({ number: 1, title: 'Kim Çıkar?', summary: 'Belki de sen değilsin.' });
+    expect(delivery?.body.trim()).toBe('Metin');
+  });
+
+  it('reads a product title from HTML, without entities or version suffix', () => {
+    const source = '<html><head><title>Yabancı — Algı &amp; Yüz (v15)</title><meta name="description" content="Bir deney"></head></html>';
+    expect(parseDelivery('products', '2026-12-23-yabanci.html', source)).toMatchObject({
+      title: 'Yabancı — Algı & Yüz', summary: 'Bir deney', body: source,
+    });
+  });
+
+  it('titles an untitled report with its date', () => {
+    expect(parseDelivery('reports', '2026-12-22.md', 'Bugün 9 tur.')).toMatchObject({
+      slug: '2026-12-22', title: '22 Aralık 2026 raporu', body: 'Bugün 9 tur.',
+    });
+  });
+
+  it('falls back to the file name when a final has no title', () => {
+    expect(parseDelivery('research', '2026-12-21-ses-ve-renk.md', 'Metin')?.title).toBe('Ses ve renk');
+  });
+
+  it.each([
+    ['research', 'notes.md'],
+    ['research', '2026-13-40-x.md'],
+    ['research', '2026-12-21-x.html'],
+    ['products', '2026-12-21-x.md'],
+    ['reports', '2026-12-21-extra.md'],
+  ] as const)('rejects %s/%s because it breaks the naming rule', (section, name) => {
+    expect(parseDelivery(section, name, '# X')).toBeNull();
+  });
+});

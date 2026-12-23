@@ -1,0 +1,9 @@
+---
+interface Props { title: string; detail: string; source: string }
+const { title, detail, source } = Astro.props;
+---
+<div class="experiment-bar">
+  <h1>{title}</h1>
+  <p>{detail} <a href={source}>Tam sayfada aç</a></p>
+</div>
+<iframe class="experiment" src={source} title={title} allow="fullscreen; clipboard-write"></iframe>

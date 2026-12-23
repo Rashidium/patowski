@@ -1,0 +1,29 @@
+---
+import { renderMarkdown } from '../../adapters/markdown';
+import Experiment from '../../components/Experiment.astro';
+import { formatMoment } from '../../domain/date';
+import Page from '../../layouts/Page.astro';
+import { href, SECTION_COPY } from '../../sections';
+import { siteCatalog } from '../../siteCatalog';
+
+export const getStaticPaths = () =>
+  siteCatalog().drafts.map((draft) => ({ params: { section: draft.section }, props: { draft } }));
+const { draft } = Astro.props;
+const updated = draft.updatedAt ? `son güncelleme ${formatMoment(draft.updatedAt)}` : 'üzerinde çalışılıyor';
+---
+<Page title={`${draft.title} (taslak)`} current="drafts">
+  {draft.section === 'products' ? (
+    <>
+      <Experiment title={draft.title} detail={`Taslak, ${updated}.`} source={href('drafts/products/app.html')} />
+      {draft.notes && <div class="prose" set:html={renderMarkdown(draft.notes)} />}
+    </>
+  ) : (
+    <article>
+      <div class="page-head">
+        <h1>{draft.title}</h1>
+        <p>{SECTION_COPY[draft.section].agent} taslağı, {updated}. Eksik ya da hatalı olabilir.</p>
+      </div>
+      <div class="prose" set:html={renderMarkdown(draft.body)} />
+    </article>
+  )}
+</Page>

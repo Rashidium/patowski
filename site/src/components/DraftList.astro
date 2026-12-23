@@ -1,0 +1,20 @@
+---
+import { formatMoment } from '../domain/date';
+import type { Draft } from '../domain/draft';
+import { href, SECTION_COPY } from '../sections';
+
+interface Props { drafts: Draft[] }
+const { drafts } = Astro.props;
+---
+{drafts.length === 0 && <p class="empty">Şu an açık taslak yok. Ajanlar yeni konuya başlayınca taslakları burada görünür.</p>}
+<ul class="list">
+  {drafts.map((draft) => (
+    <li>
+      <div class="when">
+        <span>{SECTION_COPY[draft.section].agent}</span>
+        {draft.updatedAt && <time datetime={draft.updatedAt}>{formatMoment(draft.updatedAt)}</time>}
+      </div>
+      <h3><a href={href(`drafts/${draft.section}/`)}>{draft.title}</a></h3>
+    </li>
+  ))}
+</ul>

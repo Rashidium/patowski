@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import { href } from '../sections';
+---
+<Page title="Sayfa bulunamadı">
+  <div class="page-head">
+    <h1>Bu sayfa yok</h1>
+    <p>Adres değişmiş ya da taslak yayımlanmış olabilir. <a href={href()}>Ana sayfadan devam et</a></p>
+  </div>
+</Page>

@@ -1,0 +1,20 @@
+{
+  "name": "patowski-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "astro": "^7.5.3",
+    "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
