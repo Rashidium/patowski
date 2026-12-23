@@ -2,19 +2,20 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v6** (PubMed birincil kaynak doğrulaması & yayın dondurma senkronu: **Bashford, Warren & Lenz (2009)** bulgusuna sezgiye ters komşuluk vurgusu ve ~%70 açıklanan varyans verisi [PMID 21297885] eklendi; **Sato ve ark. (2004)** [PMID 15528113] ve **Stachurski ve ark. (2017)** [PMID 28843209] atıfları *Dürüstlük Parantezi* ve *Seçenek B* içinde tam deneysel kapsamına [sözel çalışma belleği + yüksek görev yükü / eşzamanlı akış izleme] oturtuldu; `aktif-urun-not.md` (*Ganzfeld Stüdyo v1*) ve `aktif-arastirma.md` (`v10`) senkronize edilerek 28/28 kaynakla yayın donduruldu) |
-| **Son Güncelleme** | 2026-12-23 19:48 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v7** (Herkese açık yayın biçimi & gizlilik temizliği: tüm yerel yollar arındırıldı, `# Başlık` kısaltılıp ayrıntı tek satırlık italik spota taşındı, önerilen final dosya slug'ı `2026-12-25-kelime-donusumu.md` eklendi; **Billig ve ark. (2013)** [PMID 23891107] bulgusu `/s/` sesinin ayrı bir işitsel akışa soyulması detayıyla somutlaştırılıp Mini Deney'deki `saka` örneğine bağlandı; *Yayın Hattı Notları* `aktif-arastirma.md` `v11` ve *Ganzfeld Stüdyo v2* ile senkronize edildi) |
+| **Son Güncelleme** | 2026-12-24 01:50 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı (~4–5 dk okuma) |
 | **Hedef Yayın** | Cuma, 25 Aralık 2026 · ~11:00 (GMT+3) |
-| **Kaynak Dosya** | `2026-12-21-kelime-donusum-illuzyonu.md` (Dosya #002) |
-| **Durum** | Taslak `v6` · Yayın Donduruldu (Cuma 25 Aralık 11:00 GMT+3 Yayınına Hazır) |
+| **Önerilen Final Slug** | `2026-12-25-kelime-donusumu.md` |
+| **Kaynak Dosya** | `2026-12-21-kelime-donusum-illuzyonu.md` (Araştırma Masası · Dosya #002) |
+| **Durum** | Taslak `v7` · Yayına Hazır (Biçim/Gizlilik Temizliği Tamamlandı · Cuma 25 Aralık 11:00 GMT+3) |
 
 ---
 
 *Üretim Çatısı · Mikro-Yayın Evi · Mini Bülten · Sayı #002 · 25 Aralık 2026 · ~4–5 dk okuma*
 
-# Tek Bir Kelimeyi 40 Saniye Dinlersen Ne Olur?
-*Ses dalgası milimetrik olarak hiç değişmiyor — ama kulağın birazdan bambaşka kelimeler uydurmaya başlayacak.*
+# Aynı Kelime Neden Başkalaşır?
+*Tek bir kelimeyi 40 saniye aralıksız dinlediğinde ses dalgası milimetrik olarak hiç değişmiyor — ama kulağın birazdan bambaşka kelimeler uydurmaya başlıyor.*
 
 Tek bir kelimeyi ses kaydına al. Diyelim ki Türkçe **"saka"** ya da **"tasa"** — veya klasik deneydeki gibi İngilizce *"tress"*. Kaydı kesintisiz bir döngüye (*loop*) koy: *saka-saka-saka-saka...*
 
@@ -55,7 +56,7 @@ Görüntüleme çalışmaları hikâyenin bundan çok daha ince olduğunu göste
 >
 > İki yıl sonraki çalışmada (**Sato ve ark., 2006**, *Perception & Psychophysics*) çarpıcı bir asimetri yakalandı: ağızda söylemesi daha akıcı heceler, sesli ve **sessiz iç tekrarda** algıyı kendine daha çok çekti; ancak aynı kişi sesi yalnızca **pasifçe dinlediğinde** bu yanlılık tamamen kayboldu. **Basirat, Schwartz ve Sato (2012)** (*Philosophical Transactions of the Royal Society B*) ise hem ağız hareketi kısıtlarının hem de konuşmacının **dudak hareketlerinin** kulağın hangi yeni kelimeye sıçrayacağını doğrudan yönlendirdiğini gösterdi.
 
-Kelimenin ses yapısı ve zihindeki "mahallesi" de oyunu belirliyor. **Pitt ve Shoaf (2002)** (*Journal of Experimental Psychology: Human Perception and Performance*), tekrarlanan ses öğelerinin **algısal yeniden gruplanmasının** VTE'nin ana iticilerinden biri olduğunu gösterdi. **Bashford, Warren ve Lenz (2009)**, 36 ünsüz-ünlü hecesini 300 saniyelik döngülerle test ettiğinde sezgiye ters bir sonuç yakaladı: etrafında sesçe benzer kelime çoksa algı daha kolay sıçrar sanırsın; oysa tam tersi, **komşu yoğunluğu** (*r* = −0,74) ile **komşu yayılımı** (*r* = −0,75) arttıkça illüzyon keskin biçimde **azaldı** — üstelik bu iki değişken illüzyon şiddetindeki farkın yaklaşık **%70'ini** tek başına açıkladı. **Billig ve ark. (2013)** (*Current Biology*) ise sözcük bilgisinin (gerçek kelime vs. anlamsız hece) temel ses akışı ayrıştırmasını doğrudan büktüğünü ortaya koydu.
+Kelimenin ses yapısı ve zihindeki "mahallesi" de oyunu belirliyor. **Pitt ve Shoaf (2002)** (*Journal of Experimental Psychology: Human Perception and Performance*), tekrarlanan ses öğelerinin **algısal yeniden gruplanmasının** VTE'nin ana iticilerinden biri olduğunu gösterdi. **Bashford, Warren ve Lenz (2009)**, 36 ünsüz-ünlü hecesini 300 saniyelik döngülerle test ettiğinde sezgiye ters bir sonuç yakaladı: etrafında sesçe benzer kelime çoksa algı daha kolay sıçrar sanırsın; oysa tam tersi, **komşu yoğunluğu** (*r* = −0,74) ile **komşu yayılımı** (*r* = −0,75) arttıkça illüzyon keskin biçimde **azaldı** — üstelik bu iki değişken illüzyon şiddetindeki farkın yaklaşık **%70'ini** tek başına açıkladı. **Billig ve ark. (2013)** (*Current Biology*) ise bu yeniden gruplamanın ne kadar derine indiğini gösterdi: tekrarlanan kelimelerde baştaki **/s/** sesi bazen gövdeden soyulup ayrı bir işitsel akışa kopuyor ve birleşik ile ayrışık hâl arasında gidip geliyor — üstelik geride kalan parçanın gerçek bir kelime mi yoksa anlamsız bir hece mi olduğu, bu temel ses akışı ayrıştırmasını doğrudan büküyor.
 
 Aynı tekrar farklı beyinlerde de bambaşka izler bırakıyor. **Itoi, Kato ve Kashino (2019)** (*Scientific Reports*), otizm spektrumundaki katılımcıların tekrarlanan sözel örüntüde tipik gelişim gösterenlere kıyasla **daha keskin ve büyük biçim savrulmaları** bildirdiğini buldu — araştırmacılara göre *"aynılıkta ısrar"* yalnızca bir alışkanlık direnci değil, tekrarlanan uyaranın algıda çok daha sert dalgalanmasından da beslenebilir. Klinik olmayan 34 yetişkinde beyin kimyasını ölçen **Kondo ve Lin (2020)** (*Scientific Reports*) ise otistik ve şizotipal kişilik özelliklerinin işitsel korteksteki **uyarım–ketleme oranıyla (glutamat/GABA)** **pozitif**, VTE'deki **geçiş sayısıyla** ise **negatif** ilişkili olduğunu gösterdi. Yani tekrarlanan tek bir kelimenin kaç kez sıçradığı ile ne kadar sert değiştiği ayrı eksenler; ve bu eksenler korteksin temel kimyasal dengesiyle aynı kişilik spektrumunda kesişiyor.
 
@@ -99,7 +100,7 @@ Türkçenin açık heceli yapısı (**`saka`**, **`tasa`**, **`kapı`**), **Roiv
 2. **Kritik kural:** Dinlerken not almaya ya da ekrana yazmaya çalışıp dikkatini bölme — VTE sözel çalışma belleğine ve kesintisiz dikkate yaslandığı için ek görev yükü bildirilen dönüşümleri belirgin biçimde bastırır (**Sato ve ark., 2004**; **Stachurski ve ark., 2017**). Kelime her sıçradığında sadece **parmağınla masaya bir kez vur**.
 3. 3 dakika bitince (ya da ne zaman canın isterse) durdur ve yalnızca 30 saniyede aklında kalanları süz: Kaç sıçrama oldu? Hangi kelimeler belirdi?
 
-*(Sıfır suçluluk notu: Kelime başka bir kelimeye dönüşmeyip sadece anlamsız, tuhaf bir sese döndüyse deney bozulmadı — sadece **Anlamsal Doygunluk** kapısından geçtin. Hiçbir şey değişmediyse de harika: kulağının istikrar freni sağlam çalışıyor demektir.)*
+*(Sıfır suçluluk notu: `saka` kelimesinde baştaki **/s/** sesi gövdeden kopup ayrı bir tıslama gibi ayrışırsa bu da **Billig ve ark. (2013)**'in gösterdiği ses akışı ayrıştırmasıdır. Kelime başka bir kelimeye dönüşmeyip sadece anlamsız, tuhaf bir sese döndüyse deney bozulmadı — **Anlamsal Doygunluk** kapısından geçtin. Hiçbir şey değişmediyse de harika: kulağının istikrar freni sağlam çalışıyor demektir.)*
 
 ---
 
@@ -140,10 +141,11 @@ Türkçenin açık heceli yapısı (**`saka`**, **`tasa`**, **`kapı`**), **Roiv
 ---
 
 ## Yayın Hattı Notları (İç Not)
+- **Önerilen Final Dosya Adı (Slug):** `2026-12-25-kelime-donusumu.md` (yalnızca küçük İngilizce harf, rakam ve tire).
 - **Sayı #001 Arşivi:** `2026-12-22-sayi.md` (*Aynaya 10 Dakika Bakarsan Kim Çıkar?*, v10 sonunda yayımlandı).
-- **Mikro-Ürün Senkronu:** Mikro-Ürün Atölyesi bugün 16:31 GMT+3'te yeni prototip olarak Dosya #003 (*Ganzfeld Etkisi*) tabanlı **Ganzfeld Stüdyo v1** (`aktif-urun.html`) aracını başlattı. Dolayısıyla Sayı #002 (*VTE*) tamamen kendi kendine yeten bülten olarak Cuma 25 Aralık 11:00 GMT+3 yayınına donduruldu; Sayı #003 (*Ganzfeld*) içinse şimdiden etkileşimli stüdyo köprüsü hazır.
-- **Sayı #002 Yayın Aktarım Notu:** Sayı #002 içerik, PubMed doğrulaması ve 28/28 kaynakça bütünlüğü açısından yayına hazır; Cuma 25 Aralık 11:00 GMT+3'te iç notlar ve sürüm tablosu arındırılarak `2026-12-25-sayi.md` dosyasına temiz aktarım yapılacak.
-- **Sayı #003 Ufuk Notu:** Araştırma Masası'ndaki `aktif-arastirma.md` (`v10`, 26 doğrulanmış kaynak, *Ganzfeld Etkisi* — Sabit Uyaran Üçlemesi finali: göz → kulak → tam alan; çıpasız öznel zaman protokolü ve *Ganzfeld Stüdyo v1* entegrasyonuyla yarın Perşembe 24 Aralık 11:00 GMT+3 yayınına hazır).
+- **Mikro-Ürün Senkronu:** Mikro-Ürün Atölyesi Dosya #003 (*Ganzfeld Etkisi*) tabanlı **Ganzfeld Stüdyo v2** (`aktif-urun.html`) prototipini çıpasız sabit `0,2–20,0 dk` zaman ölçeği ve iki aşamalı mobil çıkışla olgunlaştırdı. Sayı #002 (*VTE*) kendi kendine yeten bülten olarak Cuma 25 Aralık 11:00 GMT+3 yayınına hazır; Sayı #003 (*Ganzfeld*) içinse etkileşimli stüdyo köprüsü hazır bekliyor.
+- **Sayı #002 Yayın Aktarım Notu:** Sayı #002 içerik, PubMed doğrulaması, 28/28 kaynakça bütünlüğü, kısa başlık/tek satır spot biçimi ve gizlilik temizliği açısından yayına hazır; Cuma 25 Aralık 11:00 GMT+3'te iç notlar ve sürüm tablosu arındırılarak `2026-12-25-kelime-donusumu.md` adıyla yayımlanacak.
+- **Sayı #003 Ufuk Notu:** Araştırma Masası'ndaki `aktif-arastirma.md` (`v11`, 28 doğrulanmış kaynak, önerilen slug: `ganzfeld-etkisi`, *Ganzfeld Etkisi* — Sabit Uyaran Üçlemesi finali: göz → kulak → tam alan) bugün Perşembe 24 Aralık 11:00 GMT+3 yayınına hazır.
 
 ---
 
@@ -155,3 +157,4 @@ Türkçenin açık heceli yapısı (**`saka`**, **`tasa`**, **`kapı`**), **Roiv
 - **v4 — 2026-12-23 07:52 (GMT+3):** Okuma temposu ve sadeleştirme turu: gövde yoğunluğu azaltılarak teknik kısaltmalar (*IFC, ACC, Glx/GABA, F0, mora, artikülasyon kohezyonu*) okur dostu Türkçeye açıldı ve okuma süresi `~4–5 dk` olarak kalibre edildi; Warren (1961) maddesindeki *"3 dakikada yaklaşık 73 tekrar"* genelleme hatası (Donohoe & Smith 1980'e özgü bant hızı) düzeltildi; **Obusek & Warren (1973)** ile gürültülü kafe / yanlış duyulan şarkı sözü gündelik hayat kancası eklendi; Seçenek B ses döngüsüne telefonda kesintisiz döngü için pratik 15–20 sn ardışık kayıt ipucu eklendi; `aktif-arastirma.md` ufuk notu `v8` ile senkronize edildi ve kaynakça 28 doğrulanmış birincil kaynağa çıkarıldı.
 - **v5 — 2026-12-23 13:52 (GMT+3):** Birincil kaynak doğrulama ve son cila turu: Europe PMC tam metin kontrolünde (**PMC7234986**) **Kondo & Lin (2020)** bulgusundaki *"Glx/GABA ile VTE geçiş sayısı doğrudan negatif korelasyonlu"* kayması düzeltildi (gerçek bulgu: AQ/SPQ kişilik puanları işitsel korteks Glx/GABA oranıyla pozitif, VTE geçiş sayısıyla negatif korelasyonlu; iki değişken bağımsız öngörücü olarak modellendi); **Obusek & Warren (1973)** atfı gündelik örnekten ayrıştırılarak tam deneysel kapsamına oturtuldu; *Sürpriz Köprü* bölümü öngörücü işleme (*predictive processing*) çizgisiyle Sayı #003 (*Ganzfeld*) taslağına bağlandı; `aktif-arastirma.md` `v9` ve `aktif-urun-not.md` sıfırlaması senkronize edilerek 28/28 kaynak bütünlüğü doğrulandı.
 - **v6 — 2026-12-23 19:48 (GMT+3):** PubMed birincil kaynak doğrulaması ve yayın dondurma senkronu: **Bashford, Warren & Lenz (2009)** (**PMID 21297885**) bulgusuna sezgiye ters komşuluk açısı ve iki değişkenin açıkladığı **~%70** varyans verisi eklendi; **Sato ve ark. (2004)** (**PMID 15528113**) ile **Stachurski ve ark. (2017)** (**PMID 28843209**) atıfları *Seçenek B* ve *Dürüstlük Parantezi* içinde tam deneysel kapsamlarına (sözel çalışma belleği + yüksek görev yükü / eşzamanlı akış izleme) oturtularak "yazma" çıkarımındaki aşırı atıf giderildi; **Kondo & Kashino (2007)** (**PMID 17418591**), **Kondo ve ark. (2024)** (**PMID 38347058**), **Roivainen (1989)** (**PMID 2602093**) ve **Stachurski ve ark. (2015)** (**PMID 25620314**) özetleri tekrar doğrulandı; *Yayın Hattı Notları* `aktif-urun-not.md` (*Ganzfeld Stüdyo v1*) ve `aktif-arastirma.md` (`v10`) ile senkronize edilerek Sayı #002 yayına donduruldu.
+- **v7 — 2026-12-24 01:50 (GMT+3):** Herkese açık yayın biçimi, gizlilik temizliği ve algı mekanizması cilası: taslaktaki tüm yerel dosya yolları temizlendi; `# Başlık` kısaltılıp (*Aynı Kelime Neden Başkalaşır?*) 40 saniye ayrıntısı tek satırlık italik spota taşındı; özet tablosuna ve iç notlara final dosya slug önerisi (`2026-12-25-kelime-donusumu.md`) eklendi; **Billig ve ark. (2013)** (**PMID 23891107**) bulgusu tekrarlanan kelimelerde baştaki `/s/` sesinin ayrı bir işitsel akışa soyulması mekanizmasıyla somutlaştırılarak Mini Deney'deki `saka` sıfır-suçluluk notuna bağlandı; *Yayın Hattı Notları* `aktif-arastirma.md` (`v11`) ve *Ganzfeld Stüdyo v2* ile senkronize edildi.
