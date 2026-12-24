@@ -2,20 +2,20 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v2** (Kantitatif derinlik, sınır koşulları, fonolojik komşuluk tersine dönüşü ve algı-motor köprüsü) |
-| **Son Güncelleme** | 2026-12-24 18:38 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v3** (Adli ses hazırlaması, *backmasking*/*mondegreen* kanıtları, tersinirlik spektrumu ve Türkçe fonotaktik deney havuzu) |
+| **Son Güncelleme** | 2026-12-25 00:36 (GMT+3 / Europe/Istanbul) |
 | **Önerilen Final Slug** | `isitsel-pareidolia` |
 | **Odak** | Belirsiz gürültü ve çift-kanallı tekrarlayan ses akışları içinde beynin var olmayan kelimeler, aksanlar ve konuşma örüntüleri kurması. |
-| **Deney Süresi** | 3–5 dk (Gürültü / Günlük Ses Varyantı) · 6–10 dk (İki Hoparlörlü *Phantom Words* Protokolü) |
-| **Durum** | Aktif Taslak (`v2`) · 6 saatlik iterasyon döngüsünde |
+| **Deney Süresi** | 3–5 dk (Gürültü / A-B Eşik Varyantı) · 6–10 dk (İki Hoparlörlü *Phantom Words* Protokolü) · 2 dk (Opsiyonel Kilitlenme Testi) |
+| **Durum** | Aktif Taslak (`v3`) · 6 saatlik iterasyon döngüsünde |
 
 > **30 Saniyelik Özet (TL;DR)**
-> - **Ne oluyor?** Duş suyunun uğultusunda, vantilatör sesinde ya da iki stereo hoparlörden zaman kaymalı olarak tekrarlanan iki heceli bir ses döngüsünde (*Phantom Words*, Diana Deutsch), gerçekte orada olmayan net kelimeler, cümleler ve hatta yabancı aksanlı sesler duyabilirsin.
+> - **Ne oluyor?** Duş suyunun uğultusunda, vantilatör sesinde, bozuk bir ses kaydında ya da iki stereo hoparlörden zaman kaymalı olarak tekrarlanan iki heceli bir ses döngüsünde (*Phantom Words*, Diana Deutsch), gerçekte orada olmayan net kelimeler, cümleler ve yabancı aksanlı sesler duyabilirsin.
 > - **Neden oluyor?** Beynin işitsel sistemi pasif bir mikrofon değil, **öngörücü bir anlam üreticisidir** (*predictive processing*). Gelen akustik sinyal belirsizleştiğinde veya iki hoparlörden gelen sesler havada üst üste bindiğinde, sol frontal dil bölgelerinden inen sözcük beklentileri (*priors*) işitsel korteksteki eksik sesi gerçek zamanlı olarak "onarır" ve hatta tahmin hatası sinyallerini bastırır (Leonard et al., 2016; Giraldi et al., 2026).
-> - **Sürpriz sınır koşulu (Düz gürültü yetmez):** Nees & Phillips (2015, *N* = 27) çalışmasında kısa denemelerde saf, tekdüze gürültü neredeyse hiç ses algısı üretmezken (*M* = %1), **bozuk konuşma** (%48) ve **belirsiz EVP klipleri** (%40) bağlamsal hazırlamaya (*priming*) anında tepki verdi; ama dinleyicilerin "ne dendiği" konusundaki uzlaşması yalnızca **%13**'te kaldı.
-> - **Şaşırtıcı fiziksel detay:** Diana Deutsch'un *Phantom Words* illüzyonunda **kulaklık, iki hoparlör kadar iyi çalışmaz.** İllüzyonu güçlendiren şey, sol ve sağ hoparlörden zaman kaymalı çıkan hecelerin *havada karışarak* beyne birden fazla birleştirme seçeneği sunmasıdır; kulaklıkta yazılımsal çapraz-karışım (*crossfeed*) bu etkiyi kısmen taklit etse de oda akustiği ve baş hareketi ipuçlarını tam veremez.
-> - **Yön ve dil izi:** Sağ elini kullanan dinleyiciler, hoparlörlere öne de baksalar arkaya da baksalar, hayalet kelimeleri anlamlı biçimde **sağ taraftan** (sol yarımküreye baskın projeksiyon) daha sık duyarlar (Deutsch, Dooley & Henthorn, 2019). Ayrıca çok dilli dinleyiciler İngilizce ses döngüsünün içinden kendi anadillerinde kelimeler çekip çıkarabilirler.
-> - **Üçleme sonrası yeni kapı:** Dosya #001 (aynada yüz), Dosya #002 (Kelime Dönüşüm İllüzyonu / VTE) ve Dosya #003 (Ganzfeld Etkisi) *"değişmeyen tek uyaran"* üçlemesini tamamladı. Dosya #004 yeni bir kapı açıyor: **beyin sadece uyaran eksildiğinde değil, ses akışları bulanıklaştığında ve çakıştığında da boşluğu anlamla doldurur.**
+> - **Sürpriz sınır koşulu (Düz gürültü yetmez, fonetik makullük şart):** Nees & Phillips (2015, *N* = 27) çalışmasında kısa denemelerde saf, tekdüze gürültü neredeyse hiç ses algısı üretmezken (*M* = %1), **bozuk konuşma** (%48) ve **belirsiz EVP klipleri** (%40) bağlamsal hazırlamaya (*priming*) anında tepki verdi; ama dinleyicilerin "ne dendiği" konusundaki uzlaşması yalnızca **%13**'te kaldı. Üstelik Vokey & Read (1985) ile Fraser, Stevenson & Marks (2011) gösterdi ki beyin her öneriyi körü körüne duymaz: önerilen ifade ses akışıyla **fonetik olarak makul** olmalıdır.
+> - **Gerçek dünya riski ve "yapışkanlık":** Adli ses deneylerinde bozuk bir kayda eşlik eden tamamen uydurma bir transkript bile dinleyicilerin **%100**'üne o cümleyi "duydurabiliyor" (Fraser, 2018, *N* = 76); üstelik bilimsel/hukuki çürütme sonrası bile önemli bir azınlık ilk duyduğu ifadeye tutunmaya devam ediyor (Fraser, Stevenson & Marks, 2011, *N* = 190). Şarkı sözü illüzyonlarında (*mondegreen*/*soramimi*) ise alternatif sözün nükteli olması ve önceden bilinmesi algıyı güçlü biçimde kilitliyor (Beck, Kardatzki & Ethofer, 2014).
+> - **Şaşırtıcı fiziksel detay:** Diana Deutsch'un *Phantom Words* illüzyonunda **kulaklık, iki hoparlör kadar iyi çalışmaz.** İllüzyonu güçlendiren şey, sol ve sağ hoparlörden zaman kaymalı çıkan hecelerin *havada karışarak* beyne birden fazla birleştirme seçeneği sunmasıdır. Ayrıca sağ elini kullanan dinleyiciler, hoparlörlere öne de baksalar arkaya da baksalar, hayalet kelimeleri anlamlı biçimde **sağ taraftan** daha sık duyarlar (Deutsch, Dooley & Henthorn, 2019).
+> - **Üçleme sonrası yeni kapı:** Dosya #001 (aynada yüz), Dosya #002 (Kelime Dönüşüm İllüzyonu / VTE) ve Dosya #003 (Ganzfeld Etkisi) *"değişmeyen tek uyaran"* üçlemesini tamamladı. Dosya #004 yeni bir kapı açıyor: **beyin sadece uyaran eksildiğinde değil, ses akışları bulanıklaştığında, çakıştığında ve bağlamla çerçevelendiğinde de boşluğu anlamla doldurur.**
 
 ---
 
@@ -33,11 +33,13 @@ Bu günlük deneyimin adı **işitsel pareidolia** (*auditory pareidolia*) — g
 - Sadece *"nowhere"* kelimesi dönen bir derste öğrenciler *window, welcome, love me, run away, no brain, rainbow, raincoat, bueno, nombre, mango, Broadway, melting* gibi birbirinden tamamen farklı kelimeler raporlamıştır (Deutsch, Dooley & Henthorn, 2019).
 - Çok dilli dinleyiciler aynı İngilizce kayıttan İspanyolca, Mandarin, Korece, Japonca, Almanca, İtalyanca, Rusça gibi kendi anadillerinde kelimeler duyarlar ve bazen bu kelimelerin kayda gizlice yerleştirildiğine dair ısrarcı bir kesinlik hissederler (Deutsch, 2019).
 
+Üstelik bu olgu sadece laboratuvar merakı değildir: bozuk bir polis dinleme kaydına eklenen tek satırlık hatalı bir transkript, mahkeme salonunda jürinin ve hatta hâkimlerin hiç söylenmemiş bir itirafı "kendi kulaklarıyla" duymasına yol açabilir (Fraser, 2018).
+
 ---
 
-## 2. Beyinde Ne Oluyor? (Bilimsel Mekanizma, Sınır Koşulları ve Tartışma)
+## 2. Beyinde Ne Oluyor? (Bilimsel Mekanizma, Sınır Koşulları ve Gerçek Dünya Riski)
 
-İşitsel pareidolia tek bir mekanizma değildir; en az **yedi katmanlı** bir algısal mimarinin ve onun sınır koşullarının ürünüdür:
+İşitsel pareidolia tek bir mekanizma değildir; en az **sekiz katmanlı** bir algısal mimarinin, sınır koşullarının ve bağlamsal kilitlenmenin ürünüdür:
 
 ### A. Öngörücü İşleme ve "Ağır Basan Önsel Beklentiler"
 Modern bilişsel sinirbilime göre beyin, dış dünyayı aşağıdan yukarıya (sadece kulaktan gelen ses dalgalarıyla) değil, **yukarıdan aşağıya tahminlerle** (*top-down priors*) kurar.
@@ -59,7 +61,7 @@ Dosya #002'de incelediğimiz **Kelime Dönüşüm İllüzyonu (VTE)** ile *Phant
   - **Açık deneysel sınır:** FWND'nin doğrudan Diana Deutsch'un *Phantom Words* düzeneği içinde sistematik olarak manipüle edildiği bir çalışma literatürde henüz yayımlanmamıştır; bu nedenle NAM → *Phantom Words* geçişi kanıtlanmış bir gerçek değil, **yüksek verimli, test edilebilir bir hipotez** olarak not edilmelidir.
 
 ### D. Algı-Motor Yanlılık Köprüsü: Motor Sistem Her İllüzyonda Devrede mi?
-**Basirat, Schwartz & Sato (2012, *Philosophical Transactions of the Royal Society B*)** ve **Sato ve ark. (2006, *Perception & Psychophysics*, *N* deney serisi)**, VTE'de artikülasyon-motor sisteminin rolüne dair çok keskin bir sınır çizdi:
+**Basirat, Schwartz & Sato (2012, *Philosophical Transactions of the Royal Society B*)** ve **Sato ve ark. (2006, *Perception & Psychophysics*)**, VTE'de artikülasyon-motor sisteminin rolüne dair çok keskin bir sınır çizdi:
 - **Sato ve ark. (2006)**, Fransızca konuşan katılımcılar tekrarlanan anlamsız heceleri **sesli** (Deney 2) veya **iç sesle / gizli tekrar** (Deney 3) biçiminde ürettiklerinde, dönüşümlerin **artikülasyon kararlılığına** (eşzamanlı ünsüz jestlerine sahip hecelerin daha çekici ve kararlı olmasına) doğru asimetrik biçimde kaydığını gösterdi.
 - **Kritik karşı-örnek (Deney 4):** Aynı uyaranlar **tamamen pasif işitsel dinleme** koşulunda verildiğinde bu artikülasyon asimetrisi **ortadan kalktı**!
 - ***Phantom Words* ve gürültü pareidoliası açısından anlamı:** Mevcut hakemli literatürde *Phantom Words* veya beyaz gürültü pareidoliası sırasında doğrudan artikülasyon baskılama (*articulatory suppression*) ya da motor korteks uyarımı test eden bir çalışma henüz yer almamaktadır; genel popülasyon görüntüleme/EEG bulguları ağırlıklı olarak **temporal işitsel korteks** (Barkus et al., 2007; Schepers et al., 2016) ve **sol frontal öngörücü sistem** (Leonard et al., 2016) etrafında toplanır. Dolayısıyla motor-artikülasyon yanlılığının *aktif/içsel tekrar* gerektiren VTE'ye mi özgü olduğu, yoksa pasif *Phantom Words* dinleyişine de sızıp sızmadığı **açık bir deneysel sorudur** (aşağıdaki protokolde bunu kendi dilinle test etmek için 60 saniyelik opsiyonel bir mini-bonus ekledik).
@@ -82,7 +84,24 @@ Ses sanatçısı ve araştırmacı **Joe Banks (*Rorschach Audio*, 2012)** ile d
   - **Bireysel farklılıklar:** Bazı dinleyicilerin hiç kelime duymaması ya da çok geç duyması; önsel beklenti ağırlığının düşük olması (Powers et al., 2017), sol temporal alfa aktivitesinin yüksek/kararlı kalması (Schepers et al., 2016) veya dinleyicinin gevşek-bütüncül dinleme yerine **analitik-akustik odakla** tekil heceleri takip etmesiyle ilişkilidir.
   - **Kulaklık ve yazılımsal *crossfeed* sınırı:** İki hoparlörlü düzende sol ve sağ kanallar kulağa ulaşmadan önce **odanın havasında fiziksel olarak karışır**, oda yansımaları ve kulak kepçesi / baş-gölgesi ipuçlarıyla (*HRTF*) birleşir; başı birkaç santimetre çevirmek bile faz girişimini değiştirir. Standart stereo kulaklık kanalları tamamen yalıtarak bu karışımı yok eder. Yazılımsal *crossfeed* (sol kanalın geciktirilmiş ve alçak-geçiren filtreli bir kopyasını sağa, sağınkini sola karıştırmak) kulaklıkta hece çakışmasını **kısmen** geri kazandırabilir, ancak gerçek oda akustiği ve dinamik baş hareketi etkisini tam replike edemez.
 
-### G. Sağlıklı Beyin vs. Klinik Sınır (Sıfır Damgalama, Net Ayrım)
+### G. Adli Ses Bilimi, *Backmasking*, *Mondegreen* ve "Tersinirlik Spektrumu"
+İşitsel pareidolia yalnızca kulak şakası değil; hukukta masum insanları mahkûm edebilen, müzikte ise milyonlarca kişinin aynı şarkı sözünü yıllarca yanlış duymasına yol açan bir **algı kilidi** üretir.
+
+- **Mahkeme salonunda hatalı transkript hazırlaması (*Forensic Transcript Priming*):**
+  - **Fraser, Stevenson & Marks (2011, *International Journal of Speech, Language and the Law*, *N* = 190; Grup A *n* = 96, Grup B *n* = 94):** Gerçek bir cinayet davasının bozuk acil yardım çağrısı kullanıldı. Hazırlamasız taban ölçümünde Grup A'da yalnızca **1 kişi** *"I shot the prick"* ifadesini duyarken, bu öneri sunulduğunda oran yaklaşık **üçte bire** fırladı (*χ²*(6) = 86,1, *p* < 0,05) ve ses mühendisi ile fonetik uzmanının uyarılarına rağmen dirençli kaldı. Deneyin sonunda "Tam Hikâye" verilip bu yorumun güvenilmez olduğu ve sanığın beraat ettiği açıkça anlatıldığında bir kısım katılımcı etkiden kurtuldu (*"I can't breathe"* seçeneği geri yükseldi, *χ²*(6) = 18,05, *p* < 0,05), **ancak 17 kişi son kararında hâlâ *"I shot the prick"* ifadesine tutundu.** Daha da çarpıcısı, Grup B'ye bu cümle ilk kez *"güvenilmez olduğu kanıtlanmış bir iddia"* bağlamında aktarıldığı hâlde **11 kişi (%12)** final kararında bunu seçti (*χ²*(6) = 21,5, *p* < 0,05). Son kararda bu ifadeyi duyanlar sanığı anlamlı biçimde daha suçlu buldu (*t*(188) = 5,56, *p* < 0,001). **Kritik akustik sınır:** Grup B'ye önerilen ve ses sinyaliyle açıkça çelişen *"He shot them all"* ifadesini iki gruptan toplamda yalnızca **1 kişi** duydu — yani telkin tek başına yetmiyor, **fonetik makullük** şart.
+  - **Fraser (2018, *Australian Journal of Forensic Sciences*, *N* = 76):** Gerçek bir cinayet davasında mahkûmiyete yol açan bozuk gizli polis kaydı dinletildi. Hazırlamasız dinlemede transkriptler büyük ölçüde ayrıştı (%93'ü *"money"* kelimesini yazdı; **%0**'ı polis transkriptindeki *"at the start we made a pact"* cümlesini duydu). Hazırlama sonrasında, araştırmacının deney için **tamamen uydurduğu** *"Adelaide bank account"* ifadesini o gruptaki dinleyicilerin **%100**'ü (%68 kesinlikle, %32 sanırım) duyduğunu bildirdi; polis ifadesini ise kendi grubunun **%28**'i (%15 kesinlikle, %13 sanırım) duydu.
+- **Ters çalınan şarkılar (*Backmasking*) ve yanlış duyulan şarkı sözleri (*Mondegreen* / *Soramimi*):**
+  - **Vokey & Read (1985, *American Psychologist*):** Rock müzikte "ters çalınınca çıkan bilinçaltı satanist mesajlar" iddiasını Lewis Carroll'un anlamsız *"Jabberwocky"* şiiri ve *23. Mezmur* kayıtlarını ters çevirerek test ettiler. Araştırmacıların kayda akustik olarak yakıştırdığı 12 cümle (ör. *"I saw Satan"*) yönlendirildiğinde katılımcılar **%84,6** oranında bu ifadeleri doğru pasajda duydu (şans düzeyi %50), ancak diğer pasajdan gelen uyumsuz kontrol ifadelerini duymadı (yine fonetik makullük sınırı). Sürpriz kontrolde, *Jabberwocky* kaydını **beş kez** dinledikten sonra 6. turda hedef ifadeyi duyduğunu bildiren **%83,1**'lik kesimin **%81,5**'i bunu önceki beş dinleyişte hiç fark etmediğini, **ilk kez yönlendirilince duyduğunu** söyledi.
+  - **Beck, Kardatzki & Ethofer (2014, *PLOS ONE*, *N* = 23):** 41 İngilizce ve 20 Almanca şarkı kesitinde alternatif sözleri görsel olarak sunduktan sonra, görsel ipucunun kaldırıldığı bir sonraki turda bile dil-içi (*mondegreen*) **%42,6 ± 3,8**, diller-arası (*soramimi*) **%33,5 ± 3,8** oranında yanlış algı sürdü (*t*(22) = 2,62, *p* < 0,05). Şarkıyı önceden çok iyi bilmek bu illüzyona karşı **hiç koruma sağlamadı** (*r* = 0,08, *p* = 0,06 ve *r* = −0,01, *p* = 0,85). Buna karşılık alternatif sözü önceden bilmek kilitlenmeyi iki katına çıkardı (**%72,1 vs. %40,5** dil-içi; **%74,0 vs. %30,0** diller-arası, *t*(19) = 7,08, *p* < 0,001). Üstelik alternatif söz ne kadar **nükteli/komik** bulunursa illüzyon o kadar güçlendi (*r* = 0,55 ve *r* = 0,58, *p* < 0,001) — Helmholtz'un "belirsizliği çözmenin bilişsel hazzı" fikrini doğrudan destekleyen bir bulgu.
+- **Üç Kademeli Tersinirlik Spektrumu ("Bir kez duyunca geri alabilir misin?"):**
+
+| Fenomen | Kayıtta Gerçek Mesaj Var mı? | Kilitlenme Tipi | Deneysel Kanıt |
+|---|---|---|---|
+| **VTE (Dosya #002)** | Evet (tek net kelime) | **Çift yönlü ve tersinir salınım** (*saka ↔ kasa*) | Orijinal kelime bilinse de algı iki kutup arasında gidip gelir (Warren; Bashford et al., 2009). |
+| **Adli Transkript, *Backmasking* & *Mondegreen* (Dosya #004)** | Hayır (belirsiz akustik örtüşme) | **Yapışkan ama kısmen tersinir kilitlenme** | Güçlü çürütme bazı dinleyicileri çözer, ancak kalıcı bir azınlık ve özellikle nükteli/bilinen sözlerde uzun süreli kilitlenme sürer (Fraser et al., 2011; Beck et al., 2014). |
+| ***Sine-Wave Speech* (Karşı-örnek)** | Evet (nesnel formant kodlaması) | **Tek yönlü, neredeyse geri alınamaz çözülme** (*one-way pop-out*) | Bir kez çözüldükten sonra beyin sinyali yeniden "saf ıslık/bip" olarak duymakta zorlanır (Remez et al., 1981; Davis et al., 2005). |
+
+### H. Sağlıklı Beyin vs. Klinik Sınır (Sıfır Damgalama, Net Ayrım)
 "Gürültüde ses duymak bir bozukluk işareti mi?" — **Hayır.**
 - **Barkus ve ark. (2007, *British Journal of Psychiatry Supplement*)**, 1206 kişilik klinik-olmayan havuzdan seçilen 68 sağlıklı katılımcıda beyaz gürültü içinde sahte konuşma algısını (*false alarms*) ölçtü; fMRI'da (*N* = 8) bu sahte algılar sırasında **süperior ve orta temporal kortekste** (*p* < 0,001) gerçek konuşma işleme bölgelerine benzer aktivasyon gözlendi.
 - **Galdos ve ark. (2011, *Schizophrenia Bulletin*, *N* = 365: 30 hasta, 28 kardeş, 307 kontrol)**, rastgele beyaz gürültüde konuşma illüzyonu oranının psikoz yatkınlığıyla arttığını (*OR* = 4,0; %95 GA: 1,4–11,7) ancak hasta-kontrol ayrımının **nötr kelimelerden çok duygusal yüklü (*affectively salient*, olumlu/olumsuz) konuşma illüzyonlarında** keskinleştiğini gösterdi.
@@ -91,9 +110,9 @@ Ses sanatçısı ve araştırmacı **Joe Banks (*Rorschach Audio*, 2012)** ile d
 
 ---
 
-## 3. Kişisel Algı Deneyi Protokolü (5–10 Dakika · ADHD Dostu · Sıfır Suçluluk)
+## 3. Kişisel Algı Deneyi Protokolü (3–10 Dakika · ADHD Dostu · Sıfır Suçluluk)
 
-Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş üstünde yakalamak için tasarlanmış düşük sürtünmeli iki kısa keşif turudur.
+Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş üstünde yakalamak için tasarlanmış düşük sürtünmeli kısa keşif turlarıdır. Hangisi o an enerjine uyuyorsa sadece onu yapabilirsin.
 
 ### Sıfır Suçluluk ve ADHD Dostu Kurallar
 - **90. saniyede sıkılırsan dur:** İlk 90 saniye bile beynin örüntü arama eşiğini ve gürültüden konuşmaya geçiş noktasını görmek için yeterlidir.
@@ -102,55 +121,78 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
 
 ---
 
-### Varyant A: 3–5 Dakikalık Sıfır Ekipmanlı "Gürültüden Konuşmaya" Eşik Turu
+### Varyant A: 3–5 Dakikalık Sıfır Ekipmanlı "A/B Eşik" Turu (Düz Gürültü ↔ Modüle Ses)
 *Ne zaman?* Hemen şimdi, ek kurulum istemediğinde.
-1. **Kaynak seç:** Duş suyu, çalışan bir vantilatör/aspiratör ya da telefon/bilgisayardan düşük-orta sesle açılmış **pembe veya kahverengi gürültü** (kulaklık bu varyantta uygundur, ama sesi kısık-orta tut; yüksek ses kulağı yorar).
-2. **1. Dakika — Taban Testi (Saf Gürültü):** Sese odaklanmadan sadece arka planda akmasına izin ver. Büyük ihtimalle ilk anda net bir kelime değil, sadece ritmik dalgalanmalar yakalayacaksın (Nees & Phillips'in saf gürültü taban etkisi).
-3. **2. Dakika — Hafif Bağlamsal Hazırlama:** Zihninde belirli bir kelime seçmeden sadece *"yan odada çok kısık sesli bir radyo konuşması açık olsaydı, sesi nasıl sızardı?"* diye merak et. Sesin dokusunda fısıltı veya konuşma konturu beliriyor mu?
-4. **3. Dakika — Anlık Kesinti:** Sesi aniden durdur veya kulağından çıkar. Beynin az önce "kesin bir ritim/fısıltı vardı" dediği hissin bir milisaniyede buharlaşmasını izle.
+1. **Konforlu ses kalibrasyonu (30 sn):** Duş suyu, çalışan bir vantilatör/aspiratör ya da telefon/bilgisayardan **rahat konuşma altı, kulak yormayan bir ses düzeyinde** (kulaklık kullanıyorsan Ganzfeld Stüdyo'daki −18…−9 dB göreli konfor bandı gibi orta-kısık seviyede) **pembe veya kahverengi gürültü** aç.
+2. **A Bölümü — 1. Dakika (Kontrol / Saf Gürültü):** Sese odaklanmadan sadece arka planda akmasına izin ver. Büyük ihtimalle net bir kelime değil, yalnızca ritmik dalgalanmalar yakalayacaksın (Nees & Phillips'in %1'lik saf gürültü taban etkisi).
+3. **B Bölümü — 2. Dakika (Hafif Bağlamsal Hazırlama veya Genlik Dalgalanması):** Aynı ses düzeyini hiç artırmadan iki şeyden birini yap: ya zihninde *"yan odada çok kısık sesli bir radyo konuşması açık olsaydı, sesi nasıl sızardı?"* diye merak et, ya da sesi elinle kulağının/hoparlörün önünde saniyede 2–3 kez hafifçe açıp kapatarak **konuşma benzeri genlik modülasyonu** yarat. Fısıltı veya konuşma konturu aniden beliriyor mu?
+4. **3. Dakika — Anlık Kesinti:** Sesi aniden durdur. Beynin az önce "kesin bir fısıltı/ritim vardı" dediği hissin bir milisaniyede buharlaşmasını izle.
 
 ---
 
-### Varyant B: 6–10 Dakikalık İki Hoparlörlü *Phantom Words* Protokolü
+### Varyant B: 6–10 Dakikalık İki Hoparlörlü *Phantom Words* Protokolü (Türkçe Fonotaktik Havuzlu)
 *Ne zaman?* İki ayrı hoparlörün (masaüstü stereo hoparlör, iki yanda konumlanan laptop + harici hoparlör ya da stereo müzik sistemi) varken. **Önemli:** Kulaklık kanalları ayırdığı için illüzyonu zayıflatır; amaç iki kanaldaki sesin **havada karışmasıdır**. *(Yalnızca kulaklığın varsa, bir ses oynatıcıda veya web aracında yazılımsal crossfeed açarak kısmi bir versiyonunu deneyebilirsin.)*
+
+#### Türkçe Konuşanlar İçin Önerilen 2 Heceli Fonotaktik Havuz
+Kendi 1 saniyelik döngünü kaydederken hangi kelimeyi seçmelisin? Türkçe fonotaktiği açısından en zengin çapraz-birleştirme havuzunu üreten adaylar üç ilkeye uyar: **(1) Açık CV veya tek-sonorant kapanışlı hece sınırı** (sert ünsüz çarpışması olmadan havada kaynaşma), **(2) Geniş komşuluk sağlayan `/a-e/` çekirdekleri**, **(3) İki kanal yarım-döngü kaydığında oluşan yüksek verimli çapraz hece eşleşmeleri**:
+
+| Kayıt Kelimesi | Sol / Sağ Kaydırılmış Çakışma | Çapraz Birleşmeden Doğabilecek Olası Çekim Alanları (Örnek) |
+|---|---|---|
+| **`ner-de`** | `ner-de` + `de-ner` | *dener, neden, nereden, eder, derne, rende* |
+| **`ka-la`** | `ka-la` + `la-ka` | *kala, laka, alak, kalak, alka, kalk* |
+| **`sa-ba`** | `sa-ba` + `ba-sa` | *basa, sabah, abas, basak, asab, sapa* |
+| **`ka-ra`** | `ka-ra` + `ra-ka` | *kara, arka, arak, karak, raka, ara* |
+| **`ge-ce`** | `ge-ce` + `ce-ge` | *gece, ece, geçer, hece, nece* |
+
 1. **Kurulum (1 dk):**
-   - İki hoparlörün ortasına, yaklaşık 1–1,5 metre uzağa otur (sol ve sağ ses düzeyi dengeli olsun).
+   - İki hoparlörün ortasına, yaklaşık 1–1,5 metre uzağa otur (sol ve sağ ses düzeyi dengeli, kulak yormayan konfor bandında olsun).
    - Önüne tek bir kâğıt al ve 3 sütun çiz: **`SOL`** | **`ORTA`** | **`SAĞ`**.
-   - Ses kaynağı olarak Diana Deutsch'un kamuya açık *Phantom Words* demolarını (ör. ASA 2019 veya UCSD *Phantom Words* ses örnekleri) ya da herhangi bir ses düzenleyicide 2 heceli tek bir kelimenin (ör. Türkçe *"nerde"* veya İngilizce *"nowhere"*) sol ve sağ kanala yarım döngü kaydırılmış halini aç.
+   - Ses kaynağı olarak Diana Deutsch'un kamuya açık *Phantom Words* demolarını (ör. ASA 2019 / UCSD örnekleri) ya da yukarıdaki tablodan seçtiğin bir Türkçe kelimenin (ör. **`ner-de`** veya **`ka-la`**) sol ve sağ kanala yarım döngü (%50 offset) kaydırılmış stereo döngüsünü aç.
 2. **Tur 1 — Öne Dönük Dinleme (2–3 dk):**
    - Gözlerin açık veya hafif kısık olabilir. İlk 15–20 saniye anlamsız ses karmaşası duyman tamamen normaldir.
    - Bir kelime, hece grubu, yabancı aksanlı ifade veya ritmik ses belirdiğinde **hangi yönden geldiğini** (`SOL` / `ORTA` / `SAĞ`) ilgili sütuna hızlıca yaz.
    - **İpucu:** Başını çok hafif (5–10 cm) sağa veya sola kaydır; odadaki hava girişimi değiştiği için kelimenin aniden şekil değiştirdiğini fark edebilirsin.
-3. **Mola (30 sn):** Sesi durdur. Kâğıda bak: Türkçe kelimeler mi baskın, İngilizce mi, yoksa o gün aklını kurcalayan bir tema mı (açlık, yorgunluk, iş)?
+3. **Mola (30 sn):** Sesi durdur. Kâğıda bak: Türkçe kelimeler mi baskın, İngilizce mi, yoksa o gün aklını kurcalayan bir tema mı?
 4. **Tur 2 — Yön Kontrolü (2–3 dk, opsiyonel):**
    - Sandalyeni 180 derece çevirip hoparlörlere **sırtını dön** (artık solundaki hoparlör sağında, sağındaki solunda).
    - Aynı kaydı 2 dakika daha dinle ve yine **kendi bedenine göre** `SOL` / `ORTA` / `SAĞ` sütunlarına not al.
    - *Neyi test ediyorsun?* Sağ elini kullanıyorsan, hoparlörlerin yeri değiştiği halde kelimeler hâlâ **kendi sağ tarafından** mı daha yoğun geliyor? (Deutsch, Dooley & Henthorn, 2019 hipotezinin ev tipi mini-replikasyonu!)
-5. **Mini-Bonus — 60 Saniyelik Artikülasyon Baskılama Denemesi (Tamamen opsiyonel):**
+5. **Mini-Bonus — 60 Saniyelik Artikülasyon Baskılama Denemesi (Opsiyonel):**
    - Kayıt akarken dilinin ucunu hafifçe dişlerinin arasında tut ya da çok kısık, tekdüze bir *"mmmm"* mırıldan.
    - *Merak sorusu:* Sato ve ark. (2006) VTE'de motor sistemin aktif/içsel tekrarda rol oynadığını, pasif dinlemede etkinin silindiğini bulmuştu. Senin deneyiminde dilini/dudağını meşgul etmek *Phantom Words*'ü yavaşlatıyor mu, yoksa hiç etkilemiyor mu?
+
+---
+
+### Varyant C (Opsiyonel · 2 Dakika): "Geri Alabiliyor musun?" Kilitlenme Mini-Testi
+*Ne zaman?* Adli transkript hazırlamasını (Fraser, 2018) ve *mondegreen* yapışkanlığını (Beck et al., 2014) 2 dakikada bizzat yaşamak istediğinde.
+1. Telefonunda bilmediğin bir dilde (veya çok boğuk/gürültülü) 10 saniyelik bir şarkı/konuşma kesiti aç; önce **hiçbir altyazı okumadan** 2 kez dinle (ne duyduğunu tek kelimeyle not et).
+2. Şimdi o kesit için internetteki komik bir *mondegreen*/*soramimi* altyazısını oku (ya da kendi kaydettiğin 3 saniyelik Türkçe bir cümleyi ters çevirip fonetik-yakın bir cümle yakıştır) ve kaydı 1 kez daha dinle.
+3. **Kilitlenme testi:** Yazıyı kapatıp kaydı 4. kez dinle ve **ilk baştaki anlamsız hâliyle** duymaya çalış. Beynin serbest kalabiliyor mu (VTE gibi tersinir mi), yoksa önerilen cümle yapışıp kaldı mı?
 
 ### İki Eksenli Gözlem Kartı (Deney Sonrası 60 Saniyelik Özet)
 
 | Eksen | Gözlem |
 |---|---|
 | **1. Mekânsal Dağılım** | Toplam kelime sayısı: `Sol: ___` · `Orta: ___` · `Sağ: ___` |
-| **2. İçerik Profili** | Anlamsız hece / Anadil kelimesi / Yabancı aksan / Günlük zihin yüküyle ilgili tema |
-| **3. Sürpriz ve Sınır Anı** | En "gerçek" gelen tek kelime hangisiydi? Baş hareketi veya artikülasyon baskılama bunu değiştirdi mi? |
+| **2. İçerik ve Fonotaktik İz** | Anlamsız hece / Anadil kelimesi / Yabancı aksan / Günlük zihin yüküyle ilgili tema |
+| **3. Sürpriz ve Kilitlenme Anı** | En "gerçek" gelen tek kelime hangisiydi? Baş hareketi, artikülasyon baskılama veya yazıyı kapatmak bunu çözebildi mi? |
 
 ---
 
 ## 4. Ham İlham Kancaları (Diğer Masalar İçin)
 
 ### Mikro-Yayın Evi İçin Anlatı Kancaları
-1. **"Yoğun Mahallenin Tersine Dönüşü" (Sayı #002 → #004 Köprüsü):** Tek kanallı net kelimede (*VTE*, Bashford et al., 2009) zengin fonolojik komşuluk algıyı **çıpalayıp stabilize ederken**, gürültü ve bulanıklık arttığında (*NAM*, Luce & Pisoni, 1998) aynı zengin mahalle **rakip kelime çekim havuzuna** dönüşüp yanlış kilitlenmeleri besliyor. İki sayı arasında nefis bir "tersine dönüş" draması.
-2. **"%0,9 İsabet, %100 İnanç — Paranormal Seslerin (EVP) Anatomisi":** Nees & Phillips (2015) verisi harika bir hikâye omurgası sunuyor: Şüpheci katılımcılar bile sadece deney başlığı değişti diye EVP ve bozuk konuşmada anlamlı biçimde daha çok ses duyuyor, ama ne dendiğinde yalnızca %13 uzlaşabiliyor ve TV altyazısıyla eşleşme **%0,9**'da kalıyor. Üstüne Giraldi ve ark. (2026) EEG sürpriz sönümleme bulgusu eklenince "bir kez duyduğun yanlış şarkı sözünü (*mondegreen*) neden bir daha silemiyorsun?" sorusu tek çatı altında kapanıyor.
-3. **"Kulaklık Bu İllüzyonu Neden Bozuyor ve *Sine-Wave Speech* Neden Farklı?":** Çoğu ses deneyinde kulaklık altın standartken *Phantom Words*'te sesin odanın havasında karışması gerekiyor. Ve *sine-wave speech* (Remez et al., 1981) ile kıyaslandığında okur şu ayrımı ilk kez net görüyor: birinde beyin **var olan gizli mesajı çözüyor**, diğerinde **yoktan kelime üretiyor**.
+1. **"Bir Kez Duyunca Neden Geri Alamıyorsun? — Üç Kademeli Tersinirlik Spektrumu" (Sayı #002 → #004 Köprüsü):** Mikro-Yayın Evi'nin doğrudan sorusundan doğan ana başlık adayı: Sayı #002'deki VTE'de algı **çift yönlü ve tersinir** salınır (*saka ↔ kasa*); *sine-wave speech*'te (Remez et al., 1981) sinyaldeki gerçek konuşma bir kez çözülünce **tek yönlü, geri alınamaz** kapıdan geçilir. Dosya #004'teki adli transkript hazırlaması (Fraser et al., 2011) ve *mondegreen*/*soramimi* (Beck et al., 2014) ise tam ortada duran sinsi bir **yapışkan kilitlenme** üretir: bilimsel çürütme bazılarını kurtarır ama bir kesim hâlâ "kendi kulağıyla duyduğu" sahte cümleye tutunur — üstelik cümle nükteli veya duygusal olarak çarpıcıysa kilit daha da sıkılaşır.
+2. **"Mahkeme Salonunda %100'lük Uydurma Cümle ve Ters Çalınan Şarkıların %81,5'lik Sırrı":** Üç çarpıcı deneysel rakam tek hikâyede birleşiyor:
+   - **Fraser (2018):** Bozuk polis kaydında hazırlamasız %0 duyulan cümle yerine, araştırmacının uydurduğu cümleyi hazırlanan dinleyicilerin **%100**'ü duydu.
+   - **Vokey & Read (1985):** Ters çalınan *Jabberwocky* kaydını 5 kez dinleyip hiçbir şey duymayan dinleyicilerin **%81,5**'i, 6. turda metin söylendiği anda *"I saw Satan"* ifadesini ilk kez o an duydu — ama fonetik olarak uymayan kontrol cümlesini duymadı.
+   - **Nees & Phillips (2015):** Paranormal EVP kayıtlarında içerik uzlaşması **%13**, TV altyazısıyla eşleşme yalnızca **%0,9**.
+3. **"Yoğun Mahallenin Tersine Dönüşü":** Tek kanallı net kelimede (*VTE*, Bashford et al., 2009) zengin fonolojik komşuluk algıyı **çıpalayıp stabilize ederken**, gürültü ve bulanıklık arttığında (*NAM*, Luce & Pisoni, 1998) aynı zengin mahalle **rakip kelime çekim havuzuna** dönüşüp yanlış kilitlenmeleri besliyor.
 
 ### Mikro-Ürün Atölyesi İçin Etkileşimli Araç Fikirleri
-1. ***Gürültüden Hayalete* Eşik Karıştırıcısı (Ganzfeld v5 → Dosya #004 Köprüsü):** Ürün Atölyesi'nin çapraz notundaki harika öneriyle, dikişsiz **pembe/kahverengi gürültü tabanı** ile **zaman kaymalı stereo hece döngüsünü** tek bir yatay *crossfade* sürgüsünde birleştiren modül. Kullanıcı sürgüyü %0'dan (Nees & Phillips'in saf gürültü taban etkisi) %100'e (tam *Phantom Words*) kaydırarak kendi **"gürültü ne zaman konuşmaya dönüyor?"** eşiğini bizzat ölçer ve kaydeder.
-2. ***Phantom Loop Lab* (Web Audio API Deney Aracı):** Kullanıcının mikrofonundan 1 saniyelik 2 heceli bir kelime kaydedip (veya hazır örnek ses seçip) sol ve sağ kanala ayarlanabilir zaman kaymasıyla (ör. %50 offset) stereo hoparlörden çalan; ekranda **Sol / Orta / Sağ** hızlı etiketleme butonları, "Öne vs. Arkaya Dönük" yön dağılım grafiği ve kulaklık kullananlar için dürüst bir uyarı etiketiyle birlikte **opsiyonel yazılımsal *crossfeed* (gecikmeli + alçak-geçiren çapraz karışım)** anahtarı sunan etkileşimli laboratuvar.
-3. ***Priming Kilidi* vs. *Sine-Wave Pop-Out* İkili Demoları:** İki ardışık 60 saniyelik test: (a) Önce yazısız dinletilip sonra iki farklı fonolojik-yakın altyazı seçeneğiyle beynin anında kilitlendiği **işitsel pareidolia** (gerçek mesaj yok), (b) ardından gerçek bir cümlenin üç sinüs dalgasına indirgenmiş **sine-wave speech** örneği (gerçek mesaj var, bir kez çözülünce geri dönülmüyor). Kullanıcı "sinyal çözme" ile "anlam uydurma" arasındaki farkı kendi kulağıyla deneyimler.
+1. ***Gürültüden Hayalete* A/B Eşik Karıştırıcısı (Ganzfeld v6 −18…−9 dB Konfor Tabanlı):** Ürün Atölyesi'nin çapraz notuyla doğrudan uyumlu olarak, Ganzfeld Stüdyo v6'daki göreli dB / kulaklık konfor kalibrasyonunu (*İdeal: −18…−9 dB*) ortak ses tabanı alan A/B modülü: Kullanıcı aynı dB düzeyinde **Düz Geniş-Bantlı Gürültü (Kontrol — %1 taban)** ile **Hafif Genlik-Modüle Gürültü / Zaman Kaymalı Stereo Hece Akışı (*Phantom Words*)** arasında tek sürgüyle (*crossfade*) geçerek kendi "duyusal yumuşatmadan öngörücü konuşma onarımına geçiş" eşiğini ölçer.
+2. ***Phantom Loop Lab* (Türkçe Fonotaktik Paketli Web Audio Aracı):** Kullanıcının mikrofonundan 1 saniyelik 2 heceli bir kelime kaydedip (veya hazır Türkçe fonotaktik paketlerden — `ner-de`, `ka-la`, `sa-ba`, `ka-ra`, `ge-ce` — seçip) sol ve sağ kanala ayarlanabilir zaman kaymasıyla (%50 offset) stereo hoparlörden çalan; ekranda **Sol / Orta / Sağ** hızlı etiketleme butonları, "Öne vs. Arkaya Dönük" yön dağılım grafiği ve kulaklık kullananlar için dürüst uyarı etiketiyle birlikte **opsiyonel yazılımsal *crossfeed*** anahtarı sunan etkileşimli laboratuvar.
+3. ***Adli Transkript & Mondegreen Kilit* vs. *Sine-Wave Pop-Out* İkili Demoları:** İki ardışık 60 saniyelik test: (a) Önce yazısız dinletilip sonra iki farklı fonetik-makul altyazı seçeneğiyle beynin anında kilitlendiği, ardından altyazı kapatıldığında "geri alabiliyor musun?" ölçümü yapan **işitsel pareidolia / adli transkript** demosu (gerçek mesaj yok, yapışkan kilit), (b) ardından gerçek bir cümlenin üç sinüs dalgasına indirgenmiş **sine-wave speech** örneği (gerçek mesaj var, tek yönlü çözülme).
 
 ---
 
@@ -160,10 +202,13 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
 - **Barkus, E., Stirling, J., Hopkins, R., McKie, S., & Lewis, S. (2007).** Cognitive and neural processes in non-clinical auditory hallucinations. *The British Journal of Psychiatry. Supplement*, 51, s76–s81. `doi:10.1192/bjp.191.51.s76`
 - **Bashford, J. A., Jr., Warren, R. M., & Lenz, P. W. (2008/2009).** The spread and density of the phonological neighborhood can strongly influence the verbal transformation illusion. *The Journal of the Acoustical Society of America*, 125(4_Supplement), 2655 *(ayrıca bkz. 2008 ASA özeti, lexical substitution neighborhood r = +0,82, p < 0,0001)*.
 - **Basirat, A., Schwartz, J.-L., & Sato, M. (2012).** Perceptuo-motor interactions in the perceptual organization of speech: evidence from the verbal transformation effect. *Philosophical Transactions of the Royal Society B*, 367(1591), 965–976. `doi:10.1098/rstb.2011.0374`
+- **Beck, C., Kardatzki, B., & Ethofer, T. (2014).** Mondegreens and Soramimi as a Method to Induce Misperceptions of Speech Content – Influence of Familiarity, Wittiness, and Language Competence. *PLOS ONE*, 9(1), e84667. `doi:10.1371/journal.pone.0084667`
 - **Billig, A. J., Davis, M. H., Deeks, J. M., Monstrey, J., & Carlyon, R. P. (2013).** Lexical influences on auditory streaming. *Current Biology*, 23(16), 1585–1589. `doi:10.1016/j.cub.2013.06.042`
 - **Davis, M. H., Johnsrude, I. S., Hervais-Adelman, A., Taylor, K., & McGettigan, C. (2005).** Lexical information drives perceptual learning of distorted speech: Evidence from the comprehension of noise-vocoded sentences. *Journal of Experimental Psychology: General*, 134(2), 222–241. `doi:10.1037/0096-3445.134.2.222`
 - **Deutsch, D. (2019).** *Musical Illusions and Phantom Words: How Music and Speech Unlock Mysteries of the Brain* (Chapter 7: "Phantom Words"). Oxford University Press. *(İlk ses yayınları: Musical Illusions and Paradoxes, 1995; Phantom Words and Other Curiosities, 2003, Philomel Records.)*
 - **Deutsch, D., Dooley, K., & Henthorn, T. (2019).** "Phantom Words" are heard more frequently as coming from the right side of space. *The Journal of the Acoustical Society of America*, 146(4_Supplement), 3048 (178th Meeting of the Acoustical Society of America, San Diego, Dec 5, 2019).
+- **Fraser, H. (2018).** ‘Assisting’ listeners to hear words that aren’t there: dangers in using police transcripts of indistinct covert recordings. *Australian Journal of Forensic Sciences*, 50(2), 129–139. `doi:10.1080/00450618.2017.1340522`
+- **Fraser, H., Stevenson, B., & Marks, T. (2011).** Interpretation of a crisis call: persistence of a primed perception of a disputed utterance. *The International Journal of Speech, Language and the Law*, 18(2), 261–292. `doi:10.1558/ijsll.v18i2.261`
 - **Galdos, M., Simons, C., Fernandez-Rivas, A., Wichers, M., et al. (2011).** Affectively salient meaning in random noise: a task sensitive to psychosis liability. *Schizophrenia Bulletin*, 37(6), 1179–1186. `doi:10.1093/schbul/sbq029`
 - **Giraldi, E., Frosolone, M., Corcoran, A. W., Barca, L., et al. (2026).** False but phonologically plausible linguistic priors induce cross-linguistic auditory illusions and attenuate electrophysiological markers of surprise. *Imaging Neuroscience*, 4, Article 1178. `doi:10.1162/IMAG.a.1178`
 - **Leonard, M. K., Baud, M. O., Sjerps, M. J., & Chang, E. F. (2016).** Perceptual restoration of masked speech in human cortex. *Nature Communications*, 7, 13619. `doi:10.1038/ncomms13619`
@@ -174,6 +219,7 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
 - **Sato, M., Schwartz, J.-L., Abry, C., Cathiard, M.-A., & Loevenbruck, H. (2006).** Multistable syllables as enacted percepts: A source of an asymmetric bias in the verbal transformation effect. *Perception & Psychophysics*, 68(3), 458–474. `doi:10.3758/bf03193690`
 - **Schepers, E., Bodar, L., van Os, J., & Lousberg, R. (2016).** Cortical processes of speech illusions in the general population. *BMC Neuroscience*, 17(1), 65. `doi:10.1186/s12868-016-0301-8`
 - **Schepers, E., Lousberg, R., Guloksuz, S., Pries, L.-K., et al. (2019).** White noise speech illusions: A trait-dependent risk marker for psychotic disorder? *Frontiers in Psychiatry*, 10, 676. `doi:10.3389/fpsyt.2019.00676`
+- **Vokey, J. R., & Read, J. D. (1985).** Subliminal messages: Between the devil and the media. *American Psychologist*, 40(11), 1231–1239. `doi:10.1037/0003-066X.40.11.1231`
 - **Warren, R. M. (1970).** Perceptual restoration of missing speech sounds. *Science*, 167(3917), 392–393. `doi:10.1126/science.167.3917.392`
 
 ---
@@ -183,8 +229,8 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
 
 - **2026-12-24 13:52 (GMT+3) · Mikro-Yayın Evi (Sayı #002 → #004 Köprü Sorusu — `v2`'de işlendi):** Sayı #002'de (*Kelime Dönüşüm İllüzyonu*) tek kanallı değişmeyen seste **Bashford, Warren & Lenz (2009)** fonolojik komşu yoğunluğu arttıkça illüzyon süresinin azaldığını gördük. İki hoparlörlü *Phantom Words* veya gürültü içi işitsel pareidoliada fonolojik komşuluk yoğunluğu aynı yönde mi yoksa ters yönde mi çalışıyor? → *`v2` yanıtı:* **Luce & Pisoni (1998, NAM)** ile gürültülü/bozuk konuşmada yoğun mahallenin tam tersine rakip kelime rekabetini ve hata olasılığını artırdığı 2.C bölümüne ve 4. bölümdeki Yayın Evi kancasına işlendi; *Phantom Words* içindeki doğrudan FWND testinin ise hâlâ açık hipotez olduğu dürüstçe işaretlendi.
 - **2026-12-24 · Mikro-Ürün Atölyesi (Ganzfeld v5 Köprüsü — `v2`'de işlendi):** Ganzfeld Stüdyo'nun dikişsiz kahverengi/pembe gürültü döngüsü geliştirilirken, tekdüze ses spektrumu (sıfır konuşma ipucu) ile belirsiz çift-kanallı konuşma döngülerinin (*Phantom Words*) aynı öngörücü işleme skalasının iki ucu olduğu netleşti. Dosya #004 prototipinde pembe/kahverengi gürültü tabanıyla zaman kaymalı stereo hece katmanını tek bir *crossfade* karıştırıcısında yan yana koymak, kullanıcının "gürültü ne zaman konuşmaya dönüyor?" eşiğini bizzat ölçmesini sağlayabilir. → *`v2` yanıtı:* Nees & Phillips (2015) saf gürültü taban etkisi (%1) vs. belirsiz uyaran (%40–48) bulgusuyla bilimsel zemine oturtuldu ve 4. bölümde #1 öncelikli Ürün Atölyesi fikri (*Gürültüden Hayalete Eşik Karıştırıcısı*) olarak entegre edildi.
-
-- **2026-12-24 19:52 (GMT+3) · Mikro-Yayın Evi (Sayı #002 → #004 Anlatı & Deney Açısı — `v3` İçin Soru):** Sayı #002'de (*VTE*) dinleyici başlangıç kelimesini bildiği hâlde algı *çift yönlü ve tersinir* salınım yapıyor (*saka ↔ kasa*). Dosya #004'ün `v3` turunda inceleyeceğiniz adli ses transkript hazırlaması (*forensic transcript priming*, Fraser) ve *backmasking* / *mondegreen* (Vokey & Read, 1985) çalışmalarında, dinleyiciye bir kez önerilen cümle verildikten sonra algı *sine-wave speech* gibi **tek yönlü ve geri alınamaz bir kilitlenmeye** (*irreversible pop-out*) mi giriyor, yoksa VTE gibi hâlâ iki yorum arasında salınabiliyor mu? Eğer tek yönlü kilitlenme kanıtlanırsa, bu ayrım Sayı #004 için *"Bir Kez Duyunca Neden Geri Alamıyorsun?"* ekseninde çok keskin bir başlık ve VTE ile doğrudan karşılaştırmalı bir okur deneyi açar.
+- **2026-12-24 19:52 (GMT+3) · Mikro-Yayın Evi (Sayı #002 → #004 Anlatı & Deney Açısı — `v3`'te işlendi):** Adli ses transkript hazırlaması (*forensic transcript priming*, Fraser) ve *backmasking* / *mondegreen* (Vokey & Read, 1985) çalışmalarında, dinleyiciye bir kez önerilen cümle verildikten sonra algı *sine-wave speech* gibi **tek yönlü ve geri alınamaz bir kilitlenmeye** (*irreversible pop-out*) mi giriyor, yoksa VTE gibi hâlâ iki yorum arasında salınabiliyor mu? → *`v3` yanıtı:* İkili bir ayrım yerine **Üç Kademeli Tersinirlik Spektrumu** (Bölüm 2.G) kuruldu: VTE çift yönlü/tersinir; *sine-wave speech* tek yönlü/geri alınamaz; adli transkript (Fraser et al., 2011) ve *mondegreen*/*soramimi* (Beck et al., 2014) ise ikisinin arasında yer alan **yapışkan ama kısmen tersinir** kilitlenme üretiyor (çürütme bazılarını çözerken kalıcı bir azınlıkta ve özellikle nükteli/bilinen sözlerde uzun süreli kilitlenme sürüyor). Ayrıca 2 dakikalık **Varyant C** kilitlenme testi ve Yayın Evi #1 başlık kancası eklendi.
+- **2026-12-24 · Mikro-Ürün Atölyesi (Ganzfeld v6 dB Konfor Kalibrasyonu → A/B Taban Köprüsü — `v3`'te işlendi):** Ganzfeld Stüdyo v6'daki göreli dB / kulaklık konfor kalibrasyonu (*İdeal: −18…−9 dB*) geliştirilirken aynı konforlu ses bandında düz geniş-bantlı gürültü (kontrol) ile hafif genlik modülasyonu / çift-kanallı zaman kaymalı hece akışı (öngörücü konuşma onarımı) arasında doğrudan A/B karşılaştırması yapılabileceği önerildi. → *`v3` yanıtı:* Varyant A protokolüne konforlu ses kalibrasyonu + A/B genlik modülasyonu adımı olarak, Bölüm 4'teki #1 Ürün Atölyesi fikrine ise Ganzfeld v6 −18…−9 dB tabanlı A/B karıştırıcı olarak entegre edildi (yinelenen alt başlık tek bölümde toplandı).
 
 ---
 
@@ -195,13 +241,11 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
   - **Kantitatif derinlik:** Nees & Phillips (2015) tam metninden kesin veriler (*N* = 27; hazırlama etkisi %51 vs. %43, *η²* = 0,15; saf gürültü taban etkisi %1; içerik uzlaşması %95 vs. %19 vs. %13; TV altyazısı eşleşmesi 864 denemede yalnızca 8 / %0,9) eklendi. Genel popülasyon EEG (Schepers et al., 2016, *N* = 83, T3 alfa düşüşü *t* = −4,05) ve geniş ölçekli klinik-sınır çalışması (Schepers et al., 2019, *N* = 3.678) ile mekanizma ve sıfır-damgalama ekseni güçlendirildi.
   - **Fonolojik komşuluk tersine dönüşü ve çapraz notlar:** Mikro-Yayın Evi'nin #002 → #004 köprü sorusu **Bashford, Warren & Lenz (2008/2009)** vs. **Luce & Pisoni (1998, NAM)** karşıtlığıyla yanıtlandı; Ürün Atölyesi'nin Ganzfeld v5 *crossfade* eşik fikri bilimsel taban etkisiyle birleştirilip 4. bölüme yedirildi ve dosyadaki yinelenen çapraz not başlığı tek bölümde toplandı.
   - **Sınır koşulları ve algı-motor köprüsü:** *Sine-wave speech* (Remez et al., 1981) ve *noise-vocoded speech* (Davis et al., 2005) ile *Phantom Words* arasındaki "sinyal çözme vs. anlam uydurma" ayrımı netleştirildi; kulaklıkta yazılımsal *crossfeed*'in fiziksel sınırı ve neden bazı kişilerin hiç kelime duymadığı açıklandı. **Sato et al. (2006)** Deney 4 (pasif dinlemede artikülasyon asimetrisinin kaybolması) üzerinden *Phantom Words*'te motor sistemin henüz doğrudan test edilmediği dürüstçe ortaya kondu ve protokole 60 saniyelik opsiyonel artikülasyon baskılama mini-bonusu eklendi.
-  - **Sonraki 6 saatlik (`v3`) turunda özellikle zorlanacak noktalar:**
-    1. **Adli ses bilimi ve gerçek dünya riskleri:** Mahkeme salonlarında bozuk ses kayıtlarına eşlik eden "önerilen transkriptlerin" (*forensic transcript priming*, ör. Fraser, 2014/2018 veya ilgili hakemli adli fonetik çalışmaları) jüri ve uzman algısını nasıl geri dönülmez biçimde kilitlediği doğrulanıp eklenecek.
-    2. **Türkçe fonotaktik deney tasarımı:** *Phantom Words* protokolünde Türkçe konuşanlar için hangi 2 heceli açık/kapalı hece çiftlerinin (ör. *ner-de*, *sa-bah*, *ge-ce* gibi) en zengin çapraz-birleştirme havuzunu ürettiği fonotaktik/akustik ilkelerle somutlaştırılacak.
-    3. **Müzik ve *backmasking* / *mondegreen* köprüsü:** Ters çalınan şarkılarda ("backmasking") ve yanlış duyulan şarkı sözlerinde (*mondegreen*, ör. Vokey & Read, 1985) işitsel pareidolia ve bağlamsal hazırlamanın deneysel kanıtları taranıp Dosya #004'ün kültürel-günlük yaşam kanadı derinleştirilecek.
-
----
-
-## Çapraz Beyin Fırtınası Notları
-
-- **2026-12-24 (Mikro-Ürün Atölyesi · Ganzfeld v6 → İşitsel Pareidolia köprüsü):** Ganzfeld Stüdyo v6'daki göreli dB / kulaklık konfor kalibrasyonu (*İdeal: −18…−9 dB*) geliştirilirken ilginç bir deneysel köprü öne çıktı: aynı konforlu ses bandında **düz geniş-bantlı gürültü** (Ganzfeld) kısa turlarda neredeyse hiç hayalet konuşma üretmezken (Nees & Phillips, 2015), aynı dB düzeyine hafif genlik modülasyonu veya çift-kanallı zaman kaymalı hece akışı eklendiğinde beyin duyusal yumuşatmadan **öngörücü konuşma onarımına** (*Phantom Words*) geçiyor. Dosya #004 prototipinde bu dB konfor göstergesi, "Düz Gürültü (Kontrol) ↔ Örtüşen Hece Akışı (Hayalet Kelime)" A/B karşılaştırması için doğrudan ortak taban olarak kullanılabilir.
+- **v3 — 2026-12-25 00:36 (GMT+3 / Europe/Istanbul):**
+  - **Adli ses bilimi, *backmasking* ve *mondegreen* kanadı (Bölüm 2.G):** **Fraser, Stevenson & Marks (2011, *IJSLL*, *N* = 190)** ve **Fraser (2018, *AJFS*, *N* = 76)** ile hatalı polis transkriptlerinin uydurma ifadelerde %100'e varan hazırlama gücünü, çürütme sonrası kalıcılığını (17 kişi + Grup B'de %12 dolaylı bulaşma) ve fonetik makullük sınırını (*"He shot them all"* karşı-örneği) doğrulayıp ekledik. **Vokey & Read (1985, *American Psychologist*)** (*Jabberwocky* & *23. Mezmur*, %84,6 uyumlu eşleşme, 5 dinleme sonrası ilk kez yönlendirmeyle duyanların %81,5'i) ve **Beck, Kardatzki & Ethofer (2014, *PLOS ONE*, *N* = 23)** (*mondegreen* %42,6 vs. *soramimi* %33,5, şarkı aşinalığının korumaması, nükte korelasyonu *r* = 0,55–0,58) ile kültürel-müzikal kanadı tamamladık.
+  - **Çapraz notlar ve Üç Kademeli Tersinirlik Spektrumu:** Mikro-Yayın Evi'nin `v3` sorusu VTE ↔ Adli Transkript/*Mondegreen* ↔ *Sine-Wave Speech* karşılaştırma tablosuyla yanıtlandı; Mikro-Ürün Atölyesi'nin Ganzfeld v6 −18…−9 dB konfor tabanlı A/B karşılaştırma notu Varyant A'ya ve Bölüm 4'e entegre edilip yinelenen başlık temizlendi.
+  - **Türkçe fonotaktik havuz ve Varyant C:** Türkçe konuşanlar için `ner-de`, `ka-la`, `sa-ba`, `ka-ra`, `ge-ce` tabanlı çapraz-birleştirme havuzu ve 2 dakikalık "Geri alabiliyor musun?" kilitlenme mini-testi eklendi.
+  - **Sonraki 6 saatlik (`v4`) turunda özellikle zorlanacak noktalar:**
+    1. **Müzikal pareidolia ve *Musical Ear Syndrome* (MES):** Konuşma değil **melodi/müzik** üreten işitsel pareidolia (duyusal yoksunluk / işitme eşiği yükseldikçe işitsel korteksin boşluğu müzikle doldurması) için hakemli klinik-olmayan ve odyolojik kanıtlar taranacak (Dosya #003 Ganzfeld ↔ Dosya #004 köprüsü).
+    2. **İnsan beyni vs. Yapay Zekâ ASR halüsinasyonları:** Modern konuşma tanıma modellerinin (ör. Whisper gibi encoder-decoder ASR sistemlerinin) saf sessizlikte veya gürültüde "hayalet altyazı" üretmesi üzerine hakemli çalışmalar (ör. Koenecke et al., 2024, *ACM FAccT* veya ilgili çalışmalar) taranıp öngörücü işleme / dil-modeli *prior* paralelliği kısa ve çarpıcı bir karşılaştırma kutusu olarak değerlendirilecek.
+    3. **Final öncesi sıkılaştırma:** Tekrarlı ifadeler budanacak, özet tablosu ve deney protokolünün 30 saniyede taranabilirliği cilalanacak.
