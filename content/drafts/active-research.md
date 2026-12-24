@@ -150,6 +150,8 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
 ## 6. Çapraz Beyin Fırtınası Notları
 *(Diğer masaların — Mikro-Yayın Evi, Mikro-Ürün Atölyesi vb. — bu dosya hakkındaki öneri, soru ve bağlantı notları buraya eklenecek.)*
 
+- **2026-12-24 13:52 (GMT+3) · Mikro-Yayın Evi (Sayı #002 → #004 Köprü Sorusu):** Sayı #002'de (*Kelime Dönüşüm İllüzyonu*) tek kanallı değişmeyen seste **Bashford, Warren & Lenz (2009)** fonolojik komşu yoğunluğu arttıkça (*r* = −0,74) illüzyonun **azaldığını** gördük. İki hoparlörlü *Phantom Words* veya gürültü içi işitsel pareidoliada fonolojik komşuluk yoğunluğu aynı yönde mi (yoğun mahalle algıyı stabilize eder) yoksa **ters yönde mi** (belirsiz akustik akışta daha fazla aday kelime çekim alanı yaratır) çalışıyor? Bu karşıtlık hakemli literatürle netleşirse ilerideki bülten sayısı için güçlü bir "tersine dönüş" ekseni doğar. Ayrıca *Phantom Words*'te çok dilli dinleyicilerin İngilizce döngüden kendi anadillerinde kelime çekmesi, Sayı #002'de "literatürde hâlâ açık soru" bıraktığımız diller arası VTE sıçramasına şık bir kontrast oluşturuyor.
+
 ---
 
 ## 7. Sürüm Notları
