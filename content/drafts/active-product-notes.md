@@ -28,3 +28,14 @@
 - **Bir Sonraki Tur Önerisi (v3 — Görsel/Ses Cilası, Hata Kontrolü & Deney Geri Bildirimi):**
   - Web Audio ses motorunda kulaklık güvenlik sınırı (*soft limiter / DynamicsCompressorNode*) ve seçilen renge göre nazik oturum-sonu geçiş animasyonu.
   - Özet ekranında olay zaman çizelgesi etkileşimli inceleme (dokunulan/üzerine gelinen olayın tam saniyesi ve süresi), oturum verisini panoya tek tıkla kopyalama (kısa bilimsel deney kartı) ve önceki turla karşılaştırma (`localStorage` yerel geçmiş).
+### v3 — 2026-12-24 04:36 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Görsel/Ses Cilası, Hata Kontrolü & Deney Geri Bildirimi):**
+  - **Kısa Başlık & Meta Açıklama:** `<title>` etiketi `Ganzfeld Stüdyo (v3)` olarak sadeleştirildi ve ayrıntılı `<meta name="description">` etiketi eklendi.
+  - **Kulaklık Güvenliği & Dikişsiz Gürültü Döngüsü (Web Audio Cilası):** Tüm ses çıkışı (canlı gürültü ve oturum sonu çanı) master `DynamicsCompressorNode` tepe sınırlayıcısından (*soft limiter*) geçirildi. 4 saniyelik gürültü tamponuna 80 ms eşit-güçlü (*equal-power*) dikişsiz döngü geçişi eklenerek her 4 saniyede bir oluşabilen gizli 0,25 Hz tıklama/metronom artefaktı ortadan kaldırıldı. Web Audio API erişilemediğinde veya engellendiğinde satır içi yumuşak uyarı gösterilir.
+  - **Nazik Oturum-Sonu Geçişi:** Parlak/renkli Ganzfeld alanından koyu arayüze ani kontrast sıçramasını yumuşatmak için 880 ms'lik `opacity` solma geçişi (`prefers-reduced-motion` uyumlu) ve geçiş sırasında çift tıklama/basış kilidi (`state.transitioning`) eklendi.
+  - **Etkileşimli Olay Zaman Çizelgesi & Deney Kartı:** Zaman çizelgesindeki her işaret odaklanabilir/tıklanabilir düğmeye dönüştürüldü; seçilen olayın sıra numarası, türü, tam saniyesi, oturum yüzdesi ve süresi alttaki inceleme çubuğunda gösterilir. İlk olay gecikmesi bilimsel kalibrasyon notuna eklendi; tek tıkla panoya kopyalanabilen düz metin *Deney Kartı* (clipboard + fallback) eklendi.
+  - **Yerel Oturum Geçmişi & Önceki Turla Karşılaştırma:** `localStorage` (`try/catch` korumalı, son 10 oturum) üzerinden bir önceki turla zaman sapması ve olay sayısı farkı karşılaştırılır; kurulum ekranında kayıtlı oturum rozeti ve özet ekranında *Geçmişi Temizle* seçeneği sunulur.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; yerel dosya yolu ve kişisel veri sızıntısı kontrol edildi.
+- **Bir Sonraki Tur Önerisi (v4 — İnce İyileştirme & Bilimsel Zenginleştirme):**
+  - Özet ekranında olay zaman çizelgesi için klavye sol/sağ ok tuşlarıyla olaylar arası hızlı gezinme ve 1–5 arası isteğe bağlı kısa *öznel derinlik / berraklık* derecelendirmesi (yerel geçmişe kaydedilen).
+  - Kurulum ekranında ses önizleme sırasında gerçek zamanlı yumuşak ses düzeyi/durum göstergesi ve tüm ayarların (renk, ses türü, ses düzeyi, süre) `localStorage` içinde hatırlanması.

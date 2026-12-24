@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo — Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer (v2)</title>
-  <meta name="description" content="Duyusal tekdüzelik altında (0 Hz sabit difüz ışık ve tekdüze ses) beynin sis, sönümleme ve zaman sıkışması üretimini ölçen interaktif stüdyo.">
+  <title>Ganzfeld Stüdyo (v3)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, canlı Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü ve göz kapalı olay zaman çizelgesiyle tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -45,6 +45,14 @@
       margin-bottom: 22px;
     }
 
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     .badge {
       display: inline-block;
       font-size: 12px;
@@ -55,7 +63,12 @@
       border: 1px solid rgba(127, 166, 138, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+    }
+
+    .badge-muted {
+      color: var(--muted);
+      background: rgba(154, 167, 180, 0.09);
+      border-color: rgba(154, 167, 180, 0.25);
     }
 
     h1 {
@@ -119,6 +132,7 @@
 
     .opt-btn:focus-visible,
     .btn:focus-visible,
+    .tl-event:focus-visible,
     input[type="range"]:focus-visible {
       outline: 2px solid var(--accent-strong);
       outline-offset: 2px;
@@ -206,6 +220,16 @@
       opacity: 0;
     }
 
+    .status-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-note.warn {
+      color: #e5a99e;
+    }
+
     .btn {
       appearance: none;
       border: 1px solid var(--panel-border);
@@ -244,6 +268,24 @@
       background: var(--accent-strong);
     }
 
+    .btn-sm {
+      padding: 6px 12px;
+      min-height: 34px;
+      font-size: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .action-row .btn {
+      flex: 1;
+      min-width: 180px;
+    }
+
     .hint-box {
       font-size: 13px;
       color: var(--muted);
@@ -256,7 +298,7 @@
 
     .hidden { display: none !important; }
 
-    /* Zero-HUD Ganzfeld Field */
+    /* Zero-HUD Ganzfeld Field with gentle fade-out transition */
     #fieldOverlay {
       position: fixed;
       inset: 0;
@@ -274,6 +316,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      opacity: 1;
+      transition: opacity 0.85s ease;
+    }
+
+    #fieldOverlay.fading-out {
+      opacity: 0;
+      pointer-events: none;
+      cursor: default;
     }
 
     #fieldIntro {
@@ -424,7 +474,7 @@
 
     .timeline-bar {
       position: relative;
-      height: 36px;
+      height: 40px;
       background: #10151a;
       border: 1px solid var(--panel-border);
       border-radius: 8px;
@@ -434,10 +484,24 @@
 
     .tl-event {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 5px;
+      bottom: 5px;
+      border: none;
+      padding: 0;
       border-radius: 4px;
-      min-width: 4px;
+      min-width: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      opacity: 0.88;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tl-event:hover,
+    .tl-event.selected {
+      opacity: 1;
+      transform: scaleY(1.1);
+      box-shadow: 0 0 0 2px #f0f4f8;
+      z-index: 2;
     }
 
     .tl-event.imge {
@@ -453,6 +517,26 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .tl-inspector {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tl-inspector strong {
+      color: var(--text);
     }
 
     .legend {
@@ -488,6 +572,68 @@
       color: var(--text);
     }
 
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .history-header h2 {
+      margin: 0;
+    }
+
+    .compare-box {
+      background: #12171c;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .compare-box strong {
+      color: var(--text);
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .history-item strong {
+      color: var(--text);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #fieldOverlay,
+      #fieldIntro,
+      #fieldExitBtn,
+      #exitConfirmPill,
+      .tl-event {
+        transition-duration: 0.05s;
+      }
+    }
+
     @media (max-width: 520px) {
       h1 { font-size: 23px; }
       .card { padding: 15px 14px; }
@@ -495,13 +641,17 @@
       .opt-btn { padding: 10px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-num { font-size: 17px; }
+      .action-row .btn { min-width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="wrap" id="setupScreen">
     <header>
-      <span class="badge">Ganzfeld Stüdyo · v2</span>
+      <div class="badge-row">
+        <span class="badge">Ganzfeld Stüdyo · v3</span>
+        <span class="badge badge-muted hidden" id="historyBadge"></span>
+      </div>
       <h1>Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer</h1>
       <p class="subtitle">
         Duyusal yoksunluk değil, <strong>duyusal tekdüzelik</strong>: 0 Hz sabit difüz ışık ve tekdüze ses altında beynin sis, sönümleme ve zaman sıkışması üretimini ölç.
@@ -535,7 +685,7 @@
     </section>
 
     <section class="card">
-      <h2>2. Ses Alanı (Web Audio API Canlı Gürültü)</h2>
+      <h2>2. Ses Alanı (Web Audio API · Kulaklık Sınırlayıcılı)</h2>
       <div class="option-grid" id="noiseOptions" role="radiogroup" aria-label="Ses alanı türü">
         <button type="button" class="opt-btn active" aria-pressed="true" data-noise="brown">
           <span class="opt-title">Kahverengi Gürültü</span>
@@ -562,6 +712,7 @@
         </label>
         <button type="button" class="btn" id="previewAudioBtn">Sesi Önizle</button>
       </div>
+      <p class="status-note" id="audioStatus">Dikişsiz döngü &amp; kulaklık tepe sınırlayıcısı (soft limiter) etkin.</p>
     </section>
 
     <section class="card">
@@ -603,7 +754,9 @@
   <!-- Post-Session: Step 1 Unanchored Time Estimation -->
   <div class="wrap hidden" id="estimateScreen">
     <section class="card">
-      <span class="badge">Oturum Bitti · Adım 1</span>
+      <div class="badge-row">
+        <span class="badge">Oturum Bitti · Adım 1</span>
+      </div>
       <h2>Sence kaç dakika geçti?</h2>
       <p class="subtitle">Gerçek süreyi görmeden önce çıpasız içsel hissine göre kaydırıcıda bir noktaya dokun.</p>
       <div class="estimate-val" id="estimateDisplay" aria-live="polite">— dk</div>
@@ -629,7 +782,9 @@
   <!-- Post-Session: Step 2 Summary -->
   <div class="wrap hidden" id="summaryScreen">
     <header>
-      <span class="badge">Oturum Özeti · Ganzfeld v2</span>
+      <div class="badge-row">
+        <span class="badge">Oturum Özeti · Ganzfeld v3</span>
+      </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
       <p class="subtitle" id="summaryMeta"></p>
     </header>
@@ -654,12 +809,15 @@
         </div>
       </div>
 
-      <h2>Olay Zaman Çizelgesi</h2>
-      <div class="timeline-bar" id="timelineBar"></div>
+      <h2>Etkileşimli Olay Zaman Çizelgesi</h2>
+      <div class="timeline-bar" id="timelineBar" role="group" aria-label="Oturum olay zaman çizelgesi"></div>
       <div class="tl-axis">
         <span>00:00</span>
         <span id="tlMid">—</span>
         <span id="tlEnd">—</span>
+      </div>
+      <div class="tl-inspector" id="timelineInspector" aria-live="polite">
+        İncelemek için çizelgedeki bir olaya dokun veya tıkla.
       </div>
       <div class="legend">
         <span><i style="background:#e3b59b"></i>İmge / Sis (kısa basış)</span>
@@ -672,12 +830,28 @@
       <p class="sci-note" id="calibrationText"></p>
     </section>
 
-    <button type="button" class="btn btn-primary" id="restartBtn">Yeni Oturum Ayarla</button>
+    <section class="card hidden" id="historyCard">
+      <div class="history-header">
+        <h2>Önceki Turlarla Karşılaştırma (Yerel)</h2>
+        <button type="button" class="btn btn-sm" id="clearHistoryBtn">Geçmişi Temizle</button>
+      </div>
+      <div class="compare-box hidden" id="compareBox"></div>
+      <ul class="history-list" id="historyList"></ul>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="btn" id="copyCardBtn">Deney Kartını Kopyala</button>
+      <button type="button" class="btn btn-primary" id="restartBtn">Yeni Oturum Ayarla</button>
+    </div>
+    <p class="status-note" id="copyFeedback" aria-live="polite"></p>
   </div>
 
   <script>
     (function () {
       "use strict";
+
+      const HISTORY_KEY = "ganzfeld_studio_history_v1";
+      const MAX_HISTORY = 10;
 
       const state = {
         color: "#7fa68a",
@@ -687,6 +861,7 @@
         volume: 0.35,
         durationMin: 5,
         running: false,
+        transitioning: false,
         startTimeMs: 0,
         plannedSec: 300,
         elapsedSec: 0,
@@ -695,10 +870,12 @@
         activePress: null,
         timerId: null,
         introTimeoutId: null,
+        fadeTimeoutId: null,
         exitArmTimeoutId: null,
         exitArmed: false,
         previewing: false,
-        estimateTouched: false
+        estimateTouched: false,
+        lastSummaryText: ""
       };
 
       // Multi-touch / palm rejection & unified keyboard input sets
@@ -711,6 +888,7 @@
 
       // DOM refs
       const setupScreen = document.getElementById("setupScreen");
+      const historyBadge = document.getElementById("historyBadge");
       const fieldOverlay = document.getElementById("fieldOverlay");
       const fieldIntro = document.getElementById("fieldIntro");
       const fieldExitBtn = document.getElementById("fieldExitBtn");
@@ -721,6 +899,7 @@
       const volumeSlider = document.getElementById("volumeSlider");
       const volumeLabel = document.getElementById("volumeLabel");
       const previewAudioBtn = document.getElementById("previewAudioBtn");
+      const audioStatus = document.getElementById("audioStatus");
       const startBtn = document.getElementById("startBtn");
 
       const estimateSlider = document.getElementById("estimateSlider");
@@ -728,21 +907,96 @@
       const estimateHint = document.getElementById("estimateHint");
       const nudgeBtns = Array.prototype.slice.call(document.querySelectorAll(".nudge-btn"));
       const confirmEstimateBtn = document.getElementById("confirmEstimateBtn");
+
+      const timelineBar = document.getElementById("timelineBar");
+      const timelineInspector = document.getElementById("timelineInspector");
+      const historyCard = document.getElementById("historyCard");
+      const compareBox = document.getElementById("compareBox");
+      const historyList = document.getElementById("historyList");
+      const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+      const copyCardBtn = document.getElementById("copyCardBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
       const restartBtn = document.getElementById("restartBtn");
 
-      // Web Audio Noise Engine (with iOS Safari "interrupted" recovery)
+      const noiseNames = {
+        brown: "Kahverengi gürültü",
+        pink: "Pembe gürültü",
+        white: "Beyaz gürültü",
+        silence: "Sessizlik"
+      };
+
+      // LocalStorage safe helpers
+      function loadHistory() {
+        try {
+          const raw = window.localStorage.getItem(HISTORY_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          window.localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+        } catch (_) {}
+      }
+
+      function updateSetupHistoryBadge() {
+        const list = loadHistory();
+        if (list.length > 0) {
+          historyBadge.textContent = "Kayıtlı yerel oturum: " + list.length;
+          historyBadge.classList.remove("hidden");
+        } else {
+          historyBadge.classList.add("hidden");
+        }
+      }
+
+      // Web Audio Noise Engine with soft limiter & seamless loop crossfade
       let audioCtx = null;
+      let masterLimiter = null;
       let noiseSource = null;
       let gainNode = null;
 
+      function setAudioNotice(msg, isWarn) {
+        audioStatus.textContent = msg;
+        audioStatus.classList.toggle("warn", Boolean(isWarn));
+      }
+
       function ensureAudioCtx() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
-          audioCtx.resume().catch(function () {});
+        if (!Ctx) {
+          setAudioNotice("Bu tarayıcıda Web Audio API bulunamadı; yalnızca görsel alan çalışacak.", true);
+          return null;
         }
-        return audioCtx;
+        try {
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+            if (typeof audioCtx.createDynamicsCompressor === "function") {
+              masterLimiter = audioCtx.createDynamicsCompressor();
+              masterLimiter.threshold.setValueAtTime(-14, audioCtx.currentTime);
+              masterLimiter.knee.setValueAtTime(18, audioCtx.currentTime);
+              masterLimiter.ratio.setValueAtTime(6, audioCtx.currentTime);
+              masterLimiter.attack.setValueAtTime(0.004, audioCtx.currentTime);
+              masterLimiter.release.setValueAtTime(0.18, audioCtx.currentTime);
+              masterLimiter.connect(audioCtx.destination);
+            }
+          }
+          if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+            audioCtx.resume().catch(function () {
+              setAudioNotice("Tarayıcı sesi engelledi; ekrana dokununca otomatik açılır.", true);
+            });
+          }
+          return audioCtx;
+        } catch (_) {
+          setAudioNotice("Ses motoru başlatılamadı; görsel oturum sessiz devam eder.", true);
+          return null;
+        }
+      }
+
+      function getMasterDest(ctx) {
+        return masterLimiter || ctx.destination;
       }
 
       function recoverAudioIfNeeded() {
@@ -752,19 +1006,21 @@
         }
       }
 
+      // Click-free 4s noise buffer with 80ms equal-power loop crossfade
       function createNoiseBuffer(ctx, type) {
         const sampleRate = ctx.sampleRate;
         const length = sampleRate * 4;
-        const buffer = ctx.createBuffer(1, length, sampleRate);
-        const data = buffer.getChannelData(0);
+        const fadeLen = Math.min(Math.floor(sampleRate * 0.08), Math.floor(length / 8));
+        const rawLen = length + fadeLen;
+        const raw = new Float32Array(rawLen);
 
         if (type === "white") {
-          for (let i = 0; i < length; i++) {
-            data[i] = (Math.random() * 2 - 1) * 0.28;
+          for (let i = 0; i < rawLen; i++) {
+            raw[i] = (Math.random() * 2 - 1) * 0.28;
           }
         } else if (type === "pink") {
           let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-          for (let i = 0; i < length; i++) {
+          for (let i = 0; i < rawLen; i++) {
             const w = Math.random() * 2 - 1;
             b0 = 0.99886 * b0 + w * 0.0555179;
             b1 = 0.99332 * b1 + w * 0.0750759;
@@ -772,16 +1028,29 @@
             b3 = 0.86650 * b3 + w * 0.3104856;
             b4 = 0.55000 * b4 + w * 0.5329522;
             b5 = -0.7616 * b5 - w * 0.0168980;
-            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
+            raw[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
             b6 = w * 0.115926;
           }
         } else {
           let lastOut = 0;
-          for (let i = 0; i < length; i++) {
+          for (let i = 0; i < rawLen; i++) {
             const w = Math.random() * 2 - 1;
             lastOut = (lastOut + 0.02 * w) / 1.02;
-            data[i] = lastOut * 1.8;
+            raw[i] = lastOut * 1.8;
           }
+        }
+
+        const buffer = ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = raw[i];
+        }
+        // Blend tail [length .. length+fadeLen) into head [0 .. fadeLen) for zero loop seam
+        for (let i = 0; i < fadeLen; i++) {
+          const t = i / fadeLen;
+          const headGain = Math.sin(t * Math.PI * 0.5);
+          const tailGain = Math.cos(t * Math.PI * 0.5);
+          data[i] = raw[i] * headGain + raw[length + i] * tailGain;
         }
         return buffer;
       }
@@ -792,21 +1061,25 @@
         const ctx = ensureAudioCtx();
         if (!ctx) return;
 
-        const src = ctx.createBufferSource();
-        src.buffer = createNoiseBuffer(ctx, state.noise);
-        src.loop = true;
+        try {
+          const src = ctx.createBufferSource();
+          src.buffer = createNoiseBuffer(ctx, state.noise);
+          src.loop = true;
 
-        const gain = ctx.createGain();
-        const now = ctx.currentTime;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(state.volume * 0.65, now + (fadeSec || 1.2));
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(state.volume * 0.65, now + (fadeSec || 1.2));
 
-        src.connect(gain);
-        gain.connect(ctx.destination);
-        src.start(now);
+          src.connect(gain);
+          gain.connect(getMasterDest(ctx));
+          src.start(now);
 
-        noiseSource = src;
-        gainNode = gain;
+          noiseSource = src;
+          gainNode = gain;
+        } catch (_) {
+          setAudioNotice("Gürültü akışı başlatılamadı; görsel alan etkin.", true);
+        }
       }
 
       function stopNoise(fadeSec) {
@@ -822,8 +1095,8 @@
           gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
           gain.gain.linearRampToValueAtTime(0.0001, now + dur);
           src.stop(now + dur + 0.05);
-        } catch (e) {
-          try { src.stop(); } catch (_) {}
+        } catch (_) {
+          try { src.stop(); } catch (__) {}
         }
       }
 
@@ -831,19 +1104,22 @@
         const ctx = ensureAudioCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
+        const peak = Math.max(0.05, Math.min(0.14, (state.volume || 0.35) * 0.28));
         const freqs = [432, 648];
         freqs.forEach(function (f, idx) {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, now + idx * 0.18);
-          g.gain.setValueAtTime(0.0001, now + idx * 0.18);
-          g.gain.linearRampToValueAtTime(0.12, now + idx * 0.18 + 0.08);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 2.2);
-          osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start(now + idx * 0.18);
-          osc.stop(now + idx * 0.18 + 2.3);
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + idx * 0.18);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.18);
+            g.gain.linearRampToValueAtTime(peak, now + idx * 0.18 + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 2.2);
+            osc.connect(g);
+            g.connect(getMasterDest(ctx));
+            osc.start(now + idx * 0.18);
+            osc.stop(now + idx * 0.18 + 2.3);
+          } catch (_) {}
         });
       }
 
@@ -899,7 +1175,13 @@
       bindOptionGroup("noiseOptions", function (btn) {
         state.noise = btn.dataset.noise;
         if (state.previewing) {
-          startNoise(0.2);
+          if (state.noise === "silence") {
+            state.previewing = false;
+            stopNoise(0.2);
+            previewAudioBtn.textContent = "Sesi Önizle";
+          } else {
+            startNoise(0.2);
+          }
         }
       });
 
@@ -944,7 +1226,7 @@
       }
 
       function armOrExit() {
-        if (!state.running) return;
+        if (!state.running || state.transitioning) return;
         if (state.exitArmed) {
           disarmExit();
           finishSession(true);
@@ -963,7 +1245,7 @@
       }
 
       function recordPressStart() {
-        if (!state.running || state.activePress) return;
+        if (!state.running || state.transitioning || state.activePress) return;
         const prevEnd = state.events.length > 0
           ? state.events[state.events.length - 1].endSec
           : 0;
@@ -1025,12 +1307,15 @@
 
       // Session lifecycle
       function beginSession() {
+        if (state.running || state.transitioning) return;
         if (state.previewing) {
           state.previewing = false;
           previewAudioBtn.textContent = "Sesi Önizle";
         }
 
+        clearTimeout(state.fadeTimeoutId);
         state.running = true;
+        state.transitioning = false;
         state.plannedSec = state.durationMin * 60;
         state.startTimeMs = performance.now();
         state.elapsedSec = 0;
@@ -1041,6 +1326,7 @@
         activeKeys.clear();
         disarmExit();
 
+        fieldOverlay.classList.remove("fading-out");
         fieldOverlay.style.background = state.color;
         fieldOverlay.classList.toggle("dark-mode", state.darkMode);
         fieldIntro.style.opacity = "1";
@@ -1072,8 +1358,9 @@
       }
 
       function finishSession(early) {
-        if (!state.running) return;
+        if (!state.running || state.transitioning) return;
         state.running = false;
+        state.transitioning = true;
         state.endedEarly = Boolean(early);
         clearInterval(state.timerId);
         clearTimeout(state.introTimeoutId);
@@ -1084,7 +1371,7 @@
 
         releaseAllInputs(state.elapsedSec);
         releaseWakeLock();
-        stopNoise(0.8);
+        stopNoise(0.9);
         if (!early) {
           playGentleBell();
         }
@@ -1093,14 +1380,24 @@
           document.exitFullscreen().catch(function () {});
         }
 
-        fieldOverlay.classList.add("hidden");
+        // Prepare estimate screen underneath, then gently fade out the color field
         resetEstimateScreen();
         estimateScreen.classList.remove("hidden");
+        fieldOverlay.classList.add("fading-out");
+
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fadeMs = prefersReduced ? 60 : 880;
+        clearTimeout(state.fadeTimeoutId);
+        state.fadeTimeoutId = setTimeout(function () {
+          fieldOverlay.classList.add("hidden");
+          fieldOverlay.classList.remove("fading-out");
+          state.transitioning = false;
+        }, fadeMs);
       }
 
       // Keyboard input during session (Space + Enter + 2-stage Esc)
       window.addEventListener("keydown", function (e) {
-        if (!state.running) return;
+        if (!state.running || state.transitioning) return;
         recoverAudioIfNeeded();
         if (e.code === "Escape") {
           e.preventDefault();
@@ -1117,7 +1414,7 @@
       });
 
       window.addEventListener("keyup", function (e) {
-        if (!state.running) return;
+        if (!state.running || state.transitioning) return;
         if (e.code === "Space" || e.code === "Enter") {
           e.preventDefault();
           activeKeys.delete(e.code);
@@ -1127,7 +1424,7 @@
 
       // Fullscreen exit via browser Esc arms 2nd-stage confirm instead of silently trapping or killing
       document.addEventListener("fullscreenchange", function () {
-        if (state.running && !document.fullscreenElement && !state.exitArmed) {
+        if (state.running && !state.transitioning && !document.fullscreenElement && !state.exitArmed) {
           armOrExit();
         }
       });
@@ -1167,7 +1464,7 @@
       });
 
       fieldOverlay.addEventListener("pointerdown", function (e) {
-        if (!state.running) return;
+        if (!state.running || state.transitioning) return;
         if (e.target === fieldExitBtn || e.target === exitConfirmPill) return;
         e.preventDefault();
         recoverAudioIfNeeded();
@@ -1239,6 +1536,72 @@
         return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
       }
 
+      function formatDeviation(diffPct, tooShort) {
+        if (tooShort) return "< 30 sn (ölçüm dışı)";
+        if (diffPct <= -2) return "%" + Math.abs(diffPct).toFixed(0) + " sıkışma";
+        if (diffPct >= 2) return "+%" + diffPct.toFixed(0) + " uzama";
+        return "%0 (isabetli)";
+      }
+
+      function inspectEvent(ev, idx, totalSec, btnEl) {
+        timelineBar.querySelectorAll(".tl-event.selected").forEach(function (b) {
+          b.classList.remove("selected");
+        });
+        if (btnEl) btnEl.classList.add("selected");
+        const pct = Math.min(100, Math.round((ev.startSec / totalSec) * 100));
+        const label = ev.type === "imge" ? "İmge / Sis" : "Sönümleme (fade-out)";
+        timelineInspector.innerHTML =
+          "<span><strong>Olay #" + (idx + 1) + "/" + state.events.length + " · " + label + "</strong></span>" +
+          "<span>An: <strong>" + formatTime(ev.startSec) + "</strong> (%" + pct + ") · Süre: <strong>" + ev.durationSec.toFixed(2) + " sn</strong></span>";
+      }
+
+      function renderHistory(currentEntry, prevHistory) {
+        const all = [currentEntry].concat(prevHistory).slice(0, MAX_HISTORY);
+        saveHistory(all);
+        updateSetupHistoryBadge();
+
+        if (prevHistory.length === 0) {
+          historyCard.classList.add("hidden");
+          return;
+        }
+
+        historyCard.classList.remove("hidden");
+
+        // Compare against most recent prior session
+        const prev = prevHistory[0];
+        let cmp = "";
+        if (!currentEntry.tooShort && !prev.tooShort) {
+          const deltaPct = Math.round(currentEntry.diffPct - prev.diffPct);
+          const dirText = deltaPct < -1
+            ? Math.abs(deltaPct) + " puan daha fazla zaman sıkışması"
+            : deltaPct > 1
+              ? deltaPct + " puan daha uzun öznel süre algısı"
+              : "neredeyse aynı zaman algısı";
+          cmp = "Önceki tura (" + prev.colorName + ", " + formatTime(prev.actualSec) + ") göre <strong>" + dirText + "</strong>; ";
+        } else {
+          cmp = "Önceki tur (" + prev.colorName + ", " + formatTime(prev.actualSec) + ") ile olay karşılaştırması: ";
+        }
+        const currEvTotal = currentEntry.imgeCount + currentEntry.fadeCount;
+        const prevEvTotal = prev.imgeCount + prev.fadeCount;
+        const evDiff = currEvTotal - prevEvTotal;
+        cmp += evDiff === 0
+          ? "toplam olay sayısı aynı (<strong>" + currEvTotal + "</strong>)."
+          : "toplam olay sayısı <strong>" + (evDiff > 0 ? "+" + evDiff : String(evDiff)) + "</strong> (" + prevEvTotal + " → " + currEvTotal + ").";
+        compareBox.innerHTML = cmp;
+        compareBox.classList.remove("hidden");
+
+        historyList.innerHTML = "";
+        all.slice(0, 5).forEach(function (item, idx) {
+          const li = document.createElement("li");
+          li.className = "history-item";
+          const tag = idx === 0 ? "Bu tur" : "#" + (all.length - idx);
+          li.innerHTML =
+            "<span><strong>" + tag + "</strong> · " + item.colorName + " · " + formatTime(item.actualSec) + "</span>" +
+            "<span>" + formatDeviation(item.diffPct, item.tooShort) + " · " + item.imgeCount + " imge / " + item.fadeCount + " sönüm</span>";
+          historyList.appendChild(li);
+        });
+      }
+
       confirmEstimateBtn.addEventListener("click", function () {
         if (!state.estimateTouched) return;
         const estMin = Number(estimateSlider.value);
@@ -1249,43 +1612,47 @@
         document.getElementById("statActual").textContent = formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk)";
         document.getElementById("statEstimate").textContent = estMin.toFixed(1) + " dk";
 
-        let compText = "%0";
-        if (tooShort) {
-          compText = "< 30 sn (ölçüm dışı)";
-        } else if (diffPct <= -2) {
-          compText = "%" + Math.abs(diffPct).toFixed(0) + " sıkışma";
-        } else if (diffPct >= 2) {
-          compText = "+%" + diffPct.toFixed(0) + " uzama";
-        }
+        const compText = formatDeviation(diffPct, tooShort);
         document.getElementById("statCompression").textContent = compText;
 
         const imgeCount = state.events.filter(function (ev) { return ev.type === "imge"; }).length;
         const fadeCount = state.events.filter(function (ev) { return ev.type === "sonumleme"; }).length;
         document.getElementById("statEvents").textContent = imgeCount + " imge · " + fadeCount + " sönüm";
 
-        const noiseNames = { brown: "Kahverengi gürültü", pink: "Pembe gürültü", white: "Beyaz gürültü", silence: "Sessizlik" };
+        const noiseLabel = noiseNames[state.noise] || state.noise;
         document.getElementById("summaryMeta").textContent =
-          state.colorName + " · " + (noiseNames[state.noise] || state.noise) +
+          state.colorName + " · " + noiseLabel +
           (state.endedEarly ? " · Erken bitirildi" : " · Tamamlandı");
 
-        // Render timeline
-        const bar = document.getElementById("timelineBar");
-        bar.innerHTML = "";
+        // Render interactive timeline
+        timelineBar.innerHTML = "";
         const total = Math.max(state.elapsedSec, 1);
-        state.events.forEach(function (ev) {
-          const left = Math.min(100, (ev.startSec / total) * 100);
-          const width = Math.max(0.8, ((ev.endSec - ev.startSec) / total) * 100);
-          const div = document.createElement("div");
-          div.className = "tl-event " + ev.type;
-          div.style.left = left + "%";
-          div.style.width = Math.min(100 - left, width) + "%";
-          div.title = (ev.type === "imge" ? "İmge/Sis" : "Sönümleme") + " @ " + formatTime(ev.startSec);
-          bar.appendChild(div);
-        });
+        if (state.events.length === 0) {
+          timelineInspector.textContent = "Bu oturumda olay işaretlenmedi — sıfır olay da tamamen geçerli bir algı verisidir.";
+        } else {
+          timelineInspector.textContent = "Toplam " + state.events.length + " olay kaydedildi. Ayrıntı için çizelgedeki bir işarete dokun veya tıkla.";
+          state.events.forEach(function (ev, idx) {
+            const left = Math.min(98, (ev.startSec / total) * 100);
+            const width = Math.max(1.2, ((ev.endSec - ev.startSec) / total) * 100);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tl-event " + ev.type;
+            btn.style.left = left + "%";
+            btn.style.width = Math.min(100 - left, width) + "%";
+            const evLabel = (ev.type === "imge" ? "İmge/Sis" : "Sönümleme") + " @ " + formatTime(ev.startSec) + " (" + ev.durationSec.toFixed(2) + " sn)";
+            btn.title = evLabel;
+            btn.setAttribute("aria-label", "Olay " + (idx + 1) + ": " + evLabel);
+            btn.addEventListener("click", function () {
+              inspectEvent(ev, idx, total, btn);
+            });
+            timelineBar.appendChild(btn);
+          });
+        }
 
         document.getElementById("tlMid").textContent = formatTime(total / 2);
         document.getElementById("tlEnd").textContent = formatTime(total);
 
+        const firstEventSec = state.events.length > 0 ? state.events[0].startSec : null;
         let cal = "";
         if (tooShort) {
           cal = "Oturum <strong>30 saniyeden kısa</strong> sürdüğü için zaman sıkışması yüzdesi kıyaslama dışı bırakıldı. Homojen duyusal alana nöral adaptasyon ve zaman kayması genellikle 2–5 dakika aralığında belirginleşir; dilediğin zaman yeniden kısa bir 3 dakikalık tur deneyebilirsin.";
@@ -1294,13 +1661,86 @@
           if (state.events.length === 0) {
             cal += "Hiç olay işaretlememiş veya yalnızca hafif sis görmüş olman tamamen normal bir veridir — Ganzfeld'de <em>trait absorption</em> ve görsel imgelem spektrumu geniş değişim gösterir.";
           } else {
-            cal += "Kübel et al. (2021, N = 67) yeşil Ganzfeld'de ortalama <strong>~%20,8 zaman sıkışması</strong> raporladı. Homojen uyaran altında beynin dış veri kesinliğini düşürüp içsel tahminlere ağırlık vermesi bu kaymayı tetikler.";
+            cal += "İlk olayını <strong>" + formatTime(firstEventSec) + "</strong> anında işaretledin. Kübel et al. (2021, N = 67) yeşil Ganzfeld'de ortalama <strong>~%20,8 zaman sıkışması</strong> raporladı. Homojen uyaran altında beynin dış veri kesinliğini düşürüp içsel tahminlere ağırlık vermesi bu kaymayı tetikler.";
           }
         }
         document.getElementById("calibrationText").innerHTML = cal;
 
+        // Build plain-text scientific experiment card for one-click copy
+        const cardLines = [
+          "Ganzfeld Stüdyo (v3) — Deney Kartı",
+          "Alan: " + state.colorName + " · Ses: " + noiseLabel,
+          "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
+          "Zaman sapması: " + compText,
+          "Olaylar: " + imgeCount + " imge/sis, " + fadeCount + " sönümleme" +
+            (firstEventSec !== null ? " (ilk olay: " + formatTime(firstEventSec) + ")" : "")
+        ];
+        state.lastSummaryText = cardLines.join("\n");
+        copyFeedback.textContent = "";
+
+        // Save to local history and render comparison
+        const prevHistory = loadHistory();
+        const entry = {
+          colorName: state.colorName,
+          noise: state.noise,
+          actualSec: Math.round(state.elapsedSec),
+          estMin: estMin,
+          diffPct: Number(diffPct.toFixed(1)),
+          tooShort: tooShort,
+          imgeCount: imgeCount,
+          fadeCount: fadeCount,
+          endedEarly: state.endedEarly,
+          at: Date.now()
+        };
+        renderHistory(entry, prevHistory);
+
         estimateScreen.classList.add("hidden");
         summaryScreen.classList.remove("hidden");
+      });
+
+      copyCardBtn.addEventListener("click", function () {
+        if (!state.lastSummaryText) return;
+        const text = state.lastSummaryText;
+        function onCopied() {
+          copyFeedback.textContent = "Deney kartı panoya kopyalandı.";
+          setTimeout(function () {
+            if (copyFeedback.textContent === "Deney kartı panoya kopyalandı.") {
+              copyFeedback.textContent = "";
+            }
+          }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onCopied).catch(function () {
+            fallbackCopy(text, onCopied);
+          });
+        } else {
+          fallbackCopy(text, onCopied);
+        }
+      });
+
+      function fallbackCopy(text, done) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        } catch (_) {
+          copyFeedback.textContent = "Pano erişimi engellendi; özeti manuel seçebilirsin.";
+        }
+      }
+
+      clearHistoryBtn.addEventListener("click", function () {
+        try {
+          window.localStorage.removeItem(HISTORY_KEY);
+        } catch (_) {}
+        historyCard.classList.add("hidden");
+        updateSetupHistoryBadge();
       });
 
       restartBtn.addEventListener("click", function () {
@@ -1309,6 +1749,9 @@
       });
 
       startBtn.addEventListener("click", beginSession);
+
+      // Init
+      updateSetupHistoryBadge();
     })();
   </script>
 </body>
