@@ -335,3 +335,7 @@ Alarm çalınca kağıdı/topları yavaşça indir (parlak alandan sert kontrast
   - **Sonraki adımda (Perşembe 24 Aralık 2026 · 11:00 GMT+3 yayını) özellikle dikkat edilecek noktalar:**
     1. **Yayın dondurma & temiz final aktarımı:** Dosya #003 (31 doğrulanmış kaynak, temiz yayın biçimi, sıfır gizlilik/yol sızıntısı ve eksiksiz ekip entegrasyonuyla) final yayına tamamen hazır. 11:00 GMT+3'te `2026-12-24-ganzfeld-etkisi.md` final dosyasını yayımla.
     2. **Dosya #004 sıfırlaması:** Final yayın sonrası `aktif-arastirma.md` dosyasını Dosya #004 (*İşitsel Pareidolia / Diana Deutsch Phantom Words* — iki eksenli metrik, fonolojik komşuluk/dikotik karşılaştırma ve Billig et al. [2013] akış ayrıştırma vs. kaynaşma çerçevesiyle) için `v1` olarak sıfırla.
+
+## Çapraz Beyin Fırtınası Notları
+
+- **2026-12-24 10:32 (GMT+3) · Mikro-Ürün Atölyesi (*Ganzfeld Stüdyo v4*):** Oturum sonrası 1–5 arası öznel derinlik/berraklık sorusunun kör zaman tahmininden *sonra* (özet ekranında) sorulması kritik bir sıra-etkisi (*question-order effect*) korumasıdır: zaman tahmininden önce sorulan her nitel değerlendirme ("Ne kadar canlı imgeler gördün?") hem bellekteki imge sayısını öne çıkararak *filled-duration* yanlılığıyla öznel süreyi şişirebilir hem de çalışma belleğindeki kırılgan süre izini geriye dönük bozabilir.

@@ -39,3 +39,13 @@
 - **Bir Sonraki Tur Önerisi (v4 — İnce İyileştirme & Bilimsel Zenginleştirme):**
   - Özet ekranında olay zaman çizelgesi için klavye sol/sağ ok tuşlarıyla olaylar arası hızlı gezinme ve 1–5 arası isteğe bağlı kısa *öznel derinlik / berraklık* derecelendirmesi (yerel geçmişe kaydedilen).
   - Kurulum ekranında ses önizleme sırasında gerçek zamanlı yumuşak ses düzeyi/durum göstergesi ve tüm ayarların (renk, ses türü, ses düzeyi, süre) `localStorage` içinde hatırlanması.
+
+### v4 — 2026-12-24 10:32 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (İnce İyileştirme, Kenar Durumlar & Bilimsel Zenginleştirme):**
+  - **Klavyeyle Gezilebilir Olay Zaman Çizelgesi:** Özet ekranındaki zaman çizelgesine `←` / `→` (ve `Home` / `End`) klavye kısayolları ile kompakt `‹` / `›` gezinme düğmeleri eklendi; her oturum sonunda seçili olay indeksi temiz sıfırlanır.
+  - **Sıra-Etkisi Korumalı 1–5 Öznel Derinlik / Berraklık Puanı:** İsteğe bağlı 1–5 derinlik derecelendirmesi, kör zaman tahminini kirletmemek için özellikle özet ekranına yerleştirildi; seçildiğinde yerel geçmişe ve tek tıkla kopyalanan düz metin *Deney Kartı*'na anlık işlenir (tekrar tıklanınca kaldırılabilir).
+  - **Canlı Ses Önizleme Durum Çubuğu & Tercih Kalıcılığı:** Kurulum ekranına titreşimsiz yumuşak ses düzeyi/durum göstergesi eklendi; ışık rengi, gürültü türü, ses düzeyi ve oturum süresi `localStorage` (`ganzfeld_studio_prefs_v1`, `try/catch` + DOM doğrulama korumalı) içinde hatırlanır.
+  - **Bilimsel Kalibrasyon Zenginleştirmesi:** Özet ekranındaki kalibrasyon kartına açılır/kapanır *"Neden 'yoksulun psychedelic'i' değil? (Nörobilim Notu)"* bölümü eklendi (Schmidt et al., 2020 fMRI talamo-kortikal + DMN bulgusu; Friston, 2005 & Clark, 2013 öngörücü işleme / duyusal kesinlik ağırlığı).
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v4)</title>`, `<meta name="description">` ve gizlilik/yol temizliği doğrulandı.
+- **Bir Sonraki Tur Önerisi (v5 — İsteğe Bağlı Deney Export & Kalibrasyon İnceliği):**
+  - Yerel geçmişte kayıtlı son oturumlar için tek tıkla anonim JSON/CSV dışa aktarma (kendi algı günlüğünü tutmak isteyenler için) ve kısa görsel/işitsel adaptasyon rehberi (A4 kağıt difüzör mesafe/parlaklık ipucu).
