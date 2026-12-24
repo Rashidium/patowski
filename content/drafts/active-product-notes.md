@@ -49,3 +49,15 @@
   - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v4)</title>`, `<meta name="description">` ve gizlilik/yol temizliği doğrulandı.
 - **Bir Sonraki Tur Önerisi (v5 — İsteğe Bağlı Deney Export & Kalibrasyon İnceliği):**
   - Yerel geçmişte kayıtlı son oturumlar için tek tıkla anonim JSON/CSV dışa aktarma (kendi algı günlüğünü tutmak isteyenler için) ve kısa görsel/işitsel adaptasyon rehberi (A4 kağıt difüzör mesafe/parlaklık ipucu).
+
+### v5 — 2026-12-24 16:33 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Adaptasyon Rehberi, Anonim Günlük Dışa Aktarma & Kenar Durum Düzeltmeleri):**
+  - **Adaptasyon & Difüzör Kalibrasyon Rehberi:** Kurulum ekranına açılır/kapanır kısa rehber eklendi (A4 kağıt difüzör 3–5 cm / ekran 12–18 cm mesafe, %55–75 parlaklık, Night Shift / True Tone kapatma ipucu, gevşek bakış ve yormayan kulaklık düzeyi).
+  - **Anonim Yerel Günlük Dışa Aktarma (CSV & JSON):** Özet ekranındaki yerel oturum günlüğüne tek tıkla **CSV İndir** (UTF-8 BOM + RFC 4180 kaçışlı) ve **JSON İndir** düğmeleri eklendi; ilk olay gecikmesi (`firstEventSec`) de oturum kaydına dahil edildi. Kişisel veri içermez.
+  - **Kenar Durum & Güvenlik Düzeltmeleri:**
+    - Yerel günlük kartı artık ilk oturumda da görünür (karşılaştırma kutusu yalnızca 2+ oturumda gösterilir), böylece 1. oturumdan itibaren CSV/JSON dışa aktarma kullanılabilir.
+    - `Geçmişi Temizle` tıklandığında bellekteki `currentEntry` ve `currentPrevHistory` de sıfırlanır; geçmiş silindikten sonra derinlik puanı değiştirilse bile eski kayıtlar geri yazılmaz.
+    - `renderHistory` içinde `localStorage` verileri `innerHTML` yerine güvenli DOM metin düğümleriyle (`textContent`) işlenir.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v5)</title>`, `<meta name="description">` ve gizlilik/yol temizliği doğrulandı.
+- **Bir Sonraki Tur Önerisi (v6 — İnce İyileştirme):**
+  - Özet ekranındaki olay zaman çizelgesinde ilk olay gecikmesi ile en uzun sönümleme süresini tek bakışta özetleyen kompakt bir mikro-metrik satırı ve ses önizleme sırasında 0–100% kaydırıcısına ek olarak yumuşak dB / konfor etiketi (*Çok Kısık / İdeal / Yüksek*).

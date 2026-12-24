@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v4)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, canlı Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, klavyeyle gezilebilir olay zaman çizelgesi ve öznel derinlik kaydıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v5)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, canlı Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, adaptasyon rehberi ve anonim CSV/JSON günlük dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -584,6 +584,27 @@
       margin: 0;
     }
 
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .guide-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .guide-list strong {
+      color: var(--text);
+    }
+
     .compare-box {
       background: #12171c;
       border-left: 3px solid var(--accent);
@@ -830,7 +851,7 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v4</span>
+        <span class="badge">Ganzfeld Stüdyo · v5</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
       </div>
       <h1>Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer</h1>
@@ -925,6 +946,15 @@
         <strong>Sıfır ekipmanlı kullanım:</strong> Ekranı gözünden 10–15 cm öne al veya gözlerinin önüne tek yaprak beyaz A4 kağıt tutup ekrana doğru bak.
         <br><strong>Göz kapalı kayıt:</strong> Kısa <code>Space</code> / <code>Enter</code> / dokunuş = <em>imge veya sis</em> · Basılı tutma (&ge;350 ms) = <em>sönümleme (fade-out / black-out)</em> · 2&times; <code>Esc</code> veya sağ üst <em>Bitir</em> = erken çık.
       </div>
+      <details class="sci-details">
+        <summary>Adaptasyon &amp; Difüzör Kalibrasyon Rehberi (A4 Kağıt · Parlaklık · Ses)</summary>
+        <ul class="guide-list">
+          <li><strong>A4 Kağıt Difüzör Mesafesi:</strong> Beyaz A4 kağıdı gözlerinin 3–5 cm önüne, ekranı ise kağıdın 12–18 cm arkasına yerleştir; amaç tüm görüş alanını kenarsız, eşit aydınlık bir renkle doldurmaktır.</li>
+          <li><strong>Ekran Parlaklığı &amp; Renk Tonu:</strong> Parlaklığı %55–75 aralığında tut (karanlık odada göz yormadan homojen alan verir). <em>Yumuşak Yeşil</em> veya <em>Sıcak Beyaz</em> denerken cihazdaki Night Shift / True Tone filtresini geçici olarak kapatmak renk tutarlılığını artırır.</li>
+          <li><strong>Gevşek Bakış:</strong> Gözlerini zorlamadan normal kırpabilirsin; bir noktaya odaklanmak yerine bulanık, boş bakış adaptasyonu hızlandırır.</li>
+          <li><strong>Ses Seviyesi:</strong> Gürültüyü konuşma sesinin biraz altında, dış sesleri yumuşakça maskeleyen ama yormayan bir düzeyde tut. Alan tamamen 0 Hz sabittir; rahatsızlık hissedersen 2&times; <code>Esc</code> ile hemen çıkabilirsin.</li>
+        </ul>
+      </details>
     </section>
 
     <button type="button" class="btn btn-primary" id="startBtn">Ganzfeld Oturumunu Başlat</button>
@@ -969,7 +999,7 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v4</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v5</span>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
       <p class="subtitle" id="summaryMeta"></p>
@@ -1042,11 +1072,16 @@
 
     <section class="card hidden" id="historyCard">
       <div class="history-header">
-        <h2>Önceki Turlarla Karşılaştırma (Yerel)</h2>
-        <button type="button" class="btn btn-sm" id="clearHistoryBtn">Geçmişi Temizle</button>
+        <h2>Yerel Oturum Günlüğü &amp; Karşılaştırma</h2>
+        <div class="history-actions">
+          <button type="button" class="btn btn-sm" id="exportCsvBtn">CSV İndir</button>
+          <button type="button" class="btn btn-sm" id="exportJsonBtn">JSON İndir</button>
+          <button type="button" class="btn btn-sm" id="clearHistoryBtn">Geçmişi Temizle</button>
+        </div>
       </div>
       <div class="compare-box hidden" id="compareBox"></div>
       <ul class="history-list" id="historyList"></ul>
+      <p class="status-note" id="exportFeedback" aria-live="polite"></p>
     </section>
 
     <div class="action-row">
@@ -1134,6 +1169,9 @@
       const historyCard = document.getElementById("historyCard");
       const compareBox = document.getElementById("compareBox");
       const historyList = document.getElementById("historyList");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+      const exportJsonBtn = document.getElementById("exportJsonBtn");
+      const exportFeedback = document.getElementById("exportFeedback");
       const clearHistoryBtn = document.getElementById("clearHistoryBtn");
       const copyCardBtn = document.getElementById("copyCardBtn");
       const copyFeedback = document.getElementById("copyFeedback");
@@ -1926,35 +1964,47 @@
         saveHistory(all);
         updateSetupHistoryBadge();
 
-        if (prevHistory.length === 0) {
-          historyCard.classList.add("hidden");
-          return;
-        }
-
         historyCard.classList.remove("hidden");
+        exportFeedback.textContent = "";
 
-        // Compare against most recent prior session
-        const prev = prevHistory[0];
-        let cmp = "";
-        if (!currentEntry.tooShort && !prev.tooShort) {
-          const deltaPct = Math.round(currentEntry.diffPct - prev.diffPct);
-          const dirText = deltaPct < -1
-            ? Math.abs(deltaPct) + " puan daha fazla zaman sıkışması"
-            : deltaPct > 1
-              ? deltaPct + " puan daha uzun öznel süre algısı"
-              : "neredeyse aynı zaman algısı";
-          cmp = "Önceki tura (" + prev.colorName + ", " + formatTime(prev.actualSec) + ") göre <strong>" + dirText + "</strong>; ";
+        if (prevHistory.length > 0) {
+          // Compare against most recent prior session
+          const prev = prevHistory[0];
+          const currEvTotal = currentEntry.imgeCount + currentEntry.fadeCount;
+          const prevEvTotal = prev.imgeCount + prev.fadeCount;
+          const evDiff = currEvTotal - prevEvTotal;
+          compareBox.textContent = "";
+
+          const part1 = document.createTextNode(
+            !currentEntry.tooShort && !prev.tooShort
+              ? "Önceki tura (" + String(prev.colorName || "—") + ", " + formatTime(prev.actualSec || 0) + ") göre "
+              : "Önceki tur (" + String(prev.colorName || "—") + ", " + formatTime(prev.actualSec || 0) + ") ile olay karşılaştırması: "
+          );
+          compareBox.appendChild(part1);
+
+          if (!currentEntry.tooShort && !prev.tooShort) {
+            const deltaPct = Math.round(currentEntry.diffPct - prev.diffPct);
+            const dirText = deltaPct < -1
+              ? Math.abs(deltaPct) + " puan daha fazla zaman sıkışması"
+              : deltaPct > 1
+                ? deltaPct + " puan daha uzun öznel süre algısı"
+                : "neredeyse aynı zaman algısı";
+            const strongDir = document.createElement("strong");
+            strongDir.textContent = dirText;
+            compareBox.appendChild(strongDir);
+            compareBox.appendChild(document.createTextNode("; "));
+          }
+
+          compareBox.appendChild(document.createTextNode(evDiff === 0 ? "toplam olay sayısı aynı (" : "toplam olay sayısı "));
+          const strongEv = document.createElement("strong");
+          strongEv.textContent = evDiff === 0 ? String(currEvTotal) : (evDiff > 0 ? "+" + evDiff : String(evDiff));
+          compareBox.appendChild(strongEv);
+          compareBox.appendChild(document.createTextNode(evDiff === 0 ? ")." : " (" + prevEvTotal + " → " + currEvTotal + ")."));
+          compareBox.classList.remove("hidden");
         } else {
-          cmp = "Önceki tur (" + prev.colorName + ", " + formatTime(prev.actualSec) + ") ile olay karşılaştırması: ";
+          compareBox.classList.add("hidden");
+          compareBox.textContent = "";
         }
-        const currEvTotal = currentEntry.imgeCount + currentEntry.fadeCount;
-        const prevEvTotal = prev.imgeCount + prev.fadeCount;
-        const evDiff = currEvTotal - prevEvTotal;
-        cmp += evDiff === 0
-          ? "toplam olay sayısı aynı (<strong>" + currEvTotal + "</strong>)."
-          : "toplam olay sayısı <strong>" + (evDiff > 0 ? "+" + evDiff : String(evDiff)) + "</strong> (" + prevEvTotal + " → " + currEvTotal + ").";
-        compareBox.innerHTML = cmp;
-        compareBox.classList.remove("hidden");
 
         historyList.innerHTML = "";
         all.slice(0, 5).forEach(function (item, idx) {
@@ -1962,9 +2012,19 @@
           li.className = "history-item";
           const tag = idx === 0 ? "Bu tur" : "#" + (all.length - idx);
           const depthTag = typeof item.depth === "number" ? " · derinlik " + item.depth + "/5" : "";
-          li.innerHTML =
-            "<span><strong>" + tag + "</strong> · " + item.colorName + " · " + formatTime(item.actualSec) + "</span>" +
-            "<span>" + formatDeviation(item.diffPct, item.tooShort) + " · " + item.imgeCount + " imge / " + item.fadeCount + " sönüm" + depthTag + "</span>";
+
+          const leftSpan = document.createElement("span");
+          const tagEl = document.createElement("strong");
+          tagEl.textContent = tag;
+          leftSpan.appendChild(tagEl);
+          leftSpan.appendChild(document.createTextNode(" · " + String(item.colorName || "—") + " · " + formatTime(item.actualSec || 0)));
+
+          const rightSpan = document.createElement("span");
+          rightSpan.textContent = formatDeviation(item.diffPct || 0, Boolean(item.tooShort)) +
+            " · " + (item.imgeCount || 0) + " imge / " + (item.fadeCount || 0) + " sönüm" + depthTag;
+
+          li.appendChild(leftSpan);
+          li.appendChild(rightSpan);
           historyList.appendChild(li);
         });
       }
@@ -2052,6 +2112,7 @@
           tooShort: tooShort,
           imgeCount: imgeCount,
           fadeCount: fadeCount,
+          firstEventSec: firstEventSec !== null ? Math.round(firstEventSec) : null,
           depth: null,
           endedEarly: state.endedEarly,
           at: Date.now()
@@ -2070,7 +2131,7 @@
       function rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec) {
         lastCardMeta = { noiseLabel: noiseLabel, actualMin: actualMin, estMin: estMin, compText: compText, imgeCount: imgeCount, fadeCount: fadeCount, firstEventSec: firstEventSec };
         const cardLines = [
-          "Ganzfeld Stüdyo (v4) — Deney Kartı",
+          "Ganzfeld Stüdyo (v5) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
@@ -2146,10 +2207,100 @@
         }
       }
 
+      function csvEscape(val) {
+        const s = val === null || val === undefined ? "" : String(val);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function triggerDownload(filename, mimeType, content) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (_) {}
+          }, 1500);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function showExportNotice(msg) {
+        exportFeedback.textContent = msg;
+        setTimeout(function () {
+          if (exportFeedback.textContent === msg) {
+            exportFeedback.textContent = "";
+          }
+        }, 3000);
+      }
+
+      function buildExportRows(list) {
+        return list.map(function (item) {
+          return {
+            timestamp_iso: item.at ? new Date(item.at).toISOString() : "",
+            color_field: item.colorName || "",
+            noise_type: item.noise || "",
+            actual_sec: typeof item.actualSec === "number" ? item.actualSec : "",
+            estimate_min: typeof item.estMin === "number" ? Number(item.estMin.toFixed(1)) : "",
+            deviation_pct: item.tooShort ? "" : (typeof item.diffPct === "number" ? item.diffPct : ""),
+            short_session: Boolean(item.tooShort),
+            ended_early: Boolean(item.endedEarly),
+            imge_count: typeof item.imgeCount === "number" ? item.imgeCount : 0,
+            fade_count: typeof item.fadeCount === "number" ? item.fadeCount : 0,
+            first_event_sec: typeof item.firstEventSec === "number" ? item.firstEventSec : "",
+            subjective_depth_1_5: typeof item.depth === "number" ? item.depth : ""
+          };
+        });
+      }
+
+      exportCsvBtn.addEventListener("click", function () {
+        const list = loadHistory();
+        if (list.length === 0) {
+          showExportNotice("Dışa aktarılacak kayıt bulunamadı.");
+          return;
+        }
+        const rows = buildExportRows(list);
+        const headers = Object.keys(rows[0]);
+        const csvLines = [headers.join(",")];
+        rows.forEach(function (r) {
+          csvLines.push(headers.map(function (h) { return csvEscape(r[h]); }).join(","));
+        });
+        const stamp = new Date().toISOString().slice(0, 10);
+        const ok = triggerDownload("ganzfeld-gunluk-" + stamp + ".csv", "text/csv;charset=utf-8", "\uFEFF" + csvLines.join("\r\n"));
+        showExportNotice(ok ? list.length + " oturum anonim CSV olarak indirildi." : "Tarayıcı dosya indirmeyi engelledi.");
+      });
+
+      exportJsonBtn.addEventListener("click", function () {
+        const list = loadHistory();
+        if (list.length === 0) {
+          showExportNotice("Dışa aktarılacak kayıt bulunamadı.");
+          return;
+        }
+        const payload = {
+          app: "Ganzfeld Stüdyo",
+          version: "v5",
+          exported_at: new Date().toISOString(),
+          anonymous: true,
+          sessions: buildExportRows(list)
+        };
+        const stamp = new Date().toISOString().slice(0, 10);
+        const ok = triggerDownload("ganzfeld-gunluk-" + stamp + ".json", "application/json;charset=utf-8", JSON.stringify(payload, null, 2));
+        showExportNotice(ok ? list.length + " oturum anonim JSON olarak indirildi." : "Tarayıcı dosya indirmeyi engelledi.");
+      });
+
       clearHistoryBtn.addEventListener("click", function () {
         try {
           window.localStorage.removeItem(HISTORY_KEY);
         } catch (_) {}
+        state.currentEntry = null;
+        state.currentPrevHistory = [];
+        exportFeedback.textContent = "";
         historyCard.classList.add("hidden");
         updateSetupHistoryBadge();
       });

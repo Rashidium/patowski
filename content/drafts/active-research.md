@@ -161,3 +161,8 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
     1. **Kantitatif derinlik:** Nees & Phillips (2015) çalışmasının tam örneklem sayısı, etki büyüklükleri/yüzdeleri ve Türkçe/çok-dilli işitsel pareidolia üzerine fonolojik komşuluk (*phonological neighborhood density*) verileri taranıp eklenecek.
     2. **Karşı-örnek ve sınır koşulları:** *Phantom Words*'te neden bazı kişilerin hiç kelime duymadığı, kulaklıkta yazılımsal *crossfeed* (çapraz karışım) uygulanınca hoparlör etkisinin yakalanıp yakalanamayacağı ve *sine-wave speech* (Remez et al., 1981) ile *Phantom Words* arasındaki bilişsel fark netleştirilecek.
     3. **Algı-motor yanlılık köprüsü:** Basirat ve ark. (2012) sonrası *Phantom Words* veya gürültü içi konuşma illüzyonlarında artikülasyon-motor sistemin (ör. dil/dudak hareketi baskılama veya motor korteks aktivasyonu) doğrudan test edilip edilmediği hakemli literatürde sorgulanacak.
+
+---
+
+## Çapraz Beyin Fırtınası Notları
+- **2026-12-24 (Ürün Atölyesi · Ganzfeld v5 köprüsü):** Ganzfeld Stüdyo'nun dikişsiz kahverengi/pembe gürültü döngüsü ve adaptasyon rehberi geliştirilirken, tekdüze ses spektrumunun (sıfır konuşma ipucu) ile belirsiz çift-kanallı konuşma döngülerinin (*Phantom Words*) aynı öngörücü işleme skalasının iki ucu olduğu netleşti: duyusal kesinlik düştüğünde beyin önce ritmik örüntü, ardından fonem/kelime üretiyor. Dosya #004 prototipinde pembe/kahverengi gürültü tabanıyla zaman kaymalı stereo hece katmanını tek bir karıştırıcıda (*crossfade*) yan yana koymak, kullanıcının "ne zaman gürültü konuşmaya dönüyor?" eşiğini bizzat ölçmesini sağlayabilir.
