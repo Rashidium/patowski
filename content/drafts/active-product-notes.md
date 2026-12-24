@@ -61,3 +61,12 @@
   - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v5)</title>`, `<meta name="description">` ve gizlilik/yol temizliği doğrulandı.
 - **Bir Sonraki Tur Önerisi (v6 — İnce İyileştirme):**
   - Özet ekranındaki olay zaman çizelgesinde ilk olay gecikmesi ile en uzun sönümleme süresini tek bakışta özetleyen kompakt bir mikro-metrik satırı ve ses önizleme sırasında 0–100% kaydırıcısına ek olarak yumuşak dB / konfor etiketi (*Çok Kısık / İdeal / Yüksek*).
+
+### v6 — 2026-12-24 22:32 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Olay Mikro-Metrikleri, dB Konfor Etiketi & Ses Önizleme Kenar Durumu):**
+  - **Zaman Çizelgesi Mikro-Metrik Satırı:** Özet ekranındaki etkileşimli olay çizelgesinin hemen altına tek bakışta **İlk Olay Gecikmesi**, **En Uzun Sönümleme** ve **Olay Yoğunluğu (olay/dk)** değerlerini gösteren 3 kutuluk kompakt metrik şeridi eklendi. En uzun sönümleme süresi (`longest_fade_sec`) yerel geçmişe, anonim CSV/JSON dışa aktarımına ve düz metin *Deney Kartı*'na da işlendi.
+  - **Göreli dB & Kulaklık Konfor Etiketi:** Kurulum ekranındaki ses düzeyi kaydırıcısına ve önizleme durum çubuğuna gerçek kazançtan hesaplanan göreli dBFS ve konfor etiketi (*Sessiz / Çok Kısık / İdeal / Orta-Yüksek / Yüksek*) eklendi; %80 üzeri düzeylerde sıcak uyarı tonu gösterilir.
+  - **Kenar Durum Düzeltmesi (Ses %0 Önizleme Kurtarması):** Ses düzeyi %0 iken önizleme açılıp ardından kaydırıcı yukarı çekildiğinde gürültü akışının sessiz kalması düzeltildi; kaydırıcı %0'dan yukarı çıkınca akış otomatik başlar, %0'a inince temizce durur.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v6)</title>`, `<meta name="description">` ve gizlilik/yol temizliği kontrol edildi.
+- **Bir Sonraki Tur Önerisi (v7 — İnce İyileştirme):**
+  - Özet ekranındaki yerel oturum geçmişi 3+ oturuma ulaştığında renk/ses moduna göre ortalama zaman sapması özetleyen küçük bir kişisel karşılaştırma satırı ve klavye kısayolları için tek tuşluk kompakt yardım ipucu.

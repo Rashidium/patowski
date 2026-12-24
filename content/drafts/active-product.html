@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v5)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, canlı Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, adaptasyon rehberi ve anonim CSV/JSON günlük dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v6)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, olay mikro-metrikleri ve anonim CSV/JSON günlük dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -519,6 +519,58 @@
       color: var(--muted);
     }
 
+    .tl-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tl-metric {
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tl-metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tl-metric-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .comfort-pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--panel-border);
+      color: var(--muted);
+      background: #12171c;
+      white-space: nowrap;
+    }
+
+    .comfort-pill.ideal {
+      color: var(--accent-strong);
+      border-color: rgba(127, 166, 138, 0.4);
+      background: rgba(127, 166, 138, 0.12);
+    }
+
+    .comfort-pill.high {
+      color: #e6b87d;
+      border-color: rgba(230, 184, 125, 0.45);
+      background: rgba(230, 184, 125, 0.12);
+    }
+
     .tl-inspector {
       margin-top: 10px;
       padding: 10px 12px;
@@ -851,7 +903,7 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v5</span>
+        <span class="badge">Ganzfeld Stüdyo · v6</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
       </div>
       <h1>Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer</h1>
@@ -911,6 +963,7 @@
           <span>Ses Düzeyi</span>
           <input type="range" id="volumeSlider" min="0" max="100" value="35" aria-label="Ses düzeyi">
           <strong id="volumeLabel">%35</strong>
+          <span class="comfort-pill ideal" id="volumeComfort">İdeal · −13 dB</span>
         </label>
         <button type="button" class="btn" id="previewAudioBtn">Sesi Önizle</button>
       </div>
@@ -999,7 +1052,7 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v5</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v6</span>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
       <p class="subtitle" id="summaryMeta"></p>
@@ -1037,6 +1090,20 @@
         <span>00:00</span>
         <span id="tlMid">—</span>
         <span id="tlEnd">—</span>
+      </div>
+      <div class="tl-metrics" aria-label="Olay zaman çizelgesi mikro metrikleri">
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">İlk Olay Gecikmesi</span>
+          <span class="tl-metric-val" id="metricFirstEvent">—</span>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">En Uzun Sönümleme</span>
+          <span class="tl-metric-val" id="metricLongestFade">—</span>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">Olay Yoğunluğu</span>
+          <span class="tl-metric-val" id="metricDensity">—</span>
+        </div>
       </div>
       <div class="tl-inspector" id="timelineInspector" aria-live="polite">
         İncelemek için çizelgedeki bir olaya dokun, tıkla veya klavyede &larr; / &rarr; tuşlarını kullan.
@@ -1148,6 +1215,10 @@
 
       const volumeSlider = document.getElementById("volumeSlider");
       const volumeLabel = document.getElementById("volumeLabel");
+      const volumeComfort = document.getElementById("volumeComfort");
+      const metricFirstEvent = document.getElementById("metricFirstEvent");
+      const metricLongestFade = document.getElementById("metricLongestFade");
+      const metricDensity = document.getElementById("metricDensity");
       const previewAudioBtn = document.getElementById("previewAudioBtn");
       const previewDot = document.getElementById("previewDot");
       const previewMeterFill = document.getElementById("previewMeterFill");
@@ -1223,18 +1294,36 @@
         } catch (_) {}
       }
 
+      function describeVolumeComfort(pct) {
+        if (state.noise === "silence" || pct <= 0) {
+          return { label: "Sessiz", db: "−∞ dB", cls: "" };
+        }
+        const gain = (pct / 100) * 0.65;
+        const dbVal = Math.round(20 * Math.log10(gain));
+        const dbStr = (dbVal < 0 ? "−" + Math.abs(dbVal) : String(dbVal)) + " dB";
+        if (pct < 20) return { label: "Çok Kısık", db: dbStr, cls: "" };
+        if (pct <= 55) return { label: "İdeal", db: dbStr, cls: "ideal" };
+        if (pct <= 80) return { label: "Orta-Yüksek", db: dbStr, cls: "" };
+        return { label: "Yüksek", db: dbStr, cls: "high" };
+      }
+
       function updatePreviewMeter() {
         const pct = Math.round(state.volume * 100);
+        const comfort = describeVolumeComfort(pct);
+        volumeComfort.textContent = comfort.label + " · " + comfort.db;
+        volumeComfort.className = "comfort-pill" + (comfort.cls ? " " + comfort.cls : "");
         const active = state.previewing && state.noise !== "silence" && pct > 0;
         previewDot.classList.toggle("active", active);
         previewMeterFill.classList.toggle("active", active);
         previewMeterFill.style.width = (state.noise === "silence" ? 0 : pct) + "%";
         if (active) {
-          previewStateText.textContent = "Çalıyor · " + (noiseNames[state.noise] || state.noise) + " (%" + pct + ")";
+          previewStateText.textContent = "Çalıyor · " + (noiseNames[state.noise] || state.noise) + " (%" + pct + " · " + comfort.label + ")";
         } else if (state.noise === "silence") {
           previewStateText.textContent = "Sessiz mod";
+        } else if (pct === 0) {
+          previewStateText.textContent = "Ses kapalı (%0)";
         } else {
-          previewStateText.textContent = "Hazır · %" + pct;
+          previewStateText.textContent = "Hazır · %" + pct + " (" + comfort.label + ")";
         }
       }
 
@@ -1542,7 +1631,15 @@
         const pct = Number(volumeSlider.value);
         state.volume = pct / 100;
         volumeLabel.textContent = "%" + pct;
-        if (gainNode && audioCtx) {
+        if (state.previewing && state.noise !== "silence") {
+          if (pct <= 0) {
+            stopNoise(0.15);
+          } else if (!gainNode) {
+            startNoise(0.15);
+          } else if (audioCtx) {
+            gainNode.gain.setTargetAtTime(state.volume * 0.65, audioCtx.currentTime, 0.05);
+          }
+        } else if (gainNode && audioCtx) {
           gainNode.gain.setTargetAtTime(state.volume * 0.65, audioCtx.currentTime, 0.05);
         }
         updatePreviewMeter();
@@ -2080,6 +2177,16 @@
         document.getElementById("tlEnd").textContent = formatTime(total);
 
         const firstEventSec = state.events.length > 0 ? state.events[0].startSec : null;
+        const longestFadeSec = state.events.reduce(function (max, ev) {
+          return ev.type === "sonumleme" && ev.durationSec > max ? ev.durationSec : max;
+        }, 0);
+        const longestFadeOrNull = longestFadeSec > 0 ? Number(longestFadeSec.toFixed(2)) : null;
+        const eventsPerMin = actualMin > 0 ? (state.events.length / actualMin) : 0;
+
+        metricFirstEvent.textContent = firstEventSec !== null ? formatTime(firstEventSec) : "—";
+        metricLongestFade.textContent = longestFadeOrNull !== null ? longestFadeOrNull.toFixed(2).replace(".", ",") + " sn" : "—";
+        metricDensity.textContent = state.events.length === 0 ? "0 / dk" : eventsPerMin.toFixed(1).replace(".", ",") + " / dk";
+
         let cal = "";
         if (tooShort) {
           cal = "Oturum <strong>30 saniyeden kısa</strong> sürdüğü için zaman sıkışması yüzdesi kıyaslama dışı bırakıldı. Homojen duyusal alana nöral adaptasyon ve zaman kayması genellikle 2–5 dakika aralığında belirginleşir; dilediğin zaman yeniden kısa bir 3 dakikalık tur deneyebilirsin.";
@@ -2113,13 +2220,14 @@
           imgeCount: imgeCount,
           fadeCount: fadeCount,
           firstEventSec: firstEventSec !== null ? Math.round(firstEventSec) : null,
+          longestFadeSec: longestFadeOrNull,
           depth: null,
           endedEarly: state.endedEarly,
           at: Date.now()
         };
         state.currentEntry = entry;
         state.currentPrevHistory = prevHistory;
-        rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec);
+        rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeOrNull);
         copyFeedback.textContent = "";
         renderHistory(entry, prevHistory);
 
@@ -2128,15 +2236,18 @@
       });
 
       let lastCardMeta = null;
-      function rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec) {
-        lastCardMeta = { noiseLabel: noiseLabel, actualMin: actualMin, estMin: estMin, compText: compText, imgeCount: imgeCount, fadeCount: fadeCount, firstEventSec: firstEventSec };
+      function rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeSec) {
+        lastCardMeta = { noiseLabel: noiseLabel, actualMin: actualMin, estMin: estMin, compText: compText, imgeCount: imgeCount, fadeCount: fadeCount, firstEventSec: firstEventSec, longestFadeSec: longestFadeSec };
+        const eventExtras = [];
+        if (firstEventSec !== null) eventExtras.push("ilk olay: " + formatTime(firstEventSec));
+        if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
         const cardLines = [
-          "Ganzfeld Stüdyo (v5) — Deney Kartı",
+          "Ganzfeld Stüdyo (v6) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
           "Olaylar: " + imgeCount + " imge/sis, " + fadeCount + " sönümleme" +
-            (firstEventSec !== null ? " (ilk olay: " + formatTime(firstEventSec) + ")" : "")
+            (eventExtras.length > 0 ? " (" + eventExtras.join(", ") + ")" : "")
         ];
         if (typeof state.currentDepth === "number") {
           cardLines.push("Öznel derinlik / berraklık: " + state.currentDepth + "/5");
@@ -2164,7 +2275,8 @@
             lastCardMeta.compText,
             lastCardMeta.imgeCount,
             lastCardMeta.fadeCount,
-            lastCardMeta.firstEventSec
+            lastCardMeta.firstEventSec,
+            lastCardMeta.longestFadeSec
           );
         }
         renderHistory(state.currentEntry, state.currentPrevHistory);
@@ -2254,6 +2366,7 @@
             imge_count: typeof item.imgeCount === "number" ? item.imgeCount : 0,
             fade_count: typeof item.fadeCount === "number" ? item.fadeCount : 0,
             first_event_sec: typeof item.firstEventSec === "number" ? item.firstEventSec : "",
+            longest_fade_sec: typeof item.longestFadeSec === "number" ? item.longestFadeSec : "",
             subjective_depth_1_5: typeof item.depth === "number" ? item.depth : ""
           };
         });
@@ -2284,7 +2397,7 @@
         }
         const payload = {
           app: "Ganzfeld Stüdyo",
-          version: "v5",
+          version: "v6",
           exported_at: new Date().toISOString(),
           anonymous: true,
           sessions: buildExportRows(list)

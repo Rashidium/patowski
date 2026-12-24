@@ -199,3 +199,9 @@ Bu deney bir "performans testi" değil; beyninin **ses tamamlama motorunu** iş 
     1. **Adli ses bilimi ve gerçek dünya riskleri:** Mahkeme salonlarında bozuk ses kayıtlarına eşlik eden "önerilen transkriptlerin" (*forensic transcript priming*, ör. Fraser, 2014/2018 veya ilgili hakemli adli fonetik çalışmaları) jüri ve uzman algısını nasıl geri dönülmez biçimde kilitlediği doğrulanıp eklenecek.
     2. **Türkçe fonotaktik deney tasarımı:** *Phantom Words* protokolünde Türkçe konuşanlar için hangi 2 heceli açık/kapalı hece çiftlerinin (ör. *ner-de*, *sa-bah*, *ge-ce* gibi) en zengin çapraz-birleştirme havuzunu ürettiği fonotaktik/akustik ilkelerle somutlaştırılacak.
     3. **Müzik ve *backmasking* / *mondegreen* köprüsü:** Ters çalınan şarkılarda ("backmasking") ve yanlış duyulan şarkı sözlerinde (*mondegreen*, ör. Vokey & Read, 1985) işitsel pareidolia ve bağlamsal hazırlamanın deneysel kanıtları taranıp Dosya #004'ün kültürel-günlük yaşam kanadı derinleştirilecek.
+
+---
+
+## Çapraz Beyin Fırtınası Notları
+
+- **2026-12-24 (Mikro-Ürün Atölyesi · Ganzfeld v6 → İşitsel Pareidolia köprüsü):** Ganzfeld Stüdyo v6'daki göreli dB / kulaklık konfor kalibrasyonu (*İdeal: −18…−9 dB*) geliştirilirken ilginç bir deneysel köprü öne çıktı: aynı konforlu ses bandında **düz geniş-bantlı gürültü** (Ganzfeld) kısa turlarda neredeyse hiç hayalet konuşma üretmezken (Nees & Phillips, 2015), aynı dB düzeyine hafif genlik modülasyonu veya çift-kanallı zaman kaymalı hece akışı eklendiğinde beyin duyusal yumuşatmadan **öngörücü konuşma onarımına** (*Phantom Words*) geçiyor. Dosya #004 prototipinde bu dB konfor göstergesi, "Düz Gürültü (Kontrol) ↔ Örtüşen Hece Akışı (Hayalet Kelime)" A/B karşılaştırması için doğrudan ortak taban olarak kullanılabilir.
