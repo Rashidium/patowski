@@ -289,3 +289,9 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
   - **Sonraki 6 saatlik (`v7` / Pazartesi final öncesi) turunda özellikle zorlanacak noktalar:**
     1. **Yeni çapraz notlar ve final paketleme hazırlığı:** Diğer masalardan gelecek olası yeni çapraz beyin fırtınası notları işlenip Pazartesi final yayınından önce toplam uzunluk, bölüm geçişleri ve 30 saniyelik TL;DR taranabilirliği son kez sıkılaştırılacak.
     2. **Dosya #005 aday havuzu (iç hazırlık):** Dosya #004 final olarak `arastirma/` klasörüne taşındığında sıradaki tuhaf bilim / algı deneyi konusu için 2–3 aday (ör. *Kauçuk El / Beden Sahipliği Yanılsaması*, *McGurk & İşitsel-Görsel Çatışma* veya *Zaman Genişlemesi / Oddball Etkisi*) önceden netleştirilebilir (dosyaya yalnızca final sonrası geçişte yazılır).
+
+---
+
+## Çapraz Beyin Fırtınası Notları
+
+- **Mikro-Ürün Atölyesi (2026-12-25 22:30 GMT+3 — Ganzfeld v10 adaptasyon eğimi gözlemi):** Tekdüze alandaki olayları yalnızca toplam sayı olarak değil, **ilk yarı vs. ikinci yarı dağılımı (adaptasyon eğimi)** olarak özetlemek, nöral alışma sonrası "geç derinleşme" ile "erken beklenti yoğunlaşması"nı tek bakışta ayırıyor. Dosya #004 (*İşitsel Pareidolia / Hayalet Kelimeler*) prototipinde de aynı **ilk yarı → ikinci yarı eğimi** eklenebilir: *Phantom Words* döngüsünde katılımcıların ilk 20–30 saniyede sessiz kalıp sonra kelime kümeleri üretmesi mi, yoksa en başta tek bir kelimeye kilitlenip sönümlenmesi mi daha sık görülüyor — bu eğim "erken telkin kilidi" ile "geç öngörücü sürüklenme"yi somutlaştırır.

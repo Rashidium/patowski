@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v9)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, olaylar arası aralık (IEI) inceleyicili zaman çizelgesi, açılır yerel günlük, mod bazlı kişisel özet ve anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v10)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, adaptasyon eğimli ve IEI inceleyicili zaman çizelgesi, mod filtreli yerel günlük ve anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -571,6 +571,49 @@
       background: rgba(230, 184, 125, 0.12);
     }
 
+    .tl-slope {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tl-slope strong {
+      color: var(--text);
+    }
+
+    .tl-slope-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(127, 166, 138, 0.3);
+      background: rgba(127, 166, 138, 0.12);
+      color: var(--accent);
+    }
+
+    .tl-slope-badge.early {
+      border-color: rgba(227, 181, 155, 0.35);
+      background: rgba(227, 181, 155, 0.12);
+      color: #e3b59b;
+    }
+
+    .tl-slope-badge.balanced {
+      border-color: var(--panel-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
     .tl-inspector {
       margin-top: 10px;
       padding: 10px 12px;
@@ -735,6 +778,44 @@
     .mode-pill small {
       color: var(--muted);
       font-size: 11px;
+    }
+
+    .history-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .history-filter-btn {
+      appearance: none;
+      background: #12171c;
+      color: var(--muted);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .history-filter-btn:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--text);
+    }
+
+    .history-filter-btn.active {
+      background: rgba(127, 166, 138, 0.16);
+      border-color: rgba(127, 166, 138, 0.55);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .history-filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .mode-summary-hint {
@@ -1088,7 +1169,7 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v9</span>
+        <span class="badge">Ganzfeld Stüdyo · v10</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
         <button type="button" class="shortcut-trigger" id="setupShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
@@ -1238,7 +1319,7 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v9</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v10</span>
         <button type="button" class="shortcut-trigger" id="summaryShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
@@ -1296,6 +1377,7 @@
           <span class="tl-metric-val" id="metricDensity">—</span>
         </div>
       </div>
+      <div class="tl-slope hidden" id="timelineSlope" aria-live="polite"></div>
       <div class="tl-inspector" id="timelineInspector" aria-live="polite">
         İncelemek için çizelgedeki bir olaya dokun, tıkla veya klavyede &larr; / &rarr; tuşlarını kullan.
       </div>
@@ -1339,6 +1421,7 @@
       </div>
       <div class="compare-box hidden" id="compareBox"></div>
       <div class="mode-summary-box hidden" id="modeSummaryBox" aria-label="Mod bazlı ortalama zaman sapması"></div>
+      <div class="history-filter-bar hidden" id="historyFilterBar" role="group" aria-label="Oturum geçmişini ışık veya ses moduna göre filtrele"></div>
       <ul class="history-list" id="historyList"></ul>
       <div class="history-toggle-wrap hidden" id="historyToggleWrap">
         <button type="button" class="btn btn-sm history-toggle-btn" id="historyToggleBtn" aria-expanded="false" aria-controls="historyList"></button>
@@ -1425,6 +1508,7 @@
         currentEntry: null,
         currentPrevHistory: [],
         historyExpanded: false,
+        historyFilter: { kind: "all", value: "" },
         lastSummaryText: ""
       };
 
@@ -1467,6 +1551,7 @@
       const confirmEstimateBtn = document.getElementById("confirmEstimateBtn");
 
       const timelineBar = document.getElementById("timelineBar");
+      const timelineSlope = document.getElementById("timelineSlope");
       const timelineInspector = document.getElementById("timelineInspector");
       const tlPrevBtn = document.getElementById("tlPrevBtn");
       const tlNextBtn = document.getElementById("tlNextBtn");
@@ -1478,6 +1563,7 @@
       const setupShortcutBtn = document.getElementById("setupShortcutBtn");
       const summaryShortcutBtn = document.getElementById("summaryShortcutBtn");
       const closeShortcutBtn = document.getElementById("closeShortcutBtn");
+      const historyFilterBar = document.getElementById("historyFilterBar");
       const historyList = document.getElementById("historyList");
       const historyToggleWrap = document.getElementById("historyToggleWrap");
       const historyToggleBtn = document.getElementById("historyToggleBtn");
@@ -2469,24 +2555,105 @@
         return val.toFixed(1).replace(".", ",");
       }
 
+      function getFilteredHistory(all) {
+        const indexed = all.map(function (item, origIdx) {
+          return { item: item, origIdx: origIdx };
+        });
+        if (!state.historyFilter || state.historyFilter.kind === "all") {
+          return indexed;
+        }
+        const matched = indexed.filter(function (row) {
+          if (state.historyFilter.kind === "color") {
+            return String(row.item.colorName || "") === state.historyFilter.value;
+          }
+          if (state.historyFilter.kind === "noise") {
+            return String(row.item.noise || "") === state.historyFilter.value;
+          }
+          return true;
+        });
+        if (matched.length === 0) {
+          state.historyFilter = { kind: "all", value: "" };
+          return indexed;
+        }
+        return matched;
+      }
+
+      function renderHistoryFilters(all) {
+        if (!historyFilterBar) return;
+        historyFilterBar.textContent = "";
+        if (all.length < 2) {
+          historyFilterBar.classList.add("hidden");
+          return;
+        }
+        const colorCounts = new Map();
+        const noiseCounts = new Map();
+        all.forEach(function (item) {
+          const c = String(item.colorName || "").trim();
+          if (c) colorCounts.set(c, (colorCounts.get(c) || 0) + 1);
+          const n = String(item.noise || "").trim();
+          if (n) noiseCounts.set(n, (noiseCounts.get(n) || 0) + 1);
+        });
+        const hasMultipleColors = colorCounts.size > 1;
+        const hasMultipleNoises = noiseCounts.size > 1;
+        if (!hasMultipleColors && !hasMultipleNoises) {
+          state.historyFilter = { kind: "all", value: "" };
+          historyFilterBar.classList.add("hidden");
+          return;
+        }
+
+        function addFilterPill(kind, value, label) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isActive = state.historyFilter.kind === kind && state.historyFilter.value === value;
+          btn.className = "history-filter-btn" + (isActive ? " active" : "");
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          btn.textContent = label;
+          btn.addEventListener("click", function () {
+            state.historyFilter = { kind: kind, value: value };
+            state.historyExpanded = false;
+            renderHistoryFilters(all);
+            renderHistoryList(all);
+          });
+          historyFilterBar.appendChild(btn);
+        }
+
+        addFilterPill("all", "", "Tümü (" + all.length + ")");
+        if (hasMultipleColors) {
+          colorCounts.forEach(function (count, cName) {
+            addFilterPill("color", cName, cName + " (" + count + ")");
+          });
+        }
+        if (hasMultipleNoises) {
+          noiseCounts.forEach(function (count, nKey) {
+            const nLabel = noiseNames[nKey] || nKey;
+            addFilterPill("noise", nKey, nLabel + " (" + count + ")");
+          });
+        }
+        historyFilterBar.classList.remove("hidden");
+      }
+
       function renderHistoryList(all) {
         historyList.innerHTML = "";
-        const hasOverflow = all.length > HISTORY_COLLAPSED_LIMIT;
+        const filtered = getFilteredHistory(all);
+        const hasOverflow = filtered.length > HISTORY_COLLAPSED_LIMIT;
         if (!hasOverflow) {
           state.historyExpanded = false;
         }
-        const visible = state.historyExpanded ? all : all.slice(0, HISTORY_COLLAPSED_LIMIT);
-        visible.forEach(function (item, idx) {
+        const visible = state.historyExpanded ? filtered : filtered.slice(0, HISTORY_COLLAPSED_LIMIT);
+        visible.forEach(function (row) {
+          const item = row.item;
+          const origIdx = row.origIdx;
           const li = document.createElement("li");
           li.className = "history-item";
-          const tag = idx === 0 ? "Bu tur" : "#" + (all.length - idx);
+          const tag = origIdx === 0 ? "Bu tur" : "#" + (all.length - origIdx);
           const depthTag = typeof item.depth === "number" ? " · derinlik " + item.depth + "/5" : "";
+          const noiseTag = item.noise ? " · " + (noiseNames[item.noise] || item.noise) : "";
 
           const leftSpan = document.createElement("span");
           const tagEl = document.createElement("strong");
           tagEl.textContent = tag;
           leftSpan.appendChild(tagEl);
-          leftSpan.appendChild(document.createTextNode(" · " + String(item.colorName || "—") + " · " + formatTime(item.actualSec || 0)));
+          leftSpan.appendChild(document.createTextNode(" · " + String(item.colorName || "—") + noiseTag + " · " + formatTime(item.actualSec || 0)));
 
           const rightSpan = document.createElement("span");
           rightSpan.textContent = formatDeviation(item.diffPct || 0, Boolean(item.tooShort)) +
@@ -2503,7 +2670,7 @@
             historyToggleBtn.setAttribute("aria-expanded", state.historyExpanded ? "true" : "false");
             historyToggleBtn.textContent = state.historyExpanded
               ? "İlk " + HISTORY_COLLAPSED_LIMIT + " Kayda Daralt"
-              : "Tümünü Göster (" + all.length + " oturum)";
+              : "Tümünü Göster (" + filtered.length + " oturum)";
           } else {
             historyToggleWrap.classList.add("hidden");
             historyToggleBtn.setAttribute("aria-expanded", "false");
@@ -2583,6 +2750,7 @@
         }
 
         renderModeSummary(all);
+        renderHistoryFilters(all);
         renderHistoryList(all);
       }
 
@@ -2656,6 +2824,41 @@
         metricLongestFade.textContent = longestFadeOrNull !== null ? longestFadeOrNull.toFixed(2).replace(".", ",") + " sn" : "—";
         metricDensity.textContent = state.events.length === 0 ? "0 / dk" : eventsPerMin.toFixed(1).replace(".", ",") + " / dk";
 
+        const halfSec = total / 2;
+        let firstHalfEvents = 0;
+        let secondHalfEvents = 0;
+        state.events.forEach(function (ev) {
+          if (ev.startSec < halfSec) firstHalfEvents += 1;
+          else secondHalfEvents += 1;
+        });
+        if (timelineSlope) {
+          timelineSlope.textContent = "";
+          if (state.events.length === 0) {
+            timelineSlope.classList.add("hidden");
+          } else {
+            const left = document.createElement("span");
+            left.appendChild(document.createTextNode("Adaptasyon eğimi (İlk yarı → İkinci yarı): "));
+            const strongPair = document.createElement("strong");
+            strongPair.textContent = firstHalfEvents + " → " + secondHalfEvents;
+            left.appendChild(strongPair);
+            timelineSlope.appendChild(left);
+
+            const badge = document.createElement("span");
+            if (secondHalfEvents > firstHalfEvents) {
+              badge.className = "tl-slope-badge";
+              badge.textContent = "Artan · geç derinleşme";
+            } else if (secondHalfEvents < firstHalfEvents) {
+              badge.className = "tl-slope-badge early";
+              badge.textContent = "Azalan · erken yoğunlaşma";
+            } else {
+              badge.className = "tl-slope-badge balanced";
+              badge.textContent = "Dengeli · sabit ritim";
+            }
+            timelineSlope.appendChild(badge);
+            timelineSlope.classList.remove("hidden");
+          }
+        }
+
         let cal = "";
         if (tooShort) {
           cal = "Oturum <strong>30 saniyeden kısa</strong> sürdüğü için zaman sıkışması yüzdesi kıyaslama dışı bırakıldı. Homojen duyusal alana nöral adaptasyon ve zaman kayması genellikle 2–5 dakika aralığında belirginleşir; dilediğin zaman yeniden kısa bir 3 dakikalık tur deneyebilirsin.";
@@ -2688,6 +2891,8 @@
           tooShort: tooShort,
           imgeCount: imgeCount,
           fadeCount: fadeCount,
+          firstHalfEvents: firstHalfEvents,
+          secondHalfEvents: secondHalfEvents,
           firstEventSec: firstEventSec !== null ? Math.round(firstEventSec) : null,
           meanIeiSec: meanIeiSec,
           longestFadeSec: longestFadeOrNull,
@@ -2698,7 +2903,8 @@
         state.currentEntry = entry;
         state.currentPrevHistory = prevHistory;
         state.historyExpanded = false;
-        rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeOrNull, meanIeiSec);
+        state.historyFilter = { kind: "all", value: "" };
+        rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeOrNull, meanIeiSec, firstHalfEvents, secondHalfEvents);
         copyFeedback.textContent = "";
         renderHistory(entry, prevHistory);
 
@@ -2707,14 +2913,17 @@
       });
 
       let lastCardMeta = null;
-      function rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeSec, meanIeiSec) {
-        lastCardMeta = { noiseLabel: noiseLabel, actualMin: actualMin, estMin: estMin, compText: compText, imgeCount: imgeCount, fadeCount: fadeCount, firstEventSec: firstEventSec, longestFadeSec: longestFadeSec, meanIeiSec: meanIeiSec };
+      function rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeSec, meanIeiSec, firstHalfEvents, secondHalfEvents) {
+        lastCardMeta = { noiseLabel: noiseLabel, actualMin: actualMin, estMin: estMin, compText: compText, imgeCount: imgeCount, fadeCount: fadeCount, firstEventSec: firstEventSec, longestFadeSec: longestFadeSec, meanIeiSec: meanIeiSec, firstHalfEvents: firstHalfEvents, secondHalfEvents: secondHalfEvents };
         const eventExtras = [];
         if (firstEventSec !== null) eventExtras.push("ilk olay: " + formatTime(firstEventSec));
         if (typeof meanIeiSec === "number") eventExtras.push("ort. aralık: " + formatIntervalSec(meanIeiSec));
+        if (typeof firstHalfEvents === "number" && typeof secondHalfEvents === "number" && (firstHalfEvents + secondHalfEvents) > 0) {
+          eventExtras.push("yarı dağılım: " + firstHalfEvents + " → " + secondHalfEvents);
+        }
         if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
         const cardLines = [
-          "Ganzfeld Stüdyo (v9) — Deney Kartı",
+          "Ganzfeld Stüdyo (v10) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
@@ -2749,7 +2958,9 @@
             lastCardMeta.fadeCount,
             lastCardMeta.firstEventSec,
             lastCardMeta.longestFadeSec,
-            lastCardMeta.meanIeiSec
+            lastCardMeta.meanIeiSec,
+            lastCardMeta.firstHalfEvents,
+            lastCardMeta.secondHalfEvents
           );
         }
         renderHistory(state.currentEntry, state.currentPrevHistory);
@@ -2838,6 +3049,8 @@
             ended_early: Boolean(item.endedEarly),
             imge_count: typeof item.imgeCount === "number" ? item.imgeCount : 0,
             fade_count: typeof item.fadeCount === "number" ? item.fadeCount : 0,
+            first_half_events: typeof item.firstHalfEvents === "number" ? item.firstHalfEvents : "",
+            second_half_events: typeof item.secondHalfEvents === "number" ? item.secondHalfEvents : "",
             first_event_sec: typeof item.firstEventSec === "number" ? item.firstEventSec : "",
             mean_iei_sec: typeof item.meanIeiSec === "number" ? item.meanIeiSec : "",
             longest_fade_sec: typeof item.longestFadeSec === "number" ? item.longestFadeSec : "",
@@ -2871,7 +3084,7 @@
         }
         const payload = {
           app: "Ganzfeld Stüdyo",
-          version: "v9",
+          version: "v10",
           exported_at: new Date().toISOString(),
           anonymous: true,
           sessions: buildExportRows(list)
@@ -2897,8 +3110,10 @@
         state.currentEntry = null;
         state.currentPrevHistory = [];
         state.historyExpanded = false;
+        state.historyFilter = { kind: "all", value: "" };
         exportFeedback.textContent = "";
         if (modeSummaryBox) { modeSummaryBox.classList.add("hidden"); modeSummaryBox.textContent = ""; }
+        if (historyFilterBar) { historyFilterBar.classList.add("hidden"); historyFilterBar.textContent = ""; }
         if (historyToggleWrap) { historyToggleWrap.classList.add("hidden"); }
         if (historyToggleBtn) { historyToggleBtn.setAttribute("aria-expanded", "false"); historyToggleBtn.textContent = ""; }
         historyCard.classList.add("hidden");
