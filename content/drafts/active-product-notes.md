@@ -70,3 +70,12 @@
   - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v6)</title>`, `<meta name="description">` ve gizlilik/yol temizliği kontrol edildi.
 - **Bir Sonraki Tur Önerisi (v7 — İnce İyileştirme):**
   - Özet ekranındaki yerel oturum geçmişi 3+ oturuma ulaştığında renk/ses moduna göre ortalama zaman sapması özetleyen küçük bir kişisel karşılaştırma satırı ve klavye kısayolları için tek tuşluk kompakt yardım ipucu.
+
+### v7 — 2026-12-25 04:35 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Mod Bazlı Kişisel Karşılaştırma & Tek Tuşluk Kısayol Yardımı):**
+  - **3+ Oturum Mod Bazlı Ortalama Zaman Sapması Şeridi:** Yerel geçmişte en az 3 geçerli (≥30 sn) oturum biriktiğinde, özet ekranındaki günlük kartında **Işık** tonu ve **Ses** alanına göre ortalama zaman sapması ve oturum sayısı güvenli DOM düğümleriyle (`textContent`) özetlenir; tek mod denenmişse kişisel A/B karşılaştırması için nazik bir ipucu gösterilir.
+  - **Tek Tuşluk Kompakt Klavye Kısayolları Yardımı (`?`):** Kurulum ve özet başlıklarına düşük profilli `? Kısayollar` düğmesi ve klavyeden `?` tuşuyla açılıp `?` / `Esc` / dış tıklamayla kapanan erişilebilir yardım diyaloğu (`role="dialog"`, odak geri dönüşlü) eklendi.
+  - **Kenar Durum Korumaları:** Aktif Ganzfeld oturumu sırasında `?` kısayolu tamamen devre dışıdır ve oturum başladığında açıksa diyalog otomatik kapanır (0-HUD alanı bozulmaz); `Geçmişi Temizle` tıklandığında mod özet şeridi de sıfırlanır ve eski `localStorage` kayıtlarında eksik `noise` alanı güvenli biçimde işlenir.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v7)</title>`, güncellenmiş `<meta name="description">` ve gizlilik/yol temizliği doğrulandı.
+- **Bir Sonraki Tur Önerisi (v8 — İnce İyileştirme):**
+  - Özet ekranındaki yerel oturum geçmişinde 5'ten fazla kayıt varsa "Tümünü Göster / Daralt" açılır düğmesi ve son 2 oturum arasında olay yoğunluğu (olay/dk) farkını da karşılaştırma kutusuna ekleyen ince cila.

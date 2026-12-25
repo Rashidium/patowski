@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v6)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, olay mikro-metrikleri ve anonim CSV/JSON günlük dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v7)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, olay mikro-metrikleri, mod bazlı kişisel karşılaştırma, klavye kısayol yardımı ve anonim CSV/JSON günlük dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -671,6 +671,174 @@
       color: var(--text);
     }
 
+    .mode-summary-box {
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mode-summary-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .mode-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-summary-label {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(127, 166, 138, 0.1);
+      border: 1px solid rgba(127, 166, 138, 0.25);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .mode-pill small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .mode-summary-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .shortcut-trigger {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .shortcut-trigger:hover,
+    .shortcut-trigger:focus-visible {
+      color: var(--text);
+      border-color: rgba(127, 166, 138, 0.55);
+      background: rgba(127, 166, 138, 0.12);
+      outline: none;
+    }
+
+    .kbd-chip {
+      display: inline-block;
+      min-width: 18px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #0e1318;
+      border: 1px solid var(--panel-border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .shortcut-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 11, 14, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .shortcut-backdrop.hidden {
+      display: none;
+    }
+
+    .shortcut-dialog {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .shortcut-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shortcut-dialog-head h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .shortcut-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #12171c;
+    }
+
+    .shortcut-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .shortcut-foot {
+      margin: 10px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+
     .history-list {
       list-style: none;
       margin: 0;
@@ -903,8 +1071,9 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v6</span>
+        <span class="badge">Ganzfeld Stüdyo · v7</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
+        <button type="button" class="shortcut-trigger" id="setupShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
       <h1>Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer</h1>
       <p class="subtitle">
@@ -1052,7 +1221,8 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v6</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v7</span>
+        <button type="button" class="shortcut-trigger" id="summaryShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
       <p class="subtitle" id="summaryMeta"></p>
@@ -1147,6 +1317,7 @@
         </div>
       </div>
       <div class="compare-box hidden" id="compareBox"></div>
+      <div class="mode-summary-box hidden" id="modeSummaryBox" aria-label="Mod bazlı ortalama zaman sapması"></div>
       <ul class="history-list" id="historyList"></ul>
       <p class="status-note" id="exportFeedback" aria-live="polite"></p>
     </section>
@@ -1156,6 +1327,43 @@
       <button type="button" class="btn btn-primary" id="restartBtn">Yeni Oturum Ayarla</button>
     </div>
     <p class="status-note" id="copyFeedback" aria-live="polite"></p>
+  </div>
+
+  <!-- Compact Keyboard Shortcuts Help -->
+  <div class="shortcut-backdrop hidden" id="shortcutBackdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutDialogTitle">
+    <div class="shortcut-dialog">
+      <div class="shortcut-dialog-head">
+        <h3 id="shortcutDialogTitle">Klavye Kısayolları</h3>
+        <button type="button" class="btn btn-sm" id="closeShortcutBtn" aria-label="Kısayol yardımını kapat">Kapat</button>
+      </div>
+      <ul class="shortcut-list">
+        <li class="shortcut-row">
+          <span>Oturumda <strong>İmge / Sis</strong> işaretle</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Space</span><span class="kbd-chip">Enter</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Oturumda <strong>Sönümleme</strong> (&ge;350 ms)</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Basılı Tut</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Oturumdan güvenli çıkış (2 aşamalı)</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Esc</span><span class="kbd-chip">Esc</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Özet çizelgesinde olaylar arası gezin</span>
+          <span class="shortcut-keys"><span class="kbd-chip">&larr;</span><span class="kbd-chip">&rarr;</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>İlk / son olaya atla</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Home</span><span class="kbd-chip">End</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Bu yardım ipucunu aç / kapat</span>
+          <span class="shortcut-keys"><span class="kbd-chip">?</span></span>
+        </li>
+      </ul>
+      <p class="shortcut-foot">Aktif Ganzfeld oturumu sırasında <span class="kbd-chip">?</span> devre dışıdır; odak ve 0-HUD alanı bozulmaz.</p>
+    </div>
   </div>
 
   <script>
@@ -1239,6 +1447,11 @@
       const depthOptions = document.getElementById("depthOptions");
       const historyCard = document.getElementById("historyCard");
       const compareBox = document.getElementById("compareBox");
+      const modeSummaryBox = document.getElementById("modeSummaryBox");
+      const shortcutBackdrop = document.getElementById("shortcutBackdrop");
+      const setupShortcutBtn = document.getElementById("setupShortcutBtn");
+      const summaryShortcutBtn = document.getElementById("summaryShortcutBtn");
+      const closeShortcutBtn = document.getElementById("closeShortcutBtn");
       const historyList = document.getElementById("historyList");
       const exportCsvBtn = document.getElementById("exportCsvBtn");
       const exportJsonBtn = document.getElementById("exportJsonBtn");
@@ -1756,7 +1969,45 @@
       }
 
       // Session lifecycle
+      let lastShortcutOpener = null;
+
+      function isShortcutHelpOpen() {
+        return Boolean(shortcutBackdrop && !shortcutBackdrop.classList.contains("hidden"));
+      }
+
+      function openShortcutHelp(openerEl) {
+        if (state.running || state.transitioning || !shortcutBackdrop) return;
+        lastShortcutOpener = openerEl || document.activeElement;
+        shortcutBackdrop.classList.remove("hidden");
+        if (closeShortcutBtn && closeShortcutBtn.focus) closeShortcutBtn.focus();
+      }
+
+      function closeShortcutHelp(restoreFocus) {
+        if (!shortcutBackdrop || shortcutBackdrop.classList.contains("hidden")) return;
+        shortcutBackdrop.classList.add("hidden");
+        if (restoreFocus && lastShortcutOpener && lastShortcutOpener.focus) {
+          try { lastShortcutOpener.focus(); } catch (_) {}
+        }
+        lastShortcutOpener = null;
+      }
+
+      if (setupShortcutBtn) {
+        setupShortcutBtn.addEventListener("click", function () { openShortcutHelp(setupShortcutBtn); });
+      }
+      if (summaryShortcutBtn) {
+        summaryShortcutBtn.addEventListener("click", function () { openShortcutHelp(summaryShortcutBtn); });
+      }
+      if (closeShortcutBtn) {
+        closeShortcutBtn.addEventListener("click", function () { closeShortcutHelp(true); });
+      }
+      if (shortcutBackdrop) {
+        shortcutBackdrop.addEventListener("click", function (e) {
+          if (e.target === shortcutBackdrop) closeShortcutHelp(true);
+        });
+      }
+
       function beginSession() {
+        closeShortcutHelp(false);
         if (state.running || state.transitioning) return;
         if (state.previewing) {
           state.previewing = false;
@@ -2037,6 +2288,23 @@
 
       window.addEventListener("keydown", function (e) {
         if (state.running || state.transitioning) return;
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+        if (e.key === "Escape" && isShortcutHelpOpen()) {
+          e.preventDefault();
+          closeShortcutHelp(true);
+          return;
+        }
+        if (!isTyping && (e.key === "?" || (e.key === "/" && e.shiftKey))) {
+          e.preventDefault();
+          if (isShortcutHelpOpen()) {
+            closeShortcutHelp(true);
+          } else {
+            openShortcutHelp(document.activeElement);
+          }
+          return;
+        }
+        if (isShortcutHelpOpen()) return;
         if (summaryScreen.classList.contains("hidden")) return;
         if (state.events.length === 0) return;
         if (e.key === "ArrowLeft") {
@@ -2055,6 +2323,77 @@
           selectEventByIndex(state.events.length - 1, false);
         }
       });
+
+      function buildModeStats(validSessions, keyFn) {
+        const buckets = new Map();
+        validSessions.forEach(function (s) {
+          const label = keyFn(s);
+          if (!label) return;
+          const cur = buckets.get(label) || { label: label, count: 0, sumDiff: 0 };
+          cur.count += 1;
+          cur.sumDiff += Number(s.diffPct) || 0;
+          buckets.set(label, cur);
+        });
+        return Array.from(buckets.values())
+          .map(function (b) { return { label: b.label, count: b.count, avgDiff: b.sumDiff / b.count }; })
+          .sort(function (a, b) { return b.count - a.count || a.avgDiff - b.avgDiff; });
+      }
+
+      function appendModeRow(parent, rowTitle, stats) {
+        const row = document.createElement("div");
+        row.className = "mode-summary-row";
+        const lbl = document.createElement("span");
+        lbl.className = "mode-summary-label";
+        lbl.textContent = rowTitle + ":";
+        row.appendChild(lbl);
+        stats.slice(0, 4).forEach(function (st) {
+          const pill = document.createElement("span");
+          pill.className = "mode-pill";
+          const nameTxt = document.createTextNode(st.label + " ");
+          const countEl = document.createElement("small");
+          countEl.textContent = "(" + st.count + ")";
+          const avgTxt = document.createTextNode(" · " + formatDeviation(st.avgDiff, false));
+          pill.appendChild(nameTxt);
+          pill.appendChild(countEl);
+          pill.appendChild(avgTxt);
+          row.appendChild(pill);
+        });
+        parent.appendChild(row);
+      }
+
+      function renderModeSummary(allSessions) {
+        if (!modeSummaryBox) return;
+        const valid = allSessions.filter(function (s) {
+          return !s.tooShort && typeof s.diffPct === "number" && Number.isFinite(s.diffPct);
+        });
+        if (valid.length < 3) {
+          modeSummaryBox.classList.add("hidden");
+          modeSummaryBox.textContent = "";
+          return;
+        }
+        const colorStats = buildModeStats(valid, function (s) { return String(s.colorName || "Bilinmiyor"); });
+        const noiseStats = buildModeStats(valid, function (s) {
+          const raw = s.noise ? String(s.noise) : "";
+          return noiseNames[raw] || raw || "Bilinmiyor";
+        });
+
+        modeSummaryBox.textContent = "";
+        const titleEl = document.createElement("div");
+        titleEl.className = "mode-summary-title";
+        titleEl.textContent = "Mod Bazlı Ortalama Zaman Sapması (" + valid.length + " geçerli oturum)";
+        modeSummaryBox.appendChild(titleEl);
+
+        appendModeRow(modeSummaryBox, "Işık", colorStats);
+        appendModeRow(modeSummaryBox, "Ses", noiseStats);
+
+        if (colorStats.length < 2 && noiseStats.length < 2) {
+          const hint = document.createElement("p");
+          hint.className = "mode-summary-hint";
+          hint.textContent = "Kişisel A/B karşılaştırması için bir sonraki turda farklı bir ışık tonu veya ses alanı deneyebilirsin.";
+          modeSummaryBox.appendChild(hint);
+        }
+        modeSummaryBox.classList.remove("hidden");
+      }
 
       function renderHistory(currentEntry, prevHistory) {
         const all = [currentEntry].concat(prevHistory).slice(0, MAX_HISTORY);
@@ -2102,6 +2441,8 @@
           compareBox.classList.add("hidden");
           compareBox.textContent = "";
         }
+
+        renderModeSummary(all);
 
         historyList.innerHTML = "";
         all.slice(0, 5).forEach(function (item, idx) {
@@ -2242,7 +2583,7 @@
         if (firstEventSec !== null) eventExtras.push("ilk olay: " + formatTime(firstEventSec));
         if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
         const cardLines = [
-          "Ganzfeld Stüdyo (v6) — Deney Kartı",
+          "Ganzfeld Stüdyo (v7) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
@@ -2397,7 +2738,7 @@
         }
         const payload = {
           app: "Ganzfeld Stüdyo",
-          version: "v6",
+          version: "v7",
           exported_at: new Date().toISOString(),
           anonymous: true,
           sessions: buildExportRows(list)
@@ -2414,6 +2755,7 @@
         state.currentEntry = null;
         state.currentPrevHistory = [];
         exportFeedback.textContent = "";
+        if (modeSummaryBox) { modeSummaryBox.classList.add("hidden"); modeSummaryBox.textContent = ""; }
         historyCard.classList.add("hidden");
         updateSetupHistoryBadge();
       });
