@@ -79,3 +79,11 @@
   - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v7)</title>`, güncellenmiş `<meta name="description">` ve gizlilik/yol temizliği doğrulandı.
 - **Bir Sonraki Tur Önerisi (v8 — İnce İyileştirme):**
   - Özet ekranındaki yerel oturum geçmişinde 5'ten fazla kayıt varsa "Tümünü Göster / Daralt" açılır düğmesi ve son 2 oturum arasında olay yoğunluğu (olay/dk) farkını da karşılaştırma kutusuna ekleyen ince cila.
+
+### v8 — 2026-12-25 10:30 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Açılır Oturum Geçmişi & Olay Yoğunluğu Farkı Karşılaştırması):**
+  - **5+ Kayıtta "Tümünü Göster / Daralt" Açılır Düğmesi:** Yerel oturum günlüğü 5'ten fazla kayıt biriktirdiğinde liste varsayılan olarak son 5 oturumu gösterir; hemen altında erişilebilir (`aria-expanded`, `aria-controls`) *"Tümünü Göster (N oturum)" / "İlk 5 Kayda Daralt"* düğmesi açılır. Liste genişletme/daraltma ayrı bir `renderHistoryList` yardımcısıyla çalıştığı için `localStorage` üzerine gereksiz tekrar yazım yapılmaz; yeni oturum tamamlandığında veya geçmiş temizlendiğinde durum güvenli biçimde sıfırlanır.
+  - **Son 2 Oturum Arasında Olay Yoğunluğu (olay/dk) Farkı:** Karşılaştırma kutusu artık zaman sıkışması ve toplam olay sayısı farkına ek olarak iki oturum arasındaki **olay yoğunluğu (olay/dk)** değişimini de (ör. `+0,4 / dk (1,2 → 1,6 / dk)` veya eşitlik durumu) güvenli DOM düğümleriyle gösterir; farklı uzunluktaki oturumların (ör. 3 dk vs. 10 dk) daha adil kıyaslanmasını sağlar.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v8)</title>`, güncellenmiş `<meta name="description">`, tüm sürüm etiketleri (rozetler, Deney Kartı, JSON dışa aktarım) ve gizlilik/yol temizliği kontrol edildi.
+- **Bir Sonraki Tur Önerisi (v9 — İnce İyileştirme):**
+  - Zaman çizelgesindeki olay noktaları arasında gezinirken seçili olayın oturumun hangi yüzdelik diliminde (ör. `%34`) ve bir önceki olaydan kaç saniye sonra gerçekleştiğini gösteren ince zaman aralığı (*inter-event interval*) bilgisi.

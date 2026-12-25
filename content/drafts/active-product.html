@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v7)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, olay mikro-metrikleri, mod bazlı kişisel karşılaştırma, klavye kısayol yardımı ve anonim CSV/JSON günlük dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v8)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, olay mikro-metrikleri, olay yoğunluğu karşılaştırmalı açılır yerel günlük, mod bazlı kişisel özet ve anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -671,6 +671,22 @@
       color: var(--text);
     }
 
+    .history-toggle-wrap {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .history-toggle-btn {
+      width: 100%;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .history-toggle-btn:hover {
+      color: var(--text);
+    }
+
     .mode-summary-box {
       background: #12171c;
       border: 1px solid var(--panel-border);
@@ -1071,7 +1087,7 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v7</span>
+        <span class="badge">Ganzfeld Stüdyo · v8</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
         <button type="button" class="shortcut-trigger" id="setupShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
@@ -1221,7 +1237,7 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v7</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v8</span>
         <button type="button" class="shortcut-trigger" id="summaryShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
@@ -1319,6 +1335,9 @@
       <div class="compare-box hidden" id="compareBox"></div>
       <div class="mode-summary-box hidden" id="modeSummaryBox" aria-label="Mod bazlı ortalama zaman sapması"></div>
       <ul class="history-list" id="historyList"></ul>
+      <div class="history-toggle-wrap hidden" id="historyToggleWrap">
+        <button type="button" class="btn btn-sm history-toggle-btn" id="historyToggleBtn" aria-expanded="false" aria-controls="historyList"></button>
+      </div>
       <p class="status-note" id="exportFeedback" aria-live="polite"></p>
     </section>
 
@@ -1400,6 +1419,7 @@
         currentDepth: null,
         currentEntry: null,
         currentPrevHistory: [],
+        historyExpanded: false,
         lastSummaryText: ""
       };
 
@@ -1453,6 +1473,8 @@
       const summaryShortcutBtn = document.getElementById("summaryShortcutBtn");
       const closeShortcutBtn = document.getElementById("closeShortcutBtn");
       const historyList = document.getElementById("historyList");
+      const historyToggleWrap = document.getElementById("historyToggleWrap");
+      const historyToggleBtn = document.getElementById("historyToggleBtn");
       const exportCsvBtn = document.getElementById("exportCsvBtn");
       const exportJsonBtn = document.getElementById("exportJsonBtn");
       const exportFeedback = document.getElementById("exportFeedback");
@@ -2395,6 +2417,55 @@
         modeSummaryBox.classList.remove("hidden");
       }
 
+      const HISTORY_COLLAPSED_LIMIT = 5;
+
+      function formatRate(val) {
+        return val.toFixed(1).replace(".", ",");
+      }
+
+      function renderHistoryList(all) {
+        historyList.innerHTML = "";
+        const hasOverflow = all.length > HISTORY_COLLAPSED_LIMIT;
+        if (!hasOverflow) {
+          state.historyExpanded = false;
+        }
+        const visible = state.historyExpanded ? all : all.slice(0, HISTORY_COLLAPSED_LIMIT);
+        visible.forEach(function (item, idx) {
+          const li = document.createElement("li");
+          li.className = "history-item";
+          const tag = idx === 0 ? "Bu tur" : "#" + (all.length - idx);
+          const depthTag = typeof item.depth === "number" ? " · derinlik " + item.depth + "/5" : "";
+
+          const leftSpan = document.createElement("span");
+          const tagEl = document.createElement("strong");
+          tagEl.textContent = tag;
+          leftSpan.appendChild(tagEl);
+          leftSpan.appendChild(document.createTextNode(" · " + String(item.colorName || "—") + " · " + formatTime(item.actualSec || 0)));
+
+          const rightSpan = document.createElement("span");
+          rightSpan.textContent = formatDeviation(item.diffPct || 0, Boolean(item.tooShort)) +
+            " · " + (item.imgeCount || 0) + " imge / " + (item.fadeCount || 0) + " sönüm" + depthTag;
+
+          li.appendChild(leftSpan);
+          li.appendChild(rightSpan);
+          historyList.appendChild(li);
+        });
+
+        if (historyToggleWrap && historyToggleBtn) {
+          if (hasOverflow) {
+            historyToggleWrap.classList.remove("hidden");
+            historyToggleBtn.setAttribute("aria-expanded", state.historyExpanded ? "true" : "false");
+            historyToggleBtn.textContent = state.historyExpanded
+              ? "İlk " + HISTORY_COLLAPSED_LIMIT + " Kayda Daralt"
+              : "Tümünü Göster (" + all.length + " oturum)";
+          } else {
+            historyToggleWrap.classList.add("hidden");
+            historyToggleBtn.setAttribute("aria-expanded", "false");
+            historyToggleBtn.textContent = "";
+          }
+        }
+      }
+
       function renderHistory(currentEntry, prevHistory) {
         const all = [currentEntry].concat(prevHistory).slice(0, MAX_HISTORY);
         saveHistory(all);
@@ -2407,7 +2478,7 @@
           // Compare against most recent prior session
           const prev = prevHistory[0];
           const currEvTotal = currentEntry.imgeCount + currentEntry.fadeCount;
-          const prevEvTotal = prev.imgeCount + prev.fadeCount;
+          const prevEvTotal = (prev.imgeCount || 0) + (prev.fadeCount || 0);
           const evDiff = currEvTotal - prevEvTotal;
           compareBox.textContent = "";
 
@@ -2435,7 +2506,30 @@
           const strongEv = document.createElement("strong");
           strongEv.textContent = evDiff === 0 ? String(currEvTotal) : (evDiff > 0 ? "+" + evDiff : String(evDiff));
           compareBox.appendChild(strongEv);
-          compareBox.appendChild(document.createTextNode(evDiff === 0 ? ")." : " (" + prevEvTotal + " → " + currEvTotal + ")."));
+
+          const currSec = Number(currentEntry.actualSec) || 0;
+          const prevSec = Number(prev.actualSec) || 0;
+          if (currSec > 0 && prevSec > 0) {
+            compareBox.appendChild(document.createTextNode(evDiff === 0 ? "); " : " (" + prevEvTotal + " → " + currEvTotal + "); "));
+            const currRate = currEvTotal / (currSec / 60);
+            const prevRate = prevEvTotal / (prevSec / 60);
+            const rateDiff = currRate - prevRate;
+            if (Math.abs(rateDiff) < 0.05) {
+              compareBox.appendChild(document.createTextNode("olay yoğunluğu aynı ("));
+              const strongRate = document.createElement("strong");
+              strongRate.textContent = formatRate(currRate) + " / dk";
+              compareBox.appendChild(strongRate);
+              compareBox.appendChild(document.createTextNode(")."));
+            } else {
+              compareBox.appendChild(document.createTextNode("olay yoğunluğu "));
+              const strongRate = document.createElement("strong");
+              strongRate.textContent = (rateDiff > 0 ? "+" : "−") + formatRate(Math.abs(rateDiff)) + " / dk";
+              compareBox.appendChild(strongRate);
+              compareBox.appendChild(document.createTextNode(" (" + formatRate(prevRate) + " → " + formatRate(currRate) + " / dk)."));
+            }
+          } else {
+            compareBox.appendChild(document.createTextNode(evDiff === 0 ? ")." : " (" + prevEvTotal + " → " + currEvTotal + ")."));
+          }
           compareBox.classList.remove("hidden");
         } else {
           compareBox.classList.add("hidden");
@@ -2443,28 +2537,7 @@
         }
 
         renderModeSummary(all);
-
-        historyList.innerHTML = "";
-        all.slice(0, 5).forEach(function (item, idx) {
-          const li = document.createElement("li");
-          li.className = "history-item";
-          const tag = idx === 0 ? "Bu tur" : "#" + (all.length - idx);
-          const depthTag = typeof item.depth === "number" ? " · derinlik " + item.depth + "/5" : "";
-
-          const leftSpan = document.createElement("span");
-          const tagEl = document.createElement("strong");
-          tagEl.textContent = tag;
-          leftSpan.appendChild(tagEl);
-          leftSpan.appendChild(document.createTextNode(" · " + String(item.colorName || "—") + " · " + formatTime(item.actualSec || 0)));
-
-          const rightSpan = document.createElement("span");
-          rightSpan.textContent = formatDeviation(item.diffPct || 0, Boolean(item.tooShort)) +
-            " · " + (item.imgeCount || 0) + " imge / " + (item.fadeCount || 0) + " sönüm" + depthTag;
-
-          li.appendChild(leftSpan);
-          li.appendChild(rightSpan);
-          historyList.appendChild(li);
-        });
+        renderHistoryList(all);
       }
 
       confirmEstimateBtn.addEventListener("click", function () {
@@ -2568,6 +2641,7 @@
         };
         state.currentEntry = entry;
         state.currentPrevHistory = prevHistory;
+        state.historyExpanded = false;
         rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeOrNull);
         copyFeedback.textContent = "";
         renderHistory(entry, prevHistory);
@@ -2583,7 +2657,7 @@
         if (firstEventSec !== null) eventExtras.push("ilk olay: " + formatTime(firstEventSec));
         if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
         const cardLines = [
-          "Ganzfeld Stüdyo (v7) — Deney Kartı",
+          "Ganzfeld Stüdyo (v8) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
@@ -2738,7 +2812,7 @@
         }
         const payload = {
           app: "Ganzfeld Stüdyo",
-          version: "v7",
+          version: "v8",
           exported_at: new Date().toISOString(),
           anonymous: true,
           sessions: buildExportRows(list)
@@ -2748,14 +2822,26 @@
         showExportNotice(ok ? list.length + " oturum anonim JSON olarak indirildi." : "Tarayıcı dosya indirmeyi engelledi.");
       });
 
+      if (historyToggleBtn) {
+        historyToggleBtn.addEventListener("click", function () {
+          if (!state.currentEntry) return;
+          state.historyExpanded = !state.historyExpanded;
+          const all = [state.currentEntry].concat(state.currentPrevHistory).slice(0, MAX_HISTORY);
+          renderHistoryList(all);
+        });
+      }
+
       clearHistoryBtn.addEventListener("click", function () {
         try {
           window.localStorage.removeItem(HISTORY_KEY);
         } catch (_) {}
         state.currentEntry = null;
         state.currentPrevHistory = [];
+        state.historyExpanded = false;
         exportFeedback.textContent = "";
         if (modeSummaryBox) { modeSummaryBox.classList.add("hidden"); modeSummaryBox.textContent = ""; }
+        if (historyToggleWrap) { historyToggleWrap.classList.add("hidden"); }
+        if (historyToggleBtn) { historyToggleBtn.setAttribute("aria-expanded", "false"); historyToggleBtn.textContent = ""; }
         historyCard.classList.add("hidden");
         updateSetupHistoryBadge();
       });
