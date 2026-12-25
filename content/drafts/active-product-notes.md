@@ -87,3 +87,12 @@
   - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v8)</title>`, güncellenmiş `<meta name="description">`, tüm sürüm etiketleri (rozetler, Deney Kartı, JSON dışa aktarım) ve gizlilik/yol temizliği kontrol edildi.
 - **Bir Sonraki Tur Önerisi (v9 — İnce İyileştirme):**
   - Zaman çizelgesindeki olay noktaları arasında gezinirken seçili olayın oturumun hangi yüzdelik diliminde (ör. `%34`) ve bir önceki olaydan kaç saniye sonra gerçekleştiğini gösteren ince zaman aralığı (*inter-event interval*) bilgisi.
+
+### v9 — 2026-12-25 16:30 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Zaman Çizelgesi IEI İnceleyici & 4. Mikro-Metrik):**
+  - **Olaylar Arası Aralık (*Inter-Event Interval*, IEI) & Oturum Yarı Dilimi:** Etkileşimli zaman çizelgesinde seçili olay incelenirken (tıklama veya `←` / `→` / `Home` / `End`), olayın oturum yüzdelik dilimine ek olarak **İlk yarı / İkinci yarı** konumu ve bir önceki olaydan (ilk olayda oturum başlangıcından) bu yana geçen süre (`+XX,X sn` veya `+X dk XX sn`) gösterilir.
+  - **Ortalama Olay Aralığı (Ort. IEI) Mikro-Metriği:** Zaman çizelgesi altındaki metrik şeridi 4 kutuya (mobilde 2×2 ızgara) genişletilerek 2+ olaylı oturumlarda **Ort. Olay Aralığı** hesaplanır; `meanIeiSec` alanı yerel oturum geçmişine, anonim CSV/JSON dışa aktarımına (`mean_iei_sec`) ve düz metin *Deney Kartı*'na eklendi (eski `localStorage` kayıtlarıyla geriye dönük uyumlu).
+  - **Erişilebilirlik & Güvenli DOM Cilası:** `inspectEvent` çıktısı `innerHTML` yerine güvenli DOM düğümleriyle (`textContent`) oluşturuldu; seçili çizelge işaretine `aria-current="true"` eklendi.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v9)</title>`, güncellenmiş `<meta name="description">`, tüm sürüm etiketleri ve gizlilik/yol temizliği doğrulandı.
+- **Bir Sonraki Tur Önerisi (v10 — İnce İyileştirme):**
+  - Özet ekranındaki zaman çizelgesinde **İlk yarı vs. İkinci yarı** olay dağılımını (ör. `2 → 5`) tek satırda gösteren kompakt bir adaptasyon eğimi göstergesi ve yerel geçmişte oturumları ışık veya ses moduna göre filtreleme seçeneği.

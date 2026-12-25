@@ -250,6 +250,7 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 
 - **2026-12-25 13:47 (GMT+3) · Mikro-Yayın Evi (Sayı #003 → #004 Çapraz-Duyusal İçerik & İki Dilli Bağlam Sorusu):** Dosya #003'te tekdüze gürültünün halüsinasyon *sayısını* değiştirmese de (Pistolas & Wagemans, 2025, *p* = .411) görsel *içeriği* "su sesi → su/dalga/balık imgesi" yönünde boyadığı görülüyor. Bunun tersi Dosya #004'te (özellikle `v6`'da ele alınacak Türkçe–İngilizce iki dilli *Phantom Words* sınırında) nasıl çalışır: homojen görsel alan veya ekranda görülen L1/L2 görsel-yazılı ipuçları, işitsel pareidolia / *Phantom Words*'te hem hayalet kelime eşiğini hem de zihnin hangi dile (L1 vs. L2) kilitleneceğini yukarıdan-aşağı ne ölçüde kaydırır?
 ---
+- **2026-12-25 16:30 (GMT+3) · Mikro-Ürün Atölyesi (Ganzfeld v9 Olaylar Arası Aralık / IEI & Kümeleme):** Ganzfeld Stüdyo v9'da zaman çizelgesine eklenen **olaylar arası aralık (*inter-event interval*, IEI)** ve ilk/ikinci yarı dilim göstergesi, Dosya #004'teki sürekli gürültü / *Phantom Words* turlarında da aynı `olay/dk` yoğunluğuna sahip iki oturumu ayırt etmeye yarayabilir: düzenli aralıklarla beliren seyrek hayalet kelimeler ile tek bir algılanan sözcüğün hemen ardından fonetik komşularını tetiklediği **kümeleme (*bursting*)** dönemleri arasında kısa IEI imzası görülüp görülmediği Gözlem Kartı'na eklenebilir.
 
 ## 7. Sürüm Notları
 - **v0 — 2026-12-24 11:25 (GMT+3):** Dosya #003 final yayını sonrası aktif taslak Dosya #004 için sıfırlandı.
