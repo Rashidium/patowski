@@ -2,9 +2,9 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hayalet Sesler Lab (v1)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: Beyaz, Pembe ve Kahverengi gürültü renkleri, ~5 Hz konuşma zarfı modülasyonu ve Türkçe fonotaktik stereo döngülerle beyninin ses tamamlama eşiğini keşfet.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hayalet Sesler Lab (v2)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, kulaklık/hoparlör yön testi, 1 saniyelik kişisel ses döngüsü ve klavye/dokunmatik hızlı kayıt.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -19,19 +19,23 @@
       --danger: #f87171;
       --radius: 14px;
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      padding: 0;
       background: radial-gradient(circle at 20% 0%, #131c31 0%, var(--bg) 55%);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
     }
+    button, input, select, summary, label {
+      touch-action: manipulation;
+    }
     .wrap {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 20px 16px 64px;
     }
     header {
       display: flex;
@@ -39,53 +43,115 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
     }
     h1 {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .badge {
-      display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      vertical-align: middle;
-      margin-left: 8px;
-      font-weight: 600;
+      letter-spacing: 0.02em;
     }
     .subtitle {
       margin: 6px 0 0;
       color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 660px;
+      font-size: 0.92rem;
+      max-width: 680px;
     }
+
+    /* Stereo Calibration & Output Strip */
+    .calib-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+    .calib-left, .calib-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .calib-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .lr-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+    .lr-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .lr-dot.lit {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
     .tab-btn {
+      flex: 1 1 220px;
+      padding: 12px 14px;
+      border-radius: 12px;
       background: var(--panel);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: all 0.15s ease;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .tab-btn:hover { color: var(--text); border-color: #3a4c70; }
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(56, 189, 248, 0.05));
       color: var(--text);
       border-color: var(--accent);
     }
@@ -93,6 +159,7 @@
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
+      margin-bottom: 16px;
     }
     @media (max-width: 820px) {
       .grid { grid-template-columns: 1fr; }
@@ -101,20 +168,21 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
     }
     .card h2 {
       margin: 0 0 12px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      font-weight: 650;
       color: var(--text);
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .hint {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin: 0 0 12px;
     }
@@ -124,26 +192,32 @@
     .control-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
+      align-items: center;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 6px;
+      gap: 8px;
     }
     .control-label strong { color: var(--text); font-weight: 600; }
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     .pill {
+      padding: 8px 12px;
+      border-radius: 9px;
       background: var(--panel-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      transition: all 0.12s ease;
+      cursor: pointer;
+      transition: all 0.14s;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .pill:hover { color: var(--text); border-color: #41557c; }
     .pill.active {
@@ -155,23 +229,35 @@
       background: rgba(245, 158, 11, 0.18);
       border-color: var(--accent-2);
     }
+    .pill.good.active {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--good);
+      color: #d1fae5;
+    }
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
+      height: 28px;
+      background: transparent;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
     }
     .canvas-box {
+      position: relative;
       background: #080c14;
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
       margin-bottom: 14px;
-      position: relative;
+      height: 114px;
     }
     canvas {
       display: block;
       width: 100%;
-      height: 112px;
+      height: 100%;
     }
     .canvas-overlay {
       position: absolute;
@@ -180,68 +266,109 @@
       right: 10px;
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       pointer-events: none;
     }
     .transport {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
     }
     .btn-primary {
       background: var(--accent);
-      color: #06121d;
+      color: #06131f;
       border: none;
-      padding: 11px 20px;
       border-radius: 10px;
+      padding: 12px 18px;
       font-weight: 700;
       font-size: 0.94rem;
       cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
     .btn-primary.stop {
       background: var(--danger);
-      color: #1f0707;
+      color: #1f0606;
     }
     .btn-ghost {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      padding: 10px 14px;
       font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.14s, background 0.14s;
     }
-    .btn-ghost:hover { border-color: #455a82; }
+    .btn-ghost:hover { border-color: #465b84; }
+    .btn-ghost.recording {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.16);
+      color: #fecaca;
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      min-height: 34px;
+      border-radius: 8px;
+    }
     .timer-display {
+      margin-left: auto;
       font-variant-numeric: tabular-nums;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text);
-      margin-left: auto;
+      letter-spacing: 0.03em;
     }
     .check-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-size: 0.86rem;
       color: var(--muted);
       cursor: pointer;
       user-select: none;
+      padding: 4px 0;
     }
-    .warn-box {
-      background: rgba(245, 158, 11, 0.09);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fde68a;
+    .check-row input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+
+    /* Custom Voice Recorder Box */
+    .voice-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed #334569;
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      margin-top: 10px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
     }
+    .voice-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .voice-status {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .voice-status.ok { color: var(--good); }
+    .voice-status.err { color: var(--danger); }
+
+    /* Logger */
     .log-controls {
       display: flex;
       flex-direction: column;
@@ -253,32 +380,45 @@
       gap: 8px;
     }
     .quick-btn {
+      padding: 14px 8px;
+      border-radius: 10px;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      font-weight: 600;
-      font-size: 0.86rem;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.12s ease;
+      transition: all 0.12s;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
     }
     .quick-btn:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
-    .quick-btn:active { transform: scale(0.98); }
+    .quick-btn:active, .quick-btn.flash {
+      transform: scale(0.96);
+      border-color: var(--good);
+      background: rgba(52, 211, 153, 0.22);
+      color: #fff;
+    }
     .word-form {
       display: flex;
       gap: 8px;
     }
-    .word-form input[type="text"] {
+    .word-form input {
       flex: 1;
-      background: #0c1220;
+      min-width: 0;
+      background: #0b101b;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      min-height: 44px;
     }
-    .word-form input[type="text"]:focus {
+    .word-form input:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -292,51 +432,147 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px 10px;
       text-align: center;
     }
     .stat-val {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text);
       font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
     .stat-lbl {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
       margin-top: 2px;
     }
     .event-list {
-      max-height: 210px;
+      max-height: 230px;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-right: 4px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #0c121e;
+      padding: 6px;
     }
     .event-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: #0d1422;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.84rem;
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(38, 50, 74, 0.55);
+      font-size: 0.83rem;
+    }
+    .event-item:last-child { border-bottom: none; }
+    .event-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .event-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      min-height: 28px;
+      min-width: 28px;
+    }
+    .icon-btn:hover {
+      border-color: var(--border);
+      color: var(--text);
+      background: var(--panel-2);
+    }
+    .icon-btn.del:hover {
+      border-color: rgba(248, 113, 113, 0.5);
+      color: var(--danger);
     }
     .tag {
-      font-size: 0.73rem;
-      font-weight: 700;
+      font-size: 0.72rem;
       padding: 2px 7px;
       border-radius: 6px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
+      font-weight: 600;
+      background: rgba(147, 164, 195, 0.14);
+      color: var(--text);
     }
-    .tag.melody {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--accent-2);
+    .tag.kelime { background: rgba(56, 189, 248, 0.18); color: var(--accent); }
+    .tag.melodi { background: rgba(245, 158, 11, 0.18); color: var(--accent-2); }
+    .tag.note-text { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; font-weight: 500; }
+
+    /* Keyboard shortcut bar */
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(11, 15, 23, 0.7);
+      border: 1px solid #354768;
+      color: var(--muted);
+      line-height: 1.2;
     }
+    .btn-primary kbd {
+      background: rgba(6, 19, 31, 0.22);
+      border-color: rgba(6, 19, 31, 0.35);
+      color: inherit;
+    }
+    .kbd-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(38, 50, 74, 0.65);
+    }
+    .kbd-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(18, 24, 38, 0.95);
+      border: 1px solid var(--good);
+      color: #d1fae5;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Sticky Action Dock */
+    .mobile-dock {
+      display: none;
+    }
+
     .history-table {
       width: 100%;
       border-collapse: collapse;
@@ -347,47 +583,132 @@
       padding: 8px 6px;
       border-bottom: 1px solid var(--border);
     }
-    .history-table th {
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .history-table th { color: var(--muted); font-weight: 600; }
     .empty-msg {
       color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
+      font-size: 0.83rem;
       padding: 14px 8px;
+      text-align: center;
     }
     details {
+      margin-top: 16px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 18px;
+      padding: 14px 16px;
     }
     summary {
       cursor: pointer;
-      font-weight: 600;
-      font-size: 0.94rem;
+      font-weight: 650;
+      font-size: 0.95rem;
       color: var(--text);
     }
     details p, details li {
-      color: var(--muted);
       font-size: 0.86rem;
+      color: var(--muted);
     }
     .hidden { display: none !important; }
+    .warn-box {
+      font-size: 0.81rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        padding: 14px 12px calc(108px + env(safe-area-inset-bottom, 0px));
+      }
+      h1 { font-size: 1.32rem; }
+      .kbd-bar, .quick-btn kbd, .tab-btn kbd, .btn-primary kbd { display: none; }
+      .calib-strip { padding: 10px 12px; }
+      .mobile-dock {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        background: rgba(11, 15, 23, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+        align-items: center;
+      }
+      .mobile-dock .dock-toggle {
+        flex: 1.15;
+        min-height: 48px;
+        padding: 10px 12px;
+        font-size: 0.88rem;
+      }
+      .mobile-dock .dock-dir {
+        flex: 0.85;
+        min-height: 48px;
+        padding: 8px 4px;
+        font-size: 0.82rem;
+        border-radius: 10px;
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-dock .dock-dir.flash {
+        border-color: var(--good);
+        background: rgba(52, 211, 153, 0.25);
+      }
+      .toast {
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <div class="wrap">
     <header>
       <div>
-        <h1>Hayalet Sesler Lab <span class="badge">v1 · Temel Mekanik</span></h1>
+        <h1>Hayalet Sesler Lab <span class="badge">v2 · Klavye, Dokunmatik &amp; Ses Döngüsü</span></h1>
         <p class="subtitle">Beynin pasif bir mikrofon değil, öngörücü bir anlam üreticisidir. Gürültü renkleri, konuşma zarfı modülasyonu ve zaman kaymalı stereo hecelerle kendi işitsel pareidolia eşiğini test et.</p>
       </div>
     </header>
 
+    <!-- STEREO OUTPUT PROFILE & L/R CALIBRATION -->
+    <div class="calib-strip">
+      <div class="calib-left">
+        <span class="calib-label">Çıkış:</span>
+        <div class="pill-row" id="outputProfileGroup">
+          <button class="pill active" data-output="headphones">Kulaklık</button>
+          <button class="pill" data-output="speakers">İki Hoparlör</button>
+        </div>
+      </div>
+      <div class="calib-right">
+        <div class="lr-indicator" aria-label="Sol ve Sağ kanal göstergesi">
+          <span class="lr-dot" id="dotL">L</span>
+          <span class="lr-dot" id="dotR">R</span>
+        </div>
+        <button class="btn-ghost btn-sm" id="lrTestBtn" type="button">L → R Stereo Test</button>
+      </div>
+    </div>
+
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" id="tabNoise" role="tab" aria-selected="true">Mod A · Gürültüden Hayalete (Spektral Eşik)</button>
-      <button class="tab-btn" id="tabPhantom" role="tab" aria-selected="false">Mod B · Phantom Words (Stereo Hece Döngüsü)</button>
+      <button class="tab-btn active" id="tabNoise" role="tab" aria-selected="true">
+        <span>Mod A · Gürültüden Hayalete (Spektral Eşik)</span>
+        <kbd>A</kbd>
+      </button>
+      <button class="tab-btn" id="tabPhantom" role="tab" aria-selected="false">
+        <span>Mod B · Phantom Words (Stereo Hece Döngüsü)</span>
+        <kbd>B</kbd>
+      </button>
     </div>
 
     <div class="grid">
@@ -399,9 +720,9 @@
           </h2>
 
           <div class="canvas-box">
-            <canvas id="scope" width="600" height="112"></canvas>
+            <canvas id="scope"></canvas>
             <div class="canvas-overlay">
-              <span id="scopeLeft">L · Beklemede</span>
+              <span id="scopeLeft">Beklemede</span>
               <span id="scopeRight">−14 dB Konfor Bandı</span>
             </div>
           </div>
@@ -453,7 +774,7 @@
             <div class="control-group">
               <div class="control-label">
                 <span>Türkçe Fonotaktik 2 Heceli Havuz</span>
-                <strong id="wordLabel">ner-de</strong>
+                <strong id="wordLabel">ner-de (Sentetik)</strong>
               </div>
               <div class="pill-row" id="wordGroup">
                 <button class="pill active" data-word="ner-de">ner-de</button>
@@ -462,6 +783,22 @@
                 <button class="pill" data-word="ka-ra">ka-ra</button>
                 <button class="pill" data-word="ge-ce">ge-ce</button>
                 <button class="pill" data-word="no-where">no-where</button>
+              </div>
+            </div>
+
+            <!-- CUSTOM 1-SECOND VOICE LOOP -->
+            <div class="voice-box">
+              <div class="control-label" style="margin-bottom:8px;">
+                <span>Kendi Sesinle 1 Sn Doğal Döngü (Opsiyonel)</span>
+                <span class="tag" id="voiceSourceTag">Sentetik Aktif</span>
+              </div>
+              <div class="voice-row">
+                <button class="btn-ghost btn-sm" id="recVoiceBtn" type="button">● Kaydet (0.9 sn)</button>
+                <button class="btn-ghost btn-sm hidden" id="useCustomBtn" type="button">Kaydımı Kullan</button>
+                <button class="btn-ghost btn-sm hidden" id="clearCustomBtn" type="button">Kaydı Sil</button>
+              </div>
+              <div class="voice-status" id="voiceStatus">
+                Mikrofonla iki heceli tek bir kelime söyle (ör. "ner-de"). Kayıt yalnızca tarayıcı belleğinde kalır, dışarı gönderilmez.
               </div>
             </div>
 
@@ -489,7 +826,7 @@
             </div>
 
             <div class="warn-box">
-              <strong>İpucu:</strong> İki hoparlörün ortasına oturmak illüzyonu güçlendirir. İlk 15–20 saniye ses çorbası normaldir; kulaklığın varsa crossfeed açık kalsın.
+              <strong>İpucu:</strong> İki hoparlörün ortasına oturmak illüzyonu güçlendirir. İlk 15–20 saniye ses çorbası normaldir; kulaklığın varsa crossfeed açık kalsın. Doğal insan sesi döngüsü, sentetik formanta göre illüzyonu genellikle daha hızlı tetikler.
             </div>
           </div>
 
@@ -503,13 +840,25 @@
           </div>
 
           <div class="transport">
-            <button class="btn-primary" id="toggleBtn">Deneyi Başlat</button>
-            <button class="btn-ghost" id="resetBtn">Turu Sıfırla</button>
+            <button class="btn-primary" id="toggleBtn" type="button">
+              <span id="toggleBtnText">Deneyi Başlat</span>
+              <kbd>Space</kbd>
+            </button>
+            <button class="btn-ghost" id="resetBtn" type="button">Turu Sıfırla</button>
             <div class="timer-display" id="timerDisplay">00:00</div>
           </div>
+
           <p class="hint" style="margin-top: 10px; margin-bottom: 0;">
             Sıfır suçluluk kuralı: 90. saniyede sıkılırsan dur. Hiç kelime duymamak (<strong>0 olay</strong>) da sinyal saptama açısından değerli kontrol verisidir.
           </p>
+
+          <div class="kbd-bar" aria-label="Klavye kısayolları">
+            <span class="kbd-item"><kbd>Space</kbd> Başlat/Durdur</span>
+            <span class="kbd-item"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Sol/Orta/Sağ</span>
+            <span class="kbd-item"><kbd>K</kbd>/<kbd>M</kbd> Kelime/Melodi</span>
+            <span class="kbd-item"><kbd>↑</kbd><kbd>↓</kbd> Ses ±1 dB</span>
+            <span class="kbd-item"><kbd>R</kbd> Sıfırla</span>
+          </div>
         </div>
       </div>
 
@@ -518,19 +867,28 @@
         <div class="card">
           <h2>
             <span>Anlık Algı Kayıtçısı</span>
-            <span class="hint" style="margin:0;">Duyduğun an işaretle</span>
+            <span class="hint" style="margin:0;">Gözü kapalı tek tuşla işaretle</span>
           </h2>
 
           <div class="log-controls">
             <div class="pill-row" id="kindGroup">
-              <button class="pill active" data-kind="kelime">Kelime / Fısıltı</button>
-              <button class="pill amber" data-kind="melodi">Melodi / Ritim</button>
+              <button class="pill active" data-kind="kelime">Kelime / Fısıltı <kbd>K</kbd></button>
+              <button class="pill amber" data-kind="melodi">Melodi / Ritim <kbd>M</kbd></button>
             </div>
 
             <div class="quick-grid">
-              <button class="quick-btn" data-dir="SOL">← SOL</button>
-              <button class="quick-btn" data-dir="ORTA">● ORTA</button>
-              <button class="quick-btn" data-dir="SAĞ">SAĞ →</button>
+              <button class="quick-btn" id="btnDirSol" data-dir="SOL" type="button">
+                <span>← SOL</span>
+                <kbd>1</kbd>
+              </button>
+              <button class="quick-btn" id="btnDirOrta" data-dir="ORTA" type="button">
+                <span>● ORTA</span>
+                <kbd>2</kbd>
+              </button>
+              <button class="quick-btn" id="btnDirSag" data-dir="SAĞ" type="button">
+                <span>SAĞ →</span>
+                <kbd>3</kbd>
+              </button>
             </div>
 
             <form class="word-form" id="wordForm">
@@ -555,7 +913,7 @@
           </div>
 
           <div class="event-list" id="eventList">
-            <div class="empty-msg">Henüz kayıt yok. Sesi başlat ve bir fısıltı, kelime ya da ritim belirdiğinde tıkla.</div>
+            <div class="empty-msg">Henüz kayıt yok. Sesi başlat ve gözünü kapatıp 1/2/3 tuşlarıyla ya da dokunarak işaretle; duyduğun kelimeyi sonradan ✎ ile ekleyebilirsin.</div>
           </div>
         </div>
       </div>
@@ -565,7 +923,7 @@
     <div class="card">
       <h2>
         <span>Yerel Oturum Günlüğü (Boş Turlar Dahil)</span>
-        <button class="btn-ghost" id="clearHistoryBtn" style="padding:5px 10px; font-size:0.78rem;">Geçmişi Temizle</button>
+        <button class="btn-ghost btn-sm" id="clearHistoryBtn" type="button">Geçmişi Temizle</button>
       </h2>
       <p class="hint">Sadece kelime duyulan turları değil, 0 olaylı kontrol turlarını da kaydeder — böylece seçici raporlama (cherry-picking) yanlılığı oluşmaz.</p>
       <div style="overflow-x:auto;">
@@ -592,9 +950,19 @@
       <ul>
         <li><strong>Düz Gürültü Sınırı (Nees &amp; Phillips, 2015):</strong> Saf, modülesiz gürültüde kısa turlarda konuşma algısı neredeyse sıfıra yakındır (~%1). Konuşma benzeri ~5 Hz genlik zarfı (Ding et al., 2017) veya konuşma bandı vurgusu eklendiğinde eşik belirgin biçimde düşer.</li>
         <li><strong>Phantom Words (Diana Deutsch):</strong> İki heceli bir ses iki kanaldan %50 zaman kaymasıyla döngüye alındığında heceler havada çarpışır ve beyin kendi fonotaktik sözlüğünden var olmayan kelimeler (ör. <em>ner-de</em> → <em>dener, neden, rende</em>) türetir.</li>
+        <li><strong>Doğal Ses vs. Sentetik Formant:</strong> Kendi 1 saniyelik doğal ses kaydınla 3-formantlı sentetik havuzu karşılaştırabilirsin; doğal konuşma akustiğindeki mikro-ipuçları önsel beklentileri daha hızlı devreye sokabilir.</li>
+        <li><strong>Gözü Kapalı İşaretleme:</strong> Deney sırasında ekrana bakıp kelime yazmak görsel-yazılı çerçeveleme yaratabilir; <code>1 / 2 / 3</code> tuşları veya dokunmatik alt çubukla yalnızca zaman ve yön işaretlemek daha temiz gözlem verir.</li>
         <li><strong>Anlık Kesinti Etkisi:</strong> Sesi aniden durdurduğunda, bir saniye önce "kesin bir fısıltı vardı" hissinin anında buharlaşması algının dışarıda değil öngörücü döngüde kurulduğunu gösterir.</li>
       </ul>
     </details>
+  </div>
+
+  <!-- MOBILE STICKY QUICK DOCK -->
+  <div class="mobile-dock" aria-label="Mobil hızlı kontrol çubuğu">
+    <button class="btn-primary dock-toggle" id="dockToggleBtn" type="button">Başlat</button>
+    <button class="dock-dir" data-dir="SOL" type="button">← SOL</button>
+    <button class="dock-dir" data-dir="ORTA" type="button">● ORTA</button>
+    <button class="dock-dir" data-dir="SAĞ" type="button">SAĞ →</button>
   </div>
 
   <script>
@@ -604,12 +972,17 @@
     // --- State ---
     const state = {
       mode: "noise", // "noise" | "phantom"
+      outputProfile: "headphones", // "headphones" | "speakers"
       running: false,
       noiseColor: "pink", // "white" | "pink" | "brown"
       modPreset: "flat", // "flat" | "speech" | "music"
       modDepth: 0,
       speechBand: false,
       wordKey: "ner-de",
+      wordSource: "synth", // "synth" | "custom"
+      customBuffer: null,
+      customDurMs: 0,
+      recording: false,
       offsetPct: 50,
       tempoMs: 640,
       crossfeed: true,
@@ -622,7 +995,7 @@
 
     const STORAGE_KEY = "hayalet_sesler_lab_v1_history";
 
-    // --- Phoneme Formant Table (F1, F2, F3 in Hz, noiseMix for consonants) ---
+    // --- Phoneme Formant Table (F1, F2, F3 in Hz) ---
     const VOWELS = {
       a: [730, 1180, 2500],
       e: [530, 1840, 2500],
@@ -630,8 +1003,6 @@
       u: [350, 750, 2300]
     };
 
-    // 2-syllable synthesis specs: [syllable1, syllable2]
-    // Each syllable has { onsetNoise, vowel, f0, codaNoise }
     const WORD_SPECS = {
       "ner-de": [
         { onset: "nasal", vowel: "e", f0: 138, coda: "r" },
@@ -669,9 +1040,9 @@
     let lfoOsc = null;
     let lfoGain = null;
     let phantomTimer = null;
-    let phantomStep = 0;
     let timerInterval = null;
-    let rafId = null;
+    let toastTimer = null;
+    let lrTimers = [];
 
     const noiseBuffers = {};
 
@@ -697,10 +1068,16 @@
       return Math.pow(10, db / 20);
     }
 
+    function haptic(ms) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(ms || 14);
+      } catch (_) {}
+    }
+
     function getNoiseBuffer(color) {
       if (noiseBuffers[color]) return noiseBuffers[color];
       const sr = audioCtx.sampleRate;
-      const length = sr * 4; // 4-second seamless buffer
+      const length = sr * 4;
       const buffer = audioCtx.createBuffer(2, length, sr);
 
       for (let ch = 0; ch < 2; ch++) {
@@ -710,7 +1087,6 @@
             out[i] = (Math.random() * 2 - 1) * 0.38;
           }
         } else if (color === "pink") {
-          // Paul Kellet's refined pink noise filter
           let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
           for (let i = 0; i < length; i++) {
             const w = Math.random() * 2 - 1;
@@ -724,7 +1100,6 @@
             b6 = w * 0.115926;
           }
         } else {
-          // Brown noise (-6 dB/oct)
           let last = 0;
           for (let i = 0; i < length; i++) {
             const w = Math.random() * 2 - 1;
@@ -732,7 +1107,6 @@
             out[i] = last * 1.9;
           }
         }
-        // Soft edge crossfade to avoid loop click
         const fade = Math.min(2048, Math.floor(length / 10));
         for (let i = 0; i < fade; i++) {
           const t = i / fade;
@@ -812,12 +1186,10 @@
       lfoOsc.start();
     }
 
-    // Formant syllable burst for Phantom Words
     function scheduleSyllable(syl, startAt, durSec, panVal) {
       if (!audioCtx || !masterGain) return;
       const formants = VOWELS[syl.vowel] || VOWELS.a;
 
-      // Glottal-like sawtooth oscillator
       const osc = audioCtx.createOscillator();
       osc.type = "sawtooth";
       const pitchJitter = 1 + (Math.random() - 0.5) * 0.015;
@@ -830,7 +1202,6 @@
       srcGain.gain.setValueAtTime(0.28, startAt + durSec * 0.72);
       srcGain.gain.exponentialRampToValueAtTime(0.0001, startAt + durSec);
 
-      // Sum 3 formant bandpass filters
       const formantSum = audioCtx.createGain();
       formantSum.gain.value = 0.85;
 
@@ -850,7 +1221,6 @@
         fg.connect(formantSum);
       }
 
-      // Consonant onset burst (short filtered noise)
       if (syl.onset) {
         const cLen = Math.floor(audioCtx.sampleRate * 0.045);
         const cBuf = audioCtx.createBuffer(1, cLen, audioCtx.sampleRate);
@@ -875,11 +1245,9 @@
         cSrc.start(startAt);
       }
 
-      // Stereo panner (with optional crossfeed narrowing)
       const panner = audioCtx.createStereoPanner();
       panner.pan.value = state.crossfeed ? panVal * 0.62 : panVal;
 
-      // Subtle room air floor so syllables fuse naturally
       formantSum.connect(srcGain);
       srcGain.connect(panner);
       panner.connect(masterGain);
@@ -888,11 +1256,27 @@
       osc.stop(startAt + durSec + 0.02);
     }
 
+    function scheduleCustomClip(buffer, startAt, panVal) {
+      if (!audioCtx || !masterGain || !buffer) return;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+
+      const g = audioCtx.createGain();
+      g.gain.value = 0.72;
+
+      const panner = audioCtx.createStereoPanner();
+      panner.pan.value = state.crossfeed ? panVal * 0.62 : panVal;
+
+      src.connect(g);
+      g.connect(panner);
+      panner.connect(masterGain);
+      src.start(startAt);
+    }
+
     function startPhantomEngine() {
       stopSoundNodes();
       ensureAudio();
 
-      // Subtle pink air bed at -22 dB below master so stereo syllables blend smoothly
       noiseNode = audioCtx.createBufferSource();
       noiseNode.buffer = getNoiseBuffer("pink");
       noiseNode.loop = true;
@@ -902,28 +1286,31 @@
       amGain.connect(masterGain);
       noiseNode.start();
 
-      phantomStep = 0;
+      const useCustom = state.wordSource === "custom" && state.customBuffer;
+      const cycleMs = useCustom ? Math.max(state.tempoMs, Math.round(state.customBuffer.duration * 1000) + 40) : state.tempoMs;
+
       const scheduleCycle = () => {
         if (!state.running || state.mode !== "phantom") return;
-        const spec = WORD_SPECS[state.wordKey] || WORD_SPECS["ner-de"];
         const now = audioCtx.currentTime + 0.04;
-        const totalSec = state.tempoMs / 1000;
-        const sylDur = totalSec * 0.44;
-        const gap = totalSec * 0.5;
+        const totalSec = cycleMs / 1000;
         const offsetSec = totalSec * (state.offsetPct / 100);
 
-        // Left channel: syl 0 then syl 1
-        scheduleSyllable(spec[0], now, sylDur, -0.92);
-        scheduleSyllable(spec[1], now + gap, sylDur, -0.92);
-
-        // Right channel: offset by offsetSec
-        scheduleSyllable(spec[0], now + offsetSec, sylDur, 0.92);
-        scheduleSyllable(spec[1], now + offsetSec + gap, sylDur, 0.92);
-        phantomStep++;
+        if (useCustom && state.customBuffer) {
+          scheduleCustomClip(state.customBuffer, now, -0.92);
+          scheduleCustomClip(state.customBuffer, now + offsetSec, 0.92);
+        } else {
+          const spec = WORD_SPECS[state.wordKey] || WORD_SPECS["ner-de"];
+          const sylDur = totalSec * 0.44;
+          const gap = totalSec * 0.5;
+          scheduleSyllable(spec[0], now, sylDur, -0.92);
+          scheduleSyllable(spec[1], now + gap, sylDur, -0.92);
+          scheduleSyllable(spec[0], now + offsetSec, sylDur, 0.92);
+          scheduleSyllable(spec[1], now + offsetSec + gap, sylDur, 0.92);
+        }
       };
 
       scheduleCycle();
-      phantomTimer = setInterval(scheduleCycle, state.tempoMs);
+      phantomTimer = setInterval(scheduleCycle, cycleMs);
     }
 
     function updateLiveAudioParams() {
@@ -937,9 +1324,186 @@
       }
     }
 
-    // --- Scope Visualizer ---
+    // --- L -> R Stereo Calibration Test ---
+    function playStereoTest() {
+      ensureAudio();
+      lrTimers.forEach(t => clearTimeout(t));
+      lrTimers = [];
+
+      const dotL = document.getElementById("dotL");
+      const dotR = document.getElementById("dotR");
+      dotL.classList.remove("lit");
+      dotR.classList.remove("lit");
+
+      const playTone = (freq, panVal, delaySec) => {
+        const startAt = audioCtx.currentTime + delaySec;
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startAt);
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, startAt);
+        g.gain.linearRampToValueAtTime(0.28, startAt + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.28);
+
+        const p = audioCtx.createStereoPanner();
+        p.pan.value = panVal;
+
+        osc.connect(g);
+        g.connect(p);
+        p.connect(masterGain);
+
+        osc.start(startAt);
+        osc.stop(startAt + 0.3);
+      };
+
+      playTone(440, -1, 0.02);
+      playTone(554.37, 1, 0.42);
+
+      dotL.classList.add("lit");
+      lrTimers.push(setTimeout(() => {
+        dotL.classList.remove("lit");
+        dotR.classList.add("lit");
+      }, 400));
+      lrTimers.push(setTimeout(() => {
+        dotR.classList.remove("lit");
+      }, 760));
+      showToast("Stereo test: Sol (L) → Sağ (R)");
+    }
+
+    // --- Trim & Normalize Custom Voice Buffer ---
+    function processVoiceBuffer(rawBuffer) {
+      const sr = rawBuffer.sampleRate;
+      const src = rawBuffer.getChannelData(0);
+      const len = src.length;
+      let peak = 0;
+      for (let i = 0; i < len; i++) {
+        const a = Math.abs(src[i]);
+        if (a > peak) peak = a;
+      }
+      if (peak < 0.005) return null;
+
+      const thresh = peak * 0.08;
+      let start = 0;
+      while (start < len && Math.abs(src[start]) < thresh) start++;
+      let end = len - 1;
+      while (end > start && Math.abs(src[end]) < thresh) end--;
+
+      const pad = Math.floor(sr * 0.025);
+      start = Math.max(0, start - pad);
+      end = Math.min(len - 1, end + pad);
+
+      const minLen = Math.floor(sr * 0.22);
+      const maxLen = Math.floor(sr * 0.92);
+      let outLen = end - start + 1;
+      if (outLen < minLen) {
+        outLen = Math.min(len - start, minLen);
+      } else if (outLen > maxLen) {
+        outLen = maxLen;
+      }
+
+      const outBuf = audioCtx.createBuffer(1, outLen, sr);
+      const out = outBuf.getChannelData(0);
+      const norm = 0.82 / peak;
+      const fade = Math.min(Math.floor(sr * 0.014), Math.floor(outLen / 6));
+
+      for (let i = 0; i < outLen; i++) {
+        let s = src[start + i] * norm;
+        if (i < fade) s *= i / fade;
+        else if (i >= outLen - fade) s *= (outLen - 1 - i) / fade;
+        out[i] = s;
+      }
+      return outBuf;
+    }
+
+    async function recordCustomVoice() {
+      if (state.recording) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        setVoiceStatus("Bu tarayıcıda mikrofon kaydı desteklenmiyor; sentetik havuzu kullanabilirsin.", "err");
+        return;
+      }
+      ensureAudio();
+
+      let stream = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (_) {
+        setVoiceStatus("Mikrofon izni verilmedi. Sentetik fonotaktik havuz sorunsuz çalışmaya devam eder.", "err");
+        return;
+      }
+
+      state.recording = true;
+      recVoiceBtn.classList.add("recording");
+      recVoiceBtn.textContent = "● Kaydediliyor…";
+      setVoiceStatus("Şimdi iki heceli tek bir kelime söyle (ör. 'ner-de')…", "");
+
+      const chunks = [];
+      let recorder = null;
+      try {
+        recorder = new MediaRecorder(stream);
+      } catch (_) {
+        stream.getTracks().forEach(t => t.stop());
+        state.recording = false;
+        recVoiceBtn.classList.remove("recording");
+        recVoiceBtn.textContent = "● Kaydet (0.9 sn)";
+        setVoiceStatus("Kayıt başlatılamadı; tarayıcı bu ses biçimini desteklemiyor.", "err");
+        return;
+      }
+
+      recorder.ondataavailable = ev => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+
+      recorder.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        state.recording = false;
+        recVoiceBtn.classList.remove("recording");
+        recVoiceBtn.textContent = "● Yeniden Kaydet (0.9 sn)";
+
+        try {
+          const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+          const arr = await blob.arrayBuffer();
+          const decoded = await audioCtx.decodeAudioData(arr);
+          const trimmed = processVoiceBuffer(decoded);
+          if (!trimmed) {
+            setVoiceStatus("Ses çok kısık kaldı; mikrofona biraz daha yakın konuşup tekrar dene.", "err");
+            return;
+          }
+          state.customBuffer = trimmed;
+          state.customDurMs = Math.round(trimmed.duration * 1000);
+          state.wordSource = "custom";
+          syncVoiceUI();
+          setVoiceStatus("Kayıt hazır (" + state.customDurMs + " ms, yalnızca tarayıcı belleğinde). Stereo döngüye bağlandı.", "ok");
+          updateScopeLabels();
+          if (state.running && state.mode === "phantom") startPhantomEngine();
+          showToast("Kendi ses kaydın döngüye alındı");
+        } catch (_) {
+          setVoiceStatus("Kayıt çözümlenemedi; sentetik havuz aktif kaldı.", "err");
+        }
+      };
+
+      recorder.start();
+      setTimeout(() => {
+        if (recorder && recorder.state === "recording") {
+          recorder.stop();
+        }
+      }, 950);
+    }
+
+    // --- Scope Visualizer (High-DPI Responsive) ---
     const scopeCanvas = document.getElementById("scope");
     const ctx = scopeCanvas.getContext("2d");
+
+    function resizeScope() {
+      const rect = scopeCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(240, Math.floor(rect.width));
+      const h = Math.max(96, Math.floor(rect.height));
+      if (scopeCanvas.width !== Math.floor(w * dpr) || scopeCanvas.height !== Math.floor(h * dpr)) {
+        scopeCanvas.width = Math.floor(w * dpr);
+        scopeCanvas.height = Math.floor(h * dpr);
+      }
+    }
 
     function drawScope() {
       const w = scopeCanvas.width;
@@ -947,9 +1511,8 @@
       ctx.fillStyle = "#080c14";
       ctx.fillRect(0, 0, w, h);
 
-      // Center grid line
       ctx.strokeStyle = "#1b263b";
-      ctx.lineWidth = 1;
+      ctx.lineWidth = Math.max(1, Math.round(w / 600));
       ctx.beginPath();
       ctx.moveTo(0, h / 2);
       ctx.lineTo(w, h / 2);
@@ -958,8 +1521,8 @@
       if (state.running && analyser) {
         const buf = new Uint8Array(analyser.fftSize);
         analyser.getByteTimeDomainData(buf);
-        ctx.strokeStyle = state.mode === "noise" ? "#38bdf8" : "#f59e0b";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = state.mode === "noise" ? "#38bdf8" : (state.wordSource === "custom" ? "#34d399" : "#f59e0b");
+        ctx.lineWidth = Math.max(2, Math.round(w / 320));
         ctx.beginPath();
         const slice = w / buf.length;
         let x = 0;
@@ -972,10 +1535,11 @@
         }
         ctx.stroke();
       }
-      rafId = requestAnimationFrame(drawScope);
+      requestAnimationFrame(drawScope);
     }
 
     // --- DOM References ---
+    const toastEl = document.getElementById("toast");
     const tabNoise = document.getElementById("tabNoise");
     const tabPhantom = document.getElementById("tabPhantom");
     const controlsNoise = document.getElementById("controlsNoise");
@@ -998,9 +1562,17 @@
     const tempoVal = document.getElementById("tempoVal");
     const crossfeedCheck = document.getElementById("crossfeedCheck");
 
+    const recVoiceBtn = document.getElementById("recVoiceBtn");
+    const useCustomBtn = document.getElementById("useCustomBtn");
+    const clearCustomBtn = document.getElementById("clearCustomBtn");
+    const voiceSourceTag = document.getElementById("voiceSourceTag");
+    const voiceStatus = document.getElementById("voiceStatus");
+
     const gainSlider = document.getElementById("gainSlider");
     const gainVal = document.getElementById("gainVal");
     const toggleBtn = document.getElementById("toggleBtn");
+    const toggleBtnText = document.getElementById("toggleBtnText");
+    const dockToggleBtn = document.getElementById("dockToggleBtn");
     const resetBtn = document.getElementById("resetBtn");
     const timerDisplay = document.getElementById("timerDisplay");
 
@@ -1013,6 +1585,31 @@
 
     const historyBody = document.getElementById("historyBody");
     const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1500);
+    }
+
+    function setVoiceStatus(msg, cls) {
+      voiceStatus.textContent = msg;
+      voiceStatus.className = "voice-status" + (cls ? " " + cls : "");
+    }
+
+    function syncVoiceUI() {
+      const hasCustom = Boolean(state.customBuffer);
+      const isCustom = hasCustom && state.wordSource === "custom";
+      useCustomBtn.classList.toggle("hidden", !hasCustom);
+      clearCustomBtn.classList.toggle("hidden", !hasCustom);
+      useCustomBtn.textContent = isCustom ? "Sentetik Havuza Dön" : "Kaydımı Kullan";
+      voiceSourceTag.textContent = isCustom ? ("Kendi Sesin (" + state.customDurMs + " ms)") : "Sentetik Aktif";
+      wordLabel.textContent = isCustom ? ("Kendi Kaydın (" + state.customDurMs + " ms)") : (state.wordKey + " (Sentetik)");
+      document.querySelectorAll("#wordGroup .pill").forEach(b => {
+        b.classList.toggle("active", !isCustom && b.dataset.word === state.wordKey);
+      });
+    }
 
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -1030,7 +1627,8 @@
         const cMap = { white: "Beyaz", pink: "Pembe", brown: "Kahverengi" };
         scopeLeft.textContent = "Aktif · " + cMap[state.noiseColor] + " Gürültü";
       } else {
-        scopeLeft.textContent = "Aktif · " + state.wordKey + " (%" + state.offsetPct + " offset)";
+        const srcName = (state.wordSource === "custom" && state.customBuffer) ? "Kendi Sesin" : state.wordKey;
+        scopeLeft.textContent = "Aktif · " + srcName + " (%" + state.offsetPct + " offset)";
       }
     }
 
@@ -1038,128 +1636,215 @@
       const count = state.events.length;
       statCount.textContent = String(count);
       const mins = Math.max(state.elapsedSec / 60, 1 / 60);
-      statRate.textContent = state.elapsedSec > 0 ? (count / mins).toFixed(1) : "0.0";
+      const rate = count === 0 ? 0 : count / mins;
+      statRate.textContent = rate.toFixed(1);
       statFirst.textContent = count > 0 ? formatTime(state.events[0].t) : "—";
     }
 
     function renderEvents() {
+      eventList.innerHTML = "";
       if (state.events.length === 0) {
-        eventList.innerHTML = '<div class="empty-msg">Henüz kayıt yok. Sesi başlat ve bir fısıltı, kelime ya da ritim belirdiğinde tıkla.</div>';
+        const empty = document.createElement("div");
+        empty.className = "empty-msg";
+        empty.textContent = "Henüz kayıt yok. Sesi başlat ve gözünü kapatıp 1/2/3 tuşlarıyla ya da dokunarak işaretle; duyduğun kelimeyi sonradan ✎ ile ekleyebilirsin.";
+        eventList.appendChild(empty);
         return;
       }
-      eventList.innerHTML = "";
-      // Show newest on top
+
       for (let i = state.events.length - 1; i >= 0; i--) {
         const ev = state.events[i];
         const row = document.createElement("div");
         row.className = "event-item";
 
-        const left = document.createElement("div");
-        const tag = document.createElement("span");
-        tag.className = "tag" + (ev.kind === "melodi" ? " melody" : "");
-        tag.textContent = ev.dir + " · " + (ev.kind === "melodi" ? "Melodi" : "Kelime");
-        left.appendChild(tag);
+        const main = document.createElement("div");
+        main.className = "event-main";
+
+        const tEl = document.createElement("strong");
+        tEl.textContent = formatTime(ev.t);
+        tEl.style.fontVariantNumeric = "tabular-nums";
+
+        const kTag = document.createElement("span");
+        kTag.className = "tag " + ev.kind;
+        kTag.textContent = ev.kind === "kelime" ? "Kelime" : "Melodi";
+
+        const dTag = document.createElement("span");
+        dTag.className = "tag";
+        dTag.textContent = ev.dir;
+
+        main.appendChild(tEl);
+        main.appendChild(kTag);
+        main.appendChild(dTag);
 
         if (ev.note) {
-          const txt = document.createElement("span");
-          txt.style.marginLeft = "8px";
-          txt.textContent = '"' + ev.note + '"';
-          left.appendChild(txt);
+          const nTag = document.createElement("span");
+          nTag.className = "tag note-text";
+          nTag.textContent = "“" + ev.note + "”";
+          main.appendChild(nTag);
         }
 
-        const timeEl = document.createElement("span");
-        timeEl.style.color = "var(--muted)";
-        timeEl.style.fontVariantNumeric = "tabular-nums";
-        timeEl.textContent = formatTime(ev.t);
+        const actions = document.createElement("div");
+        actions.className = "event-actions";
 
-        row.appendChild(left);
-        row.appendChild(timeEl);
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "icon-btn";
+        editBtn.title = "Kelime/hece notu ekle veya düzenle";
+        editBtn.textContent = "✎";
+        editBtn.addEventListener("click", () => {
+          const next = window.prompt("Bu olayda duyduğun ham hece/kelime:", ev.note || "");
+          if (next !== null) {
+            ev.note = next.trim().slice(0, 40);
+            renderEvents();
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-btn del";
+        delBtn.title = "Kaydı sil";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => {
+          state.events.splice(i, 1);
+          updateStats();
+          renderEvents();
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(main);
+        row.appendChild(actions);
         eventList.appendChild(row);
       }
     }
 
-    function logEvent(dir, note) {
-      const t = state.running ? (Date.now() - state.startTime) / 1000 : state.elapsedSec;
-      state.events.push({
-        t: Number(t.toFixed(1)),
-        dir: dir,
-        kind: state.kind,
-        note: (note || "").trim()
+    function flashDirectionButtons(dir) {
+      document.querySelectorAll('[data-dir="' + dir + '"]').forEach(el => {
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 200);
       });
-      renderEvents();
-      updateStats();
     }
 
-    // --- History Persistence ---
+    function logEvent(dir, note) {
+      const t = state.running ? (Date.now() - state.startTime) / 1000 : state.elapsedSec;
+      const cleanNote = (note || "").trim().slice(0, 40);
+      state.events.push({
+        t,
+        dir,
+        kind: state.kind,
+        note: cleanNote
+      });
+      haptic(16);
+      flashDirectionButtons(dir);
+      updateStats();
+      renderEvents();
+      showToast((state.kind === "kelime" ? "Kelime" : "Melodi") + " · " + dir + " (" + formatTime(t) + ")");
+    }
+
     function loadHistory() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (_) {
         return [];
       }
     }
 
     function saveSessionToHistory() {
-      if (state.elapsedSec < 10) return; // Ignore accidental <10s clicks
-      const list = loadHistory();
-      const cMap = { white: "Beyaz", pink: "Pembe", brown: "Kahverengi" };
-      const mMap = { flat: "Düz", speech: "~5 Hz", music: "~2 Hz" };
-      const label = state.mode === "noise"
-        ? "Gürültü · " + cMap[state.noiseColor] + " (" + mMap[state.modPreset] + (state.speechBand ? ", 300-3400Hz" : "") + ")"
-        : "Phantom · " + state.wordKey + " (%" + state.offsetPct + ")";
-
-      const notes = state.events.map(e => e.note).filter(Boolean).slice(0, 6).join(", ");
+      if (state.elapsedSec < 10) return;
+      const history = loadHistory();
       const mins = Math.max(state.elapsedSec / 60, 1 / 60);
-      list.unshift({
-        label: label,
-        durationSec: Math.round(state.elapsedSec),
-        count: state.events.length,
-        rate: Number((state.events.length / mins).toFixed(1)),
-        notes: notes || (state.events.length === 0 ? "0 olay (kontrol turu)" : "—")
+      const count = state.events.length;
+      const rate = count === 0 ? 0 : Number((count / mins).toFixed(1));
+      const notes = state.events.map(e => e.note).filter(Boolean).slice(0, 4);
+
+      let modeDesc = "";
+      if (state.mode === "noise") {
+        const cMap = { white: "Beyaz", pink: "Pembe", brown: "Kahverengi" };
+        const mMap = { flat: "Düz", speech: "~5Hz", music: "~2Hz" };
+        modeDesc = "Gürültü · " + cMap[state.noiseColor] + " / " + mMap[state.modPreset] + (state.speechBand ? " (300-3400Hz)" : "");
+      } else {
+        const src = (state.wordSource === "custom" && state.customBuffer) ? "Kendi Sesin" : state.wordKey;
+        modeDesc = "Phantom · " + src + " (%" + state.offsetPct + ", " + state.tempoMs + "ms)";
+      }
+
+      history.unshift({
+        ts: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
+        modeDesc,
+        durSec: Math.round(state.elapsedSec),
+        count,
+        rate,
+        notes
       });
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 20)));
       } catch (_) {}
       renderHistory();
     }
 
     function renderHistory() {
-      const list = loadHistory();
-      if (!list.length) {
-        historyBody.innerHTML = '<tr><td colspan="5" class="empty-msg">Tamamlanmış oturum yok. En az 10 saniyelik bir turu durdurduğunda buraya eklenir.</td></tr>';
+      const history = loadHistory();
+      historyBody.innerHTML = "";
+      if (history.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.className = "empty-msg";
+        td.textContent = "Tamamlanmış oturum yok. En az 10 saniyelik bir turu durdurduğunda buraya eklenir.";
+        tr.appendChild(td);
+        historyBody.appendChild(tr);
         return;
       }
-      historyBody.innerHTML = "";
-      list.forEach(item => {
+
+      history.forEach(item => {
         const tr = document.createElement("tr");
         const cells = [
-          item.label,
-          formatTime(item.durationSec),
-          String(item.count),
-          item.rate.toFixed(1),
-          item.notes
+          (item.ts ? item.ts + " · " : "") + item.modeDesc,
+          formatTime(item.durSec),
+          String(item.count) + (item.count === 0 ? " (Kontrol)" : ""),
+          String(item.rate),
+          item.notes && item.notes.length ? item.notes.join(", ") : "—"
         ];
-        cells.forEach(val => {
+        cells.forEach(text => {
           const td = document.createElement("td");
-          td.textContent = val;
+          td.textContent = text;
           tr.appendChild(td);
         });
         historyBody.appendChild(tr);
       });
     }
 
-    // --- Transport ---
+    function syncTransportUI() {
+      if (state.running) {
+        toggleBtnText.textContent = "Anlık Kesinti (Durdur)";
+        toggleBtn.classList.add("stop");
+        dockToggleBtn.textContent = "Durdur";
+        dockToggleBtn.classList.add("stop");
+        statusPill.textContent = "Çalıyor";
+        statusPill.style.color = "#34d399";
+      } else {
+        toggleBtnText.textContent = "Deneyi Başlat";
+        toggleBtn.classList.remove("stop");
+        dockToggleBtn.textContent = "Başlat";
+        dockToggleBtn.classList.remove("stop");
+        statusPill.textContent = "Durduruldu";
+        statusPill.style.color = "";
+      }
+    }
+
     function startSession() {
+      ensureAudio();
       state.running = true;
       state.startTime = Date.now() - state.elapsedSec * 1000;
       if (state.mode === "noise") startNoiseEngine();
       else startPhantomEngine();
 
-      toggleBtn.textContent = "Anlık Kesinti (Durdur)";
-      toggleBtn.classList.add("stop");
-      statusPill.textContent = "Çalışıyor";
+      syncTransportUI();
       updateScopeLabels();
+      haptic(20);
 
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
@@ -1170,48 +1855,34 @@
     }
 
     function stopSession(saveRecord) {
-      if (!state.running) return;
+      if (state.running) {
+        state.elapsedSec = (Date.now() - state.startTime) / 1000;
+      }
       state.running = false;
-      state.elapsedSec = (Date.now() - state.startTime) / 1000;
+      stopSoundNodes();
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
-      // Crisp 15 ms ramp down to avoid speaker pop
-      if (audioCtx && masterGain) {
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setTargetAtTime(0.0001, now, 0.008);
-        setTimeout(() => {
-          stopSoundNodes();
-          if (masterGain && audioCtx) {
-            masterGain.gain.setValueAtTime(dbToGain(state.gainDb), audioCtx.currentTime);
-          }
-        }, 35);
-      } else {
-        stopSoundNodes();
-      }
-
-      toggleBtn.textContent = "Deneyi Başlat";
-      toggleBtn.classList.remove("stop");
-      statusPill.textContent = "Durduruldu";
+      syncTransportUI();
       updateScopeLabels();
       updateStats();
-      if (saveRecord) saveSessionToHistory();
+      if (saveRecord) {
+        saveSessionToHistory();
+      }
     }
 
     function resetRun() {
-      if (state.running) stopSession(false);
+      stopSession(false);
       state.elapsedSec = 0;
       state.events = [];
       timerDisplay.textContent = "00:00";
       statusPill.textContent = "Hazır";
-      renderEvents();
       updateStats();
-      updateScopeLabels();
+      renderEvents();
+      showToast("Tur sıfırlandı");
     }
 
-    // --- Event Listeners ---
     function switchMode(newMode) {
       if (state.mode === newMode) return;
       const wasRunning = state.running;
@@ -1225,12 +1896,45 @@
       controlsPhantom.classList.toggle("hidden", newMode !== "phantom");
       panelTitle.textContent = newMode === "noise"
         ? "Spektral Gürültü & Konuşma Zarfı"
-        : "Phantom Words — Stereo Hece Döngüsü";
-      resetRun();
+        : "Phantom Words · Stereo Hece Döngüsü";
+      updateScopeLabels();
+      if (wasRunning) startSession();
     }
 
+    function setKind(kind) {
+      state.kind = kind;
+      document.querySelectorAll("#kindGroup .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.kind === kind);
+      });
+    }
+
+    function setGainDb(nextDb) {
+      const clamped = Math.max(-28, Math.min(-4, Math.round(nextDb)));
+      state.gainDb = clamped;
+      gainSlider.value = String(clamped);
+      gainVal.textContent = clamped + " dB";
+      updateScopeLabels();
+      if (audioCtx && masterGain) {
+        masterGain.gain.setTargetAtTime(dbToGain(state.gainDb), audioCtx.currentTime, 0.03);
+      }
+    }
+
+    // --- Event Listeners ---
     tabNoise.addEventListener("click", () => switchMode("noise"));
     tabPhantom.addEventListener("click", () => switchMode("phantom"));
+
+    document.getElementById("outputProfileGroup").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-output]");
+      if (!btn) return;
+      state.outputProfile = btn.dataset.output;
+      document.querySelectorAll("#outputProfileGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
+      state.crossfeed = state.outputProfile === "headphones";
+      crossfeedCheck.checked = state.crossfeed;
+      updateLiveAudioParams();
+      showToast(state.outputProfile === "headphones" ? "Kulaklık profili · Crossfeed açık" : "İki Hoparlör profili · Crossfeed kapalı");
+    });
+
+    document.getElementById("lrTestBtn").addEventListener("click", playStereoTest);
 
     document.getElementById("noiseColorGroup").addEventListener("click", e => {
       const btn = e.target.closest("button[data-color]");
@@ -1248,16 +1952,15 @@
       if (!btn) return;
       state.modPreset = btn.dataset.mod;
       document.querySelectorAll("#modPresetGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
-      const labels = {
-        flat: "Düz Gürültü (%1 Kontrol)",
-        speech: "~5 Hz Konuşma Zarfı",
-        music: "~2 Hz Ritim Nabzı"
-      };
-      modLabel.textContent = labels[state.modPreset];
       if (state.modPreset === "flat") {
         state.modDepth = 0;
-      } else if (state.modDepth === 0) {
-        state.modDepth = 45;
+        modLabel.textContent = "Düz Gürültü (%1 Kontrol)";
+      } else if (state.modPreset === "speech") {
+        state.modDepth = Math.max(state.modDepth, 55);
+        modLabel.textContent = "~5 Hz Konuşma Zarfı";
+      } else {
+        state.modDepth = Math.max(state.modDepth, 50);
+        modLabel.textContent = "~2 Hz Ritim Nabzı";
       }
       modDepth.value = String(state.modDepth);
       modDepthVal.textContent = "%" + state.modDepth;
@@ -1284,8 +1987,29 @@
       const btn = e.target.closest("button[data-word]");
       if (!btn) return;
       state.wordKey = btn.dataset.word;
-      document.querySelectorAll("#wordGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
-      wordLabel.textContent = state.wordKey;
+      state.wordSource = "synth";
+      syncVoiceUI();
+      updateScopeLabels();
+      updateLiveAudioParams();
+    });
+
+    recVoiceBtn.addEventListener("click", recordCustomVoice);
+
+    useCustomBtn.addEventListener("click", () => {
+      if (!state.customBuffer) return;
+      state.wordSource = state.wordSource === "custom" ? "synth" : "custom";
+      syncVoiceUI();
+      updateScopeLabels();
+      updateLiveAudioParams();
+    });
+
+    clearCustomBtn.addEventListener("click", () => {
+      state.customBuffer = null;
+      state.customDurMs = 0;
+      state.wordSource = "synth";
+      recVoiceBtn.textContent = "● Kaydet (0.9 sn)";
+      setVoiceStatus("Kayıt temizlendi. Sentetik havuz aktif.", "");
+      syncVoiceUI();
       updateScopeLabels();
       updateLiveAudioParams();
     });
@@ -1308,30 +2032,23 @@
       updateLiveAudioParams();
     });
 
-    gainSlider.addEventListener("input", () => {
-      state.gainDb = Number(gainSlider.value);
-      gainVal.textContent = state.gainDb + " dB";
-      updateScopeLabels();
-      if (audioCtx && masterGain) {
-        masterGain.gain.setTargetAtTime(dbToGain(state.gainDb), audioCtx.currentTime, 0.03);
-      }
-    });
+    gainSlider.addEventListener("input", () => setGainDb(Number(gainSlider.value)));
 
-    toggleBtn.addEventListener("click", () => {
+    const handleToggle = () => {
       if (state.running) stopSession(true);
       else startSession();
-    });
-
+    };
+    toggleBtn.addEventListener("click", handleToggle);
+    dockToggleBtn.addEventListener("click", handleToggle);
     resetBtn.addEventListener("click", resetRun);
 
     document.getElementById("kindGroup").addEventListener("click", e => {
       const btn = e.target.closest("button[data-kind]");
       if (!btn) return;
-      state.kind = btn.dataset.kind;
-      document.querySelectorAll("#kindGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
+      setKind(btn.dataset.kind);
     });
 
-    document.querySelectorAll(".quick-btn").forEach(btn => {
+    document.querySelectorAll(".quick-btn, .dock-dir").forEach(btn => {
       btn.addEventListener("click", () => {
         logEvent(btn.dataset.dir, wordInput.value);
         wordInput.value = "";
@@ -1348,9 +2065,56 @@
     clearHistoryBtn.addEventListener("click", () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       renderHistory();
+      showToast("Yerel geçmiş temizlendi");
     });
 
+    // --- Keyboard Shortcuts ---
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        if (e.key === "Escape") e.target.blur();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        handleToggle();
+      } else if (e.key === "1") {
+        e.preventDefault();
+        logEvent("SOL", "");
+      } else if (e.key === "2") {
+        e.preventDefault();
+        logEvent("ORTA", "");
+      } else if (e.key === "3") {
+        e.preventDefault();
+        logEvent("SAĞ", "");
+      } else if (e.key === "k" || e.key === "K") {
+        setKind("kelime");
+        showToast("Olay türü: Kelime / Fısıltı");
+      } else if (e.key === "m" || e.key === "M") {
+        setKind("melodi");
+        showToast("Olay türü: Melodi / Ritim");
+      } else if (e.key === "a" || e.key === "A") {
+        switchMode("noise");
+      } else if (e.key === "b" || e.key === "B") {
+        switchMode("phantom");
+      } else if (e.key === "r" || e.key === "R") {
+        resetRun();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setGainDb(state.gainDb + 1);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setGainDb(state.gainDb - 1);
+      }
+    });
+
+    window.addEventListener("resize", resizeScope);
+
     // Init
+    resizeScope();
+    syncVoiceUI();
     updateScopeLabels();
     renderHistory();
     drawScope();
