@@ -1,0 +1,3256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ganzfeld Stüdyo (v12)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, yarı-nokta çizgili zaman çizelgesi, filtreli alt küme özetli yerel günlük ve açık kapsamlı anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <style>
+    :root {
+      --bg: #0f1317;
+      --panel: #171d23;
+      --panel-border: #27313b;
+      --text: #e8edf2;
+      --muted: #9aa7b4;
+      --accent: #7fa68a;
+      --accent-strong: #98c4a4;
+      --danger: #d97c73;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding:
+        calc(24px + env(safe-area-inset-top, 0px))
+        calc(18px + env(safe-area-inset-right, 0px))
+        calc(48px + env(safe-area-inset-bottom, 0px))
+        calc(18px + env(safe-area-inset-left, 0px));
+    }
+
+    header {
+      margin-bottom: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      background: rgba(127, 166, 138, 0.14);
+      border: 1px solid rgba(127, 166, 138, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-muted {
+      color: var(--muted);
+      background: rgba(154, 167, 180, 0.09);
+      border-color: rgba(154, 167, 180, 0.25);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #d6e0e8;
+      letter-spacing: 0.01em;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      background: #12171c;
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .opt-btn:hover {
+      border-color: #425364;
+    }
+
+    .opt-btn.active {
+      border-color: var(--accent-strong);
+      background: rgba(127, 166, 138, 0.14);
+    }
+
+    .opt-btn:focus-visible,
+    .btn:focus-visible,
+    .tl-event:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 2px;
+    }
+
+    .opt-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .opt-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .slider-group {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-strong);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Unanchored time estimation slider: thumb hidden until first user touch */
+    input[type="range"].unanchored {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: #222c36;
+      border: 1px solid var(--panel-border);
+      min-height: 10px;
+      margin: 14px 0;
+    }
+
+    input[type="range"].unanchored::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      opacity: 0;
+    }
+
+    input[type="range"].unanchored::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      opacity: 0;
+    }
+
+    .status-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-note.warn {
+      color: #e5a99e;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--panel-border);
+      background: #202932;
+      color: var(--text);
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #293541;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent-strong);
+      color: #0d1410;
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 16px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-strong);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      min-height: 34px;
+      font-size: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .action-row .btn {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .hint-box {
+      font-size: 13px;
+      color: var(--muted);
+      background: #12171c;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Zero-HUD Ganzfeld Field with gentle fade-out transition */
+    #fieldOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      background: #7fa68a;
+      cursor: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+      overscroll-behavior: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.85s ease;
+    }
+
+    #fieldOverlay.fading-out {
+      opacity: 0;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    #fieldIntro {
+      color: rgba(15, 19, 23, 0.76);
+      background: rgba(255, 255, 255, 0.38);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #fieldOverlay.dark-mode #fieldIntro {
+      color: rgba(232, 237, 242, 0.82);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Subtle peripheral mobile/desktop exit trigger (2-stage safe exit) */
+    #fieldExitBtn {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: calc(12px + env(safe-area-inset-right, 0px));
+      z-index: 10001;
+      appearance: none;
+      border: 1px solid rgba(15, 19, 23, 0.22);
+      background: rgba(255, 255, 255, 0.2);
+      color: rgba(15, 19, 23, 0.7);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      opacity: 0.14;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #fieldExitBtn:hover,
+    #fieldExitBtn:focus-visible,
+    #fieldExitBtn.armed {
+      opacity: 0.82;
+    }
+
+    #fieldOverlay.dark-mode #fieldExitBtn {
+      border-color: rgba(232, 237, 242, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(232, 237, 242, 0.78);
+    }
+
+    #exitConfirmPill {
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10002;
+      appearance: none;
+      border: 1px solid rgba(15, 19, 23, 0.28);
+      background: rgba(15, 19, 23, 0.78);
+      color: #f0f4f8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #exitConfirmPill.visible {
+      opacity: 0.92;
+      pointer-events: auto;
+    }
+
+    /* Post-session estimation & summary */
+    .estimate-val {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin: 8px 0 4px;
+    }
+
+    .estimate-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .scale-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin: -4px 0 12px;
+    }
+
+    .nudge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .nudge-btn {
+      flex: 1;
+      min-width: 64px;
+      padding: 8px 10px;
+      min-height: 40px;
+      font-size: 13px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-num {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .timeline-bar {
+      position: relative;
+      height: 40px;
+      background: #10151a;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+
+    .timeline-bar::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1px dashed rgba(232, 237, 242, 0.24);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tl-event {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      border: none;
+      padding: 0;
+      border-radius: 4px;
+      min-width: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      opacity: 0.88;
+      z-index: 2;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tl-event:hover,
+    .tl-event.selected {
+      opacity: 1;
+      transform: scaleY(1.1);
+      box-shadow: 0 0 0 2px #f0f4f8;
+      z-index: 3;
+    }
+
+    .tl-event.imge {
+      background: #e3b59b;
+    }
+
+    .tl-event.sonumleme {
+      background: #7fa68a;
+    }
+
+    .tl-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tl-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tl-metric {
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tl-metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tl-metric-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .comfort-pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--panel-border);
+      color: var(--muted);
+      background: #12171c;
+      white-space: nowrap;
+    }
+
+    .comfort-pill.ideal {
+      color: var(--accent-strong);
+      border-color: rgba(127, 166, 138, 0.4);
+      background: rgba(127, 166, 138, 0.12);
+    }
+
+    .comfort-pill.high {
+      color: #e6b87d;
+      border-color: rgba(230, 184, 125, 0.45);
+      background: rgba(230, 184, 125, 0.12);
+    }
+
+    .tl-slope {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tl-slope strong {
+      color: var(--text);
+    }
+
+    .tl-slope-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(127, 166, 138, 0.3);
+      background: rgba(127, 166, 138, 0.12);
+      color: var(--accent);
+    }
+
+    .tl-slope-badge.early {
+      border-color: rgba(227, 181, 155, 0.35);
+      background: rgba(227, 181, 155, 0.12);
+      color: #e3b59b;
+    }
+
+    .tl-slope-badge.balanced {
+      border-color: var(--panel-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .tl-inspector {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tl-inspector strong {
+      color: var(--text);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .sci-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .sci-note strong {
+      color: var(--text);
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .history-header h2 {
+      margin: 0;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .guide-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .guide-list strong {
+      color: var(--text);
+    }
+
+    .compare-box {
+      background: #12171c;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .compare-box strong {
+      color: var(--text);
+    }
+
+    .history-toggle-wrap {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .history-toggle-btn {
+      width: 100%;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .history-toggle-btn:hover {
+      color: var(--text);
+    }
+
+    .mode-summary-box {
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mode-summary-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .mode-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-summary-label {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(127, 166, 138, 0.1);
+      border: 1px solid rgba(127, 166, 138, 0.25);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .mode-pill small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .history-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .history-filter-btn {
+      appearance: none;
+      background: #12171c;
+      color: var(--muted);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .history-filter-btn:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--text);
+    }
+
+    .history-filter-btn.active {
+      background: rgba(127, 166, 138, 0.16);
+      border-color: rgba(127, 166, 138, 0.55);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .history-filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .history-filter-summary {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -2px 0 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(127, 166, 138, 0.08);
+      border: 1px solid rgba(127, 166, 138, 0.22);
+      line-height: 1.45;
+    }
+
+    .history-filter-summary strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .export-scope-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -4px 0 10px;
+      line-height: 1.4;
+    }
+
+    .mode-summary-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .shortcut-trigger {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .shortcut-trigger:hover,
+    .shortcut-trigger:focus-visible {
+      color: var(--text);
+      border-color: rgba(127, 166, 138, 0.55);
+      background: rgba(127, 166, 138, 0.12);
+      outline: none;
+    }
+
+    .kbd-chip {
+      display: inline-block;
+      min-width: 18px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #0e1318;
+      border: 1px solid var(--panel-border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .shortcut-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 11, 14, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .shortcut-backdrop.hidden {
+      display: none;
+    }
+
+    .shortcut-dialog {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .shortcut-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shortcut-dialog-head h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .shortcut-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #12171c;
+    }
+
+    .shortcut-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .shortcut-foot {
+      margin: 10px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .history-item strong {
+      color: var(--text);
+    }
+
+
+    .preview-meter-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3b4652;
+      flex: 0 0 auto;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .preview-dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(127, 166, 138, 0.2);
+    }
+
+    .preview-meter {
+      flex: 1 1 auto;
+      height: 6px;
+      background: #12171c;
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .preview-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(127, 166, 138, 0.55), var(--accent));
+      border-radius: 999px;
+      transition: width 0.2s ease, opacity 0.25s ease;
+      opacity: 0.35;
+    }
+
+    .preview-meter-fill.active {
+      opacity: 1;
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tl-head h2 {
+      margin: 0;
+    }
+
+    .tl-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tl-nav .btn-sm {
+      padding: 4px 10px;
+      min-width: 34px;
+    }
+
+    .depth-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--panel-border);
+    }
+
+    .depth-title {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .depth-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .depth-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .depth-btn {
+      background: #12171c;
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .depth-btn:hover {
+      border-color: rgba(127, 166, 138, 0.55);
+    }
+
+    .depth-btn.active {
+      border-color: var(--accent);
+      background: rgba(127, 166, 138, 0.15);
+    }
+
+    .depth-num {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .depth-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .sci-details {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--panel-border);
+    }
+
+    .sci-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sci-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .sci-details summary::after {
+      content: "+";
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .sci-details[open] summary::after {
+      content: "−";
+    }
+
+    .sci-details p {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .sci-details strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 520px) {
+      .depth-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .depth-btn { padding: 7px 3px; }
+      .depth-lbl { font-size: 9.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #fieldOverlay,
+      #fieldIntro,
+      #fieldExitBtn,
+      #exitConfirmPill,
+      .tl-event {
+        transition-duration: 0.05s;
+      }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 23px; }
+      .card { padding: 15px 14px; }
+      .option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .opt-btn { padding: 10px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-num { font-size: 17px; }
+      .action-row .btn { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="setupScreen">
+    <header>
+      <div class="badge-row">
+        <span class="badge">Ganzfeld Stüdyo · v12</span>
+        <span class="badge badge-muted hidden" id="historyBadge"></span>
+        <button type="button" class="shortcut-trigger" id="setupShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
+      </div>
+      <h1>Homojen Duyusal Alan &amp; Zaman Sıkışması Ölçer</h1>
+      <p class="subtitle">
+        Duyusal yoksunluk değil, <strong>duyusal tekdüzelik</strong>: 0 Hz sabit difüz ışık ve tekdüze ses altında beynin sis, sönümleme ve zaman sıkışması üretimini ölç.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Difüz Işık Alanı (0 Hz · Tamamen Titreşimsiz)</h2>
+      <div class="option-grid" id="colorOptions" role="radiogroup" aria-label="Difüz ışık alanı rengi">
+        <button type="button" class="opt-btn active" aria-pressed="true" data-color="#7fa68a" data-name="Yumuşak Yeşil" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#7fa68a"></span>Yumuşak Yeşil</span>
+          <span class="opt-desc">Gevşeme &amp; ~%20,8 zaman sıkışması</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#ece6d8" data-name="Sıcak Beyaz" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#ece6d8"></span>Sıcak Beyaz</span>
+          <span class="opt-desc">A4 kağıt difüzörü için dengeli ton</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#e3b59b" data-name="Şeftali" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#e3b59b"></span>Şeftali</span>
+          <span class="opt-desc">Yumuşak sıcak alan</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#b95d54" data-name="Yumuşak Kırmızı" data-dark="false">
+          <span class="opt-title"><span class="swatch" style="background:#b95d54"></span>Yumuşak Kırmızı</span>
+          <span class="opt-desc">Klasik Ganzfeld tonu</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-color="#14181d" data-name="Sadece Kulaklık" data-dark="true">
+          <span class="opt-title"><span class="swatch" style="background:#14181d"></span>Sonic Mod</span>
+          <span class="opt-desc">Loş ekran · yalnızca kulaklık</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Ses Alanı (Web Audio API · Kulaklık Sınırlayıcılı)</h2>
+      <div class="option-grid" id="noiseOptions" role="radiogroup" aria-label="Ses alanı türü">
+        <button type="button" class="opt-btn active" aria-pressed="true" data-noise="brown">
+          <span class="opt-title">Kahverengi Gürültü</span>
+          <span class="opt-desc">Derin, su/rüzgâr benzeri tını</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-noise="pink">
+          <span class="opt-title">Pembe Gürültü</span>
+          <span class="opt-desc">Doğal dengeli spektrum</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-noise="white">
+          <span class="opt-title">Beyaz Gürültü</span>
+          <span class="opt-desc">Eşit frekanslı klasik hışırtı</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-noise="silence">
+          <span class="opt-title">Sessizlik</span>
+          <span class="opt-desc">Yalnızca görsel alan</span>
+        </button>
+      </div>
+      <div class="row">
+        <label class="slider-group" for="volumeSlider">
+          <span>Ses Düzeyi</span>
+          <input type="range" id="volumeSlider" min="0" max="100" value="35" aria-label="Ses düzeyi">
+          <strong id="volumeLabel">%35</strong>
+          <span class="comfort-pill ideal" id="volumeComfort">İdeal · −13 dB</span>
+        </label>
+        <button type="button" class="btn" id="previewAudioBtn">Sesi Önizle</button>
+      </div>
+      <div class="preview-meter-wrap" aria-live="polite">
+        <span class="preview-dot" id="previewDot" aria-hidden="true"></span>
+        <div class="preview-meter" aria-hidden="true"><div class="preview-meter-fill" id="previewMeterFill"></div></div>
+        <span id="previewStateText">Hazır</span>
+      </div>
+      <p class="status-note" id="audioStatus">Dikişsiz döngü &amp; kulaklık tepe sınırlayıcısı (soft limiter) etkin. Ayarların bu tarayıcıda hatırlanır.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Oturum Süresi</h2>
+      <div class="option-grid" id="durationOptions" role="radiogroup" aria-label="Oturum süresi">
+        <button type="button" class="opt-btn" aria-pressed="false" data-minutes="3">
+          <span class="opt-title">3 dk</span>
+          <span class="opt-desc">Hızlı / Sonic tur</span>
+        </button>
+        <button type="button" class="opt-btn active" aria-pressed="true" data-minutes="5">
+          <span class="opt-title">5 dk</span>
+          <span class="opt-desc">Klasik hızlı görsel tur</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-minutes="10">
+          <span class="opt-title">10 dk</span>
+          <span class="opt-desc">Orta-derin algı turu</span>
+        </button>
+        <button type="button" class="opt-btn" aria-pressed="false" data-minutes="15">
+          <span class="opt-title">15 dk</span>
+          <span class="opt-desc">Derin tur (karmaşık imgeler)</span>
+        </button>
+      </div>
+      <div class="hint-box">
+        <strong>Sıfır ekipmanlı kullanım:</strong> Ekranı gözünden 10–15 cm öne al veya gözlerinin önüne tek yaprak beyaz A4 kağıt tutup ekrana doğru bak.
+        <br><strong>Göz kapalı kayıt:</strong> Kısa <code>Space</code> / <code>Enter</code> / dokunuş = <em>imge veya sis</em> · Basılı tutma (&ge;350 ms) = <em>sönümleme (fade-out / black-out)</em> · 2&times; <code>Esc</code> veya sağ üst <em>Bitir</em> = erken çık.
+      </div>
+      <details class="sci-details">
+        <summary>Adaptasyon &amp; Difüzör Kalibrasyon Rehberi (A4 Kağıt · Parlaklık · Ses)</summary>
+        <ul class="guide-list">
+          <li><strong>A4 Kağıt Difüzör Mesafesi:</strong> Beyaz A4 kağıdı gözlerinin 3–5 cm önüne, ekranı ise kağıdın 12–18 cm arkasına yerleştir; amaç tüm görüş alanını kenarsız, eşit aydınlık bir renkle doldurmaktır.</li>
+          <li><strong>Ekran Parlaklığı &amp; Renk Tonu:</strong> Parlaklığı %55–75 aralığında tut (karanlık odada göz yormadan homojen alan verir). <em>Yumuşak Yeşil</em> veya <em>Sıcak Beyaz</em> denerken cihazdaki Night Shift / True Tone filtresini geçici olarak kapatmak renk tutarlılığını artırır.</li>
+          <li><strong>Gevşek Bakış:</strong> Gözlerini zorlamadan normal kırpabilirsin; bir noktaya odaklanmak yerine bulanık, boş bakış adaptasyonu hızlandırır.</li>
+          <li><strong>Ses Seviyesi:</strong> Gürültüyü konuşma sesinin biraz altında, dış sesleri yumuşakça maskeleyen ama yormayan bir düzeyde tut. Alan tamamen 0 Hz sabittir; rahatsızlık hissedersen 2&times; <code>Esc</code> ile hemen çıkabilirsin.</li>
+        </ul>
+      </details>
+    </section>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Ganzfeld Oturumunu Başlat</button>
+  </div>
+
+  <!-- Zero-HUD Active Overlay -->
+  <div id="fieldOverlay" class="hidden" aria-label="Ganzfeld Homojen Alan">
+    <button type="button" id="fieldExitBtn" aria-label="Oturumu erken bitir">Bitir</button>
+    <div id="fieldIntro">Kısa Space / Enter / dokunuş: imge · Basılı tut: sönümleme · 2&times; Esc veya sağ üst: bitir</div>
+    <button type="button" id="exitConfirmPill" aria-live="polite">Bitirmek için tekrar Esc'ye bas veya buraya dokun</button>
+  </div>
+
+  <!-- Post-Session: Step 1 Unanchored Time Estimation -->
+  <div class="wrap hidden" id="estimateScreen">
+    <section class="card">
+      <div class="badge-row">
+        <span class="badge">Oturum Bitti · Adım 1</span>
+      </div>
+      <h2>Sence kaç dakika geçti?</h2>
+      <p class="subtitle">Gerçek süreyi görmeden önce çıpasız içsel hissine göre kaydırıcıda bir noktaya dokun.</p>
+      <div class="estimate-val" id="estimateDisplay" aria-live="polite">— dk</div>
+      <p class="estimate-hint" id="estimateHint">Çıpalama yanlılığını önlemek için başlangıç değeri gizlidir; tahminini seçmek için çubuğa dokun veya ok tuşlarını kullan.</p>
+      <input type="range" id="estimateSlider" class="unanchored" min="0.2" max="20" step="0.1" value="10" aria-label="Öznel süre tahmini (dakika)" style="width:100%;">
+      <div class="scale-axis">
+        <span>0.2 dk</span>
+        <span>5 dk</span>
+        <span>10 dk</span>
+        <span>15 dk</span>
+        <span>20 dk</span>
+      </div>
+      <div class="nudge-row" aria-label="İnce ayar düğmeleri">
+        <button type="button" class="btn nudge-btn" data-nudge="-0.5" disabled>&minus;0.5 dk</button>
+        <button type="button" class="btn nudge-btn" data-nudge="-0.1" disabled>&minus;0.1 dk</button>
+        <button type="button" class="btn nudge-btn" data-nudge="0.1" disabled>+0.1 dk</button>
+        <button type="button" class="btn nudge-btn" data-nudge="0.5" disabled>+0.5 dk</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="confirmEstimateBtn" disabled>Önce Kaydırıcıda Tahminini İşaretle</button>
+    </section>
+  </div>
+
+  <!-- Post-Session: Step 2 Summary -->
+  <div class="wrap hidden" id="summaryScreen">
+    <header>
+      <div class="badge-row">
+        <span class="badge">Oturum Özeti · Ganzfeld v12</span>
+        <button type="button" class="shortcut-trigger" id="summaryShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
+      </div>
+      <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
+      <p class="subtitle" id="summaryMeta"></p>
+    </header>
+
+    <section class="card">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Gerçek Süre</div>
+          <div class="stat-num" id="statActual">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Öznel Tahminin</div>
+          <div class="stat-num" id="statEstimate">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Zaman Sapması</div>
+          <div class="stat-num" id="statCompression">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">İşaretlenen Olay</div>
+          <div class="stat-num" id="statEvents">—</div>
+        </div>
+      </div>
+
+      <div class="tl-head">
+        <h2>Etkileşimli Olay Zaman Çizelgesi</h2>
+        <div class="tl-nav" aria-label="Olaylar arası gezinme">
+          <button type="button" class="btn btn-sm" id="tlPrevBtn" aria-label="Önceki olay" disabled>&lsaquo;</button>
+          <button type="button" class="btn btn-sm" id="tlNextBtn" aria-label="Sonraki olay" disabled>&rsaquo;</button>
+        </div>
+      </div>
+      <div class="timeline-bar" id="timelineBar" role="group" aria-label="Oturum olay zaman çizelgesi"></div>
+      <div class="tl-axis">
+        <span>00:00</span>
+        <span id="tlMid">—</span>
+        <span id="tlEnd">—</span>
+      </div>
+      <div class="tl-metrics" aria-label="Olay zaman çizelgesi mikro metrikleri">
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">İlk Olay Gecikmesi</span>
+          <span class="tl-metric-val" id="metricFirstEvent">—</span>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">Ort. Olay Aralığı</span>
+          <span class="tl-metric-val" id="metricMeanIei">—</span>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">En Uzun Sönümleme</span>
+          <span class="tl-metric-val" id="metricLongestFade">—</span>
+        </div>
+        <div class="tl-metric">
+          <span class="tl-metric-lbl">Olay Yoğunluğu</span>
+          <span class="tl-metric-val" id="metricDensity">—</span>
+        </div>
+      </div>
+      <div class="tl-slope hidden" id="timelineSlope" aria-live="polite"></div>
+      <div class="tl-inspector" id="timelineInspector" aria-live="polite">
+        İncelemek için çizelgedeki bir olaya dokun, tıkla veya klavyede &larr; / &rarr; tuşlarını kullan.
+      </div>
+      <div class="legend">
+        <span><i style="background:#e3b59b"></i>İmge / Sis (kısa basış)</span>
+        <span><i style="background:#7fa68a"></i>Sönümleme (basılı tutma &ge;350 ms)</span>
+      </div>
+
+      <div class="depth-box" id="depthBox">
+        <p class="depth-title">İsteğe Bağlı: Öznel Derinlik / Berraklık (1–5)</p>
+        <p class="depth-sub">Zaman tahminini etkilememek için oturum özetinde sorulur; yerel geçmişe ve deney kartına eklenir.</p>
+        <div class="depth-grid" id="depthOptions" role="group" aria-label="Öznel derinlik puanı">
+          <button type="button" class="depth-btn" data-depth="1" aria-pressed="false"><span class="depth-num">1</span><span class="depth-lbl">Sabit alan</span></button>
+          <button type="button" class="depth-btn" data-depth="2" aria-pressed="false"><span class="depth-num">2</span><span class="depth-lbl">Hafif sis</span></button>
+          <button type="button" class="depth-btn" data-depth="3" aria-pressed="false"><span class="depth-num">3</span><span class="depth-lbl">Sönümleme</span></button>
+          <button type="button" class="depth-btn" data-depth="4" aria-pressed="false"><span class="depth-num">4</span><span class="depth-lbl">Basit imge</span></button>
+          <button type="button" class="depth-btn" data-depth="5" aria-pressed="false"><span class="depth-num">5</span><span class="depth-lbl">Derin sahne</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bilimsel Kalibrasyon (Sıfır Suçluluk)</h2>
+      <p class="sci-note" id="calibrationText"></p>
+      <details class="sci-details">
+        <summary>Neden "yoksulun psychedelic'i" değil? (Nörobilim Notu)</summary>
+        <p>
+          <strong>Schmidt et al. (2020, <em>Scientific Reports</em>, N = 19)</strong> fMRI çalışmasına göre Ganzfeld, talamus ile korteks arasındaki bağlantıyı <strong>zayıflatır</strong> ve Default Mode Network (DMN) merkeziliğini <strong>artırır</strong> — bu imza, talamo-kortikal akışı artırıp DMN'yi susturan psychedelic'lerin tam tersidir (ortalama kaygı puanı yalnızca <strong>2,6 / 100</strong>). <strong>Öngörücü işleme</strong> çerçevesinde (Friston, 2005; Clark, 2013) dış sinyal tekdüzeleştiğinde beyin duyusal kesinlik ağırlığını düşürüp içsel tahminlere daha fazla söz hakkı verir.
+        </p>
+      </details>
+    </section>
+
+    <section class="card hidden" id="historyCard">
+      <div class="history-header">
+        <h2>Yerel Oturum Günlüğü &amp; Karşılaştırma</h2>
+        <div class="history-actions">
+          <button type="button" class="btn btn-sm" id="exportCsvBtn">CSV İndir</button>
+          <button type="button" class="btn btn-sm" id="exportJsonBtn">JSON İndir</button>
+          <button type="button" class="btn btn-sm" id="clearHistoryBtn">Geçmişi Temizle</button>
+        </div>
+      </div>
+      <p class="export-scope-note hidden" id="exportScopeNote"></p>
+      <div class="compare-box hidden" id="compareBox"></div>
+      <div class="mode-summary-box hidden" id="modeSummaryBox" aria-label="Mod bazlı ortalama zaman sapması"></div>
+      <div class="history-filter-bar hidden" id="historyFilterBar" role="group" aria-label="Oturum geçmişini ışık veya ses moduna göre filtrele"></div>
+      <p class="history-filter-summary hidden" id="historyFilterSummary" aria-live="polite"></p>
+      <ul class="history-list" id="historyList"></ul>
+      <div class="history-toggle-wrap hidden" id="historyToggleWrap">
+        <button type="button" class="btn btn-sm history-toggle-btn" id="historyToggleBtn" aria-expanded="false" aria-controls="historyList"></button>
+      </div>
+      <p class="status-note" id="exportFeedback" aria-live="polite"></p>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="btn" id="copyCardBtn">Deney Kartını Kopyala</button>
+      <button type="button" class="btn btn-primary" id="restartBtn">Yeni Oturum Ayarla</button>
+    </div>
+    <p class="status-note" id="copyFeedback" aria-live="polite"></p>
+  </div>
+
+  <!-- Compact Keyboard Shortcuts Help -->
+  <div class="shortcut-backdrop hidden" id="shortcutBackdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutDialogTitle">
+    <div class="shortcut-dialog">
+      <div class="shortcut-dialog-head">
+        <h3 id="shortcutDialogTitle">Klavye Kısayolları</h3>
+        <button type="button" class="btn btn-sm" id="closeShortcutBtn" aria-label="Kısayol yardımını kapat">Kapat</button>
+      </div>
+      <ul class="shortcut-list">
+        <li class="shortcut-row">
+          <span>Oturumda <strong>İmge / Sis</strong> işaretle</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Space</span><span class="kbd-chip">Enter</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Oturumda <strong>Sönümleme</strong> (&ge;350 ms)</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Basılı Tut</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Oturumdan güvenli çıkış (2 aşamalı)</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Esc</span><span class="kbd-chip">Esc</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Özet çizelgesinde olaylar arası gezin</span>
+          <span class="shortcut-keys"><span class="kbd-chip">&larr;</span><span class="kbd-chip">&rarr;</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>İlk / son olaya atla</span>
+          <span class="shortcut-keys"><span class="kbd-chip">Home</span><span class="kbd-chip">End</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Yerel günlük filtresini sıfırla (Tümü)</span>
+          <span class="shortcut-keys"><span class="kbd-chip">0</span></span>
+        </li>
+        <li class="shortcut-row">
+          <span>Bu yardım ipucunu aç / kapat</span>
+          <span class="shortcut-keys"><span class="kbd-chip">?</span></span>
+        </li>
+      </ul>
+      <p class="shortcut-foot">Aktif Ganzfeld oturumu sırasında <span class="kbd-chip">?</span> devre dışıdır; odak ve 0-HUD alanı bozulmaz. Özet ekranındaki yerel günlükten tek tıkla anonim CSV / JSON dışa aktarabilirsin.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const HISTORY_KEY = "ganzfeld_studio_history_v1";
+      const PREFS_KEY = "ganzfeld_studio_prefs_v1";
+      const MAX_HISTORY = 10;
+
+      const state = {
+        color: "#7fa68a",
+        colorName: "Yumuşak Yeşil",
+        darkMode: false,
+        noise: "brown",
+        volume: 0.35,
+        durationMin: 5,
+        running: false,
+        transitioning: false,
+        startTimeMs: 0,
+        plannedSec: 300,
+        elapsedSec: 0,
+        endedEarly: false,
+        events: [],
+        activePress: null,
+        timerId: null,
+        introTimeoutId: null,
+        fadeTimeoutId: null,
+        exitArmTimeoutId: null,
+        exitArmed: false,
+        previewing: false,
+        estimateTouched: false,
+        selectedEventIdx: -1,
+        currentDepth: null,
+        currentEntry: null,
+        currentPrevHistory: [],
+        historyExpanded: false,
+        historyFilter: { kind: "all", value: "" },
+        lastSummaryText: ""
+      };
+
+      // Multi-touch / palm rejection & unified keyboard input sets
+      const activePointers = new Set();
+      const activeKeys = new Set();
+
+      // Wake Lock sentinel & async token guard
+      let wakeLockSentinel = null;
+      let wakeLockToken = 0;
+
+      // DOM refs
+      const setupScreen = document.getElementById("setupScreen");
+      const historyBadge = document.getElementById("historyBadge");
+      const fieldOverlay = document.getElementById("fieldOverlay");
+      const fieldIntro = document.getElementById("fieldIntro");
+      const fieldExitBtn = document.getElementById("fieldExitBtn");
+      const exitConfirmPill = document.getElementById("exitConfirmPill");
+      const estimateScreen = document.getElementById("estimateScreen");
+      const summaryScreen = document.getElementById("summaryScreen");
+
+      const volumeSlider = document.getElementById("volumeSlider");
+      const volumeLabel = document.getElementById("volumeLabel");
+      const volumeComfort = document.getElementById("volumeComfort");
+      const metricFirstEvent = document.getElementById("metricFirstEvent");
+      const metricMeanIei = document.getElementById("metricMeanIei");
+      const metricLongestFade = document.getElementById("metricLongestFade");
+      const metricDensity = document.getElementById("metricDensity");
+      const previewAudioBtn = document.getElementById("previewAudioBtn");
+      const previewDot = document.getElementById("previewDot");
+      const previewMeterFill = document.getElementById("previewMeterFill");
+      const previewStateText = document.getElementById("previewStateText");
+      const audioStatus = document.getElementById("audioStatus");
+      const startBtn = document.getElementById("startBtn");
+
+      const estimateSlider = document.getElementById("estimateSlider");
+      const estimateDisplay = document.getElementById("estimateDisplay");
+      const estimateHint = document.getElementById("estimateHint");
+      const nudgeBtns = Array.prototype.slice.call(document.querySelectorAll(".nudge-btn"));
+      const confirmEstimateBtn = document.getElementById("confirmEstimateBtn");
+
+      const timelineBar = document.getElementById("timelineBar");
+      const timelineSlope = document.getElementById("timelineSlope");
+      const timelineInspector = document.getElementById("timelineInspector");
+      const tlPrevBtn = document.getElementById("tlPrevBtn");
+      const tlNextBtn = document.getElementById("tlNextBtn");
+      const depthOptions = document.getElementById("depthOptions");
+      const historyCard = document.getElementById("historyCard");
+      const compareBox = document.getElementById("compareBox");
+      const modeSummaryBox = document.getElementById("modeSummaryBox");
+      const shortcutBackdrop = document.getElementById("shortcutBackdrop");
+      const setupShortcutBtn = document.getElementById("setupShortcutBtn");
+      const summaryShortcutBtn = document.getElementById("summaryShortcutBtn");
+      const closeShortcutBtn = document.getElementById("closeShortcutBtn");
+      const historyFilterBar = document.getElementById("historyFilterBar");
+      const historyFilterSummary = document.getElementById("historyFilterSummary");
+      const exportScopeNote = document.getElementById("exportScopeNote");
+      const historyList = document.getElementById("historyList");
+      const historyToggleWrap = document.getElementById("historyToggleWrap");
+      const historyToggleBtn = document.getElementById("historyToggleBtn");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+      const exportJsonBtn = document.getElementById("exportJsonBtn");
+      const exportFeedback = document.getElementById("exportFeedback");
+      const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+      const copyCardBtn = document.getElementById("copyCardBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+      const restartBtn = document.getElementById("restartBtn");
+
+      const noiseNames = {
+        brown: "Kahverengi gürültü",
+        pink: "Pembe gürültü",
+        white: "Beyaz gürültü",
+        silence: "Sessizlik"
+      };
+
+      // LocalStorage safe helpers
+      function loadHistory() {
+        try {
+          const raw = window.localStorage.getItem(HISTORY_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          window.localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+        } catch (_) {}
+      }
+
+      function updateSetupHistoryBadge() {
+        const list = loadHistory();
+        if (list.length > 0) {
+          historyBadge.textContent = "Kayıtlı yerel oturum: " + list.length;
+          historyBadge.classList.remove("hidden");
+        } else {
+          historyBadge.classList.add("hidden");
+        }
+      }
+
+      function savePrefs() {
+        try {
+          window.localStorage.setItem(PREFS_KEY, JSON.stringify({
+            color: state.color,
+            noise: state.noise,
+            volume: Math.round(state.volume * 100),
+            durationMin: state.durationMin
+          }));
+        } catch (_) {}
+      }
+
+      function describeVolumeComfort(pct) {
+        if (state.noise === "silence" || pct <= 0) {
+          return { label: "Sessiz", db: "−∞ dB", cls: "" };
+        }
+        const gain = (pct / 100) * 0.65;
+        const dbVal = Math.round(20 * Math.log10(gain));
+        const dbStr = (dbVal < 0 ? "−" + Math.abs(dbVal) : String(dbVal)) + " dB";
+        if (pct < 20) return { label: "Çok Kısık", db: dbStr, cls: "" };
+        if (pct <= 55) return { label: "İdeal", db: dbStr, cls: "ideal" };
+        if (pct <= 80) return { label: "Orta-Yüksek", db: dbStr, cls: "" };
+        return { label: "Yüksek", db: dbStr, cls: "high" };
+      }
+
+      function updatePreviewMeter() {
+        const pct = Math.round(state.volume * 100);
+        const comfort = describeVolumeComfort(pct);
+        volumeComfort.textContent = comfort.label + " · " + comfort.db;
+        volumeComfort.className = "comfort-pill" + (comfort.cls ? " " + comfort.cls : "");
+        const active = state.previewing && state.noise !== "silence" && pct > 0;
+        previewDot.classList.toggle("active", active);
+        previewMeterFill.classList.toggle("active", active);
+        previewMeterFill.style.width = (state.noise === "silence" ? 0 : pct) + "%";
+        if (active) {
+          previewStateText.textContent = "Çalıyor · " + (noiseNames[state.noise] || state.noise) + " (%" + pct + " · " + comfort.label + ")";
+        } else if (state.noise === "silence") {
+          previewStateText.textContent = "Sessiz mod";
+        } else if (pct === 0) {
+          previewStateText.textContent = "Ses kapalı (%0)";
+        } else {
+          previewStateText.textContent = "Hazır · %" + pct + " (" + comfort.label + ")";
+        }
+      }
+
+      function applySavedPrefs() {
+        try {
+          const raw = window.localStorage.getItem(PREFS_KEY);
+          if (!raw) {
+            updatePreviewMeter();
+            return;
+          }
+          const prefs = JSON.parse(raw);
+          if (!prefs || typeof prefs !== "object") {
+            updatePreviewMeter();
+            return;
+          }
+          if (typeof prefs.color === "string") {
+            const btn = document.querySelector('#colorOptions .opt-btn[data-color="' + prefs.color.replace(/"/g, "") + '"]');
+            if (btn) {
+              document.querySelectorAll("#colorOptions .opt-btn").forEach(function (b) {
+                b.classList.remove("active");
+                b.setAttribute("aria-pressed", "false");
+              });
+              btn.classList.add("active");
+              btn.setAttribute("aria-pressed", "true");
+              state.color = btn.dataset.color;
+              state.colorName = btn.dataset.name;
+              state.darkMode = btn.dataset.dark === "true";
+            }
+          }
+          if (typeof prefs.noise === "string") {
+            const btn = document.querySelector('#noiseOptions .opt-btn[data-noise="' + prefs.noise.replace(/"/g, "") + '"]');
+            if (btn) {
+              document.querySelectorAll("#noiseOptions .opt-btn").forEach(function (b) {
+                b.classList.remove("active");
+                b.setAttribute("aria-pressed", "false");
+              });
+              btn.classList.add("active");
+              btn.setAttribute("aria-pressed", "true");
+              state.noise = btn.dataset.noise;
+            }
+          }
+          if (typeof prefs.durationMin === "number") {
+            const btn = document.querySelector('#durationOptions .opt-btn[data-minutes="' + String(prefs.durationMin) + '"]');
+            if (btn) {
+              document.querySelectorAll("#durationOptions .opt-btn").forEach(function (b) {
+                b.classList.remove("active");
+                b.setAttribute("aria-pressed", "false");
+              });
+              btn.classList.add("active");
+              btn.setAttribute("aria-pressed", "true");
+              state.durationMin = Number(btn.dataset.minutes);
+            }
+          }
+          if (typeof prefs.volume === "number" && isFinite(prefs.volume)) {
+            const pct = Math.max(0, Math.min(100, Math.round(prefs.volume)));
+            state.volume = pct / 100;
+            volumeSlider.value = String(pct);
+            volumeLabel.textContent = "%" + pct;
+          }
+        } catch (_) {}
+        updatePreviewMeter();
+      }
+
+      // Web Audio Noise Engine with soft limiter & seamless loop crossfade
+      let audioCtx = null;
+      let masterLimiter = null;
+      let noiseSource = null;
+      let gainNode = null;
+
+      function setAudioNotice(msg, isWarn) {
+        audioStatus.textContent = msg;
+        audioStatus.classList.toggle("warn", Boolean(isWarn));
+      }
+
+      function ensureAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) {
+          setAudioNotice("Bu tarayıcıda Web Audio API bulunamadı; yalnızca görsel alan çalışacak.", true);
+          return null;
+        }
+        try {
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+            if (typeof audioCtx.createDynamicsCompressor === "function") {
+              masterLimiter = audioCtx.createDynamicsCompressor();
+              masterLimiter.threshold.setValueAtTime(-14, audioCtx.currentTime);
+              masterLimiter.knee.setValueAtTime(18, audioCtx.currentTime);
+              masterLimiter.ratio.setValueAtTime(6, audioCtx.currentTime);
+              masterLimiter.attack.setValueAtTime(0.004, audioCtx.currentTime);
+              masterLimiter.release.setValueAtTime(0.18, audioCtx.currentTime);
+              masterLimiter.connect(audioCtx.destination);
+            }
+          }
+          if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+            audioCtx.resume().catch(function () {
+              setAudioNotice("Tarayıcı sesi engelledi; ekrana dokununca otomatik açılır.", true);
+            });
+          }
+          return audioCtx;
+        } catch (_) {
+          setAudioNotice("Ses motoru başlatılamadı; görsel oturum sessiz devam eder.", true);
+          return null;
+        }
+      }
+
+      function getMasterDest(ctx) {
+        return masterLimiter || ctx.destination;
+      }
+
+      function recoverAudioIfNeeded() {
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+
+      // Click-free 4s noise buffer with 80ms equal-power loop crossfade
+      function createNoiseBuffer(ctx, type) {
+        const sampleRate = ctx.sampleRate;
+        const length = sampleRate * 4;
+        const fadeLen = Math.min(Math.floor(sampleRate * 0.08), Math.floor(length / 8));
+        const rawLen = length + fadeLen;
+        const raw = new Float32Array(rawLen);
+
+        if (type === "white") {
+          for (let i = 0; i < rawLen; i++) {
+            raw[i] = (Math.random() * 2 - 1) * 0.28;
+          }
+        } else if (type === "pink") {
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < rawLen; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            raw[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
+            b6 = w * 0.115926;
+          }
+        } else {
+          let lastOut = 0;
+          for (let i = 0; i < rawLen; i++) {
+            const w = Math.random() * 2 - 1;
+            lastOut = (lastOut + 0.02 * w) / 1.02;
+            raw[i] = lastOut * 1.8;
+          }
+        }
+
+        const buffer = ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = raw[i];
+        }
+        // Blend tail [length .. length+fadeLen) into head [0 .. fadeLen) for zero loop seam
+        for (let i = 0; i < fadeLen; i++) {
+          const t = i / fadeLen;
+          const headGain = Math.sin(t * Math.PI * 0.5);
+          const tailGain = Math.cos(t * Math.PI * 0.5);
+          data[i] = raw[i] * headGain + raw[length + i] * tailGain;
+        }
+        return buffer;
+      }
+
+      function startNoise(fadeSec) {
+        stopNoise(0.05);
+        if (state.noise === "silence" || state.volume <= 0) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        try {
+          const src = ctx.createBufferSource();
+          src.buffer = createNoiseBuffer(ctx, state.noise);
+          src.loop = true;
+
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(state.volume * 0.65, now + (fadeSec || 1.2));
+
+          src.connect(gain);
+          gain.connect(getMasterDest(ctx));
+          src.start(now);
+
+          noiseSource = src;
+          gainNode = gain;
+        } catch (_) {
+          setAudioNotice("Gürültü akışı başlatılamadı; görsel alan etkin.", true);
+        }
+      }
+
+      function stopNoise(fadeSec) {
+        if (!audioCtx || !noiseSource || !gainNode) return;
+        const src = noiseSource;
+        const gain = gainNode;
+        noiseSource = null;
+        gainNode = null;
+        const now = audioCtx.currentTime;
+        const dur = fadeSec || 0.4;
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+          gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+          src.stop(now + dur + 0.05);
+        } catch (_) {
+          try { src.stop(); } catch (__) {}
+        }
+      }
+
+      function playGentleBell() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const peak = Math.max(0.05, Math.min(0.14, (state.volume || 0.35) * 0.28));
+        const freqs = [432, 648];
+        freqs.forEach(function (f, idx) {
+          try {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + idx * 0.18);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.18);
+            g.gain.linearRampToValueAtTime(peak, now + idx * 0.18 + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 2.2);
+            osc.connect(g);
+            g.connect(getMasterDest(ctx));
+            osc.start(now + idx * 0.18);
+            osc.stop(now + idx * 0.18 + 2.3);
+          } catch (_) {}
+        });
+      }
+
+      // Screen Wake Lock with async leak guard
+      function requestWakeLock() {
+        if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+        const myToken = ++wakeLockToken;
+        navigator.wakeLock.request("screen").then(function (sentinel) {
+          if (!state.running || myToken !== wakeLockToken) {
+            sentinel.release().catch(function () {});
+            return;
+          }
+          wakeLockSentinel = sentinel;
+          sentinel.addEventListener("release", function () {
+            if (wakeLockSentinel === sentinel) {
+              wakeLockSentinel = null;
+            }
+          });
+        }).catch(function () {});
+      }
+
+      function releaseWakeLock() {
+        wakeLockToken++;
+        if (wakeLockSentinel) {
+          const s = wakeLockSentinel;
+          wakeLockSentinel = null;
+          s.release().catch(function () {});
+        }
+      }
+
+      // Option selectors with aria-pressed sync
+      function bindOptionGroup(containerId, onSelect) {
+        const el = document.getElementById(containerId);
+        el.addEventListener("click", function (e) {
+          const btn = e.target.closest(".opt-btn");
+          if (!btn) return;
+          el.querySelectorAll(".opt-btn").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          onSelect(btn);
+        });
+      }
+
+      bindOptionGroup("colorOptions", function (btn) {
+        state.color = btn.dataset.color;
+        state.colorName = btn.dataset.name;
+        state.darkMode = btn.dataset.dark === "true";
+        savePrefs();
+      });
+
+      bindOptionGroup("noiseOptions", function (btn) {
+        state.noise = btn.dataset.noise;
+        if (state.previewing) {
+          if (state.noise === "silence") {
+            state.previewing = false;
+            stopNoise(0.2);
+            previewAudioBtn.textContent = "Sesi Önizle";
+          } else {
+            startNoise(0.2);
+          }
+        }
+        updatePreviewMeter();
+        savePrefs();
+      });
+
+      bindOptionGroup("durationOptions", function (btn) {
+        state.durationMin = Number(btn.dataset.minutes);
+        savePrefs();
+      });
+
+      volumeSlider.addEventListener("input", function () {
+        const pct = Number(volumeSlider.value);
+        state.volume = pct / 100;
+        volumeLabel.textContent = "%" + pct;
+        if (state.previewing && state.noise !== "silence") {
+          if (pct <= 0) {
+            stopNoise(0.15);
+          } else if (!gainNode) {
+            startNoise(0.15);
+          } else if (audioCtx) {
+            gainNode.gain.setTargetAtTime(state.volume * 0.65, audioCtx.currentTime, 0.05);
+          }
+        } else if (gainNode && audioCtx) {
+          gainNode.gain.setTargetAtTime(state.volume * 0.65, audioCtx.currentTime, 0.05);
+        }
+        updatePreviewMeter();
+        savePrefs();
+      });
+
+      previewAudioBtn.addEventListener("click", function () {
+        if (state.previewing) {
+          state.previewing = false;
+          stopNoise(0.2);
+          previewAudioBtn.textContent = "Sesi Önizle";
+        } else {
+          if (state.noise === "silence") {
+            previewAudioBtn.textContent = "Sessizlik seçili";
+            setTimeout(function () {
+              previewAudioBtn.textContent = "Sesi Önizle";
+            }, 1200);
+            updatePreviewMeter();
+            return;
+          }
+          state.previewing = true;
+          startNoise(0.25);
+          previewAudioBtn.textContent = "Önizlemeyi Durdur";
+        }
+        updatePreviewMeter();
+      });
+
+      // 2-stage safe exit helpers
+      function disarmExit() {
+        state.exitArmed = false;
+        clearTimeout(state.exitArmTimeoutId);
+        fieldExitBtn.classList.remove("armed");
+        exitConfirmPill.classList.remove("visible");
+      }
+
+      function armOrExit() {
+        if (!state.running || state.transitioning) return;
+        if (state.exitArmed) {
+          disarmExit();
+          finishSession(true);
+          return;
+        }
+        state.exitArmed = true;
+        fieldExitBtn.classList.add("armed");
+        exitConfirmPill.classList.add("visible");
+        clearTimeout(state.exitArmTimeoutId);
+        state.exitArmTimeoutId = setTimeout(disarmExit, 3200);
+      }
+
+      // Unified press recording with boundary clamping
+      function hasActiveInput() {
+        return activePointers.size > 0 || activeKeys.size > 0;
+      }
+
+      function recordPressStart() {
+        if (!state.running || state.transitioning || state.activePress) return;
+        const prevEnd = state.events.length > 0
+          ? state.events[state.events.length - 1].endSec
+          : 0;
+        const rawSec = (performance.now() - state.startTimeMs) / 1000;
+        const startSec = Math.max(prevEnd, Math.min(rawSec, state.plannedSec));
+        state.activePress = { startSec: startSec };
+      }
+
+      function recordPressEnd(clampSec) {
+        if (!state.activePress) return;
+        const ceiling = typeof clampSec === "number" ? clampSec : state.plannedSec;
+        const rawEnd = typeof clampSec === "number"
+          ? clampSec
+          : (performance.now() - state.startTimeMs) / 1000;
+        const startSec = Math.min(state.activePress.startSec, ceiling);
+        const endSec = Math.max(startSec, Math.min(rawEnd, ceiling));
+        const dur = endSec - startSec;
+        state.activePress = null;
+
+        if (dur <= 0) return;
+        const type = dur >= 0.35 ? "sonumleme" : "imge";
+        state.events.push({
+          type: type,
+          startSec: startSec,
+          endSec: Math.min(ceiling, Math.max(endSec, startSec + 0.15)),
+          durationSec: dur
+        });
+      }
+
+      function releaseAllInputs(clampSec) {
+        activePointers.clear();
+        activeKeys.clear();
+        recordPressEnd(clampSec);
+      }
+
+      // Unanchored estimate screen helpers
+      function resetEstimateScreen() {
+        state.estimateTouched = false;
+        estimateSlider.classList.add("unanchored");
+        estimateSlider.value = "10";
+        estimateDisplay.textContent = "— dk";
+        estimateHint.textContent = "Çıpalama yanlılığını önlemek için başlangıç değeri gizlidir; tahminini seçmek için çubuğa dokun veya ok tuşlarını kullan.";
+        confirmEstimateBtn.disabled = true;
+        confirmEstimateBtn.textContent = "Önce Kaydırıcıda Tahminini İşaretle";
+        nudgeBtns.forEach(function (b) { b.disabled = true; });
+      }
+
+      function markEstimateTouched(val) {
+        const clamped = Math.max(0.2, Math.min(20, Math.round(val * 10) / 10));
+        state.estimateTouched = true;
+        estimateSlider.classList.remove("unanchored");
+        estimateSlider.value = String(clamped);
+        estimateDisplay.textContent = clamped.toFixed(1) + " dk";
+        estimateHint.textContent = "İstersen ince ayar düğmeleriyle 0.1 dk adımlarla düzeltebilirsin.";
+        confirmEstimateBtn.disabled = false;
+        confirmEstimateBtn.textContent = "Tahminimi Kilitle & Sonuçları Göster";
+        nudgeBtns.forEach(function (b) { b.disabled = false; });
+      }
+
+      // Session lifecycle
+      let lastShortcutOpener = null;
+
+      function isShortcutHelpOpen() {
+        return Boolean(shortcutBackdrop && !shortcutBackdrop.classList.contains("hidden"));
+      }
+
+      function openShortcutHelp(openerEl) {
+        if (state.running || state.transitioning || !shortcutBackdrop) return;
+        lastShortcutOpener = openerEl || document.activeElement;
+        shortcutBackdrop.classList.remove("hidden");
+        if (closeShortcutBtn && closeShortcutBtn.focus) closeShortcutBtn.focus();
+      }
+
+      function closeShortcutHelp(restoreFocus) {
+        if (!shortcutBackdrop || shortcutBackdrop.classList.contains("hidden")) return;
+        shortcutBackdrop.classList.add("hidden");
+        if (restoreFocus && lastShortcutOpener && lastShortcutOpener.focus) {
+          try { lastShortcutOpener.focus(); } catch (_) {}
+        }
+        lastShortcutOpener = null;
+      }
+
+      if (setupShortcutBtn) {
+        setupShortcutBtn.addEventListener("click", function () { openShortcutHelp(setupShortcutBtn); });
+      }
+      if (summaryShortcutBtn) {
+        summaryShortcutBtn.addEventListener("click", function () { openShortcutHelp(summaryShortcutBtn); });
+      }
+      if (closeShortcutBtn) {
+        closeShortcutBtn.addEventListener("click", function () { closeShortcutHelp(true); });
+      }
+      if (shortcutBackdrop) {
+        shortcutBackdrop.addEventListener("click", function (e) {
+          if (e.target === shortcutBackdrop) closeShortcutHelp(true);
+        });
+      }
+
+      function beginSession() {
+        closeShortcutHelp(false);
+        if (state.running || state.transitioning) return;
+        if (state.previewing) {
+          state.previewing = false;
+          previewAudioBtn.textContent = "Sesi Önizle";
+          updatePreviewMeter();
+        }
+
+        clearTimeout(state.fadeTimeoutId);
+        state.running = true;
+        state.transitioning = false;
+        state.plannedSec = state.durationMin * 60;
+        state.startTimeMs = performance.now();
+        state.elapsedSec = 0;
+        state.endedEarly = false;
+        state.events = [];
+        state.activePress = null;
+        activePointers.clear();
+        activeKeys.clear();
+        disarmExit();
+
+        fieldOverlay.classList.remove("fading-out");
+        fieldOverlay.style.background = state.color;
+        fieldOverlay.classList.toggle("dark-mode", state.darkMode);
+        fieldIntro.style.opacity = "1";
+
+        setupScreen.classList.add("hidden");
+        estimateScreen.classList.add("hidden");
+        summaryScreen.classList.add("hidden");
+        fieldOverlay.classList.remove("hidden");
+
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        }
+
+        requestWakeLock();
+        startNoise(1.5);
+
+        clearTimeout(state.introTimeoutId);
+        state.introTimeoutId = setTimeout(function () {
+          fieldIntro.style.opacity = "0";
+        }, 2500);
+
+        clearInterval(state.timerId);
+        state.timerId = setInterval(function () {
+          const sec = (performance.now() - state.startTimeMs) / 1000;
+          if (sec >= state.plannedSec) {
+            finishSession(false);
+          }
+        }, 200);
+      }
+
+      function finishSession(early) {
+        if (!state.running || state.transitioning) return;
+        state.running = false;
+        state.transitioning = true;
+        state.endedEarly = Boolean(early);
+        clearInterval(state.timerId);
+        clearTimeout(state.introTimeoutId);
+        disarmExit();
+
+        const rawSec = (performance.now() - state.startTimeMs) / 1000;
+        state.elapsedSec = early ? Math.min(rawSec, state.plannedSec) : state.plannedSec;
+
+        releaseAllInputs(state.elapsedSec);
+        releaseWakeLock();
+        stopNoise(0.9);
+        if (!early) {
+          playGentleBell();
+        }
+
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+
+        // Prepare estimate screen underneath, then gently fade out the color field
+        resetEstimateScreen();
+        estimateScreen.classList.remove("hidden");
+        fieldOverlay.classList.add("fading-out");
+
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fadeMs = prefersReduced ? 60 : 880;
+        clearTimeout(state.fadeTimeoutId);
+        state.fadeTimeoutId = setTimeout(function () {
+          fieldOverlay.classList.add("hidden");
+          fieldOverlay.classList.remove("fading-out");
+          state.transitioning = false;
+        }, fadeMs);
+      }
+
+      // Keyboard input during session (Space + Enter + 2-stage Esc)
+      window.addEventListener("keydown", function (e) {
+        if (!state.running || state.transitioning) return;
+        recoverAudioIfNeeded();
+        if (e.code === "Escape") {
+          e.preventDefault();
+          if (!e.repeat) armOrExit();
+          return;
+        }
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          if (e.repeat) return;
+          const wasEmpty = !hasActiveInput();
+          activeKeys.add(e.code);
+          if (wasEmpty) recordPressStart();
+        }
+      });
+
+      window.addEventListener("keyup", function (e) {
+        if (!state.running || state.transitioning) return;
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          activeKeys.delete(e.code);
+          if (!hasActiveInput()) recordPressEnd();
+        }
+      });
+
+      // Fullscreen exit via browser Esc arms 2nd-stage confirm instead of silently trapping or killing
+      document.addEventListener("fullscreenchange", function () {
+        if (state.running && !state.transitioning && !document.fullscreenElement && !state.exitArmed) {
+          armOrExit();
+        }
+      });
+
+      // Mobile long-press shield & multi-touch safe pointer handlers
+      fieldOverlay.addEventListener("contextmenu", function (e) {
+        if (state.running) e.preventDefault();
+      });
+      fieldOverlay.addEventListener("selectstart", function (e) {
+        if (state.running) e.preventDefault();
+      });
+      fieldOverlay.addEventListener("dragstart", function (e) {
+        if (state.running) e.preventDefault();
+      });
+
+      fieldExitBtn.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+      });
+      fieldExitBtn.addEventListener("pointerup", function (e) {
+        e.stopPropagation();
+      });
+      fieldExitBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        armOrExit();
+      });
+
+      exitConfirmPill.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+      });
+      exitConfirmPill.addEventListener("pointerup", function (e) {
+        e.stopPropagation();
+      });
+      exitConfirmPill.addEventListener("click", function (e) {
+        e.stopPropagation();
+        disarmExit();
+        finishSession(true);
+      });
+
+      fieldOverlay.addEventListener("pointerdown", function (e) {
+        if (!state.running || state.transitioning) return;
+        if (e.target === fieldExitBtn || e.target === exitConfirmPill) return;
+        e.preventDefault();
+        recoverAudioIfNeeded();
+        try {
+          fieldOverlay.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        const wasEmpty = !hasActiveInput();
+        activePointers.add(e.pointerId);
+        if (wasEmpty) recordPressStart();
+      });
+
+      function onPointerRelease(e) {
+        if (!state.running) return;
+        if (!activePointers.has(e.pointerId)) return;
+        e.preventDefault();
+        activePointers.delete(e.pointerId);
+        if (!hasActiveInput()) recordPressEnd();
+      }
+
+      fieldOverlay.addEventListener("pointerup", onPointerRelease);
+      fieldOverlay.addEventListener("pointercancel", onPointerRelease);
+      fieldOverlay.addEventListener("lostpointercapture", onPointerRelease);
+
+      // Focus loss & visibility safety (prevents stuck holds, recovers iOS audio & Wake Lock)
+      window.addEventListener("blur", function () {
+        if (state.running) {
+          releaseAllInputs();
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!state.running) return;
+        if (document.hidden) {
+          releaseAllInputs();
+        } else {
+          recoverAudioIfNeeded();
+          requestWakeLock();
+        }
+      });
+
+      // Unanchored estimation slider & fine-tune buttons
+      estimateSlider.addEventListener("input", function () {
+        markEstimateTouched(Number(estimateSlider.value));
+      });
+
+      estimateSlider.addEventListener("pointerdown", function (e) {
+        if (!state.estimateTouched) {
+          const rect = estimateSlider.getBoundingClientRect();
+          if (rect.width > 0) {
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const val = 0.2 + ratio * (20 - 0.2);
+            markEstimateTouched(val);
+          }
+        }
+      });
+
+      nudgeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!state.estimateTouched) return;
+          const delta = Number(btn.dataset.nudge);
+          markEstimateTouched(Number(estimateSlider.value) + delta);
+        });
+      });
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.round(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function formatDeviation(diffPct, tooShort) {
+        if (tooShort) return "< 30 sn (ölçüm dışı)";
+        if (diffPct <= -2) return "%" + Math.abs(diffPct).toFixed(0) + " sıkışma";
+        if (diffPct >= 2) return "+%" + diffPct.toFixed(0) + " uzama";
+        return "%0 (isabetli)";
+      }
+
+      function updateTimelineNavButtons() {
+        const count = state.events.length;
+        tlPrevBtn.disabled = count === 0;
+        tlNextBtn.disabled = count === 0;
+      }
+
+      function selectEventByIndex(idx, shouldFocus) {
+        if (state.events.length === 0) return;
+        const clamped = ((idx % state.events.length) + state.events.length) % state.events.length;
+        const btns = timelineBar.querySelectorAll(".tl-event");
+        const btnEl = btns[clamped] || null;
+        const total = Math.max(state.elapsedSec, 1);
+        inspectEvent(state.events[clamped], clamped, total, btnEl);
+        if (shouldFocus && btnEl && btnEl.focus) {
+          btnEl.focus();
+        }
+      }
+
+      function formatIntervalSec(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        if (s < 60) {
+          return s.toFixed(1).replace(".", ",") + " sn";
+        }
+        const m = Math.floor(s / 60);
+        const r = Math.round(s % 60);
+        if (r === 60) return (m + 1) + " dk 00 sn";
+        return m + " dk " + String(r).padStart(2, "0") + " sn";
+      }
+
+      function inspectEvent(ev, idx, totalSec, btnEl) {
+        state.selectedEventIdx = idx;
+        timelineBar.querySelectorAll(".tl-event.selected").forEach(function (b) {
+          b.classList.remove("selected");
+          b.removeAttribute("aria-current");
+        });
+        if (btnEl) {
+          btnEl.classList.add("selected");
+          btnEl.setAttribute("aria-current", "true");
+        }
+        const pct = Math.min(100, Math.round((ev.startSec / totalSec) * 100));
+        const phase = ev.startSec < totalSec / 2 ? "İlk yarı" : "İkinci yarı";
+        const label = ev.type === "imge" ? "İmge / Sis" : "Sönümleme (fade-out)";
+        const prevEv = idx > 0 ? state.events[idx - 1] : null;
+        const deltaSec = prevEv ? Math.max(0, ev.startSec - prevEv.startSec) : Math.max(0, ev.startSec);
+        const deltaLabel = prevEv ? "Öncekinden: " : "Başlangıçtan: ";
+
+        timelineInspector.textContent = "";
+
+        const leftSpan = document.createElement("span");
+        const titleStrong = document.createElement("strong");
+        titleStrong.textContent = "Olay #" + (idx + 1) + "/" + state.events.length + " · " + label;
+        leftSpan.appendChild(titleStrong);
+
+        const rightSpan = document.createElement("span");
+        rightSpan.appendChild(document.createTextNode("An: "));
+        const timeStrong = document.createElement("strong");
+        timeStrong.textContent = formatTime(ev.startSec);
+        rightSpan.appendChild(timeStrong);
+        rightSpan.appendChild(document.createTextNode(" (%" + pct + ", " + phase + ") · " + deltaLabel));
+        const deltaStrong = document.createElement("strong");
+        deltaStrong.textContent = "+" + formatIntervalSec(deltaSec);
+        rightSpan.appendChild(deltaStrong);
+        rightSpan.appendChild(document.createTextNode(" · Süre: "));
+        const durStrong = document.createElement("strong");
+        durStrong.textContent = ev.durationSec.toFixed(2).replace(".", ",") + " sn";
+        rightSpan.appendChild(durStrong);
+
+        timelineInspector.appendChild(leftSpan);
+        timelineInspector.appendChild(rightSpan);
+      }
+
+      tlPrevBtn.addEventListener("click", function () {
+        const nextIdx = state.selectedEventIdx <= 0 ? state.events.length - 1 : state.selectedEventIdx - 1;
+        selectEventByIndex(nextIdx, false);
+      });
+
+      tlNextBtn.addEventListener("click", function () {
+        const nextIdx = state.selectedEventIdx < 0 ? 0 : state.selectedEventIdx + 1;
+        selectEventByIndex(nextIdx, false);
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (state.running || state.transitioning) return;
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+        if (e.key === "Escape" && isShortcutHelpOpen()) {
+          e.preventDefault();
+          closeShortcutHelp(true);
+          return;
+        }
+        if (!isTyping && (e.key === "?" || (e.key === "/" && e.shiftKey))) {
+          e.preventDefault();
+          if (isShortcutHelpOpen()) {
+            closeShortcutHelp(true);
+          } else {
+            openShortcutHelp(document.activeElement);
+          }
+          return;
+        }
+        if (isShortcutHelpOpen()) return;
+        if (summaryScreen.classList.contains("hidden")) return;
+        if (!isTyping && !e.metaKey && !e.ctrlKey && !e.altKey && e.key === "0") {
+          if (state.historyFilter && state.historyFilter.kind !== "all") {
+            e.preventDefault();
+            state.historyFilter = { kind: "all", value: "" };
+            state.historyExpanded = false;
+            const all = loadHistory();
+            renderHistoryFilters(all);
+            renderHistoryList(all);
+            showExportNotice("Filtre sıfırlandı: tüm oturumlar gösteriliyor.");
+          }
+          return;
+        }
+        if (state.events.length === 0) return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prevIdx = state.selectedEventIdx <= 0 ? state.events.length - 1 : state.selectedEventIdx - 1;
+          selectEventByIndex(prevIdx, false);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const nextIdx = state.selectedEventIdx < 0 ? 0 : state.selectedEventIdx + 1;
+          selectEventByIndex(nextIdx, false);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          selectEventByIndex(0, false);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          selectEventByIndex(state.events.length - 1, false);
+        }
+      });
+
+      function buildModeStats(validSessions, keyFn) {
+        const buckets = new Map();
+        validSessions.forEach(function (s) {
+          const label = keyFn(s);
+          if (!label) return;
+          const cur = buckets.get(label) || { label: label, count: 0, sumDiff: 0 };
+          cur.count += 1;
+          cur.sumDiff += Number(s.diffPct) || 0;
+          buckets.set(label, cur);
+        });
+        return Array.from(buckets.values())
+          .map(function (b) { return { label: b.label, count: b.count, avgDiff: b.sumDiff / b.count }; })
+          .sort(function (a, b) { return b.count - a.count || a.avgDiff - b.avgDiff; });
+      }
+
+      function appendModeRow(parent, rowTitle, stats) {
+        const row = document.createElement("div");
+        row.className = "mode-summary-row";
+        const lbl = document.createElement("span");
+        lbl.className = "mode-summary-label";
+        lbl.textContent = rowTitle + ":";
+        row.appendChild(lbl);
+        stats.slice(0, 4).forEach(function (st) {
+          const pill = document.createElement("span");
+          pill.className = "mode-pill";
+          const nameTxt = document.createTextNode(st.label + " ");
+          const countEl = document.createElement("small");
+          countEl.textContent = "(" + st.count + ")";
+          const avgTxt = document.createTextNode(" · " + formatDeviation(st.avgDiff, false));
+          pill.appendChild(nameTxt);
+          pill.appendChild(countEl);
+          pill.appendChild(avgTxt);
+          row.appendChild(pill);
+        });
+        parent.appendChild(row);
+      }
+
+      function renderModeSummary(allSessions) {
+        if (!modeSummaryBox) return;
+        const valid = allSessions.filter(function (s) {
+          return !s.tooShort && typeof s.diffPct === "number" && Number.isFinite(s.diffPct);
+        });
+        if (valid.length < 3) {
+          modeSummaryBox.classList.add("hidden");
+          modeSummaryBox.textContent = "";
+          return;
+        }
+        const colorStats = buildModeStats(valid, function (s) { return String(s.colorName || "Bilinmiyor"); });
+        const noiseStats = buildModeStats(valid, function (s) {
+          const raw = s.noise ? String(s.noise) : "";
+          return noiseNames[raw] || raw || "Bilinmiyor";
+        });
+
+        modeSummaryBox.textContent = "";
+        const titleEl = document.createElement("div");
+        titleEl.className = "mode-summary-title";
+        titleEl.textContent = "Mod Bazlı Ortalama Zaman Sapması (" + valid.length + " geçerli oturum)";
+        modeSummaryBox.appendChild(titleEl);
+
+        appendModeRow(modeSummaryBox, "Işık", colorStats);
+        appendModeRow(modeSummaryBox, "Ses", noiseStats);
+
+        if (colorStats.length < 2 && noiseStats.length < 2) {
+          const hint = document.createElement("p");
+          hint.className = "mode-summary-hint";
+          hint.textContent = "Kişisel A/B karşılaştırması için bir sonraki turda farklı bir ışık tonu veya ses alanı deneyebilirsin.";
+          modeSummaryBox.appendChild(hint);
+        }
+        modeSummaryBox.classList.remove("hidden");
+      }
+
+      const HISTORY_COLLAPSED_LIMIT = 5;
+
+      function formatRate(val) {
+        return val.toFixed(1).replace(".", ",");
+      }
+
+      function getFilteredHistory(all) {
+        const indexed = all.map(function (item, origIdx) {
+          return { item: item, origIdx: origIdx };
+        });
+        if (!state.historyFilter || state.historyFilter.kind === "all") {
+          return indexed;
+        }
+        const matched = indexed.filter(function (row) {
+          if (state.historyFilter.kind === "color") {
+            return String(row.item.colorName || "") === state.historyFilter.value;
+          }
+          if (state.historyFilter.kind === "noise") {
+            return String(row.item.noise || "") === state.historyFilter.value;
+          }
+          return true;
+        });
+        if (matched.length === 0) {
+          state.historyFilter = { kind: "all", value: "" };
+          return indexed;
+        }
+        return matched;
+      }
+
+      function renderHistoryFilters(all) {
+        if (!historyFilterBar) return;
+        historyFilterBar.textContent = "";
+        if (all.length < 2) {
+          historyFilterBar.classList.add("hidden");
+          return;
+        }
+        const colorCounts = new Map();
+        const noiseCounts = new Map();
+        all.forEach(function (item) {
+          const c = String(item.colorName || "").trim();
+          if (c) colorCounts.set(c, (colorCounts.get(c) || 0) + 1);
+          const n = String(item.noise || "").trim();
+          if (n) noiseCounts.set(n, (noiseCounts.get(n) || 0) + 1);
+        });
+        const hasMultipleColors = colorCounts.size > 1;
+        const hasMultipleNoises = noiseCounts.size > 1;
+        if (!hasMultipleColors && !hasMultipleNoises) {
+          state.historyFilter = { kind: "all", value: "" };
+          historyFilterBar.classList.add("hidden");
+          return;
+        }
+
+        function addFilterPill(kind, value, label) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isActive = state.historyFilter.kind === kind && state.historyFilter.value === value;
+          btn.className = "history-filter-btn" + (isActive ? " active" : "");
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          btn.textContent = label;
+          btn.addEventListener("click", function () {
+            state.historyFilter = { kind: kind, value: value };
+            state.historyExpanded = false;
+            renderHistoryFilters(all);
+            renderHistoryList(all);
+          });
+          historyFilterBar.appendChild(btn);
+        }
+
+        addFilterPill("all", "", "Tümü (" + all.length + ")");
+        if (hasMultipleColors) {
+          colorCounts.forEach(function (count, cName) {
+            addFilterPill("color", cName, cName + " (" + count + ")");
+          });
+        }
+        if (hasMultipleNoises) {
+          noiseCounts.forEach(function (count, nKey) {
+            const nLabel = noiseNames[nKey] || nKey;
+            addFilterPill("noise", nKey, nLabel + " (" + count + ")");
+          });
+        }
+        historyFilterBar.classList.remove("hidden");
+      }
+
+      function updateExportScopeHint(all) {
+        const total = all.length;
+        const isFiltered = Boolean(state.historyFilter && state.historyFilter.kind !== "all");
+        if (exportCsvBtn) {
+          exportCsvBtn.title = "Tüm yerel geçmişi (" + total + " oturum) anonim CSV olarak indir";
+          exportCsvBtn.setAttribute("aria-label", "CSV İndir — tüm yerel geçmiş (" + total + " oturum)");
+        }
+        if (exportJsonBtn) {
+          exportJsonBtn.title = "Tüm yerel geçmişi (" + total + " oturum) anonim JSON olarak indir";
+          exportJsonBtn.setAttribute("aria-label", "JSON İndir — tüm yerel geçmiş (" + total + " oturum)");
+        }
+        if (!exportScopeNote) return;
+        if (total === 0) {
+          exportScopeNote.classList.add("hidden");
+          exportScopeNote.textContent = "";
+          return;
+        }
+        exportScopeNote.textContent = isFiltered
+          ? "CSV / JSON dışa aktarımı filtreyi etkilemez; tüm yerel geçmişi (" + total + " oturum · anonim) indirir."
+          : "CSV / JSON dışa aktarımı tüm yerel geçmişi (" + total + " oturum · anonim) kapsar.";
+        exportScopeNote.classList.remove("hidden");
+      }
+
+      function renderFilterSummary(filtered) {
+        if (!historyFilterSummary) return;
+        const isFiltered = Boolean(state.historyFilter && state.historyFilter.kind !== "all");
+        if (!isFiltered || filtered.length === 0) {
+          historyFilterSummary.classList.add("hidden");
+          historyFilterSummary.textContent = "";
+          return;
+        }
+        const filterLabel = state.historyFilter.kind === "noise"
+          ? (noiseNames[state.historyFilter.value] || state.historyFilter.value)
+          : state.historyFilter.value;
+        const valid = filtered.filter(function (row) {
+          return !row.item.tooShort && typeof row.item.diffPct === "number" && Number.isFinite(row.item.diffPct);
+        });
+        historyFilterSummary.textContent = "";
+        const prefix = document.createTextNode("Seçili filtre (");
+        const labelStrong = document.createElement("strong");
+        labelStrong.textContent = String(filterLabel || "—");
+        historyFilterSummary.appendChild(prefix);
+        historyFilterSummary.appendChild(labelStrong);
+        historyFilterSummary.appendChild(document.createTextNode("): " + filtered.length + " oturum · "));
+        if (valid.length > 0) {
+          let sum = 0;
+          valid.forEach(function (row) { sum += row.item.diffPct; });
+          const avgDiff = sum / valid.length;
+          const avgStrong = document.createElement("strong");
+          avgStrong.textContent = "Ort. sapma " + formatDeviation(avgDiff, false);
+          historyFilterSummary.appendChild(avgStrong);
+          if (valid.length < filtered.length) {
+            historyFilterSummary.appendChild(document.createTextNode(" (" + valid.length + " geçerli oturum)"));
+          }
+        } else {
+          historyFilterSummary.appendChild(document.createTextNode("Ortalama sapma için ≥30 sn oturum gerekli"));
+        }
+        historyFilterSummary.classList.remove("hidden");
+      }
+
+      function renderHistoryList(all) {
+        historyList.textContent = "";
+        const filtered = getFilteredHistory(all);
+        renderFilterSummary(filtered);
+        updateExportScopeHint(all);
+        const hasOverflow = filtered.length > HISTORY_COLLAPSED_LIMIT;
+        if (!hasOverflow) {
+          state.historyExpanded = false;
+        }
+        const visible = state.historyExpanded ? filtered : filtered.slice(0, HISTORY_COLLAPSED_LIMIT);
+        visible.forEach(function (row) {
+          const item = row.item;
+          const origIdx = row.origIdx;
+          const li = document.createElement("li");
+          li.className = "history-item";
+          const tag = origIdx === 0 ? "Bu tur" : "#" + (all.length - origIdx);
+          const depthTag = typeof item.depth === "number" ? " · derinlik " + item.depth + "/5" : "";
+          const noiseTag = item.noise ? " · " + (noiseNames[item.noise] || item.noise) : "";
+
+          const leftSpan = document.createElement("span");
+          const tagEl = document.createElement("strong");
+          tagEl.textContent = tag;
+          leftSpan.appendChild(tagEl);
+          leftSpan.appendChild(document.createTextNode(" · " + String(item.colorName || "—") + noiseTag + " · " + formatTime(item.actualSec || 0)));
+
+          const rightSpan = document.createElement("span");
+          rightSpan.textContent = formatDeviation(item.diffPct || 0, Boolean(item.tooShort)) +
+            " · " + (item.imgeCount || 0) + " imge / " + (item.fadeCount || 0) + " sönüm" + depthTag;
+
+          li.appendChild(leftSpan);
+          li.appendChild(rightSpan);
+          historyList.appendChild(li);
+        });
+
+        if (historyToggleWrap && historyToggleBtn) {
+          if (hasOverflow) {
+            historyToggleWrap.classList.remove("hidden");
+            historyToggleBtn.setAttribute("aria-expanded", state.historyExpanded ? "true" : "false");
+            historyToggleBtn.textContent = state.historyExpanded
+              ? "İlk " + HISTORY_COLLAPSED_LIMIT + " Kayda Daralt"
+              : "Tümünü Göster (" + filtered.length + " oturum)";
+          } else {
+            historyToggleWrap.classList.add("hidden");
+            historyToggleBtn.setAttribute("aria-expanded", "false");
+            historyToggleBtn.textContent = "";
+          }
+        }
+      }
+
+      function renderHistory(currentEntry, prevHistory) {
+        const all = [currentEntry].concat(prevHistory).slice(0, MAX_HISTORY);
+        saveHistory(all);
+        updateSetupHistoryBadge();
+
+        historyCard.classList.remove("hidden");
+        exportFeedback.textContent = "";
+
+        if (prevHistory.length > 0) {
+          // Compare against most recent prior session
+          const prev = prevHistory[0];
+          const currEvTotal = currentEntry.imgeCount + currentEntry.fadeCount;
+          const prevEvTotal = (prev.imgeCount || 0) + (prev.fadeCount || 0);
+          const evDiff = currEvTotal - prevEvTotal;
+          compareBox.textContent = "";
+
+          const part1 = document.createTextNode(
+            !currentEntry.tooShort && !prev.tooShort
+              ? "Önceki tura (" + String(prev.colorName || "—") + ", " + formatTime(prev.actualSec || 0) + ") göre "
+              : "Önceki tur (" + String(prev.colorName || "—") + ", " + formatTime(prev.actualSec || 0) + ") ile olay karşılaştırması: "
+          );
+          compareBox.appendChild(part1);
+
+          if (!currentEntry.tooShort && !prev.tooShort) {
+            const deltaPct = Math.round(currentEntry.diffPct - prev.diffPct);
+            const dirText = deltaPct < -1
+              ? Math.abs(deltaPct) + " puan daha fazla zaman sıkışması"
+              : deltaPct > 1
+                ? deltaPct + " puan daha uzun öznel süre algısı"
+                : "neredeyse aynı zaman algısı";
+            const strongDir = document.createElement("strong");
+            strongDir.textContent = dirText;
+            compareBox.appendChild(strongDir);
+            compareBox.appendChild(document.createTextNode("; "));
+          }
+
+          compareBox.appendChild(document.createTextNode(evDiff === 0 ? "toplam olay sayısı aynı (" : "toplam olay sayısı "));
+          const strongEv = document.createElement("strong");
+          strongEv.textContent = evDiff === 0 ? String(currEvTotal) : (evDiff > 0 ? "+" + evDiff : String(evDiff));
+          compareBox.appendChild(strongEv);
+
+          const currSec = Number(currentEntry.actualSec) || 0;
+          const prevSec = Number(prev.actualSec) || 0;
+          if (currSec > 0 && prevSec > 0) {
+            compareBox.appendChild(document.createTextNode(evDiff === 0 ? "); " : " (" + prevEvTotal + " → " + currEvTotal + "); "));
+            const currRate = currEvTotal / (currSec / 60);
+            const prevRate = prevEvTotal / (prevSec / 60);
+            const rateDiff = currRate - prevRate;
+            if (Math.abs(rateDiff) < 0.05) {
+              compareBox.appendChild(document.createTextNode("olay yoğunluğu aynı ("));
+              const strongRate = document.createElement("strong");
+              strongRate.textContent = formatRate(currRate) + " / dk";
+              compareBox.appendChild(strongRate);
+              compareBox.appendChild(document.createTextNode(")."));
+            } else {
+              compareBox.appendChild(document.createTextNode("olay yoğunluğu "));
+              const strongRate = document.createElement("strong");
+              strongRate.textContent = (rateDiff > 0 ? "+" : "−") + formatRate(Math.abs(rateDiff)) + " / dk";
+              compareBox.appendChild(strongRate);
+              compareBox.appendChild(document.createTextNode(" (" + formatRate(prevRate) + " → " + formatRate(currRate) + " / dk)."));
+            }
+          } else {
+            compareBox.appendChild(document.createTextNode(evDiff === 0 ? ")." : " (" + prevEvTotal + " → " + currEvTotal + ")."));
+          }
+          compareBox.classList.remove("hidden");
+        } else {
+          compareBox.classList.add("hidden");
+          compareBox.textContent = "";
+        }
+
+        renderModeSummary(all);
+        renderHistoryFilters(all);
+        renderHistoryList(all);
+      }
+
+      confirmEstimateBtn.addEventListener("click", function () {
+        if (!state.estimateTouched) return;
+        const estMin = Number(estimateSlider.value);
+        const actualMin = state.elapsedSec / 60;
+        const tooShort = state.elapsedSec < 30;
+        const diffPct = actualMin > 0 ? ((estMin - actualMin) / actualMin) * 100 : 0;
+
+        document.getElementById("statActual").textContent = formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk)";
+        document.getElementById("statEstimate").textContent = estMin.toFixed(1) + " dk";
+
+        const compText = formatDeviation(diffPct, tooShort);
+        document.getElementById("statCompression").textContent = compText;
+
+        const imgeCount = state.events.filter(function (ev) { return ev.type === "imge"; }).length;
+        const fadeCount = state.events.filter(function (ev) { return ev.type === "sonumleme"; }).length;
+        document.getElementById("statEvents").textContent = imgeCount + " imge · " + fadeCount + " sönüm";
+
+        const noiseLabel = noiseNames[state.noise] || state.noise;
+        document.getElementById("summaryMeta").textContent =
+          state.colorName + " · " + noiseLabel +
+          (state.endedEarly ? " · Erken bitirildi" : " · Tamamlandı");
+
+        // Render interactive timeline
+        timelineBar.textContent = "";
+        const total = Math.max(state.elapsedSec, 1);
+        if (state.events.length === 0) {
+          timelineInspector.textContent = "Bu oturumda olay işaretlenmedi — sıfır olay da tamamen geçerli bir algı verisidir.";
+        } else {
+          timelineInspector.textContent = "Toplam " + state.events.length + " olay kaydedildi. Ayrıntı için çizelgedeki bir işarete dokun veya tıkla.";
+          state.events.forEach(function (ev, idx) {
+            const left = Math.min(98, (ev.startSec / total) * 100);
+            const width = Math.max(1.2, ((ev.endSec - ev.startSec) / total) * 100);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tl-event " + ev.type;
+            btn.style.left = left + "%";
+            btn.style.width = Math.min(100 - left, width) + "%";
+            const evLabel = (ev.type === "imge" ? "İmge/Sis" : "Sönümleme") + " @ " + formatTime(ev.startSec) + " (" + ev.durationSec.toFixed(2) + " sn)";
+            btn.title = evLabel;
+            btn.setAttribute("aria-label", "Olay " + (idx + 1) + ": " + evLabel);
+            btn.addEventListener("click", function () {
+              inspectEvent(ev, idx, total, btn);
+            });
+            timelineBar.appendChild(btn);
+          });
+        }
+
+        document.getElementById("tlMid").textContent = formatTime(total / 2);
+        document.getElementById("tlEnd").textContent = formatTime(total);
+
+        const firstEventSec = state.events.length > 0 ? state.events[0].startSec : null;
+        let meanIeiSec = null;
+        if (state.events.length >= 2) {
+          let ieiSum = 0;
+          for (let i = 1; i < state.events.length; i++) {
+            ieiSum += Math.max(0, state.events[i].startSec - state.events[i - 1].startSec);
+          }
+          meanIeiSec = Number((ieiSum / (state.events.length - 1)).toFixed(1));
+        }
+        const longestFadeSec = state.events.reduce(function (max, ev) {
+          return ev.type === "sonumleme" && ev.durationSec > max ? ev.durationSec : max;
+        }, 0);
+        const longestFadeOrNull = longestFadeSec > 0 ? Number(longestFadeSec.toFixed(2)) : null;
+        const eventsPerMin = actualMin > 0 ? (state.events.length / actualMin) : 0;
+
+        metricFirstEvent.textContent = firstEventSec !== null ? formatTime(firstEventSec) : "—";
+        metricMeanIei.textContent = meanIeiSec !== null ? formatIntervalSec(meanIeiSec) : "—";
+        metricLongestFade.textContent = longestFadeOrNull !== null ? longestFadeOrNull.toFixed(2).replace(".", ",") + " sn" : "—";
+        metricDensity.textContent = state.events.length === 0 ? "0 / dk" : eventsPerMin.toFixed(1).replace(".", ",") + " / dk";
+
+        const halfSec = total / 2;
+        let firstHalfEvents = 0;
+        let secondHalfEvents = 0;
+        state.events.forEach(function (ev) {
+          if (ev.startSec < halfSec) firstHalfEvents += 1;
+          else secondHalfEvents += 1;
+        });
+        if (timelineSlope) {
+          timelineSlope.textContent = "";
+          if (state.events.length === 0) {
+            timelineSlope.classList.add("hidden");
+          } else {
+            const left = document.createElement("span");
+            left.appendChild(document.createTextNode("Adaptasyon eğimi (İlk yarı → İkinci yarı): "));
+            const strongPair = document.createElement("strong");
+            strongPair.textContent = firstHalfEvents + " → " + secondHalfEvents;
+            left.appendChild(strongPair);
+            timelineSlope.appendChild(left);
+
+            const badge = document.createElement("span");
+            if (secondHalfEvents > firstHalfEvents) {
+              badge.className = "tl-slope-badge";
+              badge.textContent = "Artan · geç derinleşme";
+            } else if (secondHalfEvents < firstHalfEvents) {
+              badge.className = "tl-slope-badge early";
+              badge.textContent = "Azalan · erken yoğunlaşma";
+            } else {
+              badge.className = "tl-slope-badge balanced";
+              badge.textContent = "Dengeli · sabit ritim";
+            }
+            timelineSlope.appendChild(badge);
+            timelineSlope.classList.remove("hidden");
+          }
+        }
+
+        let cal = "";
+        if (tooShort) {
+          cal = "Oturum <strong>30 saniyeden kısa</strong> sürdüğü için zaman sıkışması yüzdesi kıyaslama dışı bırakıldı. Homojen duyusal alana nöral adaptasyon ve zaman kayması genellikle 2–5 dakika aralığında belirginleşir; dilediğin zaman yeniden kısa bir 3 dakikalık tur deneyebilirsin.";
+        } else {
+          cal = "Pistolas &amp; Wagemans (2025, N = 140) verisinde basit imgeler karmaşık sahnelere göre <strong>4:1</strong> oranında daha yaygındır; karmaşık sahneler ortalama 13,8 dakikada belirir. ";
+          if (state.events.length === 0) {
+            cal += "Hiç olay işaretlememiş veya yalnızca hafif sis görmüş olman tamamen normal bir veridir — Ganzfeld'de <em>trait absorption</em> ve görsel imgelem spektrumu geniş değişim gösterir.";
+          } else {
+            cal += "İlk olayını <strong>" + formatTime(firstEventSec) + "</strong> anında işaretledin. Kübel et al. (2021, N = 67) yeşil Ganzfeld'de ortalama <strong>~%20,8 zaman sıkışması</strong> raporladı. Homojen uyaran altında beynin dış veri kesinliğini düşürüp içsel tahminlere ağırlık vermesi bu kaymayı tetikler.";
+          }
+        }
+        document.getElementById("calibrationText").innerHTML = cal;
+
+        state.selectedEventIdx = -1;
+        state.currentDepth = null;
+        depthOptions.querySelectorAll(".depth-btn").forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        updateTimelineNavButtons();
+
+        // Save to local history and render comparison
+        const prevHistory = loadHistory();
+        const entry = {
+          colorName: state.colorName,
+          noise: state.noise,
+          actualSec: Math.round(state.elapsedSec),
+          estMin: estMin,
+          diffPct: Number(diffPct.toFixed(1)),
+          tooShort: tooShort,
+          imgeCount: imgeCount,
+          fadeCount: fadeCount,
+          firstHalfEvents: firstHalfEvents,
+          secondHalfEvents: secondHalfEvents,
+          firstEventSec: firstEventSec !== null ? Math.round(firstEventSec) : null,
+          meanIeiSec: meanIeiSec,
+          longestFadeSec: longestFadeOrNull,
+          depth: null,
+          endedEarly: state.endedEarly,
+          at: Date.now()
+        };
+        state.currentEntry = entry;
+        state.currentPrevHistory = prevHistory;
+        state.historyExpanded = false;
+        state.historyFilter = { kind: "all", value: "" };
+        rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeOrNull, meanIeiSec, firstHalfEvents, secondHalfEvents);
+        copyFeedback.textContent = "";
+        renderHistory(entry, prevHistory);
+
+        estimateScreen.classList.add("hidden");
+        summaryScreen.classList.remove("hidden");
+      });
+
+      let lastCardMeta = null;
+      function rebuildSummaryCardText(noiseLabel, actualMin, estMin, compText, imgeCount, fadeCount, firstEventSec, longestFadeSec, meanIeiSec, firstHalfEvents, secondHalfEvents) {
+        lastCardMeta = { noiseLabel: noiseLabel, actualMin: actualMin, estMin: estMin, compText: compText, imgeCount: imgeCount, fadeCount: fadeCount, firstEventSec: firstEventSec, longestFadeSec: longestFadeSec, meanIeiSec: meanIeiSec, firstHalfEvents: firstHalfEvents, secondHalfEvents: secondHalfEvents };
+        const eventExtras = [];
+        if (firstEventSec !== null) eventExtras.push("ilk olay: " + formatTime(firstEventSec));
+        if (typeof meanIeiSec === "number") eventExtras.push("ort. aralık: " + formatIntervalSec(meanIeiSec));
+        if (typeof firstHalfEvents === "number" && typeof secondHalfEvents === "number" && (firstHalfEvents + secondHalfEvents) > 0) {
+          eventExtras.push("yarı dağılım: " + firstHalfEvents + " → " + secondHalfEvents);
+        }
+        if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
+        const cardLines = [
+          "Ganzfeld Stüdyo (v12) — Deney Kartı",
+          "Alan: " + state.colorName + " · Ses: " + noiseLabel,
+          "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
+          "Zaman sapması: " + compText,
+          "Olaylar: " + imgeCount + " imge/sis, " + fadeCount + " sönümleme" +
+            (eventExtras.length > 0 ? " (" + eventExtras.join(", ") + ")" : "")
+        ];
+        if (typeof state.currentDepth === "number") {
+          cardLines.push("Öznel derinlik / berraklık: " + state.currentDepth + "/5");
+        }
+        state.lastSummaryText = cardLines.join("\n");
+      }
+
+      depthOptions.addEventListener("click", function (e) {
+        const btn = e.target.closest(".depth-btn");
+        if (!btn || !state.currentEntry) return;
+        const val = Number(btn.dataset.depth);
+        const nextVal = state.currentDepth === val ? null : val;
+        state.currentDepth = nextVal;
+        state.currentEntry.depth = nextVal;
+        depthOptions.querySelectorAll(".depth-btn").forEach(function (b) {
+          const isAct = nextVal !== null && Number(b.dataset.depth) === nextVal;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        if (lastCardMeta) {
+          rebuildSummaryCardText(
+            lastCardMeta.noiseLabel,
+            lastCardMeta.actualMin,
+            lastCardMeta.estMin,
+            lastCardMeta.compText,
+            lastCardMeta.imgeCount,
+            lastCardMeta.fadeCount,
+            lastCardMeta.firstEventSec,
+            lastCardMeta.longestFadeSec,
+            lastCardMeta.meanIeiSec,
+            lastCardMeta.firstHalfEvents,
+            lastCardMeta.secondHalfEvents
+          );
+        }
+        renderHistory(state.currentEntry, state.currentPrevHistory);
+      });
+
+      copyCardBtn.addEventListener("click", function () {
+        if (!state.lastSummaryText) return;
+        const text = state.lastSummaryText;
+        function onCopied() {
+          copyFeedback.textContent = "Deney kartı panoya kopyalandı.";
+          setTimeout(function () {
+            if (copyFeedback.textContent === "Deney kartı panoya kopyalandı.") {
+              copyFeedback.textContent = "";
+            }
+          }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onCopied).catch(function () {
+            fallbackCopy(text, onCopied);
+          });
+        } else {
+          fallbackCopy(text, onCopied);
+        }
+      });
+
+      function fallbackCopy(text, done) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        } catch (_) {
+          copyFeedback.textContent = "Pano erişimi engellendi; özeti manuel seçebilirsin.";
+        }
+      }
+
+      function csvEscape(val) {
+        const s = val === null || val === undefined ? "" : String(val);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function triggerDownload(filename, mimeType, content) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (_) {}
+          }, 1500);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function showExportNotice(msg) {
+        exportFeedback.textContent = msg;
+        setTimeout(function () {
+          if (exportFeedback.textContent === msg) {
+            exportFeedback.textContent = "";
+          }
+        }, 3000);
+      }
+
+      function buildExportRows(list) {
+        return list.map(function (item) {
+          return {
+            timestamp_iso: item.at ? new Date(item.at).toISOString() : "",
+            color_field: item.colorName || "",
+            noise_type: item.noise || "",
+            actual_sec: typeof item.actualSec === "number" ? item.actualSec : "",
+            estimate_min: typeof item.estMin === "number" ? Number(item.estMin.toFixed(1)) : "",
+            deviation_pct: item.tooShort ? "" : (typeof item.diffPct === "number" ? item.diffPct : ""),
+            short_session: Boolean(item.tooShort),
+            ended_early: Boolean(item.endedEarly),
+            imge_count: typeof item.imgeCount === "number" ? item.imgeCount : 0,
+            fade_count: typeof item.fadeCount === "number" ? item.fadeCount : 0,
+            first_half_events: typeof item.firstHalfEvents === "number" ? item.firstHalfEvents : "",
+            second_half_events: typeof item.secondHalfEvents === "number" ? item.secondHalfEvents : "",
+            first_event_sec: typeof item.firstEventSec === "number" ? item.firstEventSec : "",
+            mean_iei_sec: typeof item.meanIeiSec === "number" ? item.meanIeiSec : "",
+            longest_fade_sec: typeof item.longestFadeSec === "number" ? item.longestFadeSec : "",
+            subjective_depth_1_5: typeof item.depth === "number" ? item.depth : ""
+          };
+        });
+      }
+
+      exportCsvBtn.addEventListener("click", function () {
+        const list = loadHistory();
+        if (list.length === 0) {
+          showExportNotice("Dışa aktarılacak kayıt bulunamadı.");
+          return;
+        }
+        const rows = buildExportRows(list);
+        const headers = Object.keys(rows[0]);
+        const csvLines = [headers.join(",")];
+        rows.forEach(function (r) {
+          csvLines.push(headers.map(function (h) { return csvEscape(r[h]); }).join(","));
+        });
+        const stamp = new Date().toISOString().slice(0, 10);
+        const ok = triggerDownload("ganzfeld-gunluk-" + stamp + ".csv", "text/csv;charset=utf-8", "\uFEFF" + csvLines.join("\r\n"));
+        showExportNotice(ok ? list.length + " oturum anonim CSV olarak indirildi." : "Tarayıcı dosya indirmeyi engelledi.");
+      });
+
+      exportJsonBtn.addEventListener("click", function () {
+        const list = loadHistory();
+        if (list.length === 0) {
+          showExportNotice("Dışa aktarılacak kayıt bulunamadı.");
+          return;
+        }
+        const payload = {
+          app: "Ganzfeld Stüdyo",
+          version: "v12",
+          exported_at: new Date().toISOString(),
+          anonymous: true,
+          sessions: buildExportRows(list)
+        };
+        const stamp = new Date().toISOString().slice(0, 10);
+        const ok = triggerDownload("ganzfeld-gunluk-" + stamp + ".json", "application/json;charset=utf-8", JSON.stringify(payload, null, 2));
+        showExportNotice(ok ? list.length + " oturum anonim JSON olarak indirildi." : "Tarayıcı dosya indirmeyi engelledi.");
+      });
+
+      if (historyToggleBtn) {
+        historyToggleBtn.addEventListener("click", function () {
+          if (!state.currentEntry) return;
+          state.historyExpanded = !state.historyExpanded;
+          const all = [state.currentEntry].concat(state.currentPrevHistory).slice(0, MAX_HISTORY);
+          renderHistoryList(all);
+        });
+      }
+
+      clearHistoryBtn.addEventListener("click", function () {
+        try {
+          window.localStorage.removeItem(HISTORY_KEY);
+        } catch (_) {}
+        state.currentEntry = null;
+        state.currentPrevHistory = [];
+        state.historyExpanded = false;
+        state.historyFilter = { kind: "all", value: "" };
+        exportFeedback.textContent = "";
+        if (modeSummaryBox) { modeSummaryBox.classList.add("hidden"); modeSummaryBox.textContent = ""; }
+        if (historyFilterBar) { historyFilterBar.classList.add("hidden"); historyFilterBar.textContent = ""; }
+        if (historyFilterSummary) { historyFilterSummary.classList.add("hidden"); historyFilterSummary.textContent = ""; }
+        if (exportScopeNote) { exportScopeNote.classList.add("hidden"); exportScopeNote.textContent = ""; }
+        if (historyToggleWrap) { historyToggleWrap.classList.add("hidden"); }
+        if (historyToggleBtn) { historyToggleBtn.setAttribute("aria-expanded", "false"); historyToggleBtn.textContent = ""; }
+        historyCard.classList.add("hidden");
+        updateSetupHistoryBadge();
+      });
+
+      restartBtn.addEventListener("click", function () {
+        summaryScreen.classList.add("hidden");
+        setupScreen.classList.remove("hidden");
+      });
+
+      startBtn.addEventListener("click", beginSession);
+
+      // Init
+      applySavedPrefs();
+      updateSetupHistoryBadge();
+    })();
+  </script>
+</body>
+</html>
