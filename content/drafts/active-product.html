@@ -3,13 +3,1358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yeni Prototip Bekleniyor</title>
-  <meta name="description" content="Bir sonraki mikro-ürün prototip döngüsü için başlangıç taslağı.">
+  <title>Hayalet Sesler Lab (v1)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: Beyaz, Pembe ve Kahverengi gürültü renkleri, ~5 Hz konuşma zarfı modülasyonu ve Türkçe fonotaktik stereo döngülerle beyninin ses tamamlama eşiğini keşfet.">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182133;
+      --border: #26324a;
+      --text: #e8eef9;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --good: #34d399;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #131c31 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      vertical-align: middle;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 660px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #3a4c70; }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .control-group {
+      margin-bottom: 14px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .control-label strong { color: var(--text); font-weight: 600; }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.12s ease;
+    }
+    .pill:hover { color: var(--text); border-color: #41557c; }
+    .pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .pill.amber.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--accent-2);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .canvas-box {
+      background: #080c14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 112px;
+    }
+    .canvas-overlay {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .transport {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06121d;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary.stop {
+      background: var(--danger);
+      color: #1f0707;
+    }
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: #455a82; }
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: auto;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      margin-top: 10px;
+    }
+    .log-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .quick-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .quick-btn:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .quick-btn:active { transform: scale(0.98); }
+    .word-form {
+      display: flex;
+      gap: 8px;
+    }
+    .word-form input[type="text"] {
+      flex: 1;
+      background: #0c1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+    }
+    .word-form input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .event-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .event-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #0d1422;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
+    .tag.melody {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-2);
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .history-table th, .history-table td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 14px 8px;
+    }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    details p, details li {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Yeni Prototip Döngüsü</h1>
-    <p>Aktif prototip henüz başlatılmadı. Bir sonraki araştırma dosyasından v1 taslağı hazırlanacak.</p>
-  </main>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Hayalet Sesler Lab <span class="badge">v1 · Temel Mekanik</span></h1>
+        <p class="subtitle">Beynin pasif bir mikrofon değil, öngörücü bir anlam üreticisidir. Gürültü renkleri, konuşma zarfı modülasyonu ve zaman kaymalı stereo hecelerle kendi işitsel pareidolia eşiğini test et.</p>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabNoise" role="tab" aria-selected="true">Mod A · Gürültüden Hayalete (Spektral Eşik)</button>
+      <button class="tab-btn" id="tabPhantom" role="tab" aria-selected="false">Mod B · Phantom Words (Stereo Hece Döngüsü)</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>
+            <span id="panelTitle">Spektral Gürültü &amp; Konuşma Zarfı</span>
+            <span id="statusPill" class="tag">Hazır</span>
+          </h2>
+
+          <div class="canvas-box">
+            <canvas id="scope" width="600" height="112"></canvas>
+            <div class="canvas-overlay">
+              <span id="scopeLeft">L · Beklemede</span>
+              <span id="scopeRight">−14 dB Konfor Bandı</span>
+            </div>
+          </div>
+
+          <!-- MOD A CONTROLS -->
+          <div id="controlsNoise">
+            <div class="control-group">
+              <div class="control-label">
+                <span>Gürültü Rengi (Spektral Eğim)</span>
+                <strong id="noiseColorLabel">Pembe (−3 dB/okt)</strong>
+              </div>
+              <div class="pill-row" id="noiseColorGroup">
+                <button class="pill" data-color="white">Beyaz (0 dB/okt)</button>
+                <button class="pill active" data-color="pink">Pembe (−3 dB/okt)</button>
+                <button class="pill" data-color="brown">Kahverengi (−6 dB/okt)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Genlik Zarfı (Öngörücü Tetik)</span>
+                <strong id="modLabel">Düz Gürültü (%1 Kontrol)</strong>
+              </div>
+              <div class="pill-row" id="modPresetGroup">
+                <button class="pill amber active" data-mod="flat">Düz (Kontrol)</button>
+                <button class="pill amber" data-mod="speech">~5 Hz Konuşma Zarfı</button>
+                <button class="pill amber" data-mod="music">~2 Hz Ritim Nabzı</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Modülasyon Derinliği</span>
+                <strong id="modDepthVal">%0</strong>
+              </div>
+              <input type="range" id="modDepth" min="0" max="85" value="0">
+            </div>
+
+            <div class="control-group">
+              <label class="check-row">
+                <input type="checkbox" id="speechBandCheck">
+                <span>Konuşma frekans bandına odakla (300–3400 Hz fısıltı filtresi)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- MOD B CONTROLS -->
+          <div id="controlsPhantom" class="hidden">
+            <div class="control-group">
+              <div class="control-label">
+                <span>Türkçe Fonotaktik 2 Heceli Havuz</span>
+                <strong id="wordLabel">ner-de</strong>
+              </div>
+              <div class="pill-row" id="wordGroup">
+                <button class="pill active" data-word="ner-de">ner-de</button>
+                <button class="pill" data-word="ka-la">ka-la</button>
+                <button class="pill" data-word="sa-ba">sa-ba</button>
+                <button class="pill" data-word="ka-ra">ka-ra</button>
+                <button class="pill" data-word="ge-ce">ge-ce</button>
+                <button class="pill" data-word="no-where">no-where</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Sağ Kanal Zaman Kayması (Stereo Offset)</span>
+                <strong id="offsetVal">%50</strong>
+              </div>
+              <input type="range" id="offsetSlider" min="0" max="80" step="5" value="50">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Döngü Hızı (Hece Çifti Süresi)</span>
+                <strong id="tempoVal">640 ms</strong>
+              </div>
+              <input type="range" id="tempoSlider" min="460" max="900" step="20" value="640">
+            </div>
+
+            <div class="control-group">
+              <label class="check-row">
+                <input type="checkbox" id="crossfeedCheck" checked>
+                <span>Yazılımsal Crossfeed (kulaklıkta iki kanalın havada karışmasını simüle eder)</span>
+              </label>
+            </div>
+
+            <div class="warn-box">
+              <strong>İpucu:</strong> İki hoparlörün ortasına oturmak illüzyonu güçlendirir. İlk 15–20 saniye ses çorbası normaldir; kulaklığın varsa crossfeed açık kalsın.
+            </div>
+          </div>
+
+          <!-- SHARED VOLUME & TRANSPORT -->
+          <div class="control-group" style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px;">
+            <div class="control-label">
+              <span>Konfor Seviyesi (Önerilen: −18 … −9 dB)</span>
+              <strong id="gainVal">−14 dB</strong>
+            </div>
+            <input type="range" id="gainSlider" min="-28" max="-4" step="1" value="-14">
+          </div>
+
+          <div class="transport">
+            <button class="btn-primary" id="toggleBtn">Deneyi Başlat</button>
+            <button class="btn-ghost" id="resetBtn">Turu Sıfırla</button>
+            <div class="timer-display" id="timerDisplay">00:00</div>
+          </div>
+          <p class="hint" style="margin-top: 10px; margin-bottom: 0;">
+            Sıfır suçluluk kuralı: 90. saniyede sıkılırsan dur. Hiç kelime duymamak (<strong>0 olay</strong>) da sinyal saptama açısından değerli kontrol verisidir.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: EVENT LOGGER -->
+      <div>
+        <div class="card">
+          <h2>
+            <span>Anlık Algı Kayıtçısı</span>
+            <span class="hint" style="margin:0;">Duyduğun an işaretle</span>
+          </h2>
+
+          <div class="log-controls">
+            <div class="pill-row" id="kindGroup">
+              <button class="pill active" data-kind="kelime">Kelime / Fısıltı</button>
+              <button class="pill amber" data-kind="melodi">Melodi / Ritim</button>
+            </div>
+
+            <div class="quick-grid">
+              <button class="quick-btn" data-dir="SOL">← SOL</button>
+              <button class="quick-btn" data-dir="ORTA">● ORTA</button>
+              <button class="quick-btn" data-dir="SAĞ">SAĞ →</button>
+            </div>
+
+            <form class="word-form" id="wordForm">
+              <input type="text" id="wordInput" maxlength="40" placeholder="Kulağına çarpan ham hece/kelime (opsiyonel)">
+              <button type="submit" class="btn-ghost">Ekle</button>
+            </form>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat">
+              <div class="stat-val" id="statCount">0</div>
+              <div class="stat-lbl">Toplam Olay</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val" id="statRate">0.0</div>
+              <div class="stat-lbl">Olay / dk</div>
+            </div>
+            <div class="stat">
+              <div class="stat-val" id="statFirst">—</div>
+              <div class="stat-lbl">İlk Algı</div>
+            </div>
+          </div>
+
+          <div class="event-list" id="eventList">
+            <div class="empty-msg">Henüz kayıt yok. Sesi başlat ve bir fısıltı, kelime ya da ritim belirdiğinde tıkla.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCAL SESSION HISTORY -->
+    <div class="card">
+      <h2>
+        <span>Yerel Oturum Günlüğü (Boş Turlar Dahil)</span>
+        <button class="btn-ghost" id="clearHistoryBtn" style="padding:5px 10px; font-size:0.78rem;">Geçmişi Temizle</button>
+      </h2>
+      <p class="hint">Sadece kelime duyulan turları değil, 0 olaylı kontrol turlarını da kaydeder — böylece seçici raporlama (cherry-picking) yanlılığı oluşmaz.</p>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Mod &amp; Ayar</th>
+              <th>Süre</th>
+              <th>Olay</th>
+              <th>Olay/dk</th>
+              <th>Notlar / Kelimeler</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="5" class="empty-msg">Tamamlanmış oturum yok. En az 10 saniyelik bir turu durdurduğunda buraya eklenir.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <details>
+      <summary>Bilimsel Arka Plan — Neden Olmayan Kelimeler Duyuyoruz?</summary>
+      <p><strong>Öngörücü İşleme:</strong> İşitsel korteks, sinyal bulanıklaştığında sol frontal dil bölgelerinden gelen beklentilerle boşluğu doldurur. Bu yüzden belirsiz gürültüde kulağımız sesleri pasifçe kaydetmek yerine aktif olarak hipotez üretir.</p>
+      <ul>
+        <li><strong>Düz Gürültü Sınırı (Nees &amp; Phillips, 2015):</strong> Saf, modülesiz gürültüde kısa turlarda konuşma algısı neredeyse sıfıra yakındır (~%1). Konuşma benzeri ~5 Hz genlik zarfı (Ding et al., 2017) veya konuşma bandı vurgusu eklendiğinde eşik belirgin biçimde düşer.</li>
+        <li><strong>Phantom Words (Diana Deutsch):</strong> İki heceli bir ses iki kanaldan %50 zaman kaymasıyla döngüye alındığında heceler havada çarpışır ve beyin kendi fonotaktik sözlüğünden var olmayan kelimeler (ör. <em>ner-de</em> → <em>dener, neden, rende</em>) türetir.</li>
+        <li><strong>Anlık Kesinti Etkisi:</strong> Sesi aniden durdurduğunda, bir saniye önce "kesin bir fısıltı vardı" hissinin anında buharlaşması algının dışarıda değil öngörücü döngüde kurulduğunu gösterir.</li>
+      </ul>
+    </details>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // --- State ---
+    const state = {
+      mode: "noise", // "noise" | "phantom"
+      running: false,
+      noiseColor: "pink", // "white" | "pink" | "brown"
+      modPreset: "flat", // "flat" | "speech" | "music"
+      modDepth: 0,
+      speechBand: false,
+      wordKey: "ner-de",
+      offsetPct: 50,
+      tempoMs: 640,
+      crossfeed: true,
+      gainDb: -14,
+      kind: "kelime",
+      startTime: 0,
+      elapsedSec: 0,
+      events: []
+    };
+
+    const STORAGE_KEY = "hayalet_sesler_lab_v1_history";
+
+    // --- Phoneme Formant Table (F1, F2, F3 in Hz, noiseMix for consonants) ---
+    const VOWELS = {
+      a: [730, 1180, 2500],
+      e: [530, 1840, 2500],
+      o: [500, 900, 2400],
+      u: [350, 750, 2300]
+    };
+
+    // 2-syllable synthesis specs: [syllable1, syllable2]
+    // Each syllable has { onsetNoise, vowel, f0, codaNoise }
+    const WORD_SPECS = {
+      "ner-de": [
+        { onset: "nasal", vowel: "e", f0: 138, coda: "r" },
+        { onset: "stop",  vowel: "e", f0: 124, coda: null }
+      ],
+      "ka-la": [
+        { onset: "plosive", vowel: "a", f0: 142, coda: null },
+        { onset: "liquid",  vowel: "a", f0: 128, coda: null }
+      ],
+      "sa-ba": [
+        { onset: "fric", vowel: "a", f0: 145, coda: null },
+        { onset: "stop", vowel: "a", f0: 126, coda: null }
+      ],
+      "ka-ra": [
+        { onset: "plosive", vowel: "a", f0: 140, coda: null },
+        { onset: "r",       vowel: "a", f0: 125, coda: null }
+      ],
+      "ge-ce": [
+        { onset: "stop", vowel: "e", f0: 136, coda: null },
+        { onset: "fric", vowel: "e", f0: 124, coda: null }
+      ],
+      "no-where": [
+        { onset: "nasal",  vowel: "o", f0: 134, coda: null },
+        { onset: "liquid", vowel: "e", f0: 122, coda: "r" }
+      ]
+    };
+
+    // --- Web Audio Engine ---
+    let audioCtx = null;
+    let masterGain = null;
+    let analyser = null;
+    let noiseNode = null;
+    let noiseFilter = null;
+    let amGain = null;
+    let lfoOsc = null;
+    let lfoGain = null;
+    let phantomTimer = null;
+    let phantomStep = 0;
+    let timerInterval = null;
+    let rafId = null;
+
+    const noiseBuffers = {};
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextCls();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = dbToGain(state.gainDb);
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 1024;
+
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function dbToGain(db) {
+      return Math.pow(10, db / 20);
+    }
+
+    function getNoiseBuffer(color) {
+      if (noiseBuffers[color]) return noiseBuffers[color];
+      const sr = audioCtx.sampleRate;
+      const length = sr * 4; // 4-second seamless buffer
+      const buffer = audioCtx.createBuffer(2, length, sr);
+
+      for (let ch = 0; ch < 2; ch++) {
+        const out = buffer.getChannelData(ch);
+        if (color === "white") {
+          for (let i = 0; i < length; i++) {
+            out[i] = (Math.random() * 2 - 1) * 0.38;
+          }
+        } else if (color === "pink") {
+          // Paul Kellet's refined pink noise filter
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.07;
+            b6 = w * 0.115926;
+          }
+        } else {
+          // Brown noise (-6 dB/oct)
+          let last = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.02 * w) / 1.02;
+            out[i] = last * 1.9;
+          }
+        }
+        // Soft edge crossfade to avoid loop click
+        const fade = Math.min(2048, Math.floor(length / 10));
+        for (let i = 0; i < fade; i++) {
+          const t = i / fade;
+          out[i] = out[i] * t + out[length - fade + i] * (1 - t);
+        }
+      }
+      noiseBuffers[color] = buffer;
+      return buffer;
+    }
+
+    function stopSoundNodes() {
+      if (phantomTimer) {
+        clearInterval(phantomTimer);
+        phantomTimer = null;
+      }
+      if (noiseNode) {
+        try { noiseNode.stop(); } catch (_) {}
+        try { noiseNode.disconnect(); } catch (_) {}
+        noiseNode = null;
+      }
+      if (lfoOsc) {
+        try { lfoOsc.stop(); } catch (_) {}
+        try { lfoOsc.disconnect(); } catch (_) {}
+        lfoOsc = null;
+      }
+      if (lfoGain) {
+        try { lfoGain.disconnect(); } catch (_) {}
+        lfoGain = null;
+      }
+      if (noiseFilter) {
+        try { noiseFilter.disconnect(); } catch (_) {}
+        noiseFilter = null;
+      }
+      if (amGain) {
+        try { amGain.disconnect(); } catch (_) {}
+        amGain = null;
+      }
+    }
+
+    function startNoiseEngine() {
+      stopSoundNodes();
+      ensureAudio();
+
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = getNoiseBuffer(state.noiseColor);
+      noiseNode.loop = true;
+
+      noiseFilter = audioCtx.createBiquadFilter();
+      if (state.speechBand) {
+        noiseFilter.type = "bandpass";
+        noiseFilter.frequency.value = 1250;
+        noiseFilter.Q.value = 0.72;
+      } else {
+        noiseFilter.type = "allpass";
+      }
+
+      amGain = audioCtx.createGain();
+      const depth = state.modDepth / 100;
+      const baseGain = 1 - depth * 0.45;
+      amGain.gain.value = baseGain;
+
+      lfoOsc = audioCtx.createOscillator();
+      lfoOsc.type = "sine";
+      lfoOsc.frequency.value = state.modPreset === "music" ? 2.0 : (state.modPreset === "speech" ? 4.8 : 0.1);
+
+      lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = state.modPreset === "flat" ? 0 : depth * 0.45;
+
+      lfoOsc.connect(lfoGain);
+      lfoGain.connect(amGain.gain);
+
+      noiseNode.connect(noiseFilter);
+      noiseFilter.connect(amGain);
+      amGain.connect(masterGain);
+
+      noiseNode.start();
+      lfoOsc.start();
+    }
+
+    // Formant syllable burst for Phantom Words
+    function scheduleSyllable(syl, startAt, durSec, panVal) {
+      if (!audioCtx || !masterGain) return;
+      const formants = VOWELS[syl.vowel] || VOWELS.a;
+
+      // Glottal-like sawtooth oscillator
+      const osc = audioCtx.createOscillator();
+      osc.type = "sawtooth";
+      const pitchJitter = 1 + (Math.random() - 0.5) * 0.015;
+      osc.frequency.setValueAtTime(syl.f0 * pitchJitter, startAt);
+      osc.frequency.exponentialRampToValueAtTime(syl.f0 * 0.93 * pitchJitter, startAt + durSec);
+
+      const srcGain = audioCtx.createGain();
+      srcGain.gain.setValueAtTime(0.0001, startAt);
+      srcGain.gain.linearRampToValueAtTime(0.32, startAt + Math.min(0.035, durSec * 0.22));
+      srcGain.gain.setValueAtTime(0.28, startAt + durSec * 0.72);
+      srcGain.gain.exponentialRampToValueAtTime(0.0001, startAt + durSec);
+
+      // Sum 3 formant bandpass filters
+      const formantSum = audioCtx.createGain();
+      formantSum.gain.value = 0.85;
+
+      const qs = [5.5, 7.5, 10];
+      const gains = [1.0, 0.65, 0.35];
+      for (let i = 0; i < 3; i++) {
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(formants[i], startAt);
+        bp.Q.value = qs[i];
+
+        const fg = audioCtx.createGain();
+        fg.gain.value = gains[i];
+
+        osc.connect(bp);
+        bp.connect(fg);
+        fg.connect(formantSum);
+      }
+
+      // Consonant onset burst (short filtered noise)
+      if (syl.onset) {
+        const cLen = Math.floor(audioCtx.sampleRate * 0.045);
+        const cBuf = audioCtx.createBuffer(1, cLen, audioCtx.sampleRate);
+        const cData = cBuf.getChannelData(0);
+        for (let i = 0; i < cLen; i++) {
+          cData[i] = (Math.random() * 2 - 1) * (1 - i / cLen);
+        }
+        const cSrc = audioCtx.createBufferSource();
+        cSrc.buffer = cBuf;
+
+        const cFilt = audioCtx.createBiquadFilter();
+        cFilt.type = "bandpass";
+        cFilt.frequency.value = syl.onset === "fric" ? 4200 : (syl.onset === "plosive" ? 2100 : 950);
+        cFilt.Q.value = syl.onset === "fric" ? 1.8 : 1.1;
+
+        const cGain = audioCtx.createGain();
+        cGain.gain.value = syl.onset === "fric" ? 0.35 : (syl.onset === "plosive" ? 0.28 : 0.14);
+
+        cSrc.connect(cFilt);
+        cFilt.connect(cGain);
+        cGain.connect(formantSum);
+        cSrc.start(startAt);
+      }
+
+      // Stereo panner (with optional crossfeed narrowing)
+      const panner = audioCtx.createStereoPanner();
+      panner.pan.value = state.crossfeed ? panVal * 0.62 : panVal;
+
+      // Subtle room air floor so syllables fuse naturally
+      formantSum.connect(srcGain);
+      srcGain.connect(panner);
+      panner.connect(masterGain);
+
+      osc.start(startAt);
+      osc.stop(startAt + durSec + 0.02);
+    }
+
+    function startPhantomEngine() {
+      stopSoundNodes();
+      ensureAudio();
+
+      // Subtle pink air bed at -22 dB below master so stereo syllables blend smoothly
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = getNoiseBuffer("pink");
+      noiseNode.loop = true;
+      amGain = audioCtx.createGain();
+      amGain.gain.value = 0.06;
+      noiseNode.connect(amGain);
+      amGain.connect(masterGain);
+      noiseNode.start();
+
+      phantomStep = 0;
+      const scheduleCycle = () => {
+        if (!state.running || state.mode !== "phantom") return;
+        const spec = WORD_SPECS[state.wordKey] || WORD_SPECS["ner-de"];
+        const now = audioCtx.currentTime + 0.04;
+        const totalSec = state.tempoMs / 1000;
+        const sylDur = totalSec * 0.44;
+        const gap = totalSec * 0.5;
+        const offsetSec = totalSec * (state.offsetPct / 100);
+
+        // Left channel: syl 0 then syl 1
+        scheduleSyllable(spec[0], now, sylDur, -0.92);
+        scheduleSyllable(spec[1], now + gap, sylDur, -0.92);
+
+        // Right channel: offset by offsetSec
+        scheduleSyllable(spec[0], now + offsetSec, sylDur, 0.92);
+        scheduleSyllable(spec[1], now + offsetSec + gap, sylDur, 0.92);
+        phantomStep++;
+      };
+
+      scheduleCycle();
+      phantomTimer = setInterval(scheduleCycle, state.tempoMs);
+    }
+
+    function updateLiveAudioParams() {
+      if (!audioCtx || !masterGain) return;
+      masterGain.gain.setTargetAtTime(dbToGain(state.gainDb), audioCtx.currentTime, 0.03);
+      if (!state.running) return;
+      if (state.mode === "noise") {
+        startNoiseEngine();
+      } else {
+        startPhantomEngine();
+      }
+    }
+
+    // --- Scope Visualizer ---
+    const scopeCanvas = document.getElementById("scope");
+    const ctx = scopeCanvas.getContext("2d");
+
+    function drawScope() {
+      const w = scopeCanvas.width;
+      const h = scopeCanvas.height;
+      ctx.fillStyle = "#080c14";
+      ctx.fillRect(0, 0, w, h);
+
+      // Center grid line
+      ctx.strokeStyle = "#1b263b";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      if (state.running && analyser) {
+        const buf = new Uint8Array(analyser.fftSize);
+        analyser.getByteTimeDomainData(buf);
+        ctx.strokeStyle = state.mode === "noise" ? "#38bdf8" : "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const slice = w / buf.length;
+        let x = 0;
+        for (let i = 0; i < buf.length; i++) {
+          const v = buf[i] / 128.0;
+          const y = (v * h) / 2;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          x += slice;
+        }
+        ctx.stroke();
+      }
+      rafId = requestAnimationFrame(drawScope);
+    }
+
+    // --- DOM References ---
+    const tabNoise = document.getElementById("tabNoise");
+    const tabPhantom = document.getElementById("tabPhantom");
+    const controlsNoise = document.getElementById("controlsNoise");
+    const controlsPhantom = document.getElementById("controlsPhantom");
+    const panelTitle = document.getElementById("panelTitle");
+    const statusPill = document.getElementById("statusPill");
+    const scopeLeft = document.getElementById("scopeLeft");
+    const scopeRight = document.getElementById("scopeRight");
+
+    const noiseColorLabel = document.getElementById("noiseColorLabel");
+    const modLabel = document.getElementById("modLabel");
+    const modDepth = document.getElementById("modDepth");
+    const modDepthVal = document.getElementById("modDepthVal");
+    const speechBandCheck = document.getElementById("speechBandCheck");
+
+    const wordLabel = document.getElementById("wordLabel");
+    const offsetSlider = document.getElementById("offsetSlider");
+    const offsetVal = document.getElementById("offsetVal");
+    const tempoSlider = document.getElementById("tempoSlider");
+    const tempoVal = document.getElementById("tempoVal");
+    const crossfeedCheck = document.getElementById("crossfeedCheck");
+
+    const gainSlider = document.getElementById("gainSlider");
+    const gainVal = document.getElementById("gainVal");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    const wordForm = document.getElementById("wordForm");
+    const wordInput = document.getElementById("wordInput");
+    const eventList = document.getElementById("eventList");
+    const statCount = document.getElementById("statCount");
+    const statRate = document.getElementById("statRate");
+    const statFirst = document.getElementById("statFirst");
+
+    const historyBody = document.getElementById("historyBody");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function updateScopeLabels() {
+      const bandNote = (state.gainDb >= -18 && state.gainDb <= -9) ? "Konfor Bandı" : (state.gainDb > -9 ? "Yüksek Seviye" : "Çok Kısık");
+      scopeRight.textContent = state.gainDb + " dB · " + bandNote;
+      if (!state.running) {
+        scopeLeft.textContent = "Beklemede";
+      } else if (state.mode === "noise") {
+        const cMap = { white: "Beyaz", pink: "Pembe", brown: "Kahverengi" };
+        scopeLeft.textContent = "Aktif · " + cMap[state.noiseColor] + " Gürültü";
+      } else {
+        scopeLeft.textContent = "Aktif · " + state.wordKey + " (%" + state.offsetPct + " offset)";
+      }
+    }
+
+    function updateStats() {
+      const count = state.events.length;
+      statCount.textContent = String(count);
+      const mins = Math.max(state.elapsedSec / 60, 1 / 60);
+      statRate.textContent = state.elapsedSec > 0 ? (count / mins).toFixed(1) : "0.0";
+      statFirst.textContent = count > 0 ? formatTime(state.events[0].t) : "—";
+    }
+
+    function renderEvents() {
+      if (state.events.length === 0) {
+        eventList.innerHTML = '<div class="empty-msg">Henüz kayıt yok. Sesi başlat ve bir fısıltı, kelime ya da ritim belirdiğinde tıkla.</div>';
+        return;
+      }
+      eventList.innerHTML = "";
+      // Show newest on top
+      for (let i = state.events.length - 1; i >= 0; i--) {
+        const ev = state.events[i];
+        const row = document.createElement("div");
+        row.className = "event-item";
+
+        const left = document.createElement("div");
+        const tag = document.createElement("span");
+        tag.className = "tag" + (ev.kind === "melodi" ? " melody" : "");
+        tag.textContent = ev.dir + " · " + (ev.kind === "melodi" ? "Melodi" : "Kelime");
+        left.appendChild(tag);
+
+        if (ev.note) {
+          const txt = document.createElement("span");
+          txt.style.marginLeft = "8px";
+          txt.textContent = '"' + ev.note + '"';
+          left.appendChild(txt);
+        }
+
+        const timeEl = document.createElement("span");
+        timeEl.style.color = "var(--muted)";
+        timeEl.style.fontVariantNumeric = "tabular-nums";
+        timeEl.textContent = formatTime(ev.t);
+
+        row.appendChild(left);
+        row.appendChild(timeEl);
+        eventList.appendChild(row);
+      }
+    }
+
+    function logEvent(dir, note) {
+      const t = state.running ? (Date.now() - state.startTime) / 1000 : state.elapsedSec;
+      state.events.push({
+        t: Number(t.toFixed(1)),
+        dir: dir,
+        kind: state.kind,
+        note: (note || "").trim()
+      });
+      renderEvents();
+      updateStats();
+    }
+
+    // --- History Persistence ---
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveSessionToHistory() {
+      if (state.elapsedSec < 10) return; // Ignore accidental <10s clicks
+      const list = loadHistory();
+      const cMap = { white: "Beyaz", pink: "Pembe", brown: "Kahverengi" };
+      const mMap = { flat: "Düz", speech: "~5 Hz", music: "~2 Hz" };
+      const label = state.mode === "noise"
+        ? "Gürültü · " + cMap[state.noiseColor] + " (" + mMap[state.modPreset] + (state.speechBand ? ", 300-3400Hz" : "") + ")"
+        : "Phantom · " + state.wordKey + " (%" + state.offsetPct + ")";
+
+      const notes = state.events.map(e => e.note).filter(Boolean).slice(0, 6).join(", ");
+      const mins = Math.max(state.elapsedSec / 60, 1 / 60);
+      list.unshift({
+        label: label,
+        durationSec: Math.round(state.elapsedSec),
+        count: state.events.length,
+        rate: Number((state.events.length / mins).toFixed(1)),
+        notes: notes || (state.events.length === 0 ? "0 olay (kontrol turu)" : "—")
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+      } catch (_) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      if (!list.length) {
+        historyBody.innerHTML = '<tr><td colspan="5" class="empty-msg">Tamamlanmış oturum yok. En az 10 saniyelik bir turu durdurduğunda buraya eklenir.</td></tr>';
+        return;
+      }
+      historyBody.innerHTML = "";
+      list.forEach(item => {
+        const tr = document.createElement("tr");
+        const cells = [
+          item.label,
+          formatTime(item.durationSec),
+          String(item.count),
+          item.rate.toFixed(1),
+          item.notes
+        ];
+        cells.forEach(val => {
+          const td = document.createElement("td");
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        historyBody.appendChild(tr);
+      });
+    }
+
+    // --- Transport ---
+    function startSession() {
+      state.running = true;
+      state.startTime = Date.now() - state.elapsedSec * 1000;
+      if (state.mode === "noise") startNoiseEngine();
+      else startPhantomEngine();
+
+      toggleBtn.textContent = "Anlık Kesinti (Durdur)";
+      toggleBtn.classList.add("stop");
+      statusPill.textContent = "Çalışıyor";
+      updateScopeLabels();
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        state.elapsedSec = (Date.now() - state.startTime) / 1000;
+        timerDisplay.textContent = formatTime(state.elapsedSec);
+        updateStats();
+      }, 250);
+    }
+
+    function stopSession(saveRecord) {
+      if (!state.running) return;
+      state.running = false;
+      state.elapsedSec = (Date.now() - state.startTime) / 1000;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      // Crisp 15 ms ramp down to avoid speaker pop
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(0.0001, now, 0.008);
+        setTimeout(() => {
+          stopSoundNodes();
+          if (masterGain && audioCtx) {
+            masterGain.gain.setValueAtTime(dbToGain(state.gainDb), audioCtx.currentTime);
+          }
+        }, 35);
+      } else {
+        stopSoundNodes();
+      }
+
+      toggleBtn.textContent = "Deneyi Başlat";
+      toggleBtn.classList.remove("stop");
+      statusPill.textContent = "Durduruldu";
+      updateScopeLabels();
+      updateStats();
+      if (saveRecord) saveSessionToHistory();
+    }
+
+    function resetRun() {
+      if (state.running) stopSession(false);
+      state.elapsedSec = 0;
+      state.events = [];
+      timerDisplay.textContent = "00:00";
+      statusPill.textContent = "Hazır";
+      renderEvents();
+      updateStats();
+      updateScopeLabels();
+    }
+
+    // --- Event Listeners ---
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+      const wasRunning = state.running;
+      if (wasRunning) stopSession(true);
+      state.mode = newMode;
+      tabNoise.classList.toggle("active", newMode === "noise");
+      tabNoise.setAttribute("aria-selected", String(newMode === "noise"));
+      tabPhantom.classList.toggle("active", newMode === "phantom");
+      tabPhantom.setAttribute("aria-selected", String(newMode === "phantom"));
+      controlsNoise.classList.toggle("hidden", newMode !== "noise");
+      controlsPhantom.classList.toggle("hidden", newMode !== "phantom");
+      panelTitle.textContent = newMode === "noise"
+        ? "Spektral Gürültü & Konuşma Zarfı"
+        : "Phantom Words — Stereo Hece Döngüsü";
+      resetRun();
+    }
+
+    tabNoise.addEventListener("click", () => switchMode("noise"));
+    tabPhantom.addEventListener("click", () => switchMode("phantom"));
+
+    document.getElementById("noiseColorGroup").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-color]");
+      if (!btn) return;
+      state.noiseColor = btn.dataset.color;
+      document.querySelectorAll("#noiseColorGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
+      const labels = { white: "Beyaz (0 dB/okt)", pink: "Pembe (−3 dB/okt)", brown: "Kahverengi (−6 dB/okt)" };
+      noiseColorLabel.textContent = labels[state.noiseColor];
+      updateScopeLabels();
+      updateLiveAudioParams();
+    });
+
+    document.getElementById("modPresetGroup").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-mod]");
+      if (!btn) return;
+      state.modPreset = btn.dataset.mod;
+      document.querySelectorAll("#modPresetGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
+      const labels = {
+        flat: "Düz Gürültü (%1 Kontrol)",
+        speech: "~5 Hz Konuşma Zarfı",
+        music: "~2 Hz Ritim Nabzı"
+      };
+      modLabel.textContent = labels[state.modPreset];
+      if (state.modPreset === "flat") {
+        state.modDepth = 0;
+      } else if (state.modDepth === 0) {
+        state.modDepth = 45;
+      }
+      modDepth.value = String(state.modDepth);
+      modDepthVal.textContent = "%" + state.modDepth;
+      updateLiveAudioParams();
+    });
+
+    modDepth.addEventListener("input", () => {
+      state.modDepth = Number(modDepth.value);
+      modDepthVal.textContent = "%" + state.modDepth;
+      if (state.modDepth > 0 && state.modPreset === "flat") {
+        state.modPreset = "speech";
+        document.querySelectorAll("#modPresetGroup .pill").forEach(b => b.classList.toggle("active", b.dataset.mod === "speech"));
+        modLabel.textContent = "~5 Hz Konuşma Zarfı";
+      }
+      updateLiveAudioParams();
+    });
+
+    speechBandCheck.addEventListener("change", () => {
+      state.speechBand = speechBandCheck.checked;
+      updateLiveAudioParams();
+    });
+
+    document.getElementById("wordGroup").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-word]");
+      if (!btn) return;
+      state.wordKey = btn.dataset.word;
+      document.querySelectorAll("#wordGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
+      wordLabel.textContent = state.wordKey;
+      updateScopeLabels();
+      updateLiveAudioParams();
+    });
+
+    offsetSlider.addEventListener("input", () => {
+      state.offsetPct = Number(offsetSlider.value);
+      offsetVal.textContent = "%" + state.offsetPct;
+      updateScopeLabels();
+      updateLiveAudioParams();
+    });
+
+    tempoSlider.addEventListener("input", () => {
+      state.tempoMs = Number(tempoSlider.value);
+      tempoVal.textContent = state.tempoMs + " ms";
+      updateLiveAudioParams();
+    });
+
+    crossfeedCheck.addEventListener("change", () => {
+      state.crossfeed = crossfeedCheck.checked;
+      updateLiveAudioParams();
+    });
+
+    gainSlider.addEventListener("input", () => {
+      state.gainDb = Number(gainSlider.value);
+      gainVal.textContent = state.gainDb + " dB";
+      updateScopeLabels();
+      if (audioCtx && masterGain) {
+        masterGain.gain.setTargetAtTime(dbToGain(state.gainDb), audioCtx.currentTime, 0.03);
+      }
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (state.running) stopSession(true);
+      else startSession();
+    });
+
+    resetBtn.addEventListener("click", resetRun);
+
+    document.getElementById("kindGroup").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-kind]");
+      if (!btn) return;
+      state.kind = btn.dataset.kind;
+      document.querySelectorAll("#kindGroup .pill").forEach(b => b.classList.toggle("active", b === btn));
+    });
+
+    document.querySelectorAll(".quick-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        logEvent(btn.dataset.dir, wordInput.value);
+        wordInput.value = "";
+      });
+    });
+
+    wordForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!wordInput.value.trim()) return;
+      logEvent("ORTA", wordInput.value);
+      wordInput.value = "";
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      renderHistory();
+    });
+
+    // Init
+    updateScopeLabels();
+    renderHistory();
+    drawScope();
+  })();
+  </script>
 </body>
 </html>
