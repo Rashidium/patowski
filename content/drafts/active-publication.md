@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v3** (Shenyan 2024/2025 DOI & künye düzeltmesi, Troxler vs. Ganzfeld göz kırpma/hareket karşıtlığı, gündüz düşü ayrımı, zaman sıkışması yön dağılımı ve Dosya #004 *Sonic Ganzfeld* merak köprüsü) |
-| **Son Güncelleme** | 2026-12-26 01:52 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v4** (Birincil kaynak denetimi: Pistolas & Wagemans 2025 vs. Pistolas et al. 2025 atıf ayrımı & PubMed/PMC bağlantıları; *Enter the Light* müze kubbesi derinlik verisi ve James Turrell sanat köprüsü; sesli okuma ritmi sıkılaştırması ve Sayı #002 uyumlu kapanış sorusu) |
+| **Son Güncelleme** | 2026-12-26 07:45 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı (~4–5 dk okuma) |
 | **Hedef Yayın** | Salı, 29 Aralık 2026 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2026-12-29-ganzfeld-etkisi.md` |
 | **Kaynak Dosya** | `2026-12-24-ganzfeld-etkisi.md` (Araştırma Masası · Dosya #003) |
-| **Durum** | Taslak `v3` · Final Öncesi Olgunlaştırma |
+| **Durum** | Taslak `v4` · Salı Final Yayınına Hazır |
 
 ---
 
@@ -64,13 +64,14 @@ Perde arkasında iki şaşırtıcı algı bağlantısı daha var:
 
 ---
 
-## Gürültü, Işık Rengi, Zaman ve Beden Sınırı
+## Gürültü, Işık Rengi, Müze Kubbesi ve Beden Sınırı
 
-Ganzfeld deneyi çoğu zaman kulaklıkta tekdüze gürültü ve kırmızı ışıkla anılır. Ama veriler ikisinde de sürpriz saklıyor:
+Ganzfeld deneyi çoğu zaman kulaklıkta tekdüze gürültü ve kırmızı ışıkla anılır. Ama veriler hem laboratuvarda hem de tam-oda ışık sanatında sürprizler saklıyor:
 
 - **Gürültü sayısı değiştirmiyor, temayı boyuyor:** Pistolas ve Wagemans (2025), **sessizlik**, **beyaz gürültü** ve **kahverengi gürültü** arasında halüsinasyon sayısında anlamlı bir fark bulmadı (*p* = .411). Ama içerik etkilendi: gürültüyü **su sesine** benzeten katılımcılar görsel alanda sıkça damlacık, deniz dalgası, balık veya kaplumbağa bildirdi. Kulak, gözün boş tuvaline tema fısıldıyor.
-- **Zaman sıkışması ve yeşil ışığın farkı:** **Kübel, Fiedler ve Wittmann (2021)** (*PsyCh Journal*, *N* = 67), 25 dakikalık Ganzfeld oturumunun kırmızı ışıkta ortalama **23,1 dakika**, yeşil ışıkta ise **19,8 dakika** (**~%20,8 zaman sıkışması**) hissedildiğini ölçtü. Kırmızı ışık uyarılmışlığı artırıp zamanı görece uzatırken, **yeşil ışık** gevşemeyi belirgin biçimde artırdı. Üç deney toplamında katılımcıların **%37,3**'ü (50/134) oturumu olduğundan kısa, yalnızca **%3,0**'ı (4/134) daha uzun hissetti (Pistolas et al., 2025) — yani zaman sapması rastgele değil, belirgin biçimde sıkışma yönünde.
-- **Dingin sınır gevşemesi:** **Pistolas ve arkadaşları (2025, *Open Mind*, *N* = 134)** katılımcıların **%57,5**'inin deneyimi doğrudan rahatlatıcı bulduğunu, **%19,4**'ünün hafif **yüzme/hafifleme (*floating*)** ve **%14,9**'unun zaman kopması yaşadığını kaydetti. **Schmidt ve arkadaşlarının (2020)** bilinç ölçeklerinde de benlik-çevre sınırının yumuşaması (*Oceanic Boundlessness* = 11,3; *Disembodiment* = 13,2) ölçülürken, **kaygı (*Anxiety*) yalnızca 2,6 / 100** düzeyinde kaldı — sarsıcı bir çözülme değil, anında geri döndürülebilir sakin bir sınır gevşemesi.
+- **Zaman sıkışması ve yeşil ışığın farkı:** **Kübel, Fiedler ve Wittmann (2021)** (*PsyCh Journal*, *N* = 67), 25 dakikalık Ganzfeld oturumunun kırmızı ışıkta ortalama **23,1 dakika**, yeşil ışıkta ise **19,8 dakika** (**~%20,8 zaman sıkışması**) hissedildiğini ölçtü. Kırmızı ışık uyarılmışlığı artırıp zamanı görece uzatırken, **yeşil ışık** gevşemeyi belirgin biçimde artırdı. Üç deney toplamında katılımcıların **%37,3**'ü (50/134) oturumu olduğundan kısa, yalnızca **%3,0**'ı (4/134) daha uzun hissetti (Pistolas & Wagemans, 2025) — yani zaman sapması rastgele değil, belirgin biçimde sıkışma yönünde.
+- **Pinpon topundan müze kubbesine:** Bu etki yalnızca laboratuvar gözlüklerine özgü değil. Algı psikolojisi eğitimi almış sanatçı **James Turrell**, duvar-zemin sınırını eriten mimari Ganzfeld odalarıyla ziyaretçileri yürüyen bir sisin içine soktu. **Pistolas ve Wagemans (2025)** üçüncü deneylerini doğrudan Hollandalı sanatçı **Jaap van den Elzen**'in kubbe biçimli ***Enter the Light*** **(2022)** enstalasyonunda (*n* = 67) yürüttü: görüşme verisi alınan **66 kişinin 50'si** derinlik algısının bozulduğunu — 19'u kırmızı ışığın *daha yakın*, 24'ü ise mavi ışığın *daha uzak* göründüğünü — ve **29'u** 25 dakikalık oturumun olduğundan kısa sürdüğünü bildirdi.
+- **Dingin sınır gevşemesi:** **Pistolas ve arkadaşları (2025, *Open Mind*, *N* = 134)** katılımcıların **%57,5**'inin (77/134; ışık kubbesinde **%68,2**) deneyimi doğrudan rahatlatıcı bulduğunu, **%19,4**'ünün hafif **yüzme/hafifleme (*floating*)** ve **%14,9**'unun zaman kopması yaşadığını kaydetti. **Schmidt ve arkadaşlarının (2020)** bilinç ölçeklerinde de benlik-çevre sınırının yumuşaması (*Oceanic Boundlessness* = 11,3; *Disembodiment* = 13,2) ölçülürken, **kaygı (*Anxiety*) yalnızca 2,6 / 100** düzeyinde kaldı — sarsıcı bir çözülme değil, anında geri döndürülebilir sakin bir sınır gevşemesi.
 
 ---
 
@@ -110,9 +111,11 @@ Sayı #001'den bu yana aynı gizli kuralın üç farklı kapısını çaldık:
 ### Seçenek B · 3 Dakikalık "Sadece Kulaklık" (*Sonic Ganzfeld*)
 Kağıt ve lamba kurmaya enerjin yoksa gözlerini gevşekçe kapat, kulaklıkla 3–5 dakika dikişsiz **kahverengi veya beyaz gürültü** dinle. Görsel kararma değil ama gürültü içinde beliren **hayali ritim, melodi veya uzak su/fısıltı** örüntülerini yakalayıp yakalamadığını test et (Elliott et al., 2023).
 
-Merak kancası: saf gürültü içinde fiziksel olarak var olmayan bir melodi ya da konuşma duymak sağlıklı beyinlerde şaşırtıcı biçimde yaygın (Pries et al., 2017, *N* = 704). Bir sonraki sayıda kamerayı gözden alıp tamamen kulağın bu **hayalet kelime** atölyesine çevireceğiz.
+*Ufuk notu:* Saf gürültü içinde fiziksel olarak var olmayan bir melodi ya da konuşma duymak sağlıklı beyinlerde şaşırtıcı biçimde yaygın (Pries et al., 2017, *N* = 704). Bir sonraki sayıda kamerayı gözden alıp tamamen kulağın bu **hayalet kelime** atölyesine çevireceğiz.
 
 **Çıkışta çıpasız (kör) zaman testi:** Kağıdı indirdiğin an, saate veya ekrana **bakmadan önce** kendine sor — *"Sence kaç dakika geçti?"* Gerçek süreyi görmek **çıpalama yanlılığı** yaratarak öznel tahmini yapay biçimde o sayıya çeker; bu yüzden *"ne kadar canlı imgeler gördüm?"* değerlendirmesini mutlaka bu kör tahminden **sonra** yap. Unutma: 5 dakikalık turda yalnızca sis, hafif kararma veya zihin boşalması yaşamak **4:1** basit:karmaşık oranının doğal sonucu. Bitirirken odadaki 3 keskin kenarlı nesneye bak — beynin fark dedektörü saniyesinde normale döner.
+
+**Son bir soru:** Her gün *"dışarıda duran sabit gerçeklik"* sandığın görüntünün ne kadarı gözüne düşen ışık — ne kadarı, iki kenar arasındaki farkı anbean yeniden çizen beyninin sessiz mesaisi?
 
 ---
 
@@ -130,7 +133,7 @@ Merak kancası: saf gürültü içinde fiziksel olarak var olmayan bir melodi ya
 - Lifshitz, M., van Elk, M., & Luhrmann, T. M. (2019). Absorption and spiritual experience: A review of evidence and potential mechanisms. *Consciousness and Cognition*, 73, 102760. [DOI](https://doi.org/10.1016/j.concog.2019.05.008) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/31228696/)
 - Metzger, W. (1930). Optische Untersuchungen am Ganzfeld (I. & II. Mitteilung). *Psychologische Forschung*, 13, 6–29 & 30–54. [DOI I](https://doi.org/10.1007/bf00406757) · [DOI II](https://doi.org/10.1007/bf00406758)
 - Pekala, R. J., Wenger, C. F., & Levine, R. L. (1985). Individual differences in phenomenological experience: States of consciousness as a function of absorption. *Journal of Personality and Social Psychology*, 48(1), 125–132. [DOI](https://doi.org/10.1037/0022-3514.48.1.125) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/3884768/)
-- Pistolas, E., & Wagemans, J. (2025). And then there was light in the ganzfeld: clarifying the methods, experiences, and modulating factors of hallucinations and decays. *Neuroscience of Consciousness*, 2025(1), niaf021. [DOI](https://doi.org/10.1093/nc/niaf021)
+- Pistolas, E., & Wagemans, J. (2025). And then there was light in the ganzfeld: clarifying the methods, experiences, and modulating factors of hallucinations and decays. *Neuroscience of Consciousness*, 2025(1), niaf021. [DOI](https://doi.org/10.1093/nc/niaf021) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/40832455/) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12360698/)
 - Pistolas, E., Quétard, B., Katyal, S., & Wagemans, J. (2025). The Multifaceted Ganzfeld at the Crossroad Between Visual Perception and Consciousness: Behavioral, Neural and Qualitative Aspects. *Open Mind*, 9, 1906–1938. [DOI](https://doi.org/10.1162/OPMI.a.255) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/41257264/) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12622472/)
 - Pries, L.-K., Guloksuz, S., Menne-Lothmann, C., Decoster, J., van Winkel, R., Collip, D., Delespaul, P., De Hert, M., Derom, C., Thiery, E., Jacobs, N., Wichers, M., & van Os, J. (2017). White noise speech illusion and psychosis expression: An experimental investigation of psychosis liability. *PLOS One*, 12(8), e0183695. [DOI](https://doi.org/10.1371/journal.pone.0183695)
 - Schmidt, T. T., Jagannathan, N., Ljubljanac, M., & Xavier, A. (2020). The multimodal Ganzfeld-induced altered state of consciousness induces decreased thalamo-cortical coupling. *Scientific Reports*, 10(1), 18686. [DOI](https://doi.org/10.1038/s41598-020-75019-3) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/33122651/)
@@ -144,9 +147,9 @@ Merak kancası: saf gürültü içinde fiziksel olarak var olmayan bir melodi ya
 - **Önerilen Final Dosya Adı:** `2026-12-29-ganzfeld-etkisi.md`
 - **Sayı #001 Arşivi:** `2026-12-22-sayi.md` (*Aynaya 10 Dakika Bakarsan Kim Çıkar?*).
 - **Sayı #002 Arşivi:** `2026-12-25-kelime-donusumu.md` (*Aynı Kelime Neden Başkalaşır?*).
-- **Sonraki Tur (`v4`) Odakları:**
-  1. Final yayın öncesi (Salı 29 Aralık) son sesli okuma provası: akıcılık, ara başlık dengesi ve okuma süresi (~4–5 dk) kontrolü.
-  2. Yayın gövdesini taslak başlık/iç notlardan arındırıp `2026-12-29-ganzfeld-etkisi.md` olarak final biçime aktarmaya hazır tutmak.
+- **Final Yayın Hazırlık Notu (Salı, 29 Aralık 2026):**
+  1. Yayın gövdesi (Sayı #003 satırından Kaynaklar sonuna kadar) final biçime hazır: kısa başlık, tek satır italik spot, 20 doğrulanmış hakemli kaynak ve sıfır kişisel/yerel bilgi.
+  2. Yayın sırasında üst taslak tablosu, *Yayın Hattı Notları* ve *Sürüm Notu* ayıklanarak doğrudan `2026-12-29-ganzfeld-etkisi.md` olarak yayımlanabilir.
 
 ---
 
@@ -155,3 +158,4 @@ Merak kancası: saf gürültü içinde fiziksel olarak var olmayan bir melodi ya
 - **v1 — 2026-12-25 13:47 (GMT+3):** Araştırma Masası Dosya #003 (`2026-12-24-ganzfeld-etkisi.md`) temel alınarak Sayı #003'ün ilk tam taslağı oluşturuldu: üçlü sönümleme ayrımı (*fade-out / black-out / blank-out*), *eigengrau* vs. lüksotonik hücre farkı, "yoksulun psychedelic'i" mitinin 2020 fMRI verisiyle çürütülmesi, iki göz arası asimetri ve Charles Bonnet teta köprüsü, gürültü/ışık rengi ve zaman sıkışması bulguları, yaratıcılık/yaş/afantazi dürüstlük parantezi, Sabit Uyaran Üçlemesi kapanış tablosu, iki seçenekli güvenli mini deney ve 17 doğrulanmış kaynak eklendi.
 - **v2 — 2026-12-25 19:55 (GMT+3):** Spot ve açılış ritmi sıkılaştırıldı; *Gürültü, Işık Rengi, Zaman ve Beden Sınırı* bölümüne 5D-ASC/11-ASC verileri (*Oceanic Boundlessness* 11,3; *Disembodiment* 13,2; *Anxiety* 2,6/100; Schmidt et al., 2020) ve nitel bulgular (%57,5 rahatlama, %19,4 yüzme/hafifleme, %14,9 zaman kopması; Pistolas et al., 2025) eklenerek kapanış üçleme tablosu metin içinde temellendirildi; *Dürüstlük Parantezi*ne *Trait Absorption* (Pekala et al., 1985; Lifshitz et al., 2019) ve *zihin boşalması (mind blanking)* eklendi; mini deney çıkışı **çıpasız (kör) zaman tahmini**, sıra-etkisi kuralı, 4:1 beklenti kalibrasyonu ve 3 nesnelik topraklanma adımıyla *Ganzfeld Stüdyo* diliyle hizalandı; kaynakça 19 doğrulanmış hakemli makaleye çıkarıldı.
 - **v3 — 2026-12-26 01:52 (GMT+3):** Crossref doğrulamasıyla **Shenyan ve ark. (2024 & 2025)** künyelerindeki hatalı yazar baş harfleri, başlıklar, DOI ve PMID bağlantıları düzeltildi; *Üç Sönümleme* bölümüne Sayı #001 (**Troxler sönümlemesi**) ile göz kırpma direnci (%0–%7,32 vs. ~%10–30) ve aydınlık/loş ışık karşıtlığı, ayrıca göz takibi + teta bağlantısı (Pistolas et al., 2025) ve gündüz düşü (*daydreaming*) ayrımı (Shenyan et al., 2024) eklendi; zaman sıkışması yön dağılımı (%37,3 kısa vs. %3,0 uzun) netleştirildi; *Seçenek B (Sonic Ganzfeld)* sonuna **Pries et al. (2017, *N* = 704)** ile Dosya #004 (*İşitsel Pareidolia ve Hayalet Kelimeler*) merak köprüsü eklendi; kaynakça 20 doğrulanmış hakemli makaleye güncellendi.
+- **v4 — 2026-12-26 07:45 (GMT+3):** Europe PMC tam metin doğrulamasıyla (`PMC12360698` ve `PMC12622472`) zaman sıkışması yön dağılımının (50/134 kısa vs. 4/134 uzun) **Pistolas & Wagemans (2025, *Neuroscience of Consciousness*)** çalışmasına ait olduğu netleştirildi ve kaynakçaya doğrulanmış PubMed/PMC bağlantıları eklendi; *Pinpon topundan müze kubbesine* maddesiyle **James Turrell** ve **Jaap van den Elzen**'in ***Enter the Light*** **(2022)** kubbesindeki derinlik algısı verisi (50/66 derinlik bozulması; 19 kırmızı yakın, 24 mavi uzak; 29/66 kısa süre; ışık kubbesinde %68,2 rahatlama) eklendi; Sayı #002 ile bütünleşen *Ufuk notu* ve kapanış *Son bir soru* kancasıyla metin Salı final yayınına hazırlandı.
