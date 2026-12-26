@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v10)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, adaptasyon eğimli ve IEI inceleyicili zaman çizelgesi, mod filtreli yerel günlük ve anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v11)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, yarı-nokta çizgili ve adaptasyon eğimli zaman çizelgesi, mod filtreli yerel günlük ve anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -482,6 +482,18 @@
       margin: 10px 0 6px;
     }
 
+    .timeline-bar::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1px dashed rgba(232, 237, 242, 0.24);
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .tl-event {
       position: absolute;
       top: 5px;
@@ -493,6 +505,7 @@
       cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
       opacity: 0.88;
+      z-index: 2;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -501,7 +514,7 @@
       opacity: 1;
       transform: scaleY(1.1);
       box-shadow: 0 0 0 2px #f0f4f8;
-      z-index: 2;
+      z-index: 3;
     }
 
     .tl-event.imge {
@@ -1169,7 +1182,7 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v10</span>
+        <span class="badge">Ganzfeld Stüdyo · v11</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
         <button type="button" class="shortcut-trigger" id="setupShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
@@ -1319,7 +1332,7 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v10</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v11</span>
         <button type="button" class="shortcut-trigger" id="summaryShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
@@ -1465,11 +1478,15 @@
           <span class="shortcut-keys"><span class="kbd-chip">Home</span><span class="kbd-chip">End</span></span>
         </li>
         <li class="shortcut-row">
+          <span>Yerel günlük filtresini sıfırla (Tümü)</span>
+          <span class="shortcut-keys"><span class="kbd-chip">0</span></span>
+        </li>
+        <li class="shortcut-row">
           <span>Bu yardım ipucunu aç / kapat</span>
           <span class="shortcut-keys"><span class="kbd-chip">?</span></span>
         </li>
       </ul>
-      <p class="shortcut-foot">Aktif Ganzfeld oturumu sırasında <span class="kbd-chip">?</span> devre dışıdır; odak ve 0-HUD alanı bozulmaz.</p>
+      <p class="shortcut-foot">Aktif Ganzfeld oturumu sırasında <span class="kbd-chip">?</span> devre dışıdır; odak ve 0-HUD alanı bozulmaz. Özet ekranındaki yerel günlükten tek tıkla anonim CSV / JSON dışa aktarabilirsin.</p>
     </div>
   </div>
 
@@ -2460,6 +2477,18 @@
         }
         if (isShortcutHelpOpen()) return;
         if (summaryScreen.classList.contains("hidden")) return;
+        if (!isTyping && !e.metaKey && !e.ctrlKey && !e.altKey && e.key === "0") {
+          if (state.historyFilter && state.historyFilter.kind !== "all") {
+            e.preventDefault();
+            state.historyFilter = { kind: "all", value: "" };
+            state.historyExpanded = false;
+            const all = loadHistory();
+            renderHistoryFilters(all);
+            renderHistoryList(all);
+            showExportNotice("Filtre sıfırlandı: tüm oturumlar gösteriliyor.");
+          }
+          return;
+        }
         if (state.events.length === 0) return;
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -2777,7 +2806,7 @@
           (state.endedEarly ? " · Erken bitirildi" : " · Tamamlandı");
 
         // Render interactive timeline
-        timelineBar.innerHTML = "";
+        timelineBar.textContent = "";
         const total = Math.max(state.elapsedSec, 1);
         if (state.events.length === 0) {
           timelineInspector.textContent = "Bu oturumda olay işaretlenmedi — sıfır olay da tamamen geçerli bir algı verisidir.";
@@ -2923,7 +2952,7 @@
         }
         if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
         const cardLines = [
-          "Ganzfeld Stüdyo (v10) — Deney Kartı",
+          "Ganzfeld Stüdyo (v11) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
@@ -3084,7 +3113,7 @@
         }
         const payload = {
           app: "Ganzfeld Stüdyo",
-          version: "v10",
+          version: "v11",
           exported_at: new Date().toISOString(),
           anonymous: true,
           sessions: buildExportRows(list)
