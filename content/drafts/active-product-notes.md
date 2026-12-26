@@ -112,3 +112,11 @@
   - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v11)</title>`, güncellenmiş `<meta name="description">`, tüm sürüm etiketleri (rozetler, Deney Kartı, JSON dışa aktarım) ve gizlilik/yol temizliği doğrulandı.
 - **Bir Sonraki Tur Önerisi (v12 — İnce İyileştirme):**
   - Özet ekranındaki yerel günlükte aktif filtre seçiliyken filtrelenmiş alt kümenin kendi ortalama zaman sapmasını gösteren tek satırlık özet ipucu (ör. *Seçili filtre: 3 oturum · Ort. sapma -%18,4*) ve dışa aktarım düğmelerinin filtreli veya tüm geçmişi aktardığını açıkça belirten mikro etiket.
+### v12 — 2026-12-26 10:33 (GMT+3 / Europe/Istanbul)
+- **Yapılan Geliştirme (Filtreli Alt Küme Özeti & Açık Dışa Aktarım Kapsamı):**
+  - **Filtreli Alt Küme Zaman Sapması Özeti (`#historyFilterSummary`):** Yerel günlükte bir ışık tonu veya ses modu filtresi seçildiğinde, liste üstünde o alt kümenin oturum sayısını ve geçerli (≥30 sn) turların ortalama zaman sapmasını gösteren tek satırlık özet çubuğu eklendi (ör. *Seçili filtre (Yumuşak Yeşil): 3 oturum · Ort. sapma -%18,4*; kısa turlar varsa geçerli oturum sayısı ayrıca belirtilir, hiç geçerli tur yoksa ≥30 sn notu gösterilir). *Tümü* modunda veya geçmiş temizlendiğinde gizlenir.
+  - **Açık Dışa Aktarım Kapsamı Mikro Etiketi (`#exportScopeNote`):** CSV/JSON dışa aktarım düğmelerinin filtreli alt kümeyi değil tüm yerel geçmişi (anonim) indirdiğini açıkça belirten mikro etiket ile güncel `title` / `aria-label` öznitelikleri eklendi.
+  - **Güvenli DOM Cilası:** `renderHistoryList` içindeki `historyList.innerHTML = ""` temizliği `historyList.textContent = ""` ile değiştirildi; tüm yeni özet ve etiket düğümleri `textContent` üzerinden oluşturuldu.
+  - **Doğrulama:** `node --check` ile JS sözdizimi hatasız doğrulandı; `<title>Ganzfeld Stüdyo (v12)</title>`, güncellenmiş `<meta name="description">`, tüm sürüm etiketleri (rozetler, Deney Kartı, JSON dışa aktarım) ve gizlilik/yol temizliği doğrulandı.
+- **Bir Sonraki Tur Önerisi (Cumartesi Final Teslimi / Yeni Döngü):**
+  - Ganzfeld Stüdyo `v12` final teslimine hazır; Cumartesi final tesliminin ardından yeni döngüde Dosya #004 (*İşitsel Pareidolia ve Hayalet Kelimeler*) için `v1` tek-dosyalık Web Audio A/B eşik & *Phantom Words* prototipine geçilebilir.

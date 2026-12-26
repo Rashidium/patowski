@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ganzfeld Stüdyo (v11)</title>
-  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, yarı-nokta çizgili ve adaptasyon eğimli zaman çizelgesi, mod filtreli yerel günlük ve anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
+  <title>Ganzfeld Stüdyo (v12)</title>
+  <meta name="description" content="0 Hz sabit difüz ışık, dB konfor etiketli Web Audio gürültü motoru, çıpasız zaman sıkışması ölçümü, yarı-nokta çizgili zaman çizelgesi, filtreli alt küme özetli yerel günlük ve açık kapsamlı anonim CSV/JSON dışa aktarmasıyla tek-dosyalık Ganzfeld algı laboratuvarı.">
   <style>
     :root {
       --bg: #0f1317;
@@ -831,6 +831,29 @@
       outline-offset: 2px;
     }
 
+    .history-filter-summary {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -2px 0 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(127, 166, 138, 0.08);
+      border: 1px solid rgba(127, 166, 138, 0.22);
+      line-height: 1.45;
+    }
+
+    .history-filter-summary strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .export-scope-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -4px 0 10px;
+      line-height: 1.4;
+    }
+
     .mode-summary-hint {
       font-size: 11.5px;
       color: var(--muted);
@@ -1182,7 +1205,7 @@
   <div class="wrap" id="setupScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Ganzfeld Stüdyo · v11</span>
+        <span class="badge">Ganzfeld Stüdyo · v12</span>
         <span class="badge badge-muted hidden" id="historyBadge"></span>
         <button type="button" class="shortcut-trigger" id="setupShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
@@ -1332,7 +1355,7 @@
   <div class="wrap hidden" id="summaryScreen">
     <header>
       <div class="badge-row">
-        <span class="badge">Oturum Özeti · Ganzfeld v11</span>
+        <span class="badge">Oturum Özeti · Ganzfeld v12</span>
         <button type="button" class="shortcut-trigger" id="summaryShortcutBtn" aria-haspopup="dialog" aria-controls="shortcutBackdrop"><span class="kbd-chip">?</span> Kısayollar</button>
       </div>
       <h1 id="summaryHeadline">Zaman Sıkışması &amp; Olay Çizelgesi</h1>
@@ -1432,9 +1455,11 @@
           <button type="button" class="btn btn-sm" id="clearHistoryBtn">Geçmişi Temizle</button>
         </div>
       </div>
+      <p class="export-scope-note hidden" id="exportScopeNote"></p>
       <div class="compare-box hidden" id="compareBox"></div>
       <div class="mode-summary-box hidden" id="modeSummaryBox" aria-label="Mod bazlı ortalama zaman sapması"></div>
       <div class="history-filter-bar hidden" id="historyFilterBar" role="group" aria-label="Oturum geçmişini ışık veya ses moduna göre filtrele"></div>
+      <p class="history-filter-summary hidden" id="historyFilterSummary" aria-live="polite"></p>
       <ul class="history-list" id="historyList"></ul>
       <div class="history-toggle-wrap hidden" id="historyToggleWrap">
         <button type="button" class="btn btn-sm history-toggle-btn" id="historyToggleBtn" aria-expanded="false" aria-controls="historyList"></button>
@@ -1581,6 +1606,8 @@
       const summaryShortcutBtn = document.getElementById("summaryShortcutBtn");
       const closeShortcutBtn = document.getElementById("closeShortcutBtn");
       const historyFilterBar = document.getElementById("historyFilterBar");
+      const historyFilterSummary = document.getElementById("historyFilterSummary");
+      const exportScopeNote = document.getElementById("exportScopeNote");
       const historyList = document.getElementById("historyList");
       const historyToggleWrap = document.getElementById("historyToggleWrap");
       const historyToggleBtn = document.getElementById("historyToggleBtn");
@@ -2661,9 +2688,71 @@
         historyFilterBar.classList.remove("hidden");
       }
 
+      function updateExportScopeHint(all) {
+        const total = all.length;
+        const isFiltered = Boolean(state.historyFilter && state.historyFilter.kind !== "all");
+        if (exportCsvBtn) {
+          exportCsvBtn.title = "Tüm yerel geçmişi (" + total + " oturum) anonim CSV olarak indir";
+          exportCsvBtn.setAttribute("aria-label", "CSV İndir — tüm yerel geçmiş (" + total + " oturum)");
+        }
+        if (exportJsonBtn) {
+          exportJsonBtn.title = "Tüm yerel geçmişi (" + total + " oturum) anonim JSON olarak indir";
+          exportJsonBtn.setAttribute("aria-label", "JSON İndir — tüm yerel geçmiş (" + total + " oturum)");
+        }
+        if (!exportScopeNote) return;
+        if (total === 0) {
+          exportScopeNote.classList.add("hidden");
+          exportScopeNote.textContent = "";
+          return;
+        }
+        exportScopeNote.textContent = isFiltered
+          ? "CSV / JSON dışa aktarımı filtreyi etkilemez; tüm yerel geçmişi (" + total + " oturum · anonim) indirir."
+          : "CSV / JSON dışa aktarımı tüm yerel geçmişi (" + total + " oturum · anonim) kapsar.";
+        exportScopeNote.classList.remove("hidden");
+      }
+
+      function renderFilterSummary(filtered) {
+        if (!historyFilterSummary) return;
+        const isFiltered = Boolean(state.historyFilter && state.historyFilter.kind !== "all");
+        if (!isFiltered || filtered.length === 0) {
+          historyFilterSummary.classList.add("hidden");
+          historyFilterSummary.textContent = "";
+          return;
+        }
+        const filterLabel = state.historyFilter.kind === "noise"
+          ? (noiseNames[state.historyFilter.value] || state.historyFilter.value)
+          : state.historyFilter.value;
+        const valid = filtered.filter(function (row) {
+          return !row.item.tooShort && typeof row.item.diffPct === "number" && Number.isFinite(row.item.diffPct);
+        });
+        historyFilterSummary.textContent = "";
+        const prefix = document.createTextNode("Seçili filtre (");
+        const labelStrong = document.createElement("strong");
+        labelStrong.textContent = String(filterLabel || "—");
+        historyFilterSummary.appendChild(prefix);
+        historyFilterSummary.appendChild(labelStrong);
+        historyFilterSummary.appendChild(document.createTextNode("): " + filtered.length + " oturum · "));
+        if (valid.length > 0) {
+          let sum = 0;
+          valid.forEach(function (row) { sum += row.item.diffPct; });
+          const avgDiff = sum / valid.length;
+          const avgStrong = document.createElement("strong");
+          avgStrong.textContent = "Ort. sapma " + formatDeviation(avgDiff, false);
+          historyFilterSummary.appendChild(avgStrong);
+          if (valid.length < filtered.length) {
+            historyFilterSummary.appendChild(document.createTextNode(" (" + valid.length + " geçerli oturum)"));
+          }
+        } else {
+          historyFilterSummary.appendChild(document.createTextNode("Ortalama sapma için ≥30 sn oturum gerekli"));
+        }
+        historyFilterSummary.classList.remove("hidden");
+      }
+
       function renderHistoryList(all) {
-        historyList.innerHTML = "";
+        historyList.textContent = "";
         const filtered = getFilteredHistory(all);
+        renderFilterSummary(filtered);
+        updateExportScopeHint(all);
         const hasOverflow = filtered.length > HISTORY_COLLAPSED_LIMIT;
         if (!hasOverflow) {
           state.historyExpanded = false;
@@ -2952,7 +3041,7 @@
         }
         if (typeof longestFadeSec === "number") eventExtras.push("en uzun sönümleme: " + longestFadeSec.toFixed(2) + " sn");
         const cardLines = [
-          "Ganzfeld Stüdyo (v11) — Deney Kartı",
+          "Ganzfeld Stüdyo (v12) — Deney Kartı",
           "Alan: " + state.colorName + " · Ses: " + noiseLabel,
           "Gerçek süre: " + formatTime(state.elapsedSec) + " (" + actualMin.toFixed(1) + " dk) · Öznel tahmin: " + estMin.toFixed(1) + " dk",
           "Zaman sapması: " + compText,
@@ -3113,7 +3202,7 @@
         }
         const payload = {
           app: "Ganzfeld Stüdyo",
-          version: "v11",
+          version: "v12",
           exported_at: new Date().toISOString(),
           anonymous: true,
           sessions: buildExportRows(list)
@@ -3143,6 +3232,8 @@
         exportFeedback.textContent = "";
         if (modeSummaryBox) { modeSummaryBox.classList.add("hidden"); modeSummaryBox.textContent = ""; }
         if (historyFilterBar) { historyFilterBar.classList.add("hidden"); historyFilterBar.textContent = ""; }
+        if (historyFilterSummary) { historyFilterSummary.classList.add("hidden"); historyFilterSummary.textContent = ""; }
+        if (exportScopeNote) { exportScopeNote.classList.add("hidden"); exportScopeNote.textContent = ""; }
         if (historyToggleWrap) { historyToggleWrap.classList.add("hidden"); }
         if (historyToggleBtn) { historyToggleBtn.setAttribute("aria-expanded", "false"); historyToggleBtn.textContent = ""; }
         historyCard.classList.add("hidden");
