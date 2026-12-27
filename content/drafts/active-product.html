@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v2)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, kulaklık/hoparlör yön testi, 1 saniyelik kişisel ses döngüsü ve klavye/dokunmatik hızlı kayıt.">
+  <title>Hayalet Sesler Lab (v3)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) ve klavye/dokunmatik hızlı kayıt.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -669,6 +669,25 @@
         text-align: center;
       }
     }
+    /* v3: Oturum sonu deney özeti */
+    .summary-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 8, 14, 0.72); backdrop-filter: blur(4px); }
+    .summary-card { width: min(560px, 100%); max-height: 90vh; overflow-y: auto; background: #111827; border: 1px solid #2a3a5a; border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); animation: sumIn 0.22s ease-out; }
+    @keyframes sumIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .summary-card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+    .summary-sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 14px; }
+    .sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .sum-stat { background: #0d1424; border: 1px solid #22314f; border-radius: 10px; padding: 10px; }
+    .sum-stat b { display: block; font-size: 1.15rem; color: var(--text); }
+    .sum-stat span { font-size: 0.75rem; color: var(--muted); }
+    .dir-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #0d1424; border: 1px solid #22314f; margin: 6px 0 4px; }
+    .dir-bar i { display: block; height: 100%; transition: width 0.4s ease; }
+    .dir-legend { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 12px; }
+    .sum-insights { margin: 0 0 14px; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
+    .sum-insights li { margin-bottom: 6px; }
+    .sum-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .sum-timeline { position: relative; height: 26px; background: #0d1424; border: 1px solid #22314f; border-radius: 8px; margin: 4px 0 12px; }
+    .sum-timeline em { position: absolute; top: 4px; width: 3px; height: 16px; border-radius: 2px; transform: translateX(-1px); }
+    .sum-timeline .half { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #3a4c70; }
   </style>
 </head>
 <body>
@@ -677,7 +696,7 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Hayalet Sesler Lab <span class="badge">v2 · Klavye, Dokunmatik &amp; Ses Döngüsü</span></h1>
+        <h1>Hayalet Sesler Lab <span class="badge">v3 · Deney Özeti &amp; Ses Cilası</span></h1>
         <p class="subtitle">Beynin pasif bir mikrofon değil, öngörücü bir anlam üreticisidir. Gürültü renkleri, konuşma zarfı modülasyonu ve zaman kaymalı stereo hecelerle kendi işitsel pareidolia eşiğini test et.</p>
       </div>
     </header>
@@ -957,6 +976,24 @@
     </details>
   </div>
 
+  <!-- v3: OTURUM SONU DENEY ÖZETİ -->
+  <div class="summary-modal hidden" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="summary-card">
+      <h3 id="summaryTitle">Deney Özeti</h3>
+      <p class="summary-sub" id="summarySub"></p>
+      <div class="sum-grid" id="summaryGrid"></div>
+      <div class="control-label"><span>Olay Zaman Çizelgesi (kesikli çizgi = oturum ortası)</span></div>
+      <div class="sum-timeline" id="summaryTimeline"></div>
+      <div class="control-label"><span>Algılanan Yön Dağılımı</span></div>
+      <div class="dir-bar" id="summaryDirBar"></div>
+      <div class="dir-legend" id="summaryDirLegend"></div>
+      <ul class="sum-insights" id="summaryInsights"></ul>
+      <div class="sum-actions">
+        <button class="btn-ghost" id="summaryCloseBtn" type="button">Kapat (Esc)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBILE STICKY QUICK DOCK -->
   <div class="mobile-dock" aria-label="Mobil hızlı kontrol çubuğu">
     <button class="btn-primary dock-toggle" id="dockToggleBtn" type="button">Başlat</button>
@@ -1043,6 +1080,9 @@
     let timerInterval = null;
     let toastTimer = null;
     let lrTimers = [];
+    let fadeToken = 0;
+    let summaryOpen = false;
+    const FADE_SEC = 0.06;
 
     const noiseBuffers = {};
 
@@ -1836,11 +1876,34 @@
     }
 
     function startSession() {
-      ensureAudio();
+      try {
+        ensureAudio();
+      } catch (err) {
+        statusPill.textContent = "Ses Yok";
+        showToast("Bu tarayıcı Web Audio API desteklemiyor; deney başlatılamadı.");
+        return;
+      }
+      if (!audioCtx) return;
+      fadeToken++;
       state.running = true;
       state.startTime = Date.now() - state.elapsedSec * 1000;
-      if (state.mode === "noise") startNoiseEngine();
-      else startPhantomEngine();
+      try {
+        if (state.mode === "noise") startNoiseEngine();
+        else startPhantomEngine();
+      } catch (err) {
+        state.running = false;
+        stopSoundNodes();
+        syncTransportUI();
+        showToast("Ses motoru başlatılamadı: " + (err && err.message ? err.message : "bilinmeyen hata"));
+        return;
+      }
+      // Tıklamasız giriş: ana kazancı 0'dan hedef seviyeye yumuşakça yükselt
+      try {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.exponentialRampToValueAtTime(dbToGain(state.gainDb), now + FADE_SEC * 2);
+      } catch (_) {}
 
       syncTransportUI();
       updateScopeLabels();
@@ -1854,12 +1917,28 @@
       }, 250);
     }
 
-    function stopSession(saveRecord) {
+    function stopSession(saveRecord, suppressSummary) {
+      const wasRunning = state.running;
       if (state.running) {
         state.elapsedSec = (Date.now() - state.startTime) / 1000;
       }
       state.running = false;
-      stopSoundNodes();
+      if (wasRunning && audioCtx && masterGain && !suppressSummary) {
+        // Tıklamasız çıkış: kısa üstel sönüm, ardından düğümleri kapat
+        const myToken = ++fadeToken;
+        try {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + FADE_SEC);
+        } catch (_) {}
+        if (phantomTimer) { clearInterval(phantomTimer); phantomTimer = null; }
+        setTimeout(() => {
+          if (myToken === fadeToken && !state.running) stopSoundNodes();
+        }, FADE_SEC * 1000 + 40);
+      } else {
+        stopSoundNodes();
+      }
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
@@ -1869,7 +1948,148 @@
       updateStats();
       if (saveRecord) {
         saveSessionToHistory();
+        if (!suppressSummary && wasRunning) showSummary();
       }
+    }
+
+    // --- v3: Deney Özeti Hesaplama ---
+    function median(arr) {
+      if (!arr.length) return 0;
+      const a = arr.slice().sort((x, y) => x - y);
+      const m = Math.floor(a.length / 2);
+      return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+    }
+
+    function computeSummary() {
+      const dur = Math.max(state.elapsedSec, 0.001);
+      const ev = state.events.slice().sort((a, b) => a.t - b.t);
+      const n = ev.length;
+      const rate = n / (dur / 60);
+      const first = n ? ev[0].t : null;
+      const iei = [];
+      for (let i = 1; i < n; i++) iei.push(ev[i].t - ev[i - 1].t);
+      const ieiMed = median(iei);
+      let cv = null;
+      if (iei.length >= 3) {
+        const mean = iei.reduce((a, b) => a + b, 0) / iei.length;
+        const sd = Math.sqrt(iei.reduce((a, b) => a + (b - mean) * (b - mean), 0) / iei.length);
+        cv = mean > 0 ? sd / mean : null;
+      }
+      const half = dur / 2;
+      const h1 = ev.filter(e => e.t < half).length;
+      const h2 = n - h1;
+      const dirs = { "SOL": 0, "ORTA": 0, "SAĞ": 0 };
+      ev.forEach(e => { if (dirs[e.dir] !== undefined) dirs[e.dir]++; });
+      const words = ev.filter(e => e.kind === "kelime").length;
+      const uniqueNotes = Array.from(new Set(ev.map(e => (e.note || "").toLocaleLowerCase("tr-TR")).filter(Boolean)));
+      return { dur, ev, n, rate, first, ieiMed, cv, h1, h2, dirs, words, uniqueNotes };
+    }
+
+    function addStat(grid, value, label) {
+      const d = document.createElement("div");
+      d.className = "sum-stat";
+      const b = document.createElement("b");
+      b.textContent = value;
+      const sp = document.createElement("span");
+      sp.textContent = label;
+      d.appendChild(b);
+      d.appendChild(sp);
+      grid.appendChild(d);
+    }
+
+    function showSummary() {
+      if (state.elapsedSec < 10) return;
+      const S = computeSummary();
+      const modal = document.getElementById("summaryModal");
+      const grid = document.getElementById("summaryGrid");
+      const tl = document.getElementById("summaryTimeline");
+      const bar = document.getElementById("summaryDirBar");
+      const legend = document.getElementById("summaryDirLegend");
+      const list = document.getElementById("summaryInsights");
+      const isNoise = state.mode === "noise";
+      const isControl = isNoise && (state.modPreset === "flat" || state.modDepth === 0);
+
+      document.getElementById("summarySub").textContent =
+        (isNoise ? "Mod A · Gürültüden Hayalete" : "Mod B · Phantom Words") +
+        " · " + formatTime(S.dur) + " dinleme" + (isControl ? " · kontrol koşulu" : "");
+
+      grid.innerHTML = "";
+      addStat(grid, String(S.n), "toplam algı olayı");
+      addStat(grid, S.rate.toFixed(1), "olay / dakika");
+      addStat(grid, S.first === null ? "—" : S.first.toFixed(1) + " sn", "ilk algı gecikmesi");
+      addStat(grid, S.n >= 2 ? S.ieiMed.toFixed(1) + " sn" : "—", "medyan olaylar arası aralık");
+      addStat(grid, S.cv === null ? "—" : S.cv.toFixed(2), "aralık değişkenliği (CV)");
+      addStat(grid, S.h1 + " → " + S.h2, "1. yarı → 2. yarı olay");
+
+      tl.innerHTML = "";
+      const mid = document.createElement("div");
+      mid.className = "half";
+      tl.appendChild(mid);
+      const colors = { "SOL": "#38bdf8", "ORTA": "#e8eef9", "SAĞ": "#f59e0b" };
+      S.ev.forEach(e => {
+        const m = document.createElement("em");
+        m.style.left = Math.min(99.5, (e.t / S.dur) * 100).toFixed(2) + "%";
+        m.style.background = colors[e.dir] || "#93a4c3";
+        m.title = e.dir + " · " + formatTime(e.t) + (e.note ? " · " + e.note : "");
+        tl.appendChild(m);
+      });
+
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+      ["SOL", "ORTA", "SAĞ"].forEach(k => {
+        const pct = S.n ? (S.dirs[k] / S.n) * 100 : 0;
+        const seg = document.createElement("i");
+        seg.style.width = pct.toFixed(1) + "%";
+        seg.style.background = colors[k];
+        bar.appendChild(seg);
+        const lg = document.createElement("span");
+        lg.textContent = k + " %" + Math.round(pct) + " (" + S.dirs[k] + ")";
+        legend.appendChild(lg);
+      });
+
+      list.innerHTML = "";
+      const tips = [];
+      if (S.n === 0) {
+        tips.push(isControl
+          ? "Kontrol koşulunda hiç olay işaretlemedin: beklenen sonuç bu. Şimdi aynı süreyle ~5 Hz konuşma zarfını dene ve farkı karşılaştır."
+          : "Hiç olay yok. Pareidolia genellikle 60–90 saniyeden sonra belirginleşir; gözlerini kapatıp daha uzun bir tur dene.");
+      } else {
+        if (isControl) tips.push("Kontrol koşulunda bile " + S.n + " olay işaretledin. Bu, beynin yapısız gürültüye de anlam yükleyen 'yukarıdan aşağı' tahmin eğilimini gösterir (yanlış alarm taban oranı).");
+        if (S.first !== null) tips.push(S.first < 15
+          ? "İlk algın çok erken geldi (" + S.first.toFixed(1) + " sn): beklenti etkisi güçlü olabilir. Bir sonraki turda hiçbir şey beklemeden dinlemeyi dene."
+          : "İlk algı " + S.first.toFixed(1) + " sn sonra geldi; algı sisteminin gürültüdeki düzenlilikleri 'öğrenmesi' tipik olarak böyle bir gecikme gösterir.");
+        if (S.cv !== null) tips.push(S.cv > 1
+          ? "Olayların kümelenmiş (CV " + S.cv.toFixed(2) + " > 1): bir kelime bir kez duyulunca kısa süre içinde tekrar tekrar duyulma eğilimi — algısal 'kilitlenme' ve ardından dönüşüm."
+          : "Olayların görece düzenli aralıklarla geldi (CV " + S.cv.toFixed(2) + "): bu, döngü ritmine bağlı periyodik yeniden yorumlamaya işaret edebilir.");
+        if (S.n >= 4) {
+          if (S.h2 > S.h1 * 1.3) tips.push("İkinci yarıda daha çok olay oldu: işitsel gerçeklik eşiğin zamanla gevşiyor (duyusal yoksunluk benzeri artış).");
+          else if (S.h1 > S.h2 * 1.3) tips.push("İkinci yarıda olaylar azaldı: uyarana adaptasyon / alışma etkisi görülüyor.");
+          else tips.push("İki yarı arasında belirgin fark yok: algı oranın bu tur boyunca kararlı kaldı.");
+        }
+        if (!isNoise && S.n >= 3) {
+          const side = S.dirs["SOL"] + S.dirs["SAĞ"];
+          tips.push(side > S.dirs["ORTA"]
+            ? "Algıların çoğu yanlardan geldi: Deutsch'un gözlemine benzer şekilde iki kulağa farklı zamanlanmış heceler, sol ve sağda ayrı kelimeler kurgulatabilir."
+            : "Algıların çoğu ortada birleşti: stereo offset düşükken beyin iki akışı tek bir kaynakta kaynaştırır.");
+        }
+        if (S.uniqueNotes.length) tips.push("Not ettiğin farklı kelimeler (" + S.uniqueNotes.length + "): " + S.uniqueNotes.slice(0, 6).join(", ") + ". Aynı döngüden farklı kişiler genellikle kendi gündemlerine yakın kelimeler duyar.");
+      }
+      tips.push("Bu bir eğlence/öğrenme aracıdır; tek oturumluk sonuçlar kişisel bir ölçüm değil, merak için bir göstergedir.");
+      tips.forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        list.appendChild(li);
+      });
+
+      modal.classList.remove("hidden");
+      summaryOpen = true;
+      const closeBtn = document.getElementById("summaryCloseBtn");
+      try { closeBtn.focus({ preventScroll: true }); } catch (_) {}
+    }
+
+    function hideSummary() {
+      document.getElementById("summaryModal").classList.add("hidden");
+      summaryOpen = false;
     }
 
     function resetRun() {
@@ -1886,7 +2106,7 @@
     function switchMode(newMode) {
       if (state.mode === newMode) return;
       const wasRunning = state.running;
-      if (wasRunning) stopSession(true);
+      if (wasRunning) stopSession(true, true);
       state.mode = newMode;
       tabNoise.classList.toggle("active", newMode === "noise");
       tabNoise.setAttribute("aria-selected", String(newMode === "noise"));
@@ -2077,6 +2297,14 @@
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
+      if (summaryOpen) {
+        if (e.key === "Escape" || e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          hideSummary();
+        }
+        return;
+      }
+
       if (e.code === "Space") {
         e.preventDefault();
         handleToggle();
@@ -2111,6 +2339,11 @@
     });
 
     window.addEventListener("resize", resizeScope);
+
+    document.getElementById("summaryCloseBtn").addEventListener("click", hideSummary);
+    document.getElementById("summaryModal").addEventListener("click", e => {
+      if (e.target && e.target.id === "summaryModal") hideSummary();
+    });
 
     // Init
     resizeScope();

@@ -1,6 +1,6 @@
 # Aktif Ürün Geliştirme Günlüğü
 
-- **Aktif Prototip:** *Hayalet Sesler Lab* (`v2`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
+- **Aktif Prototip:** *Hayalet Sesler Lab* (`v3`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
 - **Önceki Teslim:** `2026-12-26-ganzfeld-studyo.html` (*Ganzfeld Stüdyo*, v12)
 
 ## Sürüm Notları
@@ -22,3 +22,15 @@
     - **Sonradan Not Ekleme & Hata Düzeltme:** Olay satırlarına sonradan kelime notu ekleme (`✎`) ve hatalı basımı silme (`×`) eklendi; tüm metinler güvenli `textContent` ile işlenir.
   - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı.
   - **Bir Sonraki Tur Önerisi (v3):** Görsel/ses cilası (stereo L/R faz göstergesi, canlı olaylar arası aralık / IEI kümeleme özeti, ilk yarı → ikinci yarı adaptasyon eğimi geri bildirimi), ses düğümlerinde yumuşak geçiş (click-free ramp) ve oturum sonu 60 saniyelik deney özeti kartı.
+
+- **v3 — 2026-12-27 04:36 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** Prototip **v3 (görsel/ses cilası, hata kontrolü, JS sözdizimi doğrulaması ve deney geri bildirimi)** seviyesine taşındı:
+    - **Oturum Sonu Deney Özeti Kartı:** En az 10 saniyelik bir tur durdurulduğunda açılan modal kart; toplam olay, `olay/dk`, ilk algı gecikmesi, medyan olaylar arası aralık (IEI), aralık değişkenliği (CV — kümelenme/kilitlenme göstergesi) ve 1. yarı → 2. yarı olay sayısı (adaptasyon eğimi).
+    - **Görsel Zaman Çizelgesi & Yön Dağılımı:** Olayların renk kodlu (SOL mavi / ORTA beyaz / SAĞ amber) oturum zaman çizelgesi, oturum ortası çizgisi ve yüzde dağılımlı stereo yön çubuğu.
+    - **Bilimsel Yorum Satırları:** Kontrol koşulunda yanlış alarm taban oranı, erken ilk algıda beklenti etkisi, CV > 1 için algısal kilitlenme, yarılar arası artış/adaptasyon, Mod B'de yanlardan gelen algılar için Deutsch tarzı açıklama ve not edilen farklı kelimelerin listesi; tek oturumun kişisel ölçüm olmadığı uyarısı.
+    - **Tıklamasız Ses Geçişleri:** Başlatmada ~120 ms üstel kazanç yükselişi, durdurmada ~60 ms sönüm ve ardından düğüm kapatma (token korumalı, hızlı yeniden başlatmada yeni sesi kesmez).
+    - **Hata Kontrolü:** Web Audio desteklemeyen tarayıcıda veya ses motoru hatasında çökme yerine durum etiketi + açıklayıcı bildirim; mod değişiminde özet kartı açılmaz (yalnızca kayıt tutulur).
+    - **Klavye:** Özet açıkken `Esc` / `Space` / `Enter` kartı kapatır, diğer kısayollar kart kapanana kadar devre dışı; arka plana tıklayarak da kapatılabilir.
+    - Bilinçli tasarım kararı: işaretleme anına sesli "tık" geri bildirimi eklenmedi (dinlenen gürültüye yapı ekleyip ölçümü kirletirdi).
+  - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı.
+  - **Bir Sonraki Tur Önerisi (v4):** "Kör geri bildirim" seçeneği (özet kartını çok turlu protokol bitene kadar gizleyip telkin kaynaklı yanlış alarm artışını önleme), kontrol ↔ ~5 Hz zarf turlarını yan yana karşılaştıran mini A/B tablo ve özetin panoya düz metin olarak kopyalanması.
