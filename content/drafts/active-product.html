@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v5)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı ve mobilde kart görünümü.">
+  <title>Hayalet Sesler Lab (v6)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu ve birden çok protokolü yan yana gösteren yerel protokol geçmişi.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -618,6 +618,14 @@
       margin-top: 10px;
     }
 
+    /* v6: Protokol geçmişi */
+    .proto-history { margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; font-size: 0.9rem; }
+    .proto-history-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .proto-history .ghost-btn { background: transparent; color: inherit; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 0.8rem; }
+    .proto-hist-row { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+    .proto-hist-row .pos { color: #7ee2a8; } .proto-hist-row .neg { color: #f2a36b; }
+    .proto-hist-bar { display: inline-block; height: 8px; border-radius: 4px; vertical-align: middle; min-width: 2px; }
+    .proto-hist-empty, .proto-hist-sum { opacity: 0.8; margin: 4px 0; }
     /* v5: Protokol sihirbazı & mobil A/B kartları */
     .proto-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.88rem; }
     .proto-row select { background: var(--panel-2); color: #e8eef9; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; }
@@ -977,6 +985,11 @@
       <div class="proto-steps" id="protoSteps"></div>
       <p class="proto-status" id="protoStatus" aria-live="polite">Hazır. Başlamadan önce ses seviyesini konfor bandına ayarla.</p>
       <div id="protoResult"></div>
+      <!-- v6: Protokol geçmişi -->
+      <div class="proto-history" id="protoHistoryWrap">
+        <div class="proto-history-head"><b>Protokol Geçmişi</b> <button type="button" class="ghost-btn" id="protoHistClearBtn">Temizle</button></div>
+        <div id="protoHistory"></div>
+      </div>
     </div>
 
     <!-- LOCAL SESSION HISTORY -->
@@ -1037,6 +1050,8 @@
         <li><strong>Kör Geri Bildirim &amp; Telkin:</strong> Kendi sonucunu tur aralarında görmek bir sonraki turda daha liberal yanıt vermeye (daha düşük karar eşiği) yol açabilir; sinyal saptama kuramında bu, gerçek duyarlılık artışı değil yanıt yanlılığı değişimidir. Çok turlu bir protokolde özetleri sona saklamak bu kirlenmeyi azaltır.</li>
         <li><strong>A/B Karşılaştırmasını Okumak:</strong> Az sayıda kısa turda oranlar çok oynaktır. Koşulların sırasını karıştırmak (ör. kontrol → zarf → zarf → kontrol) yorgunluk ve alışma etkilerini dengeler; tek bir farkı kesin sonuç gibi okumamak gerekir.</li>
         <li><strong>Anlık Kesinti Etkisi:</strong> Sesi aniden durdurduğunda, bir saniye önce "kesin bir fısıltı vardı" hissinin anında buharlaşması algının dışarıda değil öngörücü döngüde kurulduğunu gösterir.</li>
+        <li><strong>Sekme Gizlenince Geçersiz Tur (v6):</strong> Protokol sırasında başka sekmeye geçmek dikkati bölünmüş, kısmen dinlenmiş bir tur üretir; tarayıcılar ayrıca arka plandaki zamanlayıcıları yavaşlatır. Bu tur kaydedilmez, aynı gizli koşul sekmeye dönünce kısa bir hazırlık sonrası baştan çalınır — böylece her koşul eşit dikkat ve eşit süreyle ölçülür.</li>
+        <li><strong>Protokoller Arası Tutarlılık (v6):</strong> Tek bir protokolün farkı gürültülüdür. Farklı günlerde yapılan protokollerde "Zarf − Kontrol" farkının işaretinin ne kadar sıklıkla aynı kaldığına bakmak, tek bir büyük farktan daha güvenilir bir merak göstergesidir (ör. 4 protokolün 4'ünde pozitif). Yine de bu bir istatistiksel test değil, kişisel bir eğilim okumasıdır.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
     </details>
@@ -1099,6 +1114,7 @@
 
     const STORAGE_KEY = "hayalet_sesler_lab_v1_history";
     const BLIND_KEY = "hayalet_sesler_lab_blind";
+    const PROTO_KEY = "hayalet_sesler_lab_proto_history";
     let lastSummaryText = "";
     let blindMode = false;
     try { blindMode = localStorage.getItem(BLIND_KEY) === "1"; } catch (_) {}
@@ -2254,6 +2270,7 @@
       renderEvents();
       applyCondPreset(proto.order[proto.idx]);
       proto.phase = "run";
+      proto.voided = false;
       startSession();
       if (!state.running) {
         abortProtocol("Ses başlatılamadı; protokol durduruldu.");
@@ -2280,7 +2297,8 @@
         }
       } else if (proto.phase === "rest") {
         const left = Math.max(0, Math.ceil((proto.restEnd - Date.now()) / 1000));
-        setProtoStatus("Mola · " + left + " sn sonra Tur " + (proto.idx + 1) + "/4 başlıyor (sonuçlar gizli)");
+        setProtoStatus((proto.voided ? "Sekme gizlendiği için Tur " + (proto.idx + 1) + " geçersiz sayıldı; aynı gizli koşul " : "Mola · ") + left + " sn sonra Tur " + (proto.idx + 1) + "/4 " + (proto.voided ? "baştan çalınıyor" : "başlıyor (sonuçlar gizli)"));
+        if (document.hidden) { proto.restEnd = Math.max(proto.restEnd, Date.now() + 3000); return; }
         if (left <= 0) { protoCue(520); startProtoTurn(); }
       }
     }
@@ -2292,7 +2310,7 @@
       const durSec = Number(document.getElementById("protoDur").value) || 90;
       const restSec = Number(document.getElementById("protoRest").value) || 20;
       const order = PROTO_ORDERS[Math.floor(Math.random() * PROTO_ORDERS.length)].slice();
-      proto = { order, idx: 0, phase: "run", durSec, restSec, restEnd: 0, results: [], prevBlind: blindMode, timer: null };
+      proto = { order, idx: 0, phase: "run", durSec, restSec, restEnd: 0, results: [], prevBlind: blindMode, timer: null, voided: false, voidCount: 0 };
       blindMode = true;
       renderAB();
       document.getElementById("protoResult").innerHTML = "";
@@ -2372,7 +2390,98 @@
       pEl.appendChild(document.createTextNode(msg));
       pEl.appendChild(document.createTextNode(" Sıra etkisi kontrolü: ilk iki tur " + half1 + ", son iki tur " + half2 + " olay" + (half2 > half1 * 1.5 && half2 - half1 >= 3 ? " — zamanla artış var (beklenti/duyarlılaşma); dengeli sıra bunu iki koşula eşit dağıttı." : ".")));
       box.appendChild(pEl);
+      saveProtoHistory(p, rc, re);
+      renderProtoHistory();
       setProtoStatus("Protokol tamamlandı · sıra: " + p.order.map(c => c === "control" ? "A" : "B").join("-") + " (A = kontrol, B = ~5 Hz zarf).");
+    }
+
+    // --- v6: Sekme görünürlüğü koruması ---
+    function voidProtoTurn() {
+      if (!proto || proto.phase !== "run") return;
+      if (state.running) stopSession(false, true);
+      proto.voided = true;
+      proto.voidCount = (proto.voidCount || 0) + 1;
+      proto.phase = "rest";
+      proto.restEnd = Date.now() + 5000;
+      renderProtoSteps();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!proto) return;
+      if (document.hidden) {
+        voidProtoTurn();
+      } else if (proto.phase === "rest") {
+        proto.restEnd = Math.max(proto.restEnd, Date.now() + (proto.voided ? 5000 : 3000));
+        protoTick();
+      }
+    });
+
+    // --- v6: Protokol geçmişi (yerel) ---
+    function loadProtoHistory() {
+      try {
+        const raw = localStorage.getItem(PROTO_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(x => x && typeof x.d === "number" && isFinite(x.d)) : [];
+      } catch (_) { return []; }
+    }
+
+    function saveProtoHistory(p, rc, re) {
+      const list = loadProtoHistory();
+      list.unshift({
+        at: Date.now(),
+        order: p.order.map(c => c === "control" ? "A" : "B").join("-"),
+        durSec: p.durSec,
+        rc: Number(rc.toFixed(3)),
+        re: Number(re.toFixed(3)),
+        d: Number((re - rc).toFixed(3)),
+        voids: p.voidCount || 0
+      });
+      try { localStorage.setItem(PROTO_KEY, JSON.stringify(list.slice(0, 12))); } catch (_) {}
+    }
+
+    function renderProtoHistory() {
+      const wrap = document.getElementById("protoHistory");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const list = loadProtoHistory();
+      if (!list.length) {
+        const p = document.createElement("p");
+        p.className = "proto-hist-empty";
+        p.textContent = "Henüz tamamlanmış protokol yok. Her tamamlanan 4 turluk protokol burada tarih, sıra ve Zarf − Kontrol farkıyla listelenir.";
+        wrap.appendChild(p);
+        return;
+      }
+      const maxAbs = Math.max(0.5, ...list.map(x => Math.abs(x.d)));
+      list.forEach(x => {
+        const row = document.createElement("div");
+        row.className = "proto-hist-row";
+        const dt = document.createElement("span");
+        let when = "";
+        try { when = new Date(x.at).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (_) {}
+        dt.textContent = when + " · " + (x.order || "?") + " · " + (x.durSec || "?") + " sn/tur" + (x.voids ? " · " + x.voids + " tekrar" : "");
+        const val = document.createElement("span");
+        val.className = x.d >= 0 ? "pos" : "neg";
+        val.textContent = "Δ " + (x.d >= 0 ? "+" : "") + x.d.toFixed(2) + " olay/dk";
+        const bar = document.createElement("span");
+        bar.className = "proto-hist-bar";
+        bar.style.width = Math.round(Math.abs(x.d) / maxAbs * 80) + "px";
+        bar.style.background = x.d >= 0 ? "#7ee2a8" : "#f2a36b";
+        row.appendChild(dt);
+        row.appendChild(val);
+        row.appendChild(bar);
+        wrap.appendChild(row);
+      });
+      const pos = list.filter(x => x.d > 0).length;
+      const mean = list.reduce((s, x) => s + x.d, 0) / list.length;
+      const sum = document.createElement("p");
+      sum.className = "proto-hist-sum";
+      let txt = list.length + " protokol · ortalama Δ " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + " olay/dk · " + pos + "/" + list.length + " protokolde zarf > kontrol.";
+      if (list.length < 3) txt += " Tutarlılık için farklı günlerde en az 3 protokol önerilir.";
+      else if (pos === list.length) txt += " İşaret her protokolde aynı: tutarlı bir kişisel eğilim olabilir.";
+      else if (pos === 0) txt += " Zarf hiçbir protokolde öne geçmedi.";
+      else txt += " İşaret protokoller arasında değişiyor: etki, gün içi dalgalanmadan ayırt edilemiyor.";
+      sum.textContent = txt;
+      wrap.appendChild(sum);
     }
 
     // --- v3: Deney Özeti Hesaplama ---
@@ -2807,6 +2916,13 @@
     renderHistory();
     renderAB();
     renderProtoSteps();
+    renderProtoHistory();
+    document.getElementById("protoHistClearBtn").addEventListener("click", () => {
+      if (proto) { showToast("Protokol sürerken geçmiş temizlenemez"); return; }
+      try { localStorage.removeItem(PROTO_KEY); } catch (_) {}
+      renderProtoHistory();
+      showToast("Protokol geçmişi temizlendi");
+    });
     drawScope();
   })();
   </script>

@@ -52,3 +52,11 @@
     - Bilimsel arka plana "Dengeli Sıralama (v5 Protokolü)" maddesi eklendi (sıra etkileri ve talep özellikleri).
   - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; yeni DOM kimliklerinin tamamı HTML'de mevcut; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı. `<title>` (v5) ve `<meta name="description">` güncellendi.
   - **Bir Sonraki Tur Önerisi (v6):** Protokol sonuçlarının ayrı bir "protokol geçmişi" olarak saklanıp birden çok protokolün yan yana gösterilmesi, Phantom Words için kendi-ses ↔ sentetik kör protokol varyantı ve sekme arka plana geçince protokolü otomatik duraklatma (visibilitychange).
+
+- **v6 — 2026-12-27 22:37 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v5 sonrası önerilen iyileştirmelerden ikisi eklendi:
+    - **Sekme Görünürlüğü Koruması (visibilitychange):** Protokol turu sürerken sekme gizlenirse tur kaydedilmeden sessizce durdurulur ve "geçersiz" sayılır; sekmeye dönünce 5 sn hazırlık sonrası aynı gizli koşul baştan çalınır. Mola sırasında sekme gizliyse geri sayım bekletilir (arka planda, dinlenmeyen bir tur başlamaz). Geçersiz tur sayısı protokol kaydına yazılır.
+    - **Yerel Protokol Geçmişi:** Tamamlanan her protokol (tarih, A/B sırası, tur süresi, Zarf − Kontrol farkı, tekrar sayısı) `localStorage`'da saklanır (son 12) ve sihirbaz kartında renkli fark çubuklarıyla yan yana listelenir; altında ortalama fark, "kaç protokolde zarf > kontrol" işaret tutarlılığı yorumu ve temizle düğmesi (protokol sürerken kilitli) var.
+    - Bilimsel arka plana "Sekme Gizlenince Geçersiz Tur" ve "Protokoller Arası Tutarlılık" maddeleri eklendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı. `<title>` (v6) ve `<meta name="description">` güncellendi.
+  - **Bir Sonraki Tur Önerisi (v7):** Phantom Words için kendi-ses ↔ sentetik kör protokol varyantı ve protokol geçmişinin düz metin olarak panoya kopyalanması.
