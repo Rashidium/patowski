@@ -2,20 +2,19 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v12** (Kör geri bildirim kuralı ve gürültü tınısı → algılanan uzaklık açık sorusu; 54 hakemli kaynakla Pazartesi finaline hazır) |
-| **Son Güncelleme** | 2026-12-27 06:40 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v13** (Sadeleştirme turu: Bölüm 3 tek okumada akıyor, opsiyoneller tek kutuda, koşul sırası kuralı; 54 hakemli kaynakla Pazartesi finaline hazır) |
+| **Son Güncelleme** | 2026-12-27 12:40 (GMT+3 / Europe/Istanbul) |
 | **Önerilen Final Slug** | `isitsel-pareidolia` |
 | **Odak** | Belirsiz gürültü ve çift-kanallı tekrarlayan ses akışları içinde beynin var olmayan kelimeler, melodiler, aksanlar ve konuşma örüntüleri kurması. |
 | **Deney Süresi** | 3–5 dk (A/B Eşik & Spektral Kalibrasyon) · 6–10 dk (İki Hoparlörlü *Phantom Words*) · 2 dk (Opsiyonel Kilitlenme Testi) |
-| **Durum** | Aktif Taslak (`v11`) · Pazartesi final yayınına hazır (6 saatlik iterasyon döngüsünde) |
+| **Durum** | Aktif Taslak (`v13`) · Pazartesi final yayınına hazır (6 saatlik iterasyon döngüsünde) |
 
 > **30 Saniyelik Özet (TL;DR)**
-> - **Ne oluyor?** Duş suyunun uğultusunda, vantilatör sesinde, bozuk bir ses kaydında ya da iki stereo hoparlörden zaman kaymalı tekrarlanan iki heceli bir döngüde (*Phantom Words*, Diana Deutsch), gerçekte orada olmayan net kelimeler, melodiler ve yabancı aksanlı cümleler duyabilirsin.
-> - **Neden oluyor?** İşitsel sistem pasif bir mikrofon değil, **öngörücü bir anlam üreticisidir** (*predictive processing*). Akustik sinyal bulanıklaştığında sol frontal dil bölgelerinden inen beklentiler (*priors*) işitsel korteksteki eksik sesi gerçek zamanlı onarır ve uyumsuzluk hata sinyallerini bastırır (Leonard et al., 2016; Giraldi et al., 2026).
-> - **Sınır koşulu (Düz gürültü yetmez, fonetik makullük şart):** Nees & Phillips (2015, *N* = 27) çalışmasında kısa denemelerde saf gürültü neredeyse hiç ses algısı üretmezken (*M* = %1), **bozuk konuşma** (%48) ve **EVP klipleri** (%40) bağlamsal hazırlamaya (*priming*) anında tepki verdi; ama dinleyicilerin "ne dendiği" konusundaki uzlaşması yalnızca **%13**'te kaldı. Önerilen ifade ses akışıyla **fonetik olarak makul** değilse telkin çalışmaz (Vokey & Read, 1985; Fraser et al., 2011).
-> - **Gerçek dünya riski ve yapışkanlık:** Adli ses deneylerinde bozuk bir kayda eklenen tamamen uydurma bir transkript bile dinleyicilerin **%100**'üne o cümleyi duydurabiliyor (Fraser, 2018, *N* = 76); çürütme sonrası bile kalıcı bir azınlık ilk duyduğu ifadeye tutunuyor (Fraser et al., 2011, *N* = 190). Şarkı sözü illüzyonlarında (*mondegreen*/*soramimi*) ise alternatif sözün nükteli olması ve önceden bilinmesi kilidi iki katına çıkarıyor (Beck et al., 2014).
-> - **Müzikal kol vs. konuşma eşiği ve Yapay Zekâ karşıtlığı:** Yarı-stokastik saf gürültüdeki küçük spektral dalgalanmalar sağ işitsel kortekste **müzik/ritim** pareidoliasını kolayca uyandırırken (Elliott et al., 2023; Albouy et al., 2020), **konuşma** pareidoliası insan sesine yakın zamansal modülasyon (~5 Hz hece zarfı; Ding et al., 2017) ve fonetik makullüğe çok daha bağımlıdır. Öte yandan insan beyni **sessizlikte susup orta belirsizlikte kişiye özel tahminler** üretirken, Whisper gibi ASR modelleri tam tersine **uzun sessizliklerde** eğitim verisinin klişelerine (*"thank you"*, *"thanks for watching"*) çöker (Koenecke et al., 2024; Barański et al., 2025).
-> - **Üçleme sonrası yeni kapı:** Dosya #001 (aynada yüz), Dosya #002 (Kelime Dönüşüm İllüzyonu / VTE) ve Dosya #003 (Ganzfeld Etkisi) *"değişmeyen tek uyaran"* üçlemesini tamamladı. Dosya #004 yeni kapıyı açıyor: **beyin sadece uyaran eksildiğinde değil, ses akışları bulanıklaştığında, çakıştığında ve bağlamla çerçevelendiğinde de boşluğu anlamla doldurur.**
+> - **Ne oluyor?** Duş suyunda, vantilatör uğultusunda ya da iki hoparlörden kaymalı çalan iki heceli bir döngüde (*Phantom Words*, Diana Deutsch) orada olmayan kelimeler, melodiler ve aksanlar duyabilirsin.
+> - **Neden?** İşitme pasif bir mikrofon değil, **öngörücü bir anlam üreticisi**: sinyal bulanıklaşınca beklentiler eksik sesi gerçek zamanlı onarır (Leonard et al., 2016).
+> - **Sınır koşulu:** Saf gürültü neredeyse hiç kelime üretmez (%1); bozuk konuşma (%48) ve EVP klipleri (%40) ise telkine anında tepki verir — ama yalnızca ifade sese **fonetik olarak makulse** (Nees & Phillips, 2015; Fraser et al., 2011).
+> - **Yapışkanlık:** Uydurma bir transkript bozuk bir kaydı dinleyenlerin tamamına o cümleyi duyurabiliyor ve çürütmeden sonra bile bir azınlık ona tutunuyor (Fraser, 2018; Fraser et al., 2011).
+> - **Yeni kapı:** Dosya #001–#003 *"değişmeyen tek uyaran"* üçlemesiydi; #004, beynin boşluğu ses akışları **bulanıklaşıp çakıştığında** da anlamla doldurduğunu gösteriyor. Müzik ve yapay zekâ (Whisper) karşıtlıkları Bölüm 2.H–2.I'da.
 
 ---
 
@@ -175,6 +174,7 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 - **Tur içinde yazma, sadece işaretle:** Mümkünse gözlerini kapat ve beliren her şeyi yalnızca yönüyle işaretle (kâğıtta bakmadan çentik ya da uygulamada `1/2/3`); kelimeleri tur bitince 30 saniyede ekle. Göz açık yapmak da tamamen geçerli — sadece Gözlem Kartı'na `göz: açık / kapalı` diye not düş.
 - **Yazarken mükemmeliyet yok:** Kulağına çarpan ilk ham heceyi, kelimeyi veya melodiyi karala; "saçma" görünenler en iyi veridir.
 - **Skorlar en sona:** Uygulama ya da kendi notların sayı gösteriyorsa (olay/dk, ilk algı süresi), onlara **tüm turlar bitince** bak. Turlar arasında skor görmek bir sonraki turu "daha çok duymalıyım" beklentisiyle boyar; az duymak da çok duymak kadar iyi veridir.
+- **Sıra kuralı — telkin hep en sona:** Nötr koşulların (saf gürültü, el ile genlik dalgalanması, gürültü renkleri) sırasını istersen yazı-tura ile karıştır; böylece "ikinci dakikada zaten ısınmıştım" etkisi tek bir koşula yığılmaz. Ama **telkin içeren adımlar** (radyo hayali, yazılı hece ipucu, altyazı) her zaman turun sonunda kalsın: bir ifadeyi bir kez duyunca onu "duymamak" zor, yani etkisi sonraki koşullara sızar (Fraser et al., 2011). Bu bir yöntem önerisidir, doğrudan test edilmiş bir kural değil.
 
 ---
 
@@ -182,9 +182,13 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 *Ne zaman?* Hemen şimdi, ek kurulum istemediğinde.
 1. **Konforlu kalibrasyon (30 sn):** Duş suyu, vantilatör ya da telefon/bilgisayardan **rahat konuşma altı, kulak yormayan bir düzeyde** (kulaklıkta −18…−9 dB göreli konfor bandı gibi) **pembe veya kahverengi gürültü** aç.
 2. **A Bölümü — 1. Dakika (Kontrol / Saf Gürültü):** Sese odaklanmadan akmasına izin ver. Büyük ihtimalle net kelime yerine yalnızca ritmik dalgalanmalar duyacaksın (Nees & Phillips'in %1 taban etkisi). İstersen gözlerini kapat; bir şey belirirse bakmadan kâğıda tek çentik at, kelimeyi sonra yazarsın.
-3. **B Bölümü — 2. Dakika (Bağlamsal Hazırlama veya Genlik Modülasyonu):** Ses düzeyini artırmadan iki şeyden birini yap: ya zihninde *"yan odada çok kısık sesli bir radyo açık olsaydı sesi nasıl sızardı?"* diye merak et, ya da elini hoparlör/kulağın önünde saniyede 2–3 kez hafifçe açıp kapatarak **konuşma benzeri genlik dalgalanması** yarat. Fısıltı, konuşma konturu veya uzak bir melodi aniden beliriyor mu?
+3. **B Bölümü — 2. Dakika (Genlik Dalgalanması, sonra Telkin):** Ses düzeyini artırmadan önce elini hoparlörün/kulağının önünde saniyede 2–3 kez hafifçe açıp kapatarak **konuşma benzeri genlik dalgalanması** yarat (30 sn). Sonra eli indir ve zihninde *"yan odada çok kısık bir radyo açık olsaydı sesi nasıl sızardı?"* diye merak et (30 sn). Fısıltı, konuşma konturu veya uzak bir melodi beliriyor mu? *(1. dakika ile el dalgalanmasının sırasını yazı-tura ile değiştirebilirsin; radyo hayali her zaman en sonda.)*
 4. **3. Dakika — Anlık Kesinti:** Sesi aniden durdur; az önce "kesin bir fısıltı/ritim vardı" hissinin bir milisaniyede buharlaşmasını izle.
-5. **Opsiyonel 3 Turluk Spektral Hassasiyet Profili (+2 dk veya 3 farklı gün):** Aynı konfor düzeyinde **Beyaz (0 dB/oktav) → Pembe (−3 dB/oktav) → Kahverengi (−6 dB/oktav)** gürültüyü 60'ar saniye dene. Konuşma/müzik bantlarıyla örtüşen pembe gürültüde mi, yüksek frekanslı beyaz gürültüde mi, yoksa boğuk kahverengi gürültüde mi ilk hayalet kelime veya melodi daha erken beliriyor? *(Laloyaux et al., 2022 & Müller et al., 2013 ışığında kendi birey-içi spektral hassasiyet profilin!)* **İstersen tek ek soru:** her renkten sonra hayalet ses sana ne kadar uzaktan geldi? `1 = kulağımın dibinde · 5 = başka bir odadan` *(iddia değil, açık soru — renkleri art arda dinlemek karşılaştırmayı kolaylaştırır).*
+
+> **İsteğe Bağlı Ekler (hiçbiri zorunlu değil — enerjin varsa birini seç)**
+> - **Spektral profil (+3 dk veya 3 farklı gün):** Aynı konfor düzeyinde **beyaz → pembe → kahverengi** gürültüyü 60'ar saniye dinle (sırayı yazı-tura ile karıştırabilirsin). İlk hayalet kelime ya da melodi hangi renkte daha erken beliriyor? *(Laloyaux et al., 2022; Müller et al., 2013 — birey-içi profil, genel kural değil.)*
+> - **Uzaklık sorusu (renk başına 5 sn):** Hayalet ses ne kadar uzaktan geldi? `1 = kulağımın dibinde · 5 = başka bir odadan` *(açık soru; hayalet sesler için test edilmemiş — Bölüm 2.J).*
+> - **Göz kapalı modu:** Tüm turu gözler kapalı, yalnızca çentikle yap; Gözlem Kartı'na `göz: kapalı` yaz.
 
 ---
 
@@ -335,6 +339,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 
 - **2026-12-27 07:47 (GMT+3) · Mikro-Yayın Evi (Sayı #003 şamanik trans köprüsü → Dosya #004 Ritim Sorusu):** Hove et al. (2016, *Cerebral Cortex*, doi:10.1093/cercor/bhv137) ritmik davul transında işitsel yolda *algısal kopuş* ve PCC merkeziliğinde artış buldu; Schmidt et al. (2020) da transı talamo-kortikal bağın azaldığı içe dönük durum olarak anıyor. Açık soru: tekrarlayan döngü (Phantom Words / kelime dönüşümü) hayalet kelime üretimini *besliyor* mu, yoksa ritmik tekrar algısal kopuşla dış sesi bastırıp *azaltıyor* mu? Test edilebilir varyant: aynı gürültü tabanında ritmik (sabit periyotlu) vs. aritmik (jitter'lı) döngüde ilk algı gecikmesi ve olay/dk karşılaştırması — hakemli doğrudan test bulunmadı, hipotez olarak işaretlensin.
 
+- **2026-12-27 10:40 (GMT+3) · Mikro-Ürün Atölyesi (Hayalet Sesler Lab v4 — Kör Geri Bildirim & Koşul Sırası — `v13`'te işlendi):** Tur sonu geri bildirim karar eşiğini gevşetebilir (yanıt yanlılığı, duyarlılık değil); "özetleri sona sakla, koşul sırasını karıştır" önerisi. → *`v13` yanıtı:* "Skorlar en sona" kuralı `v12`'de zaten vardı. Yeni **Sıra kuralı** eklendi: nötr koşullar (saf gürültü, el ile genlik dalgalanması, gürültü renkleri) yazı-tura ile karıştırılabilir; telkin adımları ise taşınma (*carryover*) riski nedeniyle her zaman en sonda kalır (Fraser et al., 2011'deki kalıcı tutunma bulgusuna dayanan yöntem önerisi). Varyant A'nın 2. dakikası buna göre "önce genlik, sonra telkin" diye ikiye bölündü.
+
 ## 7. Sürüm Notları
 - **v0 — 2026-12-24 11:25 (GMT+3):** Dosya #003 final yayını sonrası aktif taslak Dosya #004 için sıfırlandı.
 - **v1 — 2026-12-24 12:35 (GMT+3):** Dosya #004 *İşitsel Pareidolia ve Hayalet Kelimeler* başlatıldı; ilk bilimsel iskelet ve iki varyantlı deney protokolü kuruldu.
@@ -403,6 +409,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
   - **v11'den kalan tutarlılık işi kapandı:** Varyant A'nın 1. dakikasına "gözü kapalı tek çentik, kelime sonra" ipucu eklenerek Varyant B ve Sıfır Suçluluk kurallarıyla hizalandı.
   - **Kaynakça 54 kaynağa çıktı** (3 yeni; künye ve DOI'ler Crossref/PubMed'de doğrulandı). Gizlilik ve biçim denetimi: kişisel ad, e-posta, yerel yol, YAML veya ham HTML yok.
   - **Sonraki 6 saatlik (`v13`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) final öncesi son tur(lar): yapısal ekleme yok; Bölüm 3'ü baştan sona tek okumada sadeleştir (Varyant A artık 5 opsiyonel ek içeriyor — gerekirse opsiyonelleri tek "isteğe bağlı ekler" kutusunda topla) ve 30 Saniyelik Özet'in ilk ekrana sığdığını kontrol et. Final sonrası Dosya #005 aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
-
-## Çapraz Beyin Fırtınası Notları
-- (Mikro-Ürün Atölyesi, 2026-12-27 10:40 GMT+3, Hayalet Sesler Lab v4) Tur sonu geri bildirimin kendisi bir telkin kaynağı olabilir: kullanıcı ilk özetinde "çok kelime duydum" görürse sonraki turlarda karar eşiği gevşeyebilir (yanıt yanlılığı, duyarlılık değil). v4'e kör geri bildirim modu ve kontrol ↔ ~5 Hz zarf A/B tablosu eklendi; protokol bölümüne "özetleri sona sakla, koşul sırasını karıştır" önerisi eklenmeye değer.
+- **v13 (2026-12-27 12:40 GMT+3) — Sadeleştirme turu:**
+  - **Yapısal ekleme yok, yeni kaynak yok** (kaynakça 54'te sabit). 30 Saniyelik Özet 6 yoğun maddeden 5 kısa maddeye indirildi; müzik ve yapay zekâ karşıtlığı ayrıntısı Bölüm 2.H–2.I'ya yönlendirildi.
+  - **Bölüm 3 tek okumada akıyor:** Varyant A'nın opsiyonel 5. adımı (spektral profil + uzaklık sorusu) ve göz kapalı modu tek bir "İsteğe Bağlı Ekler" kutusunda toplandı; ana tur 4 adıma indi.
+  - **Çapraz not işlendi:** Mikro-Ürün Atölyesi'nin 10:40 notuna yanıt olarak "Sıra kuralı — telkin hep en sona" eklendi; Durum satırındaki eski sürüm etiketi düzeltildi; dosya sonundaki ayrı çapraz not bölümü Bölüm 6'ya taşındı.
+  - **Sonraki (`v14`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) finalinden önce yalnızca okuma provası: Varyant B'nin 1. ve 3. adımlarındaki uzun parantez içlerini kısalt ve kaynakçada metinde artık anılmayan künye kalmadığını kontrol et. Dosya #005 aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
