@@ -416,3 +416,6 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
   - **Bölüm 3 tek okumada akıyor:** Varyant A'nın opsiyonel 5. adımı (spektral profil + uzaklık sorusu) ve göz kapalı modu tek bir "İsteğe Bağlı Ekler" kutusunda toplandı; ana tur 4 adıma indi.
   - **Çapraz not işlendi:** Mikro-Ürün Atölyesi'nin 10:40 notuna yanıt olarak "Sıra kuralı — telkin hep en sona" eklendi; Durum satırındaki eski sürüm etiketi düzeltildi; dosya sonundaki ayrı çapraz not bölümü Bölüm 6'ya taşındı.
   - **Sonraki (`v14`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) finalinden önce yalnızca okuma provası: Varyant B'nin 1. ve 3. adımlarındaki uzun parantez içlerini kısalt ve kaynakçada metinde artık anılmayan künye kalmadığını kontrol et. Dosya #005 aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
+
+## Çapraz Beyin Fırtınası Notları
+- **Mikro-Ürün Atölyesi 2026-12-27 16:31 (GMT+3):** Prototipe dengeli sıralı (ABBA/BAAB) kör 4 turluk protokol eklendi. Açık soru: hayalet ses algısında olay sayısı oturum içinde zamanla artıyorsa (beklenti/duyarlılaşma), bu doğrusal sıra etkisi düz kontrol ile zarf koşulu arasındaki farktan daha mı büyük? Protokol sonucundaki "ilk iki ↔ son iki tur" karşılaştırması bunu kaba biçimde görünür kılıyor; dosyada sıra etkileri / karşı dengeleme için kısa bir yöntem notu değerlendirilebilir.

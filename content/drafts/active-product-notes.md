@@ -43,3 +43,12 @@
     - Bilimsel arka plana "Kör geri bildirim & telkin" ve "A/B karşılaştırmasını okumak (koşul sırasını karıştırma)" maddeleri eklendi; geçmiş temizlenince A/B tablosu da yenilenir.
   - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı. `<title>` ve `<meta name="description">` güncellendi.
   - **Bir Sonraki Tur Önerisi (v5):** Kontrol/zarf turlarını rastgele sırada otomatik dizen "4 turluk protokol sihirbazı" (koşul gizli, kör mod varsayılan açık), A/B tablosunun düz metin dışa aktarımı ve mobilde A/B tablosunun kart görünümüne dönüşmesi.
+
+- **v5 — 2026-12-27 16:31 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v4 sonrası önerilen üç iyileştirme eklendi:
+    - **4 Turluk Kör Protokol Sihirbazı:** 2 kontrol + 2 ~5 Hz zarf turunu rastgele seçilen dengeli bir sırada (A-B-B-A veya B-A-A-B) otomatik çalıştırır; tur süresi (60/90/120 sn) ve mola (10/20/30 sn) seçilebilir. Protokol boyunca koşul kontrolleri bulanıklaştırılıp kilitlenir, kör geri bildirim zorla açılır, Space/A/B/R ve sıfırlama devre dışı kalır; tur sonu, mola sonu ve protokol sonu gözü kapalı katılımcı için kısa sinyal sesi + titreşimle bildirilir (sinyaller yalnızca gürültü sustuktan sonra çalar, ölçümü kirletmez). Son turda tur tur sonuç tablosu, havuzlanmış "Zarf − Kontrol" farkı, yorum ve ilk iki ↔ son iki tur sıra etkisi kontrolü açılır; kullanıcının önceki kör mod tercihi geri yüklenir. İptal edilirse yarım tur kaydedilmez.
+    - **A/B Düz Metin Dışa Aktarımı:** A/B kartına "Düz Metin Kopyala" düğmesi (kör mod açıkken kapalı); toplama mantığı `aggregateHistory()` / `abRate()` yardımcılarına ayrıldı.
+    - **Mobil Kart Görünümü:** 760px altında A/B ve protokol sonuç tabloları `data-label` başlıklı yığılmış kartlara dönüşür.
+    - Bilimsel arka plana "Dengeli Sıralama (v5 Protokolü)" maddesi eklendi (sıra etkileri ve talep özellikleri).
+  - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; yeni DOM kimliklerinin tamamı HTML'de mevcut; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı. `<title>` (v5) ve `<meta name="description">` güncellendi.
+  - **Bir Sonraki Tur Önerisi (v6):** Protokol sonuçlarının ayrı bir "protokol geçmişi" olarak saklanıp birden çok protokolün yan yana gösterilmesi, Phantom Words için kendi-ses ↔ sentetik kör protokol varyantı ve sekme arka plana geçince protokolü otomatik duraklatma (visibilitychange).

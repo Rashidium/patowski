@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v4)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu ve panoya kopyalanabilir düz metin özet.">
+  <title>Hayalet Sesler Lab (v5)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı ve mobilde kart görünümü.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -618,6 +618,26 @@
       margin-top: 10px;
     }
 
+    /* v5: Protokol sihirbazı & mobil A/B kartları */
+    .proto-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.88rem; }
+    .proto-row select { background: var(--panel-2); color: #e8eef9; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; }
+    .proto-steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 6px; }
+    .proto-step { flex: 1 1 60px; min-width: 60px; text-align: center; padding: 8px 4px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.8rem; color: var(--muted); }
+    .proto-step.now { border-color: #38bdf8; color: #e8eef9; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25); }
+    .proto-step.done { color: #e8eef9; background: rgba(56, 189, 248, 0.08); }
+    .proto-status { font-size: 0.9rem; margin: 6px 0; min-height: 1.4em; }
+    body.proto-lock #controlsNoise, body.proto-lock #controlsPhantom, body.proto-lock .tabs { pointer-events: none; opacity: 0.35; filter: blur(3px); }
+    body.proto-lock #modLabel { visibility: hidden; }
+    @media (max-width: 760px) {
+      .ab-cards thead { display: none; }
+      .ab-cards tr { display: block; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; padding: 2px 8px; }
+      .ab-cards td { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); }
+      .ab-cards td:last-child { border-bottom: none; }
+      .ab-cards td::before { content: attr(data-label); color: var(--muted); font-weight: 600; }
+      .ab-cards td.empty-msg { display: block; }
+      .ab-cards td.empty-msg::before { content: none; }
+    }
+
     @media (max-width: 760px) {
       .wrap {
         padding: 14px 12px calc(108px + env(safe-area-inset-bottom, 0px));
@@ -942,6 +962,23 @@
       </div>
     </div>
 
+    <!-- v5: KÖR PROTOKOL SİHİRBAZI -->
+    <div class="card" id="protoCard">
+      <h2><span>4 Turluk Kör Protokol Sihirbazı</span></h2>
+      <p class="hint">2 kontrol (düz gürültü) + 2 ~5 Hz zarf turunu rastgele seçilen dengeli bir sırada (ör. A-B-B-A) otomatik çalıştırır. Koşul ekranda gizlenir, kör geri bildirim açılır, turlar arasında kısa mola verilir; sonuçlar ancak son tur bitince açılır. Gözünü kapatıp yalnızca <code>1 / 2 / 3</code> (veya alt çubuk) ile işaretle — tur sonu ve mola sonu kısa bir sinyal sesiyle bildirilir.</p>
+      <div class="proto-row">
+        <label for="protoDur">Tur süresi</label>
+        <select id="protoDur"><option value="60">60 sn</option><option value="90" selected>90 sn</option><option value="120">120 sn</option></select>
+        <label for="protoRest">Mola</label>
+        <select id="protoRest"><option value="10">10 sn</option><option value="20" selected>20 sn</option><option value="30">30 sn</option></select>
+        <button class="btn-ghost btn-sm" id="protoStartBtn" type="button">Protokolü Başlat</button>
+        <button class="btn-ghost btn-sm hidden" id="protoAbortBtn" type="button">Protokolü İptal Et</button>
+      </div>
+      <div class="proto-steps" id="protoSteps"></div>
+      <p class="proto-status" id="protoStatus" aria-live="polite">Hazır. Başlamadan önce ses seviyesini konfor bandına ayarla.</p>
+      <div id="protoResult"></div>
+    </div>
+
     <!-- LOCAL SESSION HISTORY -->
     <div class="card">
       <h2>
@@ -973,10 +1010,13 @@
 
     <!-- v4: KOŞUL KARŞILAŞTIRMASI -->
     <div class="card">
-      <h2><span>Koşul Karşılaştırması (A/B)</span></h2>
+      <h2>
+        <span>Koşul Karşılaştırması (A/B)</span>
+        <button class="btn-ghost btn-sm" id="abCopyBtn" type="button">Düz Metin Kopyala</button>
+      </h2>
       <p class="hint">Kayıtlı turları koşula göre toplar. Asıl soru: konuşma benzeri ~5 Hz zarf, düz kontrol gürültüsüne göre algı oranını gerçekten artırıyor mu? Oranlar toplam olay ÷ toplam dakika olarak hesaplanır; boş turlar da paydadadır.</p>
       <div style="overflow-x:auto;">
-        <table class="history-table">
+        <table class="history-table ab-cards">
           <thead>
             <tr><th>Koşul</th><th>Tur</th><th>Dakika</th><th>Olay/dk</th><th>Boş tur</th></tr>
           </thead>
@@ -997,6 +1037,7 @@
         <li><strong>Kör Geri Bildirim &amp; Telkin:</strong> Kendi sonucunu tur aralarında görmek bir sonraki turda daha liberal yanıt vermeye (daha düşük karar eşiği) yol açabilir; sinyal saptama kuramında bu, gerçek duyarlılık artışı değil yanıt yanlılığı değişimidir. Çok turlu bir protokolde özetleri sona saklamak bu kirlenmeyi azaltır.</li>
         <li><strong>A/B Karşılaştırmasını Okumak:</strong> Az sayıda kısa turda oranlar çok oynaktır. Koşulların sırasını karıştırmak (ör. kontrol → zarf → zarf → kontrol) yorgunluk ve alışma etkilerini dengeler; tek bir farkı kesin sonuç gibi okumamak gerekir.</li>
         <li><strong>Anlık Kesinti Etkisi:</strong> Sesi aniden durdurduğunda, bir saniye önce "kesin bir fısıltı vardı" hissinin anında buharlaşması algının dışarıda değil öngörücü döngüde kurulduğunu gösterir.</li>
+        <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
     </details>
   </div>
@@ -1907,6 +1948,44 @@
       });
     }
 
+    // --- v5: A/B toplama & düz metin dışa aktarım ---
+    function aggregateHistory() {
+      const agg = {};
+      loadHistory().forEach(item => {
+        const c = inferCond(item);
+        const dur = Number(item.durSec);
+        const cnt = Number(item.count);
+        if (!c || !isFinite(dur) || dur <= 0 || !isFinite(cnt) || cnt < 0) return;
+        if (!agg[c]) agg[c] = { runs: 0, sec: 0, n: 0, empty: 0 };
+        agg[c].runs++;
+        agg[c].sec += dur;
+        agg[c].n += cnt;
+        if (cnt === 0) agg[c].empty++;
+      });
+      return agg;
+    }
+
+    function abRate(a) {
+      return a.n / Math.max(a.sec / 60, 1 / 60);
+    }
+
+    function buildABText() {
+      const agg = aggregateHistory();
+      const keys = ["control", "envelope", "music", "phantom"].filter(k => agg[k]);
+      if (!keys.length) return "";
+      const lines = ["Hayalet Sesler Lab · Koşul Karşılaştırması (A/B)"];
+      keys.forEach(k => {
+        const a = agg[k];
+        lines.push("- " + COND_LABELS[k] + ": " + a.runs + " tur, " + (a.sec / 60).toFixed(1) + " dk, " + abRate(a).toFixed(2) + " olay/dk, boş tur " + a.empty + "/" + a.runs);
+      });
+      if (agg.control && agg.envelope) {
+        const d = abRate(agg.envelope) - abRate(agg.control);
+        lines.push("Zarf − Kontrol: " + (d >= 0 ? "+" : "") + d.toFixed(2) + " olay/dk" + ((agg.control.runs < 2 || agg.envelope.runs < 2) ? " (koşul başına 2 turdan az: oynak)" : ""));
+      }
+      lines.push("Not: oranlar toplam olay ÷ toplam dakika; boş turlar paydada. Tek kişilik küçük örnek, genellenemez.");
+      return lines.join("\n");
+    }
+
     function renderAB() {
       const body = document.getElementById("abBody");
       const delta = document.getElementById("abDelta");
@@ -1923,18 +2002,7 @@
         body.appendChild(tr);
         return;
       }
-      const agg = {};
-      loadHistory().forEach(item => {
-        const c = inferCond(item);
-        const dur = Number(item.durSec);
-        const cnt = Number(item.count);
-        if (!c || !isFinite(dur) || dur <= 0 || !isFinite(cnt) || cnt < 0) return;
-        if (!agg[c]) agg[c] = { runs: 0, sec: 0, n: 0, empty: 0 };
-        agg[c].runs++;
-        agg[c].sec += dur;
-        agg[c].n += cnt;
-        if (cnt === 0) agg[c].empty++;
-      });
+      const agg = aggregateHistory();
       const keys = ["control", "envelope", "music", "phantom"].filter(k => agg[k]);
       if (!keys.length) {
         const tr = document.createElement("tr");
@@ -1946,12 +2014,14 @@
         body.appendChild(tr);
         return;
       }
-      const rateOf = a => a.n / Math.max(a.sec / 60, 1 / 60);
+      const rateOf = abRate;
+      const AB_COLS = ["Koşul", "Tur", "Dakika", "Olay/dk", "Boş tur"];
       keys.forEach(k => {
         const a = agg[k];
         const tr = document.createElement("tr");
-        [COND_LABELS[k], String(a.runs), (a.sec / 60).toFixed(1), rateOf(a).toFixed(2), a.empty + " / " + a.runs].forEach(t => {
+        [COND_LABELS[k], String(a.runs), (a.sec / 60).toFixed(1), rateOf(a).toFixed(2), a.empty + " / " + a.runs].forEach((t, ci) => {
           const td = document.createElement("td");
+          td.dataset.label = AB_COLS[ci];
           td.textContent = t;
           tr.appendChild(td);
         });
@@ -2107,6 +2177,202 @@
         saveSessionToHistory();
         if (!suppressSummary && wasRunning) showSummary();
       }
+    }
+
+    // --- v5: Kör Protokol Sihirbazı (dengeli rastgele sıra) ---
+    const PROTO_ORDERS = [
+      ["control", "envelope", "envelope", "control"],
+      ["envelope", "control", "control", "envelope"]
+    ];
+    let proto = null;
+
+    function protoCue(freq) {
+      if (!audioCtx) return;
+      try {
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.25);
+      } catch (_) {}
+      haptic(40);
+    }
+
+    function setProtoStatus(msg) {
+      const el = document.getElementById("protoStatus");
+      if (el) el.textContent = msg;
+    }
+
+    function renderProtoSteps() {
+      const wrap = document.getElementById("protoSteps");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      for (let i = 0; i < 4; i++) {
+        const div = document.createElement("div");
+        div.className = "proto-step";
+        let label = "Tur " + (i + 1);
+        if (proto) {
+          if (i < proto.results.length) { div.classList.add("done"); label += " ✓"; }
+          else if (i === proto.idx) { div.classList.add("now"); label += proto.phase === "rest" ? " · sırada" : " · gizli"; }
+        }
+        div.textContent = label;
+        wrap.appendChild(div);
+      }
+    }
+
+    function applyCondPreset(cond) {
+      if (state.mode !== "noise") switchMode("noise");
+      const target = cond === "envelope" ? "speech" : "flat";
+      const btn = document.querySelector('#modPresetGroup button[data-mod="' + target + '"]');
+      if (btn) btn.click();
+    }
+
+    function setProtoLock(on) {
+      document.body.classList.toggle("proto-lock", on);
+      const bt = document.getElementById("blindToggle");
+      if (bt) bt.disabled = on;
+      document.getElementById("protoStartBtn").classList.toggle("hidden", on);
+      document.getElementById("protoAbortBtn").classList.toggle("hidden", !on);
+      const sel1 = document.getElementById("protoDur");
+      const sel2 = document.getElementById("protoRest");
+      if (sel1) sel1.disabled = on;
+      if (sel2) sel2.disabled = on;
+    }
+
+    function startProtoTurn() {
+      state.elapsedSec = 0;
+      state.events = [];
+      timerDisplay.textContent = "00:00";
+      updateStats();
+      renderEvents();
+      applyCondPreset(proto.order[proto.idx]);
+      proto.phase = "run";
+      startSession();
+      if (!state.running) {
+        abortProtocol("Ses başlatılamadı; protokol durduruldu.");
+        return;
+      }
+      renderProtoSteps();
+    }
+
+    function protoTick() {
+      if (!proto) return;
+      if (proto.phase === "run") {
+        if (!state.running) { abortProtocol("Tur beklenmedik biçimde durdu; protokol iptal edildi."); return; }
+        const left = Math.max(0, Math.ceil(proto.durSec - state.elapsedSec));
+        setProtoStatus("Tur " + (proto.idx + 1) + "/4 · koşul gizli · kalan " + left + " sn · gözünü kapat, duyduğunda 1 / 2 / 3");
+        if (state.elapsedSec >= proto.durSec) {
+          proto.results.push({ cond: proto.order[proto.idx], durSec: Math.round(state.elapsedSec), count: state.events.length });
+          stopSession(true);
+          if (proto.results.length >= 4) { protoCue(880); finishProtocol(); return; }
+          protoCue(660);
+          proto.phase = "rest";
+          proto.idx++;
+          proto.restEnd = Date.now() + proto.restSec * 1000;
+          renderProtoSteps();
+        }
+      } else if (proto.phase === "rest") {
+        const left = Math.max(0, Math.ceil((proto.restEnd - Date.now()) / 1000));
+        setProtoStatus("Mola · " + left + " sn sonra Tur " + (proto.idx + 1) + "/4 başlıyor (sonuçlar gizli)");
+        if (left <= 0) { protoCue(520); startProtoTurn(); }
+      }
+    }
+
+    function startProtocol() {
+      if (proto) return;
+      if (state.running) stopSession(true);
+      hideSummary();
+      const durSec = Number(document.getElementById("protoDur").value) || 90;
+      const restSec = Number(document.getElementById("protoRest").value) || 20;
+      const order = PROTO_ORDERS[Math.floor(Math.random() * PROTO_ORDERS.length)].slice();
+      proto = { order, idx: 0, phase: "run", durSec, restSec, restEnd: 0, results: [], prevBlind: blindMode, timer: null };
+      blindMode = true;
+      renderAB();
+      document.getElementById("protoResult").innerHTML = "";
+      setProtoLock(true);
+      try { ensureAudio(); } catch (_) {}
+      proto.timer = setInterval(protoTick, 250);
+      startProtoTurn();
+    }
+
+    function endProtocolCommon() {
+      if (!proto) return null;
+      const p = proto;
+      if (p.timer) clearInterval(p.timer);
+      proto = null;
+      blindMode = p.prevBlind;
+      const bt = document.getElementById("blindToggle");
+      if (bt) bt.checked = blindMode;
+      setProtoLock(false);
+      renderProtoSteps();
+      renderAB();
+      return p;
+    }
+
+    function abortProtocol(reason) {
+      if (!proto) return;
+      if (state.running) stopSession(false, true);
+      const p = endProtocolCommon();
+      setProtoStatus((reason || "Protokol iptal edildi.") + " Tamamlanan " + p.results.length + " tur günlüğe kaydedildi; yarım tur kaydedilmedi.");
+    }
+
+    function finishProtocol() {
+      const p = endProtocolCommon();
+      if (!p) return;
+      const box = document.getElementById("protoResult");
+      box.innerHTML = "";
+      const table = document.createElement("table");
+      table.className = "history-table ab-cards";
+      const head = document.createElement("thead");
+      const hr = document.createElement("tr");
+      const cols = ["Sıra", "Koşul", "Olay", "Olay/dk"];
+      cols.forEach(c => { const th = document.createElement("th"); th.textContent = c; hr.appendChild(th); });
+      head.appendChild(hr);
+      table.appendChild(head);
+      const body = document.createElement("tbody");
+      const pool = { control: { n: 0, sec: 0 }, envelope: { n: 0, sec: 0 } };
+      p.results.forEach((r, i) => {
+        pool[r.cond].n += r.count;
+        pool[r.cond].sec += r.durSec;
+        const tr = document.createElement("tr");
+        [String(i + 1), COND_LABELS[r.cond], String(r.count), (r.count / Math.max(r.durSec / 60, 1 / 60)).toFixed(2)].forEach((t, ci) => {
+          const td = document.createElement("td");
+          td.dataset.label = cols[ci];
+          td.textContent = t;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      table.appendChild(body);
+      const scroller = document.createElement("div");
+      scroller.style.overflowX = "auto";
+      scroller.appendChild(table);
+      box.appendChild(scroller);
+      const rc = abRate(pool.control), re = abRate(pool.envelope);
+      const d = re - rc;
+      const half1 = p.results[0].count + p.results[1].count;
+      const half2 = p.results[2].count + p.results[3].count;
+      const pEl = document.createElement("p");
+      pEl.className = "ab-delta";
+      const b = document.createElement("b");
+      b.textContent = "Protokol sonucu · Zarf − Kontrol: " + (d >= 0 ? "+" : "") + d.toFixed(2) + " olay/dk";
+      pEl.appendChild(b);
+      let msg;
+      if (rc === 0 && re === 0) msg = " · Hiç algı yok: bu seviyede eşik aşılmamış olabilir; konfor bandında 1–2 dB artırıp tekrar dene.";
+      else if (re > rc * 1.5 && re - rc >= 0.5) msg = " · Koşulu bilmeden bile zarflı turlarda daha çok hayalet algı: telkinden bağımsız bir zarf etkisine işaret edebilir.";
+      else if (rc > re) msg = " · Kontrol turlarında daha çok algı: bu protokolde zarf etkisi görülmedi; yanlış alarm taban oranın yüksek olabilir.";
+      else msg = " · Fark küçük: tek protokolde zarf etkisi net değil; başka bir gün tekrarla.";
+      pEl.appendChild(document.createTextNode(msg));
+      pEl.appendChild(document.createTextNode(" Sıra etkisi kontrolü: ilk iki tur " + half1 + ", son iki tur " + half2 + " olay" + (half2 > half1 * 1.5 && half2 - half1 >= 3 ? " — zamanla artış var (beklenti/duyarlılaşma); dengeli sıra bunu iki koşula eşit dağıttı." : ".")));
+      box.appendChild(pEl);
+      setProtoStatus("Protokol tamamlandı · sıra: " + p.order.map(c => c === "control" ? "A" : "B").join("-") + " (A = kontrol, B = ~5 Hz zarf).");
     }
 
     // --- v3: Deney Özeti Hesaplama ---
@@ -2417,12 +2683,16 @@
     gainSlider.addEventListener("input", () => setGainDb(Number(gainSlider.value)));
 
     const handleToggle = () => {
+      if (proto) { showToast("Protokol sürüyor — durdurmak için “Protokolü İptal Et”"); return; }
       if (state.running) stopSession(true);
       else startSession();
     };
     toggleBtn.addEventListener("click", handleToggle);
     dockToggleBtn.addEventListener("click", handleToggle);
-    resetBtn.addEventListener("click", resetRun);
+    resetBtn.addEventListener("click", () => {
+      if (proto) { showToast("Protokol sürüyor — durdurmak için “Protokolü İptal Et”"); return; }
+      resetRun();
+    });
 
     document.getElementById("kindGroup").addEventListener("click", e => {
       const btn = e.target.closest("button[data-kind]");
@@ -2465,6 +2735,12 @@
           e.preventDefault();
           hideSummary();
         }
+        return;
+      }
+
+      if (proto && (e.key === "a" || e.key === "A" || e.key === "b" || e.key === "B" || e.key === "r" || e.key === "R")) {
+        e.preventDefault();
+        showToast("Protokol sürerken mod değiştirme / sıfırlama kapalı");
         return;
       }
 
@@ -2517,12 +2793,20 @@
       if (e.target && e.target.id === "summaryModal") hideSummary();
     });
 
+    document.getElementById("protoStartBtn").addEventListener("click", startProtocol);
+    document.getElementById("protoAbortBtn").addEventListener("click", () => abortProtocol("Protokol iptal edildi."));
+    document.getElementById("abCopyBtn").addEventListener("click", () => {
+      if (blindMode) { showToast("Kör geri bildirim açıkken dışa aktarım kapalı"); return; }
+      copyText(buildABText());
+    });
+
     // Init
     resizeScope();
     syncVoiceUI();
     updateScopeLabels();
     renderHistory();
     renderAB();
+    renderProtoSteps();
     drawScope();
   })();
   </script>
