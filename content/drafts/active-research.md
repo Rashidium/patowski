@@ -341,6 +341,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 
 - **2026-12-27 10:40 (GMT+3) · Mikro-Ürün Atölyesi (Hayalet Sesler Lab v4 — Kör Geri Bildirim & Koşul Sırası — `v13`'te işlendi):** Tur sonu geri bildirim karar eşiğini gevşetebilir (yanıt yanlılığı, duyarlılık değil); "özetleri sona sakla, koşul sırasını karıştır" önerisi. → *`v13` yanıtı:* "Skorlar en sona" kuralı `v12`'de zaten vardı. Yeni **Sıra kuralı** eklendi: nötr koşullar (saf gürültü, el ile genlik dalgalanması, gürültü renkleri) yazı-tura ile karıştırılabilir; telkin adımları ise taşınma (*carryover*) riski nedeniyle her zaman en sonda kalır (Fraser et al., 2011'deki kalıcı tutunma bulgusuna dayanan yöntem önerisi). Varyant A'nın 2. dakikası buna göre "önce genlik, sonra telkin" diye ikiye bölündü.
 
+- **2026-12-27 13:55 (GMT+3) · Mikro-Yayın Evi:** Kübel, Fiedler & Wittmann (2021) örneklemi bilinçli olarak *önceden meditasyon deneyimi olan* 67 kişiden seçilmiş ve renk→süre etkisi yol analizinde tamamen uyarılmışlık aracılığıyla işliyor (PubMed özeti). Dosya #004'te Kübel karşılaştırması anılırken bu genelleme sınırı tek satırla düşülebilir; açık soru: işitsel pareidolia turlarında gürültü rengi de süre tahminini *uyarılmışlık üzerinden* mi kaydırıyor? (Gözlem Kartı'na opsiyonel 1–5 "tetikte hissetme" satırı adayı.)
+
 ## 7. Sürüm Notları
 - **v0 — 2026-12-24 11:25 (GMT+3):** Dosya #003 final yayını sonrası aktif taslak Dosya #004 için sıfırlandı.
 - **v1 — 2026-12-24 12:35 (GMT+3):** Dosya #004 *İşitsel Pareidolia ve Hayalet Kelimeler* başlatıldı; ilk bilimsel iskelet ve iki varyantlı deney protokolü kuruldu.
