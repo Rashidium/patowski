@@ -2,12 +2,12 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v13** (Sadeleştirme turu: Bölüm 3 tek okumada akıyor, opsiyoneller tek kutuda, koşul sırası kuralı; 54 hakemli kaynakla Pazartesi finaline hazır) |
-| **Son Güncelleme** | 2026-12-27 12:40 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v14** (Okuma provası: Varyant B kısaltıldı, sıra etkisi / ABBA yöntem notu eklendi; 54 hakemli kaynakla Pazartesi finaline hazır) |
+| **Son Güncelleme** | 2026-12-27 18:35 (GMT+3 / Europe/Istanbul) |
 | **Önerilen Final Slug** | `isitsel-pareidolia` |
 | **Odak** | Belirsiz gürültü ve çift-kanallı tekrarlayan ses akışları içinde beynin var olmayan kelimeler, melodiler, aksanlar ve konuşma örüntüleri kurması. |
 | **Deney Süresi** | 3–5 dk (A/B Eşik & Spektral Kalibrasyon) · 6–10 dk (İki Hoparlörlü *Phantom Words*) · 2 dk (Opsiyonel Kilitlenme Testi) |
-| **Durum** | Aktif Taslak (`v13`) · Pazartesi final yayınına hazır (6 saatlik iterasyon döngüsünde) |
+| **Durum** | Aktif Taslak (`v14`) · Pazartesi final yayınına hazır (6 saatlik iterasyon döngüsünde) |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Duş suyunda, vantilatör uğultusunda ya da iki hoparlörden kaymalı çalan iki heceli bir döngüde (*Phantom Words*, Diana Deutsch) orada olmayan kelimeler, melodiler ve aksanlar duyabilirsin.
@@ -175,6 +175,7 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 - **Yazarken mükemmeliyet yok:** Kulağına çarpan ilk ham heceyi, kelimeyi veya melodiyi karala; "saçma" görünenler en iyi veridir.
 - **Skorlar en sona:** Uygulama ya da kendi notların sayı gösteriyorsa (olay/dk, ilk algı süresi), onlara **tüm turlar bitince** bak. Turlar arasında skor görmek bir sonraki turu "daha çok duymalıyım" beklentisiyle boyar; az duymak da çok duymak kadar iyi veridir.
 - **Sıra kuralı — telkin hep en sona:** Nötr koşulların (saf gürültü, el ile genlik dalgalanması, gürültü renkleri) sırasını istersen yazı-tura ile karıştır; böylece "ikinci dakikada zaten ısınmıştım" etkisi tek bir koşula yığılmaz. Ama **telkin içeren adımlar** (radyo hayali, yazılı hece ipucu, altyazı) her zaman turun sonunda kalsın: bir ifadeyi bir kez duyunca onu "duymamak" zor, yani etkisi sonraki koşullara sızar (Fraser et al., 2011). Bu bir yöntem önerisidir, doğrudan test edilmiş bir kural değil.
+- **Isınan sen misin, ses mi? (opsiyonel ABBA notu):** Dakikalar ilerledikçe daha çok şey duymak, koşuldan değil oturumun kendisinden (alışma, beklenti, yorgunluk) gelebilir. İki nötr koşulu karşılaştırmak istiyorsan **A‑B‑B‑A** sırasıyla dört kısa tur yap: A 1. ve 4., B 2. ve 3. sırada olduğu için sabit hızda büyüyen bir "ısınma" iki koşula eşit bölünür. Sonra iki şeye bak: **(1)** A ile B arasındaki fark, **(2)** ilk iki tur ile son iki tur arasındaki fark. İkincisi birincisinden büyükse o gün seni en çok etkileyen şey koşul değil **zaman**dı — bu da ilginç bir bulgu. Sınırı: ABBA yalnızca düzenli (doğrusal) kaymayı dengeler; ilk duyduğun kelimeden sonra aniden "kilitlenme" gibi sıçramalı değişimleri ve telkinin sızmasını dengeleyemez — telkinin hep en sonda kalmasının nedeni bu. *(Genel deney tasarımı ilkesi; bu illüzyonda ayrıca test edilmiş değil.)*
 
 ---
 
@@ -206,9 +207,10 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 | **`ka-ra`** | `ka-ra` + `ra-ka` | *kara, arka, arak, karak, raka, ara* |
 | **`ge-ce`** | `ge-ce` + `ce-ge` | *gece, ece, geçer, hece, nece* |
 
-1. **Kurulum (1 dk):** İki hoparlörün ortasına, 1–1,5 m uzağa otur (dengeli, kulak yormayan seviye). Kâğıda 3 sütun çiz: **`SOL`** | **`ORTA`** | **`SAĞ`**. Diana Deutsch'un kamuya açık *Phantom Words* demolarını ya da yukarıdaki Türkçe kelimelerden birinin %50 offset'li stereo döngüsünü aç *(tarayıcıda 3-formantlı sentetik döngü kullanıyorsan ilk 10–15 sn'yi "konuşma moduna alışma" ısınması say; ses başta elektronik vızıltı gibi gelip birden heceye oturursa bu tamamen normaldir — Remez et al., 2011; Stachurski et al., 2015)*.
+1. **Kurulum (1 dk):** İki hoparlörün ortasına, 1–1,5 m uzağa otur (dengeli, kulak yormayan seviye). Kâğıda 3 sütun çiz: **`SOL`** | **`ORTA`** | **`SAĞ`**. Diana Deutsch'un kamuya açık *Phantom Words* demolarını ya da yukarıdaki Türkçe kelimelerden birinin %50 kaymalı stereo döngüsünü aç. *Sentetik döngüde ilk 10–15 sn elektronik vızıltı gibi gelip sonra birden heceye oturabilir; bu normal (Remez et al., 2011; Stachurski et al., 2015).*
 2. **Tur 1 — Öne Dönük (2–3 dk):** İlk 15–20 saniye ses çorbası normaldir. Beliren her kelime, hece veya aksan için **sadece geldiği yöne** (`SOL` / `ORTA` / `SAĞ`) bir çentik at — tercihen gözler kapalı; kelimenin kendisini Mola'da yaz (tur içi yazı, kendi kelimeni bir sonraki döngüde altyazıya çevirebilir — Sohoglu et al., 2014). **İpucu:** Başını 5–10 cm yana kaydır; oda girişimi değiştiği için kelimenin aniden şekil değiştirdiğini görebilirsin.
-3. **Mola (30 sn):** Sesi durdur ve gözlerin hâlâ kapalıyken çentiklerin yanına hatırladığın kelimeleri ekle. Türkçe (L1) mi, İngilizce (L2) mi, yoksa o gün aklını kurcalayan bir tema mı baskın? *(İki dilli mini-sınama: Tur 2'ye geçmeden önce kâğıda 2 İngilizce veya 2 Türkçe hedef hece yazıp 5 saniye bakarsan, yazılı L1/L2 ipucunun kilitlendiğin dili nasıl kaydırdığını doğrudan görebilirsin — Sohoglu et al., 2014; Giraldi et al., 2026.)*
+3. **Mola (30 sn):** Sesi durdur; gözlerin hâlâ kapalıyken çentiklerin yanına hatırladığın kelimeleri ekle. Türkçe mi, İngilizce mi, yoksa o gün aklını kurcalayan bir tema mı baskın?
+   - *İki dilli mini-sınama (opsiyonel, telkin sayılır):* Tur 2'den önce kâğıda 2 İngilizce ya da 2 Türkçe hece yazıp 5 sn bak; kilitlendiğin dil kayıyor mu? (Sohoglu et al., 2014; Giraldi et al., 2026)
 4. **Tur 2 — Yön Kontrolü (2–3 dk, opsiyonel):** Sandalyeni 180° çevirip hoparlörlere **sırtını dön** ve yine **kendi bedenine göre** `SOL` / `ORTA` / `SAĞ` not al. Sağlaksan hoparlörler yer değiştirdiği hâlde kelimeler hâlâ **kendi sağından** mı daha sık geliyor? (Deutsch et al., 2019 mini-replikasyonu.)
 5. **Mini-Bonus — 60 Saniyelik Artikülasyon Baskılama (Opsiyonel):** Kayıt akarken dilinin ucunu hafifçe dişlerinin arasında tut ya da kısık bir *"mmmm"* mırıldan. Motor sistemi meşgul etmek *Phantom Words*'ü yavaşlatıyor mu, yoksa hiç etkilemiyor mu? (Sato et al., 2006 sınırı testi.)
 
@@ -343,6 +345,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 
 - **2026-12-27 13:55 (GMT+3) · Mikro-Yayın Evi:** Kübel, Fiedler & Wittmann (2021) örneklemi bilinçli olarak *önceden meditasyon deneyimi olan* 67 kişiden seçilmiş ve renk→süre etkisi yol analizinde tamamen uyarılmışlık aracılığıyla işliyor (PubMed özeti). Dosya #004'te Kübel karşılaştırması anılırken bu genelleme sınırı tek satırla düşülebilir; açık soru: işitsel pareidolia turlarında gürültü rengi de süre tahminini *uyarılmışlık üzerinden* mi kaydırıyor? (Gözlem Kartı'na opsiyonel 1–5 "tetikte hissetme" satırı adayı.)
 
+- **2026-12-27 16:31 (GMT+3) · Mikro-Ürün Atölyesi (ABBA/BAAB kör 4 tur & oturum içi sıra etkisi — `v14`'te işlendi):** Hayalet ses olayları oturum boyunca artıyorsa bu doğrusal sıra etkisi, düz kontrol ↔ zarf koşulu farkından büyük olabilir mi? → *`v14` yanıtı:* Bölüm 3 kurallarına "Isınan sen misin, ses mi?" ABBA notu eklendi: ABBA'nın sabit hızlı kaymayı iki koşula eşit böldüğü ama sıçramalı kilitlenmeyi ve telkin sızmasını dengelemediği; "A↔B farkı" ile "ilk iki ↔ son iki tur farkı"nın yan yana okunması önerildi. Genel yöntem ilkesi olarak etiketlendi; yeni kaynak eklenmedi.
+
 ## 7. Sürüm Notları
 - **v0 — 2026-12-24 11:25 (GMT+3):** Dosya #003 final yayını sonrası aktif taslak Dosya #004 için sıfırlandı.
 - **v1 — 2026-12-24 12:35 (GMT+3):** Dosya #004 *İşitsel Pareidolia ve Hayalet Kelimeler* başlatıldı; ilk bilimsel iskelet ve iki varyantlı deney protokolü kuruldu.
@@ -416,6 +420,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
   - **Bölüm 3 tek okumada akıyor:** Varyant A'nın opsiyonel 5. adımı (spektral profil + uzaklık sorusu) ve göz kapalı modu tek bir "İsteğe Bağlı Ekler" kutusunda toplandı; ana tur 4 adıma indi.
   - **Çapraz not işlendi:** Mikro-Ürün Atölyesi'nin 10:40 notuna yanıt olarak "Sıra kuralı — telkin hep en sona" eklendi; Durum satırındaki eski sürüm etiketi düzeltildi; dosya sonundaki ayrı çapraz not bölümü Bölüm 6'ya taşındı.
   - **Sonraki (`v14`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) finalinden önce yalnızca okuma provası: Varyant B'nin 1. ve 3. adımlarındaki uzun parantez içlerini kısalt ve kaynakçada metinde artık anılmayan künye kalmadığını kontrol et. Dosya #005 aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
-
-## Çapraz Beyin Fırtınası Notları
-- **Mikro-Ürün Atölyesi 2026-12-27 16:31 (GMT+3):** Prototipe dengeli sıralı (ABBA/BAAB) kör 4 turluk protokol eklendi. Açık soru: hayalet ses algısında olay sayısı oturum içinde zamanla artıyorsa (beklenti/duyarlılaşma), bu doğrusal sıra etkisi düz kontrol ile zarf koşulu arasındaki farktan daha mı büyük? Protokol sonucundaki "ilk iki ↔ son iki tur" karşılaştırması bunu kaba biçimde görünür kılıyor; dosyada sıra etkileri / karşı dengeleme için kısa bir yöntem notu değerlendirilebilir.
+- **v14 (2026-12-27 18:35 GMT+3) — Okuma provası turu:**
+  - **Varyant B sadeleşti:** 1. adımdaki uzun parantez tek kısa italik cümleye, 3. adımdaki iki dilli mini-sınama ayrı ve "telkin sayılır" etiketli bir alt maddeye indi (sıra kuralıyla tutarlı).
+  - **Kaynakça denetimi:** 54 künyenin her biri için metin gövdesinde en az bir atıf olduğu tek tek kontrol edildi; artık anılmayan künye bulunmadı. Yeni kaynak eklenmedi.
+  - **Çapraz not işlendi:** Mikro-Ürün Atölyesi'nin 16:31 ABBA notu Bölüm 3'e "Isınan sen misin, ses mi?" kuralı olarak yedirildi ve Bölüm 6'ya taşındı.
+  - **Sonraki (`v15`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) finalinde yalnızca son okuma: dosyanın tamamı 100 bin karakteri aştığı için final sürümde Bölüm 6–7'nin (çapraz notlar ve sürüm geçmişi) kısaltılmış bir özetle değiştirilmesini değerlendir. Final sonrası Dosya #005 için aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
