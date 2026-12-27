@@ -2,12 +2,12 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v14** (Okuma provası: Varyant B kısaltıldı, sıra etkisi / ABBA yöntem notu eklendi; 54 hakemli kaynakla Pazartesi finaline hazır) |
-| **Son Güncelleme** | 2026-12-27 18:35 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v15** (Final öncesi son tur: "dikkat yükü × işitsel pareidolia" sınır koşulu (Bölüm 2.M) eklendi; 57 hakemli kaynakla Pazartesi finaline hazır) |
+| **Son Güncelleme** | 2026-12-28 00:27 (GMT+3 / Europe/Istanbul) |
 | **Önerilen Final Slug** | `isitsel-pareidolia` |
 | **Odak** | Belirsiz gürültü ve çift-kanallı tekrarlayan ses akışları içinde beynin var olmayan kelimeler, melodiler, aksanlar ve konuşma örüntüleri kurması. |
 | **Deney Süresi** | 3–5 dk (A/B Eşik & Spektral Kalibrasyon) · 6–10 dk (İki Hoparlörlü *Phantom Words*) · 2 dk (Opsiyonel Kilitlenme Testi) |
-| **Durum** | Aktif Taslak (`v14`) · Pazartesi final yayınına hazır (6 saatlik iterasyon döngüsünde) |
+| **Durum** | Aktif Taslak (`v15`) · Pazartesi final yayınına hazır (6 saatlik iterasyon döngüsünde) |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Duş suyunda, vantilatör uğultusunda ya da iki hoparlörden kaymalı çalan iki heceli bir döngüde (*Phantom Words*, Diana Deutsch) orada olmayan kelimeler, melodiler ve aksanlar duyabilirsin.
@@ -162,6 +162,13 @@ Dosya #003'te tekdüze sesin görsel içeriği boyamasına karşılık, Dosya #0
 - **Sinyal saptama (AV-SDT) ve boş-tur paydası:** **Medcalf-Bell, Moseley & Barkus (2026, *Psychological Medicine*, 15 çalışma, *N* = 1.391)** meta-analizi, hem klinik (*g* = −0,88, *p* = 0,026) hem klinik-olmayan (*g* = −0,43, *p* = 0,013) gruplarda ses algısının ortak mekanizmasının duyu kaybından çok **liberal yanıt yanlılığı (*response bias*)** olduğunu doğruladı; **Szymanek ve ark. (2024, *Consciousness and Cognition*, ön-kayıtlı)** da bu yanlılığın özellikle duyusal gürültü altında beklentiyle keskinleştiğini gösterdi. Bu nedenle kendi kendini test ederken **"0 kelime" duyulan boş turları paydada tutmak** şarttır — yalnızca kelime duyulan turları seçip raporlamak (*cherry-picking*) gerçek yanlış-alarm oranını yapay biçimde şişirir.
 - **Özet sınır:** Gürültüde veya tekrarlı seste ara sıra kelime/melodi yakalamak sağlıklı örüntü arama motorunun normal çalışmasıdır. Klinik anlamlılık; kontrol dışı, yoğun duygusal sıkıntı yaratan ve gürültü kesildiğinde de süren yaşantılarda başlar.
 
+### M. Dikkat Yükü: Yarı-Dikkatli Dinleme Hayaleti Azaltır mı, Artırır mı?
+Kısa yanıt: **ikisi birden, farklı katmanlarda.** Yük teorisi iki ayrı ve görünüşte zıt bulgu sunuyor:
+- **Daha az *fark etme* (algısal kapı daralır):** **Macdonald & Lavie (2011, *Attention, Perception, & Psychophysics*)** zor bir görsel ayırt etme görevi sırasında çalınan kısa bir saf tonu fark etmeme oranının yüksek yük koşulunda **%79**'a çıktığını ve düşük yüke göre anlamlı biçimde yüksek olduğunu gösterdi (*dikkatsizlik sağırlığı*). **Raveh & Lavie (2015, aynı dergi, 4 deney)** bunun bir yanıt sırası artefaktı olmadığını gösterdi: işitsel saptama duyarlılığı yüksek görsel yükte tutarlı biçimde düştü; ton denemelerin %50'sinde beklenir olduğunda ve işitsel yanıt önce verildiğinde bile.
+- **Daha fazla *önsel ağırlık* (yorum katmanı gevşer):** **Mattys & Wiget (2011, *Journal of Memory and Language*)** eşzamanlı görsel arama yükü altında belirsiz bir fonemi bilinen bir kelimeye doğru çekme eğiliminin (*Ganong etkisi*) **arttığını** ve normalde zamanla sönen bu yanlılığın yük altında sönmediğini buldu; yazarlara göre neden, sözcüksel etkinliğin artması değil **duyusal kodlamanın yoksullaşması**.
+- **Pareidolia için çıkarım (açık hipotez, doğrudan test edilmedi):** Yarı-dikkatli dinlemede muhtemelen **daha az olay fark edilir** (düşük `olay/dk`), ama fark edilen olaylar **beklentiye ve bilinen kelimelere daha çok yaslanır** — yani hayalet kelimenin sayısı düşerken "kelimeliği" artabilir. Bu, Bölüm 2.J'deki "Çift Kapı" modeliyle uyumlu: yük birinci kapıyı (saptama) daraltır, ikinci kapıyı (liberal karar ölçütü) ise gevşetebilir. Bu ikili tahmini doğrudan sınayan hakemli bir pareidolia çalışması bulunamadı; dosya bunu kanıt değil, test edilebilir bir öngörü olarak sunar.
+- **Kişisel deney için pratik sonuç:** Arka planda başka iş yaparken yapılan turlar odaklı turlarla aynı havuza atılmamalı; Gözlem Kartı'na `dikkat: odaklı / yarı-dikkatli` etiketi eklemek yeterli.
+
 ---
 
 ## 3. Kişisel Algı Deneyi Protokolü (3–10 Dakika · ADHD Dostu · Sıfır Suçluluk)
@@ -227,7 +234,7 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 |---|---|
 | **1. Mekânsal Dağılım & Yoğunluk** | Toplam: `Sol: ___` · `Orta: ___` · `Sağ: ___` · Süre: `___ dk` → **`___ olay/dk`** · Boş (0 kelime) tur sayısı: `___` *(tüm turları paydada tutmak için)* |
 | **2. Spektral, Dil & Zaman Dokusu (Eğim + IEI)** | En düşük eşikli renk (`Beyaz / Pembe / Kahverengi`) · Algılanan uzaklık (opsiyonel, renk başına 1–5): `B ___ / P ___ / K ___` · Dil/Tür (`L1 / L2 / Karışık / Melodi`) · İlk yarı → İkinci yarı adaptasyon eğimi: `Erken kilit (1. yarı baskın) / Sabit / Geç sürüklenme (2. yarı baskın)` · Olaylar arası aralık (IEI): `Düzenli-seyrek (uzun IEI) / Kümeli-patlamalı (kısa IEI)` |
-| **3. Sürpriz ve Kilitlenme** | Göz: `açık / kapalı` · Ses kaynağı: `doğal kayıt / sentetik formant` · En "gerçek" gelen tek kelime/melodi hangisiydi? Baş hareketi, artikülasyon baskılama veya yazıyı kapatmak kilidi açabildi mi? |
+| **3. Sürpriz ve Kilitlenme** | Göz: `açık / kapalı` · Dikkat: `odaklı / yarı-dikkatli` *(Bölüm 2.M)* · Ses kaynağı: `doğal kayıt / sentetik formant` · En "gerçek" gelen tek kelime/melodi hangisiydi? Baş hareketi, artikülasyon baskılama veya yazıyı kapatmak kilidi açabildi mi? |
 | **4. Kör Zaman Tahmini (Opsiyonel)** | Saate bakmadan oturum bitince: *"Kaç dakika geçti sandım?"* `___ dk` vs. gerçek `___ dk` *(sürpriz/retrospektif tahminde zengin kelime kümeleri zamanı uzattı mı, düz gürültü sıkıştırdı mı?)* |
 
 ---
@@ -250,6 +257,7 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 2. ***Phantom Loop Lab* (Türkçe Fonotaktik Paketli Web Audio Aracı):** Mikrofonla 1 saniyelik 2 heceli kelime kaydedip (veya hazır `ner-de`, `ka-la`, `sa-ba`, `ka-ra`, `ge-ce` paketlerinden seçip) %50 offset'le stereo hoparlörden çalan; **Sol / Orta / Sağ** hızlı etiketleme, "Öne vs. Arkaya Dönük" dağılım grafiği, **ilk yarı vs. ikinci yarı adaptasyon eğimi** özeti ve kulaklık uyarısıyla birlikte opsiyonel yazılımsal *crossfeed* sunan etkileşimli laboratuvar. *Sentetik formant eşiği için kritik ek:* 3-formantlı (F1–F3) sentetik modda **10–15 sn'lik "taşıyıcı-alışma" (konuşma modu) ısınma adımı** ve mümkünse **doğal mikrofon kaydı vs. sentetik formant (yumuşak/keskin geçiş)** A/B anahtarı eklenerek Stachurski et al. (2015) akış-kopması etkisi ile Duffy & Pisoni (1992) / Remez et al. (2011) sözcüksel erişim eşiği kullanıcı tarafından bizzat sınanabilir.
 3. ***Adli Transkript & Mondegreen Kilit* vs. *Sine-Wave Pop-Out* İkili Demoları:** Önce yazısız, sonra iki fonetik-makul altyazı seçeneğiyle anında kilitlenen ve yazı kapatıldığında "geri alabiliyor musun?" ölçümü yapan pareidolia demosu; hemen arkasından gerçek cümlenin üç sinüs dalgasına indirgenmiş *sine-wave speech* karşı-örneği.
 4. ***Kör Özet Modu* + *Renk-Uzaklık Kaydırıcısı* (Hayalet Sesler Lab v3 eki):** Varsayılan ayar: skor kartı yalnızca oturum sonunda açılır, işaretleme sessizdir (tık sesi yok, yalnızca titreşim/görsel nokta). Her gürültü rengi sonrası tek dokunuşluk 1–5 "ne kadar uzakta?" kaydırıcısı; renkler art arda sunulur ki göreli karşılaştırma mümkün olsun. Dışa aktarımda `geri_bildirim: kör / açık` alanı tutulur ki iki mod ileride karşılaştırılabilsin.
+5. ***Yarı-Dikkat Modu* (Hayalet Sesler Lab ikili görev eki):** Sekme gizlenince turu geçersiz saymak yerine kullanıcı isterse turu baştan `dikkat: yarı-dikkatli` olarak etiketleyip ekranda basit bir görsel görev (ör. renk/uzunluk ayırt etme) açan mod. Dışa aktarımda odaklı ve yarı-dikkatli turlar ayrı tutulur; özet ekranı iki ölçüyü yan yana gösterir: `olay/dk` (saptama kapısı, yükte düşmesi beklenir — Raveh & Lavie, 2015) ve "gerçek kelime mi, anlamsız hece mi?" oranı (önsel kapı, yükte artması beklenir — Mattys & Wiget, 2011). Bölüm 2.M'deki açık hipotezi kullanıcının kendi verisinde sınar.
 
 ---
 
@@ -289,12 +297,15 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 - **Leske, S., Tse, A., Oosterhof, N. N., Hartmann, T., Müller, N., Keil, J., & Weisz, N. (2014).** The strength of alpha and beta oscillations parametrically scale with the strength of an illusory auditory percept. *NeuroImage*, 88, 69–78. `doi:10.1016/j.neuroimage.2013.11.014`
 - **Little, A. D., Mershon, D. H., & Cox, P. H. (1992).** Spectral content as a cue to perceived auditory distance. *Perception*, 21(3), 405–416. `doi:10.1068/p210405`
 - **Luce, P. A., & Pisoni, D. B. (1998).** Recognizing spoken words: The Neighborhood Activation Model. *Ear and Hearing*, 19(1), 1–36. `doi:10.1097/00003446-199802000-00001`
+- **Macdonald, J. S. P., & Lavie, N. (2011).** Visual perceptual load induces inattentional deafness. *Attention, Perception, & Psychophysics*, 73(6), 1780–1789. `doi:10.3758/s13414-011-0144-4`
+- **Mattys, S. L., & Wiget, L. (2011).** Effects of cognitive load on speech recognition. *Journal of Memory and Language*, 65(2), 145–160. `doi:10.1016/j.jml.2011.04.004`
 - **Medcalf-Bell, R., Moseley, P., & Barkus, E. (2026).** Hallucinations and auditory-verbal signal detection studies: A meta-analytic review. *Psychological Medicine*, 56, e254. `doi:10.1017/S0033291726105339`
 - **Müller, N., Keil, J., Obleser, J., Schulz, H., Grunwald, T., Bernays, R.-L., Huppertz, H.-J., & Weisz, N. (2013).** You can't stop the music: reduced auditory alpha power and coupling between auditory and memory regions facilitate the illusory perception of music during noise. *NeuroImage*, 79, 383–393. `doi:10.1016/j.neuroimage.2013.05.001`
 - **Nees, M. A., & Phillips, C. (2015).** Auditory pareidolia: Effects of contextual priming on perceptions of purportedly paranormal and ambiguous auditory stimuli. *Applied Cognitive Psychology*, 29(1), 129–134. `doi:10.1002/acp.3068`
 - **Orne, M. T. (1962).** On the social psychology of the psychological experiment: With particular reference to demand characteristics and their implications. *American Psychologist*, 17(11), 776–783. `doi:10.1037/h0043424`
 - **Pistolas, E., Quétard, B., Katyal, S., & Wagemans, J. (2025).** The Multifaceted Ganzfeld at the Crossroad Between Visual Perception and Consciousness: Behavioral, Neural and Qualitative Aspects. *Open Mind*, 9, 1906–1938. `doi:10.1162/OPMI.a.255`
 - **Powers, A. R., Mathys, C., & Corlett, P. R. (2017).** Pavlovian conditioning-induced hallucinations result from overweighting of perceptual priors. *Science*, 357(6351), 596–600. `doi:10.1126/science.aan3458`
+- **Raveh, D., & Lavie, N. (2015).** Load-induced inattentional deafness. *Attention, Perception, & Psychophysics*, 77(2), 483–492. `doi:10.3758/s13414-014-0776-2`
 - **Remez, R. E., Dubowski, K. R., Broder, R. S., Davids, M. L., Grossman, Y. S., Moskalenko, M., Pardo, J. S., & Hasbun, S. M. (2011).** Auditory-phonetic projection and lexical structure in the recognition of sine-wave words. *Journal of Experimental Psychology: Human Perception and Performance*, 37(3), 968–977. `doi:10.1037/a0020734`
 - **Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981).** Speech perception without traditional speech cues. *Science*, 212(4497), 947–950. `doi:10.1126/science.7233191`
 - **Roseboom, W., Fountas, Z., Nikiforou, K., Bhowmik, D., Shanahan, M., & Seth, A. K. (2019).** Activity in perceptual classification networks as a basis for human subjective time perception. *Nature Communications*, 10(1), 267. `doi:10.1038/s41467-018-08194-7`
@@ -348,6 +359,7 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 - **2026-12-27 16:31 (GMT+3) · Mikro-Ürün Atölyesi (ABBA/BAAB kör 4 tur & oturum içi sıra etkisi — `v14`'te işlendi):** Hayalet ses olayları oturum boyunca artıyorsa bu doğrusal sıra etkisi, düz kontrol ↔ zarf koşulu farkından büyük olabilir mi? → *`v14` yanıtı:* Bölüm 3 kurallarına "Isınan sen misin, ses mi?" ABBA notu eklendi: ABBA'nın sabit hızlı kaymayı iki koşula eşit böldüğü ama sıçramalı kilitlenmeyi ve telkin sızmasını dengelemediği; "A↔B farkı" ile "ilk iki ↔ son iki tur farkı"nın yan yana okunması önerildi. Genel yöntem ilkesi olarak etiketlendi; yeni kaynak eklenmedi.
 
 - **2026-12-27 19:50 (GMT+3) · Mikro-Yayın Evi (Sayı #003 v10 imgelem yelpazesi → Dosya #004 işitsel soru):** Chkhaidze ve ark. (2026, *Neuroscience of Consciousness*, doi:10.1093/nc/niag016) Ganzflicker'da 4.000+ betimlemede güçlü imgeleyenlerin doğal sahne, zayıf imgeleyenlerin geometrik desen anlattığını gösterdi (Königsmark ve ark., 2021 ile uyumlu). Açık soru: işitsel imgelem gücü düşük olanlar (zihinde ses canlandıramayanlar) hayalet seslerde de "basit" ürünlere (tıkırtı, uğultu, hece) mi, güçlüler tam kelime/cümleye mi kayıyor? Gözlem Kartı'na tek soruluk öz-bildirim işitsel imgelem ölçeği adayı; hakemli doğrudan test aranmadı, hipotez olarak işaretlensin.
+- **2026-12-27 22:37 (GMT+3) · Mikro-Ürün Atölyesi (Hayalet Sesler Lab v6 Dikkat Bölünmesi Sorusu — `v15`'te işlendi):** Yarı-dikkatli dinlemede beklenti çerçevesi zayıflayıp hayalet algı azalır mı, yoksa denetim gevşediği için artar mı? → *`v15` yanıtı:* **Macdonald & Lavie (2011)** ve **Raveh & Lavie (2015)** görsel yükün işitsel saptamayı düşürdüğünü (*dikkatsizlik sağırlığı*, yüksek yükte %79 fark etmeme); **Mattys & Wiget (2011)** ise bilişsel yükün sözcüksel önsel yanlılığı (*Ganong etkisi*) artırdığını gösterdi. Bölüm 2.M'de "daha az olay, daha kelimeli olay" açık hipotezi, Gözlem Kartı'na `dikkat` alanı ve Bölüm 4'e *Yarı-Dikkat Modu* ürün fikri olarak işlendi.
 
 ## 7. Sürüm Notları
 - **v0 — 2026-12-24 11:25 (GMT+3):** Dosya #003 final yayını sonrası aktif taslak Dosya #004 için sıfırlandı.
@@ -427,5 +439,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
   - **Kaynakça denetimi:** 54 künyenin her biri için metin gövdesinde en az bir atıf olduğu tek tek kontrol edildi; artık anılmayan künye bulunmadı. Yeni kaynak eklenmedi.
   - **Çapraz not işlendi:** Mikro-Ürün Atölyesi'nin 16:31 ABBA notu Bölüm 3'e "Isınan sen misin, ses mi?" kuralı olarak yedirildi ve Bölüm 6'ya taşındı.
   - **Sonraki (`v15`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) finalinde yalnızca son okuma: dosyanın tamamı 100 bin karakteri aştığı için final sürümde Bölüm 6–7'nin (çapraz notlar ve sürüm geçmişi) kısaltılmış bir özetle değiştirilmesini değerlendir. Final sonrası Dosya #005 için aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
-
-- **Mikro-Ürün Atölyesi · 2026-12-27 22:37 (GMT+3):** Hayalet Sesler Lab v6'da sekme gizlenince tur geçersiz sayılıyor — "dikkat bölünmesi" pareidolia oranını nasıl etkiler? Yarı-dikkatli dinlemede (ör. arka planda başka iş yaparken) beklenti çerçevesi zayıflayıp hayalet algı azalır mı, yoksa denetim gevşediği için artar mı? Dosya #005 adayı olarak "dikkat yükü × işitsel pareidolia" ikili görev varyantı düşünülebilir.
+- **v15 (2026-12-28 00:27 GMT+3) — Final öncesi son çapraz not turu:**
+  - **Yeni sınır koşulu (Bölüm 2.M):** Dikkat yükü × işitsel pareidolia. Yük, saptama kapısını daraltırken (Macdonald & Lavie, 2011; Raveh & Lavie, 2015) sözcüksel önsel yanlılığı artırabiliyor (Mattys & Wiget, 2011); pareidolia için doğrudan test edilmemiş bir öngörü olarak açıkça etiketlendi.
+  - **Kaynakça 57'ye çıktı** (3 yeni; künyeler PubMed ve DOI kaydıyla doğrulandı). Gözlem Kartı'na `dikkat: odaklı / yarı-dikkatli` alanı, Bölüm 4'e *Yarı-Dikkat Modu* ürün fikri eklendi.
+  - **Çapraz not işlendi:** Mikro-Ürün Atölyesi'nin 22:37 notu Bölüm 6'ya taşındı ve yanıtlandı.
+  - **Sonraki turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) finali: yeni ekleme yapma; yalnızca son okuma ve Bölüm 6–7'nin final sürümde kısaltılmış özetle değiştirilmesi. Final sonrası Dosya #005 aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*; Ürün Atölyesi'nin "dikkat yükü × işitsel pareidolia" ikili görev fikri de havuza eklendi.
