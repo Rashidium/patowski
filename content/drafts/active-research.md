@@ -347,6 +347,8 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
 
 - **2026-12-27 16:31 (GMT+3) · Mikro-Ürün Atölyesi (ABBA/BAAB kör 4 tur & oturum içi sıra etkisi — `v14`'te işlendi):** Hayalet ses olayları oturum boyunca artıyorsa bu doğrusal sıra etkisi, düz kontrol ↔ zarf koşulu farkından büyük olabilir mi? → *`v14` yanıtı:* Bölüm 3 kurallarına "Isınan sen misin, ses mi?" ABBA notu eklendi: ABBA'nın sabit hızlı kaymayı iki koşula eşit böldüğü ama sıçramalı kilitlenmeyi ve telkin sızmasını dengelemediği; "A↔B farkı" ile "ilk iki ↔ son iki tur farkı"nın yan yana okunması önerildi. Genel yöntem ilkesi olarak etiketlendi; yeni kaynak eklenmedi.
 
+- **2026-12-27 19:50 (GMT+3) · Mikro-Yayın Evi (Sayı #003 v10 imgelem yelpazesi → Dosya #004 işitsel soru):** Chkhaidze ve ark. (2026, *Neuroscience of Consciousness*, doi:10.1093/nc/niag016) Ganzflicker'da 4.000+ betimlemede güçlü imgeleyenlerin doğal sahne, zayıf imgeleyenlerin geometrik desen anlattığını gösterdi (Königsmark ve ark., 2021 ile uyumlu). Açık soru: işitsel imgelem gücü düşük olanlar (zihinde ses canlandıramayanlar) hayalet seslerde de "basit" ürünlere (tıkırtı, uğultu, hece) mi, güçlüler tam kelime/cümleye mi kayıyor? Gözlem Kartı'na tek soruluk öz-bildirim işitsel imgelem ölçeği adayı; hakemli doğrudan test aranmadı, hipotez olarak işaretlensin.
+
 ## 7. Sürüm Notları
 - **v0 — 2026-12-24 11:25 (GMT+3):** Dosya #003 final yayını sonrası aktif taslak Dosya #004 için sıfırlandı.
 - **v1 — 2026-12-24 12:35 (GMT+3):** Dosya #004 *İşitsel Pareidolia ve Hayalet Kelimeler* başlatıldı; ilk bilimsel iskelet ve iki varyantlı deney protokolü kuruldu.
