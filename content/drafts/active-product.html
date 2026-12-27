@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v3)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) ve klavye/dokunmatik hızlı kayıt.">
+  <title>Hayalet Sesler Lab (v4)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu ve panoya kopyalanabilir düz metin özet.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -685,6 +685,10 @@
     .sum-insights { margin: 0 0 14px; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
     .sum-insights li { margin-bottom: 6px; }
     .sum-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+    .blind-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; font-size: 0.9rem; }
+    .blind-row input { width: 18px; height: 18px; accent-color: #38bdf8; }
+    .ab-delta { margin-top: 8px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .ab-delta b { color: #e8eef9; }
     .sum-timeline { position: relative; height: 26px; background: #0d1424; border: 1px solid #22314f; border-radius: 8px; margin: 4px 0 12px; }
     .sum-timeline em { position: absolute; top: 4px; width: 3px; height: 16px; border-radius: 2px; transform: translateX(-1px); }
     .sum-timeline .half { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #3a4c70; }
@@ -945,6 +949,10 @@
         <button class="btn-ghost btn-sm" id="clearHistoryBtn" type="button">Geçmişi Temizle</button>
       </h2>
       <p class="hint">Sadece kelime duyulan turları değil, 0 olaylı kontrol turlarını da kaydeder — böylece seçici raporlama (cherry-picking) yanlılığı oluşmaz.</p>
+      <label class="blind-row" for="blindToggle">
+        <input type="checkbox" id="blindToggle">
+        <span><strong>Kör geri bildirim:</strong> tur sonu özetini ve A/B karşılaştırmasını protokol bitene kadar gizle (sonuçları görmek sonraki turlarda beklentiyi ve yanlış alarmı artırabilir).</span>
+      </label>
       <div style="overflow-x:auto;">
         <table class="history-table">
           <thead>
@@ -963,6 +971,21 @@
       </div>
     </div>
 
+    <!-- v4: KOŞUL KARŞILAŞTIRMASI -->
+    <div class="card">
+      <h2><span>Koşul Karşılaştırması (A/B)</span></h2>
+      <p class="hint">Kayıtlı turları koşula göre toplar. Asıl soru: konuşma benzeri ~5 Hz zarf, düz kontrol gürültüsüne göre algı oranını gerçekten artırıyor mu? Oranlar toplam olay ÷ toplam dakika olarak hesaplanır; boş turlar da paydadadır.</p>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead>
+            <tr><th>Koşul</th><th>Tur</th><th>Dakika</th><th>Olay/dk</th><th>Boş tur</th></tr>
+          </thead>
+          <tbody id="abBody"></tbody>
+        </table>
+      </div>
+      <p class="ab-delta" id="abDelta"></p>
+    </div>
+
     <details>
       <summary>Bilimsel Arka Plan — Neden Olmayan Kelimeler Duyuyoruz?</summary>
       <p><strong>Öngörücü İşleme:</strong> İşitsel korteks, sinyal bulanıklaştığında sol frontal dil bölgelerinden gelen beklentilerle boşluğu doldurur. Bu yüzden belirsiz gürültüde kulağımız sesleri pasifçe kaydetmek yerine aktif olarak hipotez üretir.</p>
@@ -971,6 +994,8 @@
         <li><strong>Phantom Words (Diana Deutsch):</strong> İki heceli bir ses iki kanaldan %50 zaman kaymasıyla döngüye alındığında heceler havada çarpışır ve beyin kendi fonotaktik sözlüğünden var olmayan kelimeler (ör. <em>ner-de</em> → <em>dener, neden, rende</em>) türetir.</li>
         <li><strong>Doğal Ses vs. Sentetik Formant:</strong> Kendi 1 saniyelik doğal ses kaydınla 3-formantlı sentetik havuzu karşılaştırabilirsin; doğal konuşma akustiğindeki mikro-ipuçları önsel beklentileri daha hızlı devreye sokabilir.</li>
         <li><strong>Gözü Kapalı İşaretleme:</strong> Deney sırasında ekrana bakıp kelime yazmak görsel-yazılı çerçeveleme yaratabilir; <code>1 / 2 / 3</code> tuşları veya dokunmatik alt çubukla yalnızca zaman ve yön işaretlemek daha temiz gözlem verir.</li>
+        <li><strong>Kör Geri Bildirim &amp; Telkin:</strong> Kendi sonucunu tur aralarında görmek bir sonraki turda daha liberal yanıt vermeye (daha düşük karar eşiği) yol açabilir; sinyal saptama kuramında bu, gerçek duyarlılık artışı değil yanıt yanlılığı değişimidir. Çok turlu bir protokolde özetleri sona saklamak bu kirlenmeyi azaltır.</li>
+        <li><strong>A/B Karşılaştırmasını Okumak:</strong> Az sayıda kısa turda oranlar çok oynaktır. Koşulların sırasını karıştırmak (ör. kontrol → zarf → zarf → kontrol) yorgunluk ve alışma etkilerini dengeler; tek bir farkı kesin sonuç gibi okumamak gerekir.</li>
         <li><strong>Anlık Kesinti Etkisi:</strong> Sesi aniden durdurduğunda, bir saniye önce "kesin bir fısıltı vardı" hissinin anında buharlaşması algının dışarıda değil öngörücü döngüde kurulduğunu gösterir.</li>
       </ul>
     </details>
@@ -989,6 +1014,7 @@
       <div class="dir-legend" id="summaryDirLegend"></div>
       <ul class="sum-insights" id="summaryInsights"></ul>
       <div class="sum-actions">
+        <button class="btn-ghost" id="summaryCopyBtn" type="button">Özeti Kopyala</button>
         <button class="btn-ghost" id="summaryCloseBtn" type="button">Kapat (Esc)</button>
       </div>
     </div>
@@ -1031,6 +1057,28 @@
     };
 
     const STORAGE_KEY = "hayalet_sesler_lab_v1_history";
+    const BLIND_KEY = "hayalet_sesler_lab_blind";
+    let lastSummaryText = "";
+    let blindMode = false;
+    try { blindMode = localStorage.getItem(BLIND_KEY) === "1"; } catch (_) {}
+
+    const COND_LABELS = { control: "Kontrol (düz gürültü)", envelope: "~5 Hz konuşma zarfı", music: "~2 Hz ritim nabzı", phantom: "Phantom Words" };
+
+    function currentCond() {
+      if (state.mode === "phantom") return "phantom";
+      if (state.modPreset === "flat" || state.modDepth === 0) return "control";
+      return state.modPreset === "speech" ? "envelope" : "music";
+    }
+
+    function inferCond(item) {
+      if (item && typeof item.cond === "string" && COND_LABELS[item.cond]) return item.cond;
+      const d = (item && typeof item.modeDesc === "string") ? item.modeDesc : "";
+      if (d.indexOf("Phantom") === 0) return "phantom";
+      if (d.indexOf("~5Hz") !== -1) return "envelope";
+      if (d.indexOf("~2Hz") !== -1) return "music";
+      if (d.indexOf("Gürültü") === 0) return "control";
+      return null;
+    }
 
     // --- Phoneme Formant Table (F1, F2, F3 in Hz) ---
     const VOWELS = {
@@ -1812,6 +1860,7 @@
       }
 
       history.unshift({
+        cond: currentCond(),
         ts: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
         modeDesc,
         durSec: Math.round(state.elapsedSec),
@@ -1823,6 +1872,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 20)));
       } catch (_) {}
       renderHistory();
+      renderAB();
     }
 
     function renderHistory() {
@@ -1855,6 +1905,113 @@
         });
         historyBody.appendChild(tr);
       });
+    }
+
+    function renderAB() {
+      const body = document.getElementById("abBody");
+      const delta = document.getElementById("abDelta");
+      if (!body || !delta) return;
+      body.innerHTML = "";
+      delta.textContent = "";
+      if (blindMode) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.className = "empty-msg";
+        td.textContent = "Kör geri bildirim açık: karşılaştırma protokol bitene kadar gizli.";
+        tr.appendChild(td);
+        body.appendChild(tr);
+        return;
+      }
+      const agg = {};
+      loadHistory().forEach(item => {
+        const c = inferCond(item);
+        const dur = Number(item.durSec);
+        const cnt = Number(item.count);
+        if (!c || !isFinite(dur) || dur <= 0 || !isFinite(cnt) || cnt < 0) return;
+        if (!agg[c]) agg[c] = { runs: 0, sec: 0, n: 0, empty: 0 };
+        agg[c].runs++;
+        agg[c].sec += dur;
+        agg[c].n += cnt;
+        if (cnt === 0) agg[c].empty++;
+      });
+      const keys = ["control", "envelope", "music", "phantom"].filter(k => agg[k]);
+      if (!keys.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.className = "empty-msg";
+        td.textContent = "Henüz karşılaştırılacak tur yok. Önce bir kontrol, sonra bir ~5 Hz zarf turu dene.";
+        tr.appendChild(td);
+        body.appendChild(tr);
+        return;
+      }
+      const rateOf = a => a.n / Math.max(a.sec / 60, 1 / 60);
+      keys.forEach(k => {
+        const a = agg[k];
+        const tr = document.createElement("tr");
+        [COND_LABELS[k], String(a.runs), (a.sec / 60).toFixed(1), rateOf(a).toFixed(2), a.empty + " / " + a.runs].forEach(t => {
+          const td = document.createElement("td");
+          td.textContent = t;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      const c = agg.control, e = agg.envelope;
+      if (c && e) {
+        const rc = rateOf(c), re = rateOf(e);
+        const b = document.createElement("b");
+        b.textContent = "Zarf − Kontrol: " + (re - rc >= 0 ? "+" : "") + (re - rc).toFixed(2) + " olay/dk";
+        delta.appendChild(b);
+        let msg;
+        if (c.runs < 2 || e.runs < 2) msg = " · Her koşulda en az 2 tur olmadan bu fark çok oynaktır.";
+        else if (rc === 0 && re === 0) msg = " · İki koşulda da algı yok: eşik bu seviyede aşılmamış olabilir; konfor seviyesini 1–2 dB artırmayı dene.";
+        else if (re > rc * 1.5) msg = " · Konuşma ritmi taşıyan gürültüde belirgin biçimde daha çok hayalet algı: öngörücü dil sistemi zarfı \"konuşma\" ipucu olarak kullanıyor olabilir.";
+        else if (re < rc) msg = " · Kontrol daha yüksek: beklenti, yorgunluk veya sıralama etkisi olabilir; koşul sırasını karıştırıp tekrarla.";
+        else msg = " · Fark küçük: bu turlarda zarfın etkisi net değil.";
+        delta.appendChild(document.createTextNode(msg));
+      } else {
+        delta.textContent = "Zarf etkisini görmek için hem kontrol hem ~5 Hz zarf koşulunda tur kaydet.";
+      }
+    }
+
+    function buildSummaryText(S, isNoise, isControl) {
+      const lines = [];
+      lines.push("Hayalet Sesler Lab — Deney Özeti");
+      lines.push((isNoise ? "Mod A · Gürültüden Hayalete" : "Mod B · Phantom Words") + (isControl ? " (kontrol)" : ""));
+      lines.push("Süre: " + formatTime(S.dur));
+      lines.push("Toplam olay: " + S.n + " · Olay/dk: " + S.rate.toFixed(1));
+      lines.push("İlk algı gecikmesi: " + (S.first === null ? "—" : S.first.toFixed(1) + " sn"));
+      lines.push("Medyan olaylar arası aralık: " + (S.n >= 2 ? S.ieiMed.toFixed(1) + " sn" : "—") + " · CV: " + (S.cv === null ? "—" : S.cv.toFixed(2)));
+      lines.push("1. yarı → 2. yarı: " + S.h1 + " → " + S.h2);
+      lines.push("Yön: SOL " + S.dirs["SOL"] + " / ORTA " + S.dirs["ORTA"] + " / SAĞ " + S.dirs["SAĞ"]);
+      if (S.uniqueNotes.length) lines.push("Kelimeler: " + S.uniqueNotes.slice(0, 10).join(", "));
+      return lines.join("\n");
+    }
+
+    function copyText(text) {
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? "Özet panoya kopyalandı" : "Kopyalanamadı — metni elle seçebilirsin");
+        } catch (_) {
+          showToast("Kopyalanamadı");
+        }
+      };
+      if (!text) { showToast("Kopyalanacak özet yok"); return; }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("Özet panoya kopyalandı"), fallback);
+      } else {
+        fallback();
+      }
     }
 
     function syncTransportUI() {
@@ -1999,6 +2156,10 @@
 
     function showSummary() {
       if (state.elapsedSec < 10) return;
+      if (blindMode) {
+        showToast("Tur kaydedildi · kör geri bildirim açık, özet gizli");
+        return;
+      }
       const S = computeSummary();
       const modal = document.getElementById("summaryModal");
       const grid = document.getElementById("summaryGrid");
@@ -2081,6 +2242,7 @@
         list.appendChild(li);
       });
 
+      lastSummaryText = buildSummaryText(S, isNoise, isControl);
       modal.classList.remove("hidden");
       summaryOpen = true;
       const closeBtn = document.getElementById("summaryCloseBtn");
@@ -2285,6 +2447,7 @@
     clearHistoryBtn.addEventListener("click", () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       renderHistory();
+      renderAB();
       showToast("Yerel geçmiş temizlendi");
     });
 
@@ -2341,6 +2504,15 @@
     window.addEventListener("resize", resizeScope);
 
     document.getElementById("summaryCloseBtn").addEventListener("click", hideSummary);
+    document.getElementById("summaryCopyBtn").addEventListener("click", () => copyText(lastSummaryText));
+    const blindToggle = document.getElementById("blindToggle");
+    blindToggle.checked = blindMode;
+    blindToggle.addEventListener("change", () => {
+      blindMode = blindToggle.checked;
+      try { localStorage.setItem(BLIND_KEY, blindMode ? "1" : "0"); } catch (_) {}
+      renderAB();
+      showToast(blindMode ? "Kör geri bildirim açık" : "Kör geri bildirim kapalı · sonuçlar görünür");
+    });
     document.getElementById("summaryModal").addEventListener("click", e => {
       if (e.target && e.target.id === "summaryModal") hideSummary();
     });
@@ -2350,6 +2522,7 @@
     syncVoiceUI();
     updateScopeLabels();
     renderHistory();
+    renderAB();
     drawScope();
   })();
   </script>

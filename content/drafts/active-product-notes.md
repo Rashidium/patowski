@@ -1,6 +1,6 @@
 # Aktif Ürün Geliştirme Günlüğü
 
-- **Aktif Prototip:** *Hayalet Sesler Lab* (`v3`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
+- **Aktif Prototip:** *Hayalet Sesler Lab* (`v4`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
 - **Önceki Teslim:** `2026-12-26-ganzfeld-studyo.html` (*Ganzfeld Stüdyo*, v12)
 
 ## Sürüm Notları
@@ -34,3 +34,12 @@
     - Bilinçli tasarım kararı: işaretleme anına sesli "tık" geri bildirimi eklenmedi (dinlenen gürültüye yapı ekleyip ölçümü kirletirdi).
   - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı.
   - **Bir Sonraki Tur Önerisi (v4):** "Kör geri bildirim" seçeneği (özet kartını çok turlu protokol bitene kadar gizleyip telkin kaynaklı yanlış alarm artışını önleme), kontrol ↔ ~5 Hz zarf turlarını yan yana karşılaştıran mini A/B tablo ve özetin panoya düz metin olarak kopyalanması.
+
+- **v4 — 2026-12-27 10:40 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v3 sonrası önerilen üç ince iyileştirme eklendi:
+    - **Kör Geri Bildirim Modu:** Yerel günlük kartında anahtar (tercih `localStorage`'da kalır). Açıkken tur sonu özet kartı açılmaz, yalnızca "tur kaydedildi" bildirimi çıkar ve A/B tablosu gizlenir — çok turlu protokolde sonuçları görmenin yanıt eşiğini kaydırmasını (telkin kaynaklı yanlış alarm artışı) önlemek için.
+    - **Koşul Karşılaştırması (A/B) Tablosu:** Kayıtlı turları Kontrol / ~5 Hz zarf / ~2 Hz ritim / Phantom Words koşullarına göre toplar (tur, dakika, havuzlanmış olay/dk, boş tur oranı); "Zarf − Kontrol" farkını ve her koşulda en az 2 tur yoksa oynaklık uyarısını gösterir. Yeni kayıtlara `cond` alanı eklendi; eski kayıtların koşulu mod açıklamasından çıkarılır (geriye uyumlu).
+    - **Özeti Kopyala:** Özet kartından düz metin özet panoya kopyalanır (Clipboard API, güvenli olmayan bağlamda `execCommand` yedeği).
+    - Bilimsel arka plana "Kör geri bildirim & telkin" ve "A/B karşılaştırmasını okumak (koşul sırasını karıştırma)" maddeleri eklendi; geçmiş temizlenince A/B tablosu da yenilenir.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı. `<title>` ve `<meta name="description">` güncellendi.
+  - **Bir Sonraki Tur Önerisi (v5):** Kontrol/zarf turlarını rastgele sırada otomatik dizen "4 turluk protokol sihirbazı" (koşul gizli, kör mod varsayılan açık), A/B tablosunun düz metin dışa aktarımı ve mobilde A/B tablosunun kart görünümüne dönüşmesi.

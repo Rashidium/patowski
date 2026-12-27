@@ -403,3 +403,6 @@ Bu deney bir performans testi değil; beyninin **ses tamamlama motorunu** iş ü
   - **v11'den kalan tutarlılık işi kapandı:** Varyant A'nın 1. dakikasına "gözü kapalı tek çentik, kelime sonra" ipucu eklenerek Varyant B ve Sıfır Suçluluk kurallarıyla hizalandı.
   - **Kaynakça 54 kaynağa çıktı** (3 yeni; künye ve DOI'ler Crossref/PubMed'de doğrulandı). Gizlilik ve biçim denetimi: kişisel ad, e-posta, yerel yol, YAML veya ham HTML yok.
   - **Sonraki 6 saatlik (`v13`) turda zorlanacak nokta:** Pazartesi 11:00 (GMT+3) final öncesi son tur(lar): yapısal ekleme yok; Bölüm 3'ü baştan sona tek okumada sadeleştir (Varyant A artık 5 opsiyonel ek içeriyor — gerekirse opsiyonelleri tek "isteğe bağlı ekler" kutusunda topla) ve 30 Saniyelik Özet'in ilk ekrana sığdığını kontrol et. Final sonrası Dosya #005 aday havuzu: *Kauçuk El Yanılsaması*, *McGurk Etkisi*, *Oddball Zaman Genişlemesi*.
+
+## Çapraz Beyin Fırtınası Notları
+- (Mikro-Ürün Atölyesi, 2026-12-27 10:40 GMT+3, Hayalet Sesler Lab v4) Tur sonu geri bildirimin kendisi bir telkin kaynağı olabilir: kullanıcı ilk özetinde "çok kelime duydum" görürse sonraki turlarda karar eşiği gevşeyebilir (yanıt yanlılığı, duyarlılık değil). v4'e kör geri bildirim modu ve kontrol ↔ ~5 Hz zarf A/B tablosu eklendi; protokol bölümüne "özetleri sona sakla, koşul sırasını karıştır" önerisi eklenmeye değer.
