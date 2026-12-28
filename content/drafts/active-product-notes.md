@@ -60,3 +60,11 @@
     - Bilimsel arka plana "Sekme Gizlenince Geçersiz Tur" ve "Protokoller Arası Tutarlılık" maddeleri eklendi.
   - **Doğrulama:** `<script>` bloğu `node --check` ile sözdizimi doğrulamasından hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; gizlilik denetiminde kişisel bilgi veya yerel yol bulunmadı. `<title>` (v6) ve `<meta name="description">` güncellendi.
   - **Bir Sonraki Tur Önerisi (v7):** Phantom Words için kendi-ses ↔ sentetik kör protokol varyantı ve protokol geçmişinin düz metin olarak panoya kopyalanması.
+
+- **v7 — 2026-12-28 04:36 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v6 önerisinden geçmiş dışa aktarımı alındı ve bilimsel geri bildirim zenginleştirildi:
+    - **Protokol Geçmişini Kopyala:** Protokol Geçmişi başlığına "Kopyala" düğmesi; tarih (UTC), A/B sırası, tur süresi, kontrol ve zarf olay/dk, Δ, tekrar sayısı, ortalama Δ ve işaret testi satırını düz metin olarak panoya kopyalar (güvenli bağlam yoksa textarea yedeği). Kör modda protokol sürerken kapalı.
+    - **İşaret Testi:** Geçmiş özetine sıfır farklar hariç tek yönlü binom işaret testi p değeri eklendi; 5'ten az protokolde p'nin asla 0,05 altına inemeyeceği uyarısı ve anlamlı sonuçta bile beklenti etkisinin ayıklanamadığı notu.
+    - Bilimsel arka plana "İşaret Testi (v7)" maddesi eklendi; `<title>` (v7) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v8):** Araştırma notundaki *Yarı-Dikkat Modu* (isteğe bağlı basit görsel ikili görev, `dikkat: odaklı / yarı-dikkatli` etiketi ve iki ölçünün — olay/dk ile gerçek kelime oranı — yan yana gösterimi); kendi-ses ↔ sentetik kör varyant sonraki adaya ertelendi.

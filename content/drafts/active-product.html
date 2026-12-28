@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v6)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu ve birden çok protokolü yan yana gösteren yerel protokol geçmişi.">
+  <title>Hayalet Sesler Lab (v7)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -987,7 +987,7 @@
       <div id="protoResult"></div>
       <!-- v6: Protokol geçmişi -->
       <div class="proto-history" id="protoHistoryWrap">
-        <div class="proto-history-head"><b>Protokol Geçmişi</b> <button type="button" class="ghost-btn" id="protoHistClearBtn">Temizle</button></div>
+        <div class="proto-history-head"><b>Protokol Geçmişi</b> <span><button type="button" class="ghost-btn" id="protoHistCopyBtn">Kopyala</button> <button type="button" class="ghost-btn" id="protoHistClearBtn">Temizle</button></span></div>
         <div id="protoHistory"></div>
       </div>
     </div>
@@ -1052,6 +1052,7 @@
         <li><strong>Anlık Kesinti Etkisi:</strong> Sesi aniden durdurduğunda, bir saniye önce "kesin bir fısıltı vardı" hissinin anında buharlaşması algının dışarıda değil öngörücü döngüde kurulduğunu gösterir.</li>
         <li><strong>Sekme Gizlenince Geçersiz Tur (v6):</strong> Protokol sırasında başka sekmeye geçmek dikkati bölünmüş, kısmen dinlenmiş bir tur üretir; tarayıcılar ayrıca arka plandaki zamanlayıcıları yavaşlatır. Bu tur kaydedilmez, aynı gizli koşul sekmeye dönünce kısa bir hazırlık sonrası baştan çalınır — böylece her koşul eşit dikkat ve eşit süreyle ölçülür.</li>
         <li><strong>Protokoller Arası Tutarlılık (v6):</strong> Tek bir protokolün farkı gürültülüdür. Farklı günlerde yapılan protokollerde "Zarf − Kontrol" farkının işaretinin ne kadar sıklıkla aynı kaldığına bakmak, tek bir büyük farktan daha güvenilir bir merak göstergesidir (ör. 4 protokolün 4'ünde pozitif). Yine de bu bir istatistiksel test değil, kişisel bir eğilim okumasıdır.</li>
+        <li><strong>İşaret Testi (v7):</strong> Sıfır farkı olmayan protokollerde "zarf &gt; kontrol" sayısı, yazı-tura gibi %50 şansla beklenen dağılımla karşılaştırılır (tek yönlü binom işaret testi). Örneğin 5 protokolün 5'inde pozitif fark yalnızca şansla ~%3 olasılıkla çıkar (p ≈ 0,031); 3'te 3 ise p = 0,125'tir ve hiçbir sonuç ifade etmez. Az protokolde test doğası gereği güçsüzdür; ayrıca kişi deneyin amacını bildiği için beklenti etkisi bu testle ayıklanamaz. Bu yüzden p değeri bir "kanıt" değil, kaç protokol daha gerektiğine dair bir pusula olarak gösterilir.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
     </details>
@@ -2439,6 +2440,36 @@
       try { localStorage.setItem(PROTO_KEY, JSON.stringify(list.slice(0, 12))); } catch (_) {}
     }
 
+    // --- v7: İşaret testi ve geçmiş dışa aktarımı ---
+    function signTest(list) {
+      const nz = list.filter(x => x.d !== 0);
+      const n = nz.length, k = nz.filter(x => x.d > 0).length;
+      if (!n) return { n: 0, k: 0, p: 1 };
+      let c = 1, tail = 0;
+      for (let i = 0; i <= n; i++) {
+        if (i > 0) c = c * (n - i + 1) / i;
+        if (i >= k) tail += c;
+      }
+      return { n, k, p: Math.min(1, tail / Math.pow(2, n)) };
+    }
+
+    function buildProtoHistoryText() {
+      const list = loadProtoHistory();
+      if (!list.length) return "";
+      const lines = ["Hayalet Sesler Lab — Protokol Geçmişi", "tarih | sıra | sn/tur | kontrol olay/dk | zarf olay/dk | Δ | tekrar"];
+      list.forEach(x => {
+        let when = "";
+        try { when = new Date(x.at).toISOString().slice(0, 16).replace("T", " ") + " UTC"; } catch (_) { when = "?"; }
+        lines.push([when, x.order || "?", x.durSec || "?", (typeof x.rc === "number" ? x.rc.toFixed(2) : "?"), (typeof x.re === "number" ? x.re.toFixed(2) : "?"), (x.d >= 0 ? "+" : "") + x.d.toFixed(2), x.voids || 0].join(" | "));
+      });
+      const mean = list.reduce((a, x) => a + x.d, 0) / list.length;
+      const st = signTest(list);
+      lines.push("ortalama Δ: " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + " olay/dk");
+      lines.push("işaret testi: " + st.k + "/" + st.n + " zarf > kontrol, tek yönlü p ≈ " + st.p.toFixed(3));
+      lines.push("Not: kişisel merak ölçümüdür, klinik veya bilimsel kanıt değildir.");
+      return lines.join("\n");
+    }
+
     function renderProtoHistory() {
       const wrap = document.getElementById("protoHistory");
       if (!wrap) return;
@@ -2480,6 +2511,12 @@
       else if (pos === list.length) txt += " İşaret her protokolde aynı: tutarlı bir kişisel eğilim olabilir.";
       else if (pos === 0) txt += " Zarf hiçbir protokolde öne geçmedi.";
       else txt += " İşaret protokoller arasında değişiyor: etki, gün içi dalgalanmadan ayırt edilemiyor.";
+      const st = signTest(list);
+      if (st.n >= 1) {
+        txt += " İşaret testi: " + st.k + "/" + st.n + " (sıfır farklar hariç), tek yönlü p ≈ " + st.p.toFixed(3) + ".";
+        if (st.n < 5) txt += " 5'ten az protokolde p asla 0,05'in altına inemez.";
+        else if (st.p < 0.05) txt += " Şansla açıklanması güç — ama beklenti etkisi hâlâ olası.";
+      }
       sum.textContent = txt;
       wrap.appendChild(sum);
     }
@@ -2917,6 +2954,10 @@
     renderAB();
     renderProtoSteps();
     renderProtoHistory();
+    document.getElementById("protoHistCopyBtn").addEventListener("click", () => {
+      if (blindMode && proto) { showToast("Kör protokol sürerken dışa aktarım kapalı"); return; }
+      copyText(buildProtoHistoryText());
+    });
     document.getElementById("protoHistClearBtn").addEventListener("click", () => {
       if (proto) { showToast("Protokol sürerken geçmiş temizlenemez"); return; }
       try { localStorage.removeItem(PROTO_KEY); } catch (_) {}
