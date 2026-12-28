@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v9)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı.">
+  <title>Hayalet Sesler Lab (v10)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -985,7 +985,10 @@
     <div class="card" id="protoCard">
       <h2><span>4 Turluk Kör Protokol Sihirbazı</span></h2>
       <p class="hint">2 kontrol (düz gürültü) + 2 ~5 Hz zarf turunu rastgele seçilen dengeli bir sırada (ör. A-B-B-A) otomatik çalıştırır. Koşul ekranda gizlenir, kör geri bildirim açılır, turlar arasında kısa mola verilir; sonuçlar ancak son tur bitince açılır. Gözünü kapatıp yalnızca <code>1 / 2 / 3</code> (veya alt çubuk) ile işaretle — tur sonu ve mola sonu kısa bir sinyal sesiyle bildirilir.</p>
+      <p class="hint"><strong>v10 · Dikkat protokolü:</strong> "Dikkat" seçilirse ses koşulu 4 turun hepsinde ~5 Hz zarfa sabitlenir ve yalnız dikkat durumu dengeli sırada (ör. odaklı-yarı-yarı-odaklı) değişir; yarı-dikkatli turlarda köşedeki 7'leri sayarsın. Böylece v9'daki karıştırıcı (ses koşulu) tasarım gereği sabit tutulur. Dikkat durumu gizlenemez (rakamları görürsün), bu yüzden bu protokol tek-kördür: koşulu sen bilirsin, sonuçları bilmezsin.</p>
       <div class="proto-row">
+        <label for="protoType">Karşılaştırma</label>
+        <select id="protoType"><option value="sound" selected>Ses: kontrol ↔ ~5 Hz zarf</option><option value="att">Dikkat: odaklı ↔ yarı-dikkatli (ses sabit)</option></select>
         <label for="protoDur">Tur süresi</label>
         <select id="protoDur"><option value="60">60 sn</option><option value="90" selected>90 sn</option><option value="120">120 sn</option></select>
         <label for="protoRest">Mola</label>
@@ -1000,6 +1003,7 @@
       <div class="proto-history" id="protoHistoryWrap">
         <div class="proto-history-head"><b>Protokol Geçmişi</b> <span><button type="button" class="ghost-btn" id="protoHistCopyBtn">Kopyala</button> <button type="button" class="ghost-btn" id="protoHistClearBtn">Temizle</button></span></div>
         <div id="protoHistory"></div>
+        <div id="protoAttHistory" class="proto-hist-sum"></div>
       </div>
     </div>
 
@@ -1080,6 +1084,7 @@
         <li><strong>Protokoller Arası Tutarlılık (v6):</strong> Tek bir protokolün farkı gürültülüdür. Farklı günlerde yapılan protokollerde "Zarf − Kontrol" farkının işaretinin ne kadar sıklıkla aynı kaldığına bakmak, tek bir büyük farktan daha güvenilir bir merak göstergesidir (ör. 4 protokolün 4'ünde pozitif). Yine de bu bir istatistiksel test değil, kişisel bir eğilim okumasıdır.</li>
         <li><strong>İşaret Testi (v7):</strong> Sıfır farkı olmayan protokollerde "zarf &gt; kontrol" sayısı, yazı-tura gibi %50 şansla beklenen dağılımla karşılaştırılır (tek yönlü binom işaret testi). Örneğin 5 protokolün 5'inde pozitif fark yalnızca şansla ~%3 olasılıkla çıkar (p ≈ 0,031); 3'te 3 ise p = 0,125'tir ve hiçbir sonuç ifade etmez. Az protokolde test doğası gereği güçsüzdür; ayrıca kişi deneyin amacını bildiği için beklenti etkisi bu testle ayıklanamaz. Bu yüzden p değeri bir "kanıt" değil, kaç protokol daha gerektiğine dair bir pusula olarak gösterilir.</li>
         <li><strong>Yarı-Dikkat &amp; Hayalet Algı (v8):</strong> Dikkat tamamen sese verildiğinde beklenti en güçlüdür; ancak hafif bir görsel ikili görev de karar eşiğini değiştirebilir. Bir yandan bölünmüş dikkat ince akustik ayrıntıyı kaçırıp boşluğu daha çok öngörüyle doldurmaya, öte yandan "aramayı" bırakmak yanlış alarmı azaltmaya itebilir — hangi yönün baskın olduğu kişiden kişiye değişir. Bu yüzden iki ölçü yan yana gösterilir: olay/dk (ne sıklıkla bir şey duyuldu) ve kelime notu oranı (duyulanın ne kadarı söze döküldü). Rakam görevi bir "doğru cevap" testi değildir; yalnızca dikkatin gerçekten bölündüğünü kontrol etmek için tur sonunda kaç 7 gösterildiği söylenir. Karşılaştırmada ses koşulları havuzlandığı için en temiz okuma, aynı ses koşulunda odaklı ve yarı-dikkatli turları dönüşümlü kaydetmektir.</li>
+        <li><strong>Tabakalamadan Tasarıma (v10):</strong> v9 filtresi karıştırıcıyı veriden sonra ayıklar; v10 dikkat protokolü ise onu baştan sabit tutar: dört turun hepsi aynı ~5 Hz zarfla çalınır, değişen tek şey dikkat durumudur ve sıra dengelidir (ABBA), böylece yorgunluk ya da alışma iki duruma eşit dağılır. Bir uyarı: yarı-dikkatli turda daha az "kelime" bildirmek, daha az algılamak demek olmayabilir; ikili görev <em>bildirme</em> kapasitesini de düşürür (algı ile rapor ayrımı). İkili görev sırasında beklenmedik uyaranların fark edilmemesi literatürde <em>dikkatsizlik körlüğü</em> / <em>dikkatsizlik sağırlığı</em> (inattentional deafness) olarak bilinir.</li>
         <li><strong>Karıştırıcı Değişken &amp; Simpson Paradoksu (v9):</strong> Yarı-dikkatli turların çoğu ~5 Hz zarfla, odaklı turların çoğu kontrol gürültüsüyle kaydedildiyse havuzlanmış tablo, aslında ses koşulundan gelen farkı "dikkat etkisi" gibi gösterebilir; hatta her koşulda tek tek bakıldığında yön tersine dönebilir (Simpson paradoksu). Bu yüzden v9 filtresi dikkat karşılaştırmasını tek bir ses koşuluna daraltır ve hangi koşulda her iki dikkat durumu için yeterli (≥2) tur olduğunu gösterir. Deney tasarımında buna <em>tabakalama</em> denir: karşılaştırmayı karıştırıcının sabit tutulduğu katmanlar içinde yapmak.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
@@ -2374,6 +2379,10 @@
       if (el) el.textContent = msg;
     }
 
+    const ATT_PROTO_KEY = "hayalet_sesler_lab_att_proto_history";
+    const PROTO_LBL = { control: "Kontrol (düz gürültü)", envelope: "~5 Hz konuşma zarfı", focus: "Odaklı (~5 Hz zarf)", semi: "Yarı-dikkatli (~5 Hz zarf)" };
+    function protoLetter(c) { return (c === "control" || c === "focus") ? "A" : "B"; }
+
     function renderProtoSteps() {
       const wrap = document.getElementById("protoSteps");
       if (!wrap) return;
@@ -2384,7 +2393,7 @@
         let label = "Tur " + (i + 1);
         if (proto) {
           if (i < proto.results.length) { div.classList.add("done"); label += " ✓"; }
-          else if (i === proto.idx) { div.classList.add("now"); label += proto.phase === "rest" ? " · sırada" : " · gizli"; }
+          else if (i === proto.idx) { div.classList.add("now"); label += proto.phase === "rest" ? " · sırada" : (proto.type === "att" ? (proto.order[i] === "semi" ? " · yarı" : " · odaklı") : " · gizli"); }
         }
         div.textContent = label;
         wrap.appendChild(div);
@@ -2410,6 +2419,8 @@
       const sel2 = document.getElementById("protoRest");
       if (sel1) sel1.disabled = on;
       if (sel2) sel2.disabled = on;
+      const sel3 = document.getElementById("protoType");
+      if (sel3) sel3.disabled = on;
     }
 
     function startProtoTurn() {
@@ -2418,7 +2429,16 @@
       timerDisplay.textContent = "00:00";
       updateStats();
       renderEvents();
-      applyCondPreset(proto.order[proto.idx]);
+      const cur = proto.order[proto.idx];
+      if (proto.type === "att") {
+        applyCondPreset("envelope");
+        attPref = cur === "semi";
+        state.attSemi = attPref;
+        const atg = document.getElementById("attToggle");
+        if (atg) atg.checked = attPref;
+      } else {
+        applyCondPreset(cur);
+      }
       proto.phase = "run";
       proto.voided = false;
       startSession();
@@ -2434,7 +2454,9 @@
       if (proto.phase === "run") {
         if (!state.running) { abortProtocol("Tur beklenmedik biçimde durdu; protokol iptal edildi."); return; }
         const left = Math.max(0, Math.ceil(proto.durSec - state.elapsedSec));
-        setProtoStatus("Tur " + (proto.idx + 1) + "/4 · koşul gizli · kalan " + left + " sn · gözünü kapat, duyduğunda 1 / 2 / 3");
+        setProtoStatus(proto.type === "att"
+          ? "Tur " + (proto.idx + 1) + "/4 · " + (proto.order[proto.idx] === "semi" ? "yarı-dikkatli: köşedeki 7'leri say, duyduğunda 1 / 2 / 3" : "odaklı: gözünü kapat, duyduğunda 1 / 2 / 3") + " · kalan " + left + " sn"
+          : "Tur " + (proto.idx + 1) + "/4 · koşul gizli · kalan " + left + " sn · gözünü kapat, duyduğunda 1 / 2 / 3");
         if (state.elapsedSec >= proto.durSec) {
           proto.results.push({ cond: proto.order[proto.idx], durSec: Math.round(state.elapsedSec), count: state.events.length });
           stopSession(true);
@@ -2459,8 +2481,11 @@
       hideSummary();
       const durSec = Number(document.getElementById("protoDur").value) || 90;
       const restSec = Number(document.getElementById("protoRest").value) || 20;
-      const order = PROTO_ORDERS[Math.floor(Math.random() * PROTO_ORDERS.length)].slice();
-      proto = { order, idx: 0, phase: "run", durSec, restSec, restEnd: 0, results: [], prevBlind: blindMode, timer: null, voided: false, voidCount: 0 };
+      const typeSel = document.getElementById("protoType");
+      const type = typeSel && typeSel.value === "att" ? "att" : "sound";
+      let order = PROTO_ORDERS[Math.floor(Math.random() * PROTO_ORDERS.length)].slice();
+      if (type === "att") order = order.map(c => c === "control" ? "focus" : "semi");
+      proto = { type, prevAtt: attPref, order, idx: 0, phase: "run", durSec, restSec, restEnd: 0, results: [], prevBlind: blindMode, timer: null, voided: false, voidCount: 0 };
       blindMode = true;
       renderAB();
       document.getElementById("protoResult").innerHTML = "";
@@ -2476,6 +2501,12 @@
       if (p.timer) clearInterval(p.timer);
       proto = null;
       blindMode = p.prevBlind;
+      if (p.type === "att") {
+        attPref = !!p.prevAtt;
+        const atg = document.getElementById("attToggle");
+        if (atg) atg.checked = attPref;
+        if (!state.running) stopDistractor();
+      }
       const bt = document.getElementById("blindToggle");
       if (bt) bt.checked = blindMode;
       setProtoLock(false);
@@ -2494,6 +2525,7 @@
     function finishProtocol() {
       const p = endProtocolCommon();
       if (!p) return;
+      if (p.type === "att") { finishAttProtocol(p); return; }
       const box = document.getElementById("protoResult");
       box.innerHTML = "";
       const table = document.createElement("table");
@@ -2543,6 +2575,56 @@
       saveProtoHistory(p, rc, re);
       renderProtoHistory();
       setProtoStatus("Protokol tamamlandı · sıra: " + p.order.map(c => c === "control" ? "A" : "B").join("-") + " (A = kontrol, B = ~5 Hz zarf).");
+    }
+
+    // --- v10: Dikkat protokolü sonucu ---
+    function finishAttProtocol(p) {
+      const box = document.getElementById("protoResult");
+      box.innerHTML = "";
+      const pool = { focus: { n: 0, sec: 0 }, semi: { n: 0, sec: 0 } };
+      const lines = [];
+      p.results.forEach((r, i) => {
+        if (!pool[r.cond]) return;
+        pool[r.cond].n += r.count;
+        pool[r.cond].sec += r.durSec;
+        lines.push((i + 1) + ". " + PROTO_LBL[r.cond] + " — " + r.count + " olay (" + (r.count / Math.max(r.durSec / 60, 1 / 60)).toFixed(2) + "/dk)");
+      });
+      const ul = document.createElement("ul");
+      lines.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      box.appendChild(ul);
+      const rf = abRate(pool.focus), rs = abRate(pool.semi);
+      const d = rs - rf;
+      const pEl = document.createElement("p");
+      pEl.className = "ab-delta";
+      const b = document.createElement("b");
+      b.textContent = "Dikkat protokolü · Yarı-dikkatli − Odaklı: " + (d >= 0 ? "+" : "") + d.toFixed(2) + " olay/dk";
+      pEl.appendChild(b);
+      let msg;
+      if (rf === 0 && rs === 0) msg = " · Hiç algı yok: zarf bu seviyede eşiği aşmamış olabilir; konfor bandında 1–2 dB artırıp tekrar dene.";
+      else if (rs > rf * 1.5 && d >= 0.5) msg = " · Yarı-dikkatli turlarda daha çok hayalet algı: dikkat dağınıkken beynin belirsiz sesi daha serbest 'tamamlaması' ile uyumlu — ama yalnız tek protokol.";
+      else if (rf > rs * 1.5 && -d >= 0.5) msg = " · Odaklı turlarda daha çok algı: ikili görev hem algıyı hem bildirimi azaltabilir (dikkatsizlik sağırlığı ↔ rapor kaybı ayrılamaz).";
+      else msg = " · Fark küçük: bu protokolde dikkat durumu hayalet algı sıklığını belirgin değiştirmedi.";
+      pEl.appendChild(document.createTextNode(msg));
+      box.appendChild(pEl);
+      let list = [];
+      try { const a = JSON.parse(localStorage.getItem(ATT_PROTO_KEY) || "[]"); if (Array.isArray(a)) list = a.filter(x => x && typeof x.d === "number" && isFinite(x.d)); } catch (_) {}
+      list.unshift({ at: Date.now(), order: p.order.map(protoLetter).join("-"), durSec: p.durSec, rf: Number(rf.toFixed(3)), rs: Number(rs.toFixed(3)), d: Number(d.toFixed(3)), voids: p.voidCount || 0 });
+      try { localStorage.setItem(ATT_PROTO_KEY, JSON.stringify(list.slice(0, 12))); } catch (_) {}
+      renderProtoAttHistory();
+      setProtoStatus("Dikkat protokolü tamamlandı · sıra: " + p.order.map(protoLetter).join("-") + " (A = odaklı, B = yarı-dikkatli; ses her turda ~5 Hz zarf).");
+    }
+
+    function renderProtoAttHistory() {
+      const el = document.getElementById("protoAttHistory");
+      if (!el) return;
+      let list = [];
+      try { const a = JSON.parse(localStorage.getItem(ATT_PROTO_KEY) || "[]"); if (Array.isArray(a)) list = a.filter(x => x && typeof x.d === "number" && isFinite(x.d)); } catch (_) {}
+      if (!list.length) { el.textContent = "Dikkat protokolü geçmişi: henüz yok (sihirbazda “Dikkat” seçeneğiyle başlat; ses protokollerinden ayrı tutulur)."; return; }
+      const mean = list.reduce((s, x) => s + x.d, 0) / list.length;
+      const st = signTest(list);
+      let txt = "Dikkat protokolleri: " + list.length + " · ortalama Δ (yarı − odaklı) " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + " olay/dk · son: " + list.slice(0, 4).map(x => (x.d >= 0 ? "+" : "") + x.d.toFixed(2)).join(", ");
+      if (st.n >= 1) txt += " · işaret testi " + st.k + "/" + st.n + ", tek yönlü p ≈ " + st.p.toFixed(3) + (st.n < 5 ? " (5'ten az protokolde 0,05 altına inemez)" : "");
+      el.textContent = txt + ".";
     }
 
     // --- v6: Sekme görünürlüğü koruması ---
@@ -3100,6 +3182,7 @@
     });
 
     document.getElementById("protoStartBtn").addEventListener("click", startProtocol);
+    renderProtoAttHistory();
     document.getElementById("protoAbortBtn").addEventListener("click", () => abortProtocol("Protokol iptal edildi."));
     const attCondSel = document.getElementById("attCondSel");
     if (attCondSel) {
@@ -3129,8 +3212,9 @@
     });
     document.getElementById("protoHistClearBtn").addEventListener("click", () => {
       if (proto) { showToast("Protokol sürerken geçmiş temizlenemez"); return; }
-      try { localStorage.removeItem(PROTO_KEY); } catch (_) {}
+      try { localStorage.removeItem(PROTO_KEY); localStorage.removeItem(ATT_PROTO_KEY); } catch (_) {}
       renderProtoHistory();
+      renderProtoAttHistory();
       showToast("Protokol geçmişi temizlendi");
     });
     drawScope();

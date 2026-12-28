@@ -87,3 +87,12 @@
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v10):** Protokol sihirbazına "odaklı/yarı-dikkatli" dengeli dizi seçeneği (ses koşulu sabit, dikkat durumu ABBA); kendi-ses ↔ sentetik kör varyant hâlâ adayda.
 
+
+- **v10 — 2026-12-28 22:38 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v9 önerisindeki dikkat protokolü eklendi:
+    - **Dikkat Protokolü (sihirbaz seçeneği):** Protokol sihirbazına "Karşılaştırma" seçici (Ses: kontrol ↔ ~5 Hz zarf / Dikkat: odaklı ↔ yarı-dikkatli). Dikkat seçilince ses 4 turun hepsinde ~5 Hz zarfa sabitlenir, yalnız dikkat durumu rastgele dengeli sırada (ABBA/BAAB) değişir; yarı-dikkat görsel görevi turlara göre otomatik açılır/kapanır, protokol bitince kullanıcının önceki yarı-dikkat tercihi geri yüklenir. Adım kutuları ve durum satırı aktif dikkat durumunu gösterir (tek-kör tasarım).
+    - **Ayrı Dikkat Protokolü Geçmişi:** Dikkat protokolleri ses protokollerinden ayrı bir `localStorage` anahtarında (son 12) tutulur; Yarı − Odaklı farkı, ortalama Δ ve işaret testi özeti geçmiş kartında ayrı satırda. "Temizle" ikisini birden temizler. Turlar ayrıca normal A/B günlüğüne dikkat etiketiyle düşer (v9 filtresiyle uyumlu).
+    - Bilimsel arka plana "Tabakalamadan Tasarıma (v10)" maddesi (karıştırıcıyı sabit tutma, algı ↔ rapor ayrımı, dikkatsizlik sağırlığı) eklendi; `<title>` (v10) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v11):** Yarı-dikkatli turlarda kullanıcının 7 sayımını girip gerçek sayıyla karşılaştıran ikili görev doğruluk kaydı (görevi gerçekten yapıp yapmadığının kontrolü); kendi-ses ↔ sentetik kör varyant hâlâ adayda.
+
