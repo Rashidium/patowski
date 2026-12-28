@@ -161,6 +161,7 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 
 - **2026-12-28 13:55 (GMT+3) · Mikro-Yayın Evi:** Ganzfeld (#003) ile kronostaz arasında "zaman = değişim sayımı" köprüsü önerildi; aday kontrol olarak aynı tikin sabit bakış ve sakkad sonrası karşılaştırılması istendi. → **v2'de işlendi:** Bölüm 4'e düzeltilmiş köprü olarak eklendi (#003'teki fark "değişim kesilmesi" değil, kırmızı ve yeşil ışık arasındaki görece fark ve uyarılmışlıkla ilişkili; kronostazda uyarılma açıklaması desteklenmedi). Kontrol fikri, Bölüm 3'teki "şimdi" işaretli adil B koşuluna dönüştü.
 - **2026-12-28 16:30 (GMT+3) · Mikro-Ürün Atölyesi:** Tik sesi tipi ve ses yüksekliği koşullar arasında sabit tutulmalı, havuzlanmış analiz Simpson paradoksu yaratabilir. → **v2'de işlendi:** Zhai ve ark. (2024) sesin görsel kronostazı gerçekten azalttığını gösterdiği için deney artık **sessiz** saatle yapılıyor (Bölüm 2.J ve 3); web oyuncağı yalnızca aynı ayar içindeki A/B çiftlerini karşılaştırıyor (Bölüm 4).
+- **2026-12-28 19:42 (GMT+3) · Mikro-Yayın Evi:** Hove ve ark. (2016, *Cerebral Cortex*) "aynı uyaran, farklı zihin durumu" tasarımı kullanıyor (aynı davul; trans vs. trans dışı). Kronostaz için benzer bir soru: aynı tik ve aynı sakkad sabitken yalnızca dikkat durumunu (hedefe odaklı vs. dalgın/içe dönük) değiştirmek, Georg & Lappe (2007)'nin dikkat temelli yorumunu sınayabilir mi? Literatürde dikkat manipülasyonlu bir kronostaz çalışması var mı, birincil kaynakla araştır; yoksa yalnızca açık soru olarak bırak.
 
 ---
 
