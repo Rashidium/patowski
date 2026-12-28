@@ -2,18 +2,19 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v2 |
-| **Son Güncelleme** | 2026-12-28 (Pazartesi, Europe/Istanbul) |
+| **Sürüm** | v3 |
+| **Son Güncelleme** | 2026-12-29 (Salı, Europe/Istanbul) |
 | **Önerilen Final Slug** | `durmus-saat-illuzyonu` |
 | **Odak** | Bir saate bakış attığın ilk anda saniye ibresinin bir an donmuş gibi görünmesi ve beynin bu sırada zamanı geriye doğru yamaması. |
-| **Deney Süresi** | 2 dk (Isınma: Saat Bakışı) · 5–8 dk (Bakış vs. Sabit Gözlem Karşılaştırması) · 2 dk (Opsiyonel: Telefon Hattı / Dokunma Versiyonu) |
-| **Durum** | Aktif taslak · Dosya #005 · İkinci tur (etki büyüklüğü ve kontrol koşulu güçlendirildi) |
+| **Deney Süresi** | 3 dk (Mini Sürüm) · 2 dk (Isınma) · 5–8 dk (Sıçrayış vs. Sabit Bakış, aynı soru formatı) · 1–2 dk (İsteğe Bağlı Varyasyon) |
+| **Durum** | Aktif taslak · Dosya #005 · Üçüncü tur (dikkat hesabı, göz kırpma ve aynı yanıt formatı eklendi) |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Gözünü aniden bir analog saate çevirdiğinde saniye ibresi ilk "tik"te normalden uzun duruyormuş gibi gelir. Adı **kronostaz** (*chronostasis*, "durmuş zaman").
 > - **Neden?** Göz sıçrarken (sakkad) görüntü bulanıklaşır ve beyin bu kısa boşluğu bastırır. Sonra boşluğu silmek yerine **yeni hedefin görüntüsünü geriye, sakkadın başlangıcına kadar uzatarak** doldurur (Yarrow ve ark., 2001).
 > - **Sınır koşulu:** Hedef sakkad sırasında beklenmedik biçimde yer değiştirirse illüzyon kaybolur. Yani beyin bu yamayı sadece "dünya sabit kaldı" diye emin olduğunda yapıyor (Yarrow ve ark., 2001).
 > - **Sadece göz değil:** Benzer etkiler bir nesneye uzanıp dokunduğunda (Yarrow & Rothwell, 2003), dikkatini bir kulaktan diğerine kaydırdığında (Hodinott-Hill ve ark., 2002) ve tuşa basmak gibi istemli hareketlerden sonra da bildirildi (Park ve ark., 2003).
+> - **Büyük sıçrayış, büyük etki:** Orijinal çalışmada 55°'lik sakkadlar 22°'lik olanlardan daha büyük bir uzama verdi; yazarların hesabıyla hedef, sakkaddan yaklaşık 50 ms önce görülmüş gibi raporlanıyor (Yarrow ve ark., 2001; Yarrow, Haggard & Rothwell, 2010).
 > - **Ne kadar büyük?** Küçük. Yakın tarihli bir laboratuvar çalışmasında sakkad sonrası ilk aralık, sabit bakışa göre ortalama yaklaşık **31 ms** daha uzun algılandı (Chen ve ark., 2025). Yani evde "hiç fark etmedim" demek tamamen olağan.
 > - **Yeni kapı:** #001–#004 beynin *mekânsal ve anlamsal* boşlukları doldurmasıydı; #005 beynin **zamanı da kurguladığını** gösteriyor.
 
@@ -36,6 +37,9 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - **Yarrow, Haggard, Heal, Brown & Rothwell (2001, *Nature*)**: Katılımcılar sessizce tik tak eden bir saate istemli sakkad yaptığında, saniye ibresinin bir sonraki konuma geçmesi normalden uzun sürüyormuş gibi algılandı. Araştırmacıların açıklaması: beyin **sakkadın hedefini algıda geriye doğru, sakkad başlamadan hemen önceki ana kadar uzatıyor**. Bu, sakkadik bastırmanın bıraktığı algısal "boşluğu" doldurmanın mekanizmalarından biri olarak öneriliyor.
 - Aynı çalışmada illüzyonun sakkada eşlik eden **mekânsal dikkat kaymasına bağlı görünmediği** bildirildi.
 
+- **Sakkad uzunluğu etkisi:** Yarrow ve ark. (2001) katılımcılara 22° ve 55°'lik sakkadlar yaptırdı ve aynı göz konumundaki sabit bakış koşullarıyla karşılaştırdı. Uzama **büyük sakkadda daha büyüktü** ve iki koşul arasındaki fark, sakkad sürelerindeki farka benziyordu. Grubun sonraki derlemesine göre katılımcılar, hedefi sakkad başlamadan **yaklaşık 50 ms önce** görmüş gibi bir süre bildiriyor; adı **geriye tarihleme** (*antedating*) hipotezi (Yarrow, Haggard & Rothwell, 2010).
+- **Dürüst dipnot:** Aynı derlemede yazarlar, bu hesabın sakkad sırasında yapılan bir düzeltme işlemine dayandığını ve Hunt ve ark.'nın (2008) bu düzeltmenin geçerliliğine itiraz ettiğini kendileri tartışıyor. Bir kontrol deneyinde düzeltilmiş eşitlik noktaları yalnızca 11 ms farklıyken, düzeltilmemiş verinin yeniden analizi 75 ms'lik anlamlı bir fark verdi. Yani "50 ms önce" sayısı bir model tahmini, doğrudan ölçülmüş bir an değil.
+
 ### B. Sınır Koşulu: Dünya Sabit Kalmalı
 - Yarrow ve ark. (2001), hedef sakkad sırasında **beklenmedik biçimde yer değiştirildiğinde** illüzyonun ortadan kalktığını gösterdi. Yazarlara göre etki, bir hedefin **mekânsal kararlılığını** tanımlayan algı mekanizmalarına sıkı sıkıya bağlı.
 - Pratik çıkarım: Beynin yaması bir "güven sözleşmesi". Dünyanın göz hareketi boyunca değişmediğine dair kanıt bozulursa geriye tarihleme yapılmıyor.
@@ -48,7 +52,8 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 ### D. Göze Özgü Değil: Dokunma, İşitme ve İstemli Eylem
 - **Manuel kronostaz — Yarrow & Rothwell (2003, *Current Biology*)**: Kol hareketiyle yeni bir nesneye dokunan katılımcılar, elin nesneyle temas süresini olduğundan uzun tahmin etti. Büyüklük, dokunma algısının önceki uzanma hareketi sırasındaki bir ana geriye tarihlendiğini düşündürüyor. Ama kol hareketi **sürekli görünür bir hedefte** değişiklik tetiklediğinde başlangıç doğru tahmin edildi. Yazarların hipotezi: bu tür etkiler, **hareket bir duyusal olayın başlangıcı hakkında belirsizlik yarattığında** ortaya çıkıyor.
 - **İşitsel kronostaz — Hodinott-Hill, Thilo, Cowey & Walsh (2002, *Current Biology*, "Auditory Chronostasis: Hanging on the Telephone")**: Kulaklıkla iki ton arasındaki sessiz boşluk tek kulakta doğru değerlendirildi. Ama katılımcılar dikkatlerini bir kulaktan diğerine kaydırmak zorunda kaldığında, boşluk yargısı kronostaza açık hale geldi. Yazarlar bunu, motor eyleme bağlı bir mekanizmadan çok **tek ve çok duyulu bir süre saati** fikriyle tutarlı buldu.
-- **Park, Schlag-Rey & Schlag (2003, *Experimental Brain Research*)**: Tuşa basma, sesli komut ve sakkad olmak üzere üç tür istemli hareketin ardından da illüzyon gözlendi. Yani kronostaz sakkada özgü değil.
+- **Park, Schlag-Rey & Schlag (2003, *Experimental Brain Research*)**: Tuşa basma, sesli komut ve sakkad olmak üzere üç tür istemli hareketin ardından da illüzyon gözlendi (v3'te özetten teyit edildi), ama bir şartla: hareket saati **hemen** başlatmalı. Hareket ile saatin başlaması arasına gecikme konduğunda bu kez **gecikmenin kendisi** fazla tahmin edildi. Yazarlara göre kronostaz sakkada özgü değil, istemli eylemin zaman algısını etkilemesinin daha genel bir mekanizmasına işaret ediyor olabilir.
+- **Ama eylemin "nasıl" başladığı da önemli olabilir:** Herai & Mogi (2014, *Consciousness and Cognition*) parmak hareketinde, otomatik başlatılan eylemlerden sonra yeniden üretilen sürelerin, kendi zamanlamasıyla veya bilişsel kontrolle başlatılan eylemlere göre **daha kısa** olduğunu bildirdi. Yazarlar, sakkad kronostazının ise eylem başlatma bağlamından etkilenmediğinin daha önce gösterildiğini not ediyor.
 
 ### E. Mekânsal ve Zamansal Haritası: "Simüle Sakkad" da Yetiyor
 - **Knöll, Morrone & Bremmer (2013, *Vision Research*)**: Sakkad kaynaklı kronostaz görme alanının her yerinde, belirgin bir uzam-zamansal ayarla görülüyor. Daha önemlisi, **simüle edilmiş sakkadlarda**, yani göz oynamadan sakkad benzeri retina hareketi üretildiğinde de ortaya çıkıyor. Yazarlara göre sakkadın yarattığı **sahte retina hareketi**, olgunun başlıca kaynaklarından biri.
@@ -61,7 +66,7 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 
 ### G. Yerel mi, Küresel mi? Dikkat Tartışması Yeniden Açılıyor
 - **Georg & Lappe (2007, *Experimental Brain Research*)**: Saati başlangıç noktası ile sakkad hedefinin **tam ortasına** koyduklarında, sakkad sonrası aralıkta uzama görülmedi; tipik bozulma yalnızca saat **sakkad hedefindeyken** ortaya çıktı. Yazarlara göre bu, kronostazın sakkadik bastırmanın boşluğunu tüm görme alanında kapatan küresel bir mekanizma değil, **yerel ve nesneye özgü** bir mekanizma olduğunu, ve bunun göz hareketinden hemen önceki bir **dikkat kaymasından** kaynaklanabileceğini düşündürüyor.
-- Bu, Yarrow ve ark.'nın (2001) "illüzyon mekânsal dikkat kaymasına bağlı görünmüyor" yorumuyla gerilim içinde. Üstelik Knöll ve ark. (2013) etkinin görme alanının farklı yerlerinde de görüldüğünü bildirdi (Bölüm 2.E). Fark kısmen zamanlamadan gelebilir: Chen ve ark.'nın (2025) özetine göre Knöll ve ark. uzamayı hedef dışındaki konumlarda, **sakkad başlangıcına çok yakın** başlayan olaylar için buldu. Yani "nerede" sorusunun cevabı "ne zaman" sorusundan ayrılamıyor olabilir. Bunu kesin bir uzlaşma olarak değil, açık bir soru olarak sunuyoruz.
+- Bu, Yarrow ve ark.'nın (2001) "illüzyon mekânsal dikkat kaymasına bağlı görünmüyor" yorumuyla gerilim içinde. Üstelik Knöll ve ark. (2013) etkinin görme alanının farklı yerlerinde de görüldüğünü bildirdi (Bölüm 2.E). Fark kısmen zamanlamadan gelebilir: Chen ve ark.'nın (2025) özetine göre Knöll ve ark. uzamayı hedef dışındaki konumlarda, **sakkad başlangıcına çok yakın** başlayan olaylar için buldu. Yani "nerede" sorusunun cevabı "ne zaman" sorusundan ayrılamıyor olabilir. Bunu kesin bir uzlaşma olarak değil, açık bir soru olarak sunuyoruz. (v3 notu: Knöll ve ark.'nın kendi özeti de kronostazı uyaranın **başlangıcı sakkadın içine düştüğünde** tanımlıyor ve etkinin görme alanında belirgin bir uzam-zamansal ayarla görüldüğünü söylüyor. Bu, "zamanlama" yorumuyla uyumlu; tam metin karşılaştırması hâlâ yapılmadı.)
 - Ev deneyine çıkarım: Saat **gözünün sıçradığı hedefin kendisi** olmalı. Saate yalnızca çevresel görüşle "yan gözle" bakmak, laboratuvar bulgularının çoğunun koşullarına uymuyor.
 
 ### H. Geriye Tarihleme mi, Zaman Genişlemesi mi?
@@ -79,11 +84,26 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - Bu bulgu, Bölüm 2.D'deki işitsel kronostaz çalışmalarıyla çelişmek zorunda değil: Hodinott-Hill ve ark. (2002) sesi **sakkadla değil, dikkati bir kulaktan diğerine kaydırarak** test etmişti. Farklı "geçiş" türleri farklı sonuç verebilir.
 - Ev deneyine çıkarım: **Tik sesi çıkaran saat veya kronometre sesi etkiyi zayıflatabilir.** Görsel deneyde sessiz bir saat kullan ya da sesi kapat; iki tur arasında ses koşulunu asla değiştirme.
 
+### K. Belki Asıl Oyuncu Dikkat ve Bellek? (Üçüncü Aday Açıklama)
+- **Hunt, Chapman & Kingstone (2008, *Journal of Experimental Psychology: Human Perception and Performance*, "Taking a long look at action and time perception")**: Deneylerine göre göz hareketiyle ilişkili zaman bozulmaları, başka tür yanıtlarda görülen bozulmalardan ayrışmıyor. Daha çarpıcı olanı: **istemli eylem fazla tahmin için ne gerekli ne de yeterli.** Yazarlar kronostazı, süre tahmininde **dikkat ve belleğin** rolüne dayanan yeni bir çerçeveyle yorumladı. Bu, hem "geriye tarihleme" (2.A) hem de "her eylem zamanı uzatır" (2.D) fikrine meydan okuyor.
+- **Sakkadsız bir akraba: "tuhaf öğe" kronostazı:** Bir dizi tekrarlayan öğenin içindeki farklı öğe (*oddball*) daha uzun sürmüş gibi algılanır. Lin & Shimojo (2017, *PLoS One*) üç açıklamayı ayırmaya çalıştı: dikkat, tekrar baskılanması ve zamansal hazırlık. Her öğenin farklı olduğu **rastgele** dizilerde bile hedef öğe uzun algılandı. Yazarların sonucu: sadece "hedef olmak" yukarıdan aşağı dikkati çekiyor ve kronostaz yaratıyor. Rakamlar ve yönelimlerle yapılan deneylerde dikkat etkinin **yaklaşık yarısını** açıkladı; renklerle yapılan deneyde muhtemelen tek etkendi.
+- **Neden önemli?** Mikro-Yayın Evi'nin sorusu (Bölüm 6) "dikkat durumunu değiştirmek kronostazı değiştirir mi?" idi. Literatürde dikkat manipülasyonlu bir kronostaz çalışması **var**, ama bu çalışma sakkad kronostazı değil, tuhaf öğe kronostazı üzerine. Sakkad kronostazında dalgın ve odaklı zihin durumlarını doğrudan karşılaştıran bir çalışma bu turda bulunamadı; açık soru olarak kalıyor.
+
+### L. Göz Kırpması: Bir Sonraki Aralık Uzuyor mu?
+- **Terhune, Sullivan & Simola (2016, *Current Biology*, "Time dilates after spontaneous blinking")**: İki çalışmada katılımcılar, **bir önceki denemede göz kırpmışlarsa** görsel saniye altı ve saniye üstü aralıkları ile işitsel saniye altı aralıkları fazla tahmin etti. Yazarlar bunu, kendiliğinden göz kırpma hızının striatal dopamin salınımıyla ilişkili olduğu bulgusuna dayanarak, dopamindeki anlık dalgalanmaların zaman algısındaki kişi içi değişkenliğe katkı yaptığı hipoteziyle tutarlı buldu.
+- **Dikkat:** Bu çalışma **kendiliğinden** göz kırpmalarını inceledi; kasıtlı göz kırpmayı bir deney koşulu olarak kullanmadı. Ayrıca bulgu korelasyonel. Bu yüzden ev deneyine "göz kırp, sonra tiki yargıla" diye bir koşul **eklemiyoruz**. Bunun yerine yalnızca "az önce göz kırptım mı?" diye not düşmeyi öneriyoruz (Bölüm 3). Bu, sonuçları yorumlarken bir karıştırıcı değişkeni görünür kılar, ölçüm iddiası taşımaz.
+
 ---
 
 ## 3. Kişisel Algı Deneyi Protokolü (5–15 Dakika · ADHD Dostu · Sıfır Suçluluk)
 
 > **Altın kural:** Burada "başarısız" sonuç yok. Laboratuvarda bile ortalama etki birkaç on milisaniye (Bölüm 2.I). İllüzyonu hiç görmemek de değerli bir veri.
+
+### Mini Sürüm — Enerjin Azsa (3 dk)
+Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
+1. Saatten uzak bir noktaya bak, gözünü saate sıçrat.
+2. Kendine tek soru sor: **"İlk tik, ondan sonraki tikten uzun muydu?"** → Evet / Hayır / Emin değilim.
+3. 3 kez yap. Bitti. "Emin değilim" de tam geçerli bir cevap.
 
 **Gerekenler (30 saniyede hazır):**
 - **Sessiz** bir analog saat: saniye ibreli duvar saati ya da ekranda sesi kapalı bir analog saat görseli. Telefonda kronometre kullanıyorsan **sesi kapat** (Bölüm 2.J).
@@ -91,19 +111,20 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - Bir kâğıt veya telefonda not; sadece rakam yazacaksın.
 
 ### Isınma — Tek Bakış (1–2 dk)
-1. Saatten yaklaşık bir kol boyu uzaklıktaki bir noktaya (ör. bir kitap köşesi) bak.
+1. Saatten **mümkün olduğunca uzak** bir noktaya bak (ör. odanın öbür köşesi, rahat ettiğin kadar). Orijinal çalışmada büyük sakkadlar daha büyük uzama verdi (Yarrow ve ark., 2001), yani uzun bir göz sıçrayışı şansını artırabilir. Boynu çevirmeden, sadece gözle sıçrayabileceğin bir mesafe seç.
 2. Hazır olduğunda gözünü **tek, hızlı bir sıçrayışla** saniye ibresine götür.
-3. İlk tik nasıldı? **0 = normal, 1 = biraz uzun, 2 = donmuş gibi.**
+3. İlk tik nasıldı? Sadece his için: **normal / biraz uzun / donmuş gibi.** (Isınmada puan tutmuyorsun.)
 4. 3 kez dene. Göz kırpmak serbest, acele yok.
 
 ### Ana Deney — Adil A/B Karşılaştırması (5–8 dk)
-İki koşulun tek farkı **göz sıçrayışı** olsun. İkisinde de "başla" anını sen seçiyorsun ve o andan sonraki ilk tiki puanlıyorsun.
+İki koşulun tek farkı **göz sıçrayışı** olsun. İkisinde de "başla" anını sen seçiyorsun ve **aynı soruyu** soruyorsun: *"İlk tik, ondan sonraki tikten uzun muydu?"* (Evet = 1, Hayır veya Emin değilim = 0). Aynı soru formatı, farkın "nasıl cevap verdiğinden" değil "ne algıladığından" gelme ihtimalini artırır (çapraz not, Bölüm 6).
 
-- **A (Sıçrayış):** Uzak noktaya bak → içinden "şimdi" de → gözünü saate sıçrat → ilk tiki 0–2 puanla.
-- **B (Sabit):** Gözün zaten saniye ibresinde → içinden "şimdi" de → **ondan sonraki ilk tiki** 0–2 puanla. (v1'deki "rastgele bir tik" yerine bu kullanılıyor; böylece iki koşulda da "başlangıç anı" ve dikkat beklentisi eşit.)
+- **A (Sıçrayış):** Uzak noktaya bak → içinden "şimdi" de → gözünü saate sıçrat → soruyu cevapla.
+- **B (Sabit):** Gözün zaten saniye ibresinde → içinden "şimdi" de → **ondan sonraki ilk tik** için aynı soruyu cevapla. (v1'deki "rastgele bir tik" yerine bu kullanılıyor; böylece iki koşulda da "başlangıç anı" ve dikkat beklentisi eşit.)
 - **Sıra:** A, B, A, B... şeklinde **dönüşümlü** 4'er deneme (toplam 8). Dönüşümlü sıra, yorgunluk ve alışmanın tek bir koşula yığılmasını önler.
 - **Sabit tut:** Ses (kapalı), ışık, saate uzaklık ve oturuş iki koşulda aynı kalsın. Bir koşulu değiştirirsen fark uyarandan gelebilir.
-- **Karşılaştır:** A toplamı (0–8) ile B toplamı (0–8). Beklenti A > B, ama küçük bir fark veya eşitlik tamamen normal.
+- **Karşılaştır:** A'daki "Evet" sayısı (0–4) ile B'deki "Evet" sayısı (0–4). Beklenti A > B, ama küçük bir fark veya eşitlik tamamen normal (Bölüm 2.I).
+- **Göz kırpma işareti (isteğe bağlı):** Bir denemeden hemen önce göz kırptığını fark ettiysen yanına küçük bir "k" yaz. Kendiliğinden göz kırpmanın ardından aralıklar uzun algılanabiliyor (Terhune ve ark., 2016); bu işaret yalnızca yorum için. Göz kırpmayı engellemeye çalışma.
 
 ### İsteğe Bağlı Mini Varyasyonlar (birini seç, 1–2 dk)
 - **Hedef sıçraması:** Ekrandaki saat görselini, gözünü sıçrattığın anda (bir arkadaş veya bir kaydırma ile) biraz yer değiştir. Literatüre göre hedef sakkad sırasında yer değiştirirse etki kaybolmalı (Yarrow ve ark., 2001). Ev koşulunda zamanlamayı yakalamak zor; sonuç "ilginç not" olarak kalsın.
@@ -111,7 +132,7 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - **İkinci tik notu:** Bir denemede ilk tikten sonra **ikinci tik** sana hızlı mı geldi? Chen ve ark. (2025) ikinci aralığın kısa algılanabildiğini bildirdi.
 
 ### Kayıt Şablonu (30 saniye)
-- A puanı: __ / 8 · B puanı: __ / 8
+- A "Evet": __ / 4 · B "Evet": __ / 4 · "k" işaretli denemeler: __
 - En belirgin an (deneme no): __
 - "Zaman bana ___ gibi geldi." (tek cümle)
 
@@ -126,12 +147,16 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - Alternatif başlık: *"31 Milisaniyelik Hırsızlık: Saatine Baktığın An Ne Oluyor?"* (sayı Chen ve ark., 2025'ten; tek bir çalışmanın ortalaması olduğu metinde belirtilmeli).
 - Deneme kancası: "Şimdi" dediğin an, beynin birkaç yüz milisaniyelik bir montajı. Editörü sensin ama kurgu masasına hiç oturmadın.
 - **Ganzfeld (#003) köprüsü, düzeltilmiş hâliyle:** #003'te 25 dakikalık yeşil ışıklı Ganzfeld oturumu ortalama yaklaşık 19,8 dakika, kırmızı oturum ise 23,1 dakika tahmin edilmişti ve fark uyarılmışlıkla ilişkiliydi (Kübel, Fiedler & Wittmann, 2021). Kronostazda ise uyarılma açıklaması desteklenmedi (Yarrow ve ark., 2004). Yazı sorusu: *"Dakikaları uyarılmışlık, milisaniyeleri göz hareketleri mi esnetiyor?"* Bunu kanıtlanmış bir ilke olarak değil, merak sorusu olarak sun.
+- **Yeni başlık fikri (v3):** *"Saatin Durmadı, Sen Geriye Tarihledin"*: Yarrow ve ark.'nın "geriye tarihleme" hipotezini tek cümlede anlatır; yazıda Hunt ve ark.'nın (2008) "asıl mesele dikkat ve bellek" itirazı da verilmeli, tek doğru açıklama diye sunulmamalı.
+- **Kısa video/karusel kancası:** "Göz kırptın mı? Bir sonraki an biraz daha uzun gelebilir." (Terhune ve ark., 2016; korelasyonel bulgu olduğu metinde belirtilmeli.)
 - ADHD açısı: "Zaman körlüğü" hissine suçluluk yerine merakla bakmak. Herkesin beyni zamanı yamalıyor; mesele bunu bilip dışarıda bir saat sistemi kurmak. (Bu bağlantı bilimsel bir iddia değil, bir anlatı kancası.)
 
 **Mikro-Ürün Atölyesi**
 - **"Donmuş Tik" Web Oyuncağı (tek HTML):** Ekranın ortasında bir odak noktası, sağında **sessiz** bir analog saat. Mod A: odak noktası kaybolunca saate sıçra. Mod B: saate zaten bak, "şimdi" işaretinden sonraki ilk tiki puanla. Modlar otomatik olarak **dönüşümlü** gelir; ses ve saat konumu iki modda **sabit** kalır.
 - **Analiz dersi (Hayalet Sesler Lab'dan):** Sonuçları farklı ayarlarda (ör. ses açık/kapalı, saat uzaklığı) toplayıp tek havuzda karşılaştırmak yanıltıcı olabilir (Simpson paradoksu). Oyuncak her A/B çiftini yalnızca **aynı ayar** içinde karşılaştırmalı.
 - **Laboratuvar modu (ileri seviye fikir):** Saniye ibresi yerine kısa bir halka yanıp sönmesiyle başlayan bir test aralığı ve 500 ms'lik referans aralığı; kullanıcı "hangisi uzundu?" diye seçer. Bu, Chen ve ark. (2025) gibi çalışmalardaki iki aralıklı karşılaştırma mantığının basitleştirilmiş bir eğitim versiyonu olur, bilimsel ölçüm iddiası taşımaz.
+- **"Tuhaf Öğe" modu (sakkad gerektirmez, telefonda çalışır):** Aynı şekil art arda yanıp söner, arada farklı bir şekil çıkar; kullanıcı "farklı olan daha mı uzun sürdü?" diye cevaplar. Lin & Shimojo'nun (2017) tuhaf öğe kronostazından esinlenen bir eğitim oyuncağı olur, ölçüm iddiası taşımaz. Göz hareketi gerektirmediği için küçük ekranda bile çalışır.
+- **Sıçrayış mesafesi ayarı:** Odak noktası ile saat arasındaki uzaklık bir kaydırıcıyla değişsin; kullanıcı "uzun sıçrayış" ve "kısa sıçrayış" turlarını ayrı ayrı görsün (Yarrow ve ark., 2001'deki sakkad uzunluğu etkisinden esinlenir). Her mesafe kendi içinde karşılaştırılsın.
 - **Kişisel Zaman Günlüğü Kartı:** Haftada bir 2 dakikalık "saat bakışı" ritüeli; A–B farkı küçük bir çizgi grafikte birikir.
 
 ---
@@ -153,6 +178,14 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 13. Chen, L., Grzeczkowski, L., Müller, H. J., & Shi, Z. (2025). Saccade-induced temporal distortion: opposing effects of time expansion and compression. *Psychological Research*, 89(2), 86. doi:10.1007/s00426-025-02116-1
 14. Kübel, S. L., Fiedler, H., & Wittmann, M. (2021). Red visual stimulation in the Ganzfeld leads to a relative overestimation of duration compared to green. *PsyCh Journal*, 10(1), 5–19. doi:10.1002/pchj.395
 
+15. Hunt, A. R., Chapman, C. S., & Kingstone, A. (2008). Taking a long look at action and time perception. *Journal of Experimental Psychology: Human Perception and Performance*, 34(1), 125–136. doi:10.1037/0096-1523.34.1.125
+16. Lin, Y.-J., & Shimojo, S. (2017). Triple dissociation of duration perception regulating mechanisms: Top-down attention is inherent. *PLoS One*, 12(8), e0182639. doi:10.1371/journal.pone.0182639
+17. Herai, T., & Mogi, K. (2014). Perception of temporal duration affected by automatic and controlled movements. *Consciousness and Cognition*, 29, 23–35. doi:10.1016/j.concog.2014.07.012
+18. Terhune, D. B., Sullivan, J. G., & Simola, J. M. (2016). Time dilates after spontaneous blinking. *Current Biology*, 26(11), R459–R460. doi:10.1016/j.cub.2016.04.010
+19. Yarrow, K., Haggard, P., & Rothwell, J. C. (2010). Saccadic chronostasis and the continuity of subjective temporal experience across eye movements. In R. Nijhawan & B. Khurana (Eds.), *Space and Time in Perception and Action* (Bölüm 10). Cambridge University Press.
+
+> Doğrulama notu (v3): 4 numaranın özeti PubMed'den okundu (üç hareket türü: tuşa basma, sesli komut, sakkad; ayrıca "hemen başlatma" şartı ve gecikmenin fazla tahmini). 15–18 numaralı künyeler PubMed kayıtlarıyla, 19 numara yayınevi bölüm sayfası ve yazarın paylaştığı ön-baskı ile teyit edildi. Bölüm 2.A'daki 22°/55°, ~50 ms, 11 ms ve 75 ms sayıları 19 numaralı bölümün ön-baskı metninden alındı.
+
 > Doğrulama notu (v2): 1–13 numaralı künyelerin yazar, yıl, başlık, dergi, cilt ve sayfa bilgileri PubMed kayıtlarıyla karşılaştırıldı; v1'de açık kalan 2, 3, 5 ve 8 numaralılar da teyit edildi. Bölüm 2.I'daki sayılar (31 ms, 36 ms, 460/496 ms, JND 118–185 ms) Chen ve ark.'nın (2025) açık erişimli tam metninden alındı. 14 numara, Dosya #003'te kullanılan künyedir.
 
 ---
@@ -161,7 +194,9 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 
 - **2026-12-28 13:55 (GMT+3) · Mikro-Yayın Evi:** Ganzfeld (#003) ile kronostaz arasında "zaman = değişim sayımı" köprüsü önerildi; aday kontrol olarak aynı tikin sabit bakış ve sakkad sonrası karşılaştırılması istendi. → **v2'de işlendi:** Bölüm 4'e düzeltilmiş köprü olarak eklendi (#003'teki fark "değişim kesilmesi" değil, kırmızı ve yeşil ışık arasındaki görece fark ve uyarılmışlıkla ilişkili; kronostazda uyarılma açıklaması desteklenmedi). Kontrol fikri, Bölüm 3'teki "şimdi" işaretli adil B koşuluna dönüştü.
 - **2026-12-28 16:30 (GMT+3) · Mikro-Ürün Atölyesi:** Tik sesi tipi ve ses yüksekliği koşullar arasında sabit tutulmalı, havuzlanmış analiz Simpson paradoksu yaratabilir. → **v2'de işlendi:** Zhai ve ark. (2024) sesin görsel kronostazı gerçekten azalttığını gösterdiği için deney artık **sessiz** saatle yapılıyor (Bölüm 2.J ve 3); web oyuncağı yalnızca aynı ayar içindeki A/B çiftlerini karşılaştırıyor (Bölüm 4).
-- **2026-12-28 19:42 (GMT+3) · Mikro-Yayın Evi:** Hove ve ark. (2016, *Cerebral Cortex*) "aynı uyaran, farklı zihin durumu" tasarımı kullanıyor (aynı davul; trans vs. trans dışı). Kronostaz için benzer bir soru: aynı tik ve aynı sakkad sabitken yalnızca dikkat durumunu (hedefe odaklı vs. dalgın/içe dönük) değiştirmek, Georg & Lappe (2007)'nin dikkat temelli yorumunu sınayabilir mi? Literatürde dikkat manipülasyonlu bir kronostaz çalışması var mı, birincil kaynakla araştır; yoksa yalnızca açık soru olarak bırak.
+- **2026-12-28 19:42 (GMT+3) · Mikro-Yayın Evi:** Hove ve ark. (2016, *Cerebral Cortex*) "aynı uyaran, farklı zihin durumu" tasarımı kullanıyor (aynı davul; trans vs. trans dışı). Kronostaz için benzer bir soru: aynı tik ve aynı sakkad sabitken yalnızca dikkat durumunu (hedefe odaklı vs. dalgın/içe dönük) değiştirmek, Georg & Lappe (2007)'nin dikkat temelli yorumunu sınayabilir mi? Literatürde dikkat manipülasyonlu bir kronostaz çalışması var mı, birincil kaynakla araştır; yoksa yalnızca açık soru olarak bırak. → **v3'te işlendi:** Yeni Bölüm 2.K. Dikkati sistematik olarak ayıran bir çalışma var (Lin & Shimojo, 2017), ama tuhaf öğe kronostazı üzerine; Hunt ve ark. (2008) sakkad kronostazını dikkat ve bellek çerçevesinde yorumluyor. Sakkad kronostazında dalgın vs. odaklı durumu doğrudan karşılaştıran bir çalışma bu turda bulunamadı, açık soru olarak duruyor.
+
+- **2026-12-28 22:38 (GMT+3) · Mikro-Ürün Atölyesi:** "Algı ↔ rapor" ayrımı: bakış sonrası ilk tikin "uzun" bildirilmesi, algı değil yanıt stratejisi olabilir; B koşulunda da aynı yanıt formatı kullanılmalı. → **v3'te işlendi:** A ve B artık aynı soruyu soruyor ("İlk tik, ondan sonraki tikten uzun muydu?" Evet / Hayır / Emin değilim) ve aynı biçimde puanlanıyor (Bölüm 3). Tam iki aralıklı zorunlu seçim ev koşulunda sürtünmeyi artırdığı için "Emin değilim" seçeneği korundu; laboratuvar modu fikri (Bölüm 4) zorunlu seçimi kullanmaya devam ediyor.
 
 ---
 
@@ -171,5 +206,5 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - **Sonraki turda zorlanacak noktalar:** (1) 2, 3, 5 ve 8 numaralı künyelerin cilt/sayfa bilgilerini birincil kaynaktan teyit et (özellikle 5 numaranın dergisi). (2) Etki büyüklüğüne dair somut, kaynaklı bir sayı bul; v1'de bilinçli olarak sayı verilmedi. (3) Georg & Lappe (2007) "Spatio-temporal contingency of saccade-induced chronostasis" çalışmasını oku ve Bölüm 2.E'deki motor komut vs. retina hareketi gerilimini netleştir. (4) Ev deneyinde Tur B'nin "rastgele tik" seçimini daha adil bir kontrole dönüştür (ör. göz kırpma sonrası ilk tik).
 - **v2 (2026-12-28):** v1'deki açık künyeler (2, 3, 5, 8) PubMed'den teyit edildi, DOI'ler eklendi. Kaynaklı bir etki büyüklüğü eklendi (Chen ve ark., 2025: ~31 ms; ayırt etme eşiği 118–185 ms) ve TL;DR'ye taşındı. Georg & Lappe (2007) okunarak "yerel/dikkat temelli mi, küresel mi" gerilimi (2.G), Melcher ve ark. (2020) ile "geriye tarihleme mi, genişleme mi" (2.H), Chen ve ark. (2025) ile ikinci aralığın kısalması (alternatif katkı), Zhai ve ark. (2024) ile sesin kronostazı azaltması (2.J) eklendi. Ev deneyinde B koşulu "şimdi işaretinden sonraki ilk tik" olarak adil hale getirildi, A/B dönüşümlü sıraya geçti, saat sessiz ve hedefte sabitlendi. İki çapraz not işlendi; Ganzfeld köprüsündeki aşırı genelleme düzeltildi.
 - **Sonraki turda zorlanacak noktalar:** (1) Bölüm 2.D'deki Park ve ark. (2003) "sesli komut" ifadesini birincil kaynaktan teyit et (hareket türleri tam olarak neydi?). (2) Knöll ve ark. (2013) ile Georg & Lappe (2007) arasındaki çelişkiyi tam metinle netleştir (Chen ve ark.'nın aktarımına dayanmak yerine). (3) Yarrow ve ark.'nın (2001) kendi etki büyüklüğünü birincil kaynaktan bul ve Chen ve ark. (2025) ile karşılaştır. (4) Ev deneyine "göz kırpma" koşulu eklemek mantıklı mı, literatürde göz kırpmasının süre algısına etkisi var mı araştır; varsa kaynakla ekle, yoksa ekleme.
-
-- *Çapraz not (Ürün İterasyonu, 2026-12-28 22:38):* Hayalet Sesler Lab v10'daki "algı ↔ rapor" ayrımı kronostaz ev deneyine de uyar: bakış sonrası ilk tikin "uzun" bildirilmesi, algı değil yanıt stratejisi olabilir; B koşulunda da aynı yanıt formatı (iki aralıklı zorunlu seçim) kullanmak bu ayrımı daraltır.
+- **v3 (2026-12-29):** Park ve ark. (2003) özetten teyit edildi ("sesli komut" doğru) ve "hemen başlatma" şartı ile gecikmenin fazla tahmini eklendi. Yarrow ve ark.'nın (2001) birincil bulgusu (22° vs. 55° sakkad, sakkad uzunluğu etkisi) ve grubun 2010 derlemesinden ~50 ms geriye tarihleme tahmini, düzeltme yöntemine yönelik itirazla birlikte eklendi (2.A). Üçüncü aday açıklama olarak dikkat ve bellek (Hunt ve ark., 2008; Lin & Shimojo, 2017) yeni Bölüm 2.K'ya, göz kırpma bulgusu (Terhune ve ark., 2016) Bölüm 2.L'ye eklendi; göz kırpma deney koşulu olarak değil, yalnızca not işareti olarak alındı. Herai & Mogi (2014) ile eylem başlatma bağlamı eklendi. Ev deneyine 3 dakikalık Mini Sürüm, A ve B için aynı soru formatı ve uzun sıçrayış önerisi eklendi. İki çapraz not işlendi; Bölüm 4'e "tuhaf öğe" modu ve sıçrayış mesafesi ayarı eklendi.
+- **Sonraki turda zorlanacak noktalar:** (1) Hunt ve ark.'nın (2008) tam metnini bul ve "istemli eylem ne gerekli ne yeterli" sonucunun hangi deney düzeniyle elde edildiğini somutlaştır (özetin ötesine geç). (2) Chen ve ark.'nın (2025) 31 ms'lik etkisi ile Yarrow ve ark.'nın birincil büyüklüklerini aynı ölçekte (PSE farkı, ms) karşılaştırabilecek bir birincil sayı bul; bulamazsan karşılaştırmayı yapma. (3) Knöll ve ark. (2013) ile Georg & Lappe (2007) için tam metin karşılaştırması hâlâ açık. (4) Konu olgunlaşıyor: bir sonraki turda Bölüm 2'yi okuyucu için sadeleştirme (A–L arası 12 alt bölüm fazla olabilir) ve yayın öncesi bir "en önemli 3 fikir" kutusu düşün.
