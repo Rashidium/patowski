@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v7)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması.">
+  <title>Hayalet Sesler Lab (v8)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -715,6 +715,13 @@
     .sum-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
     .blind-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; font-size: 0.9rem; }
     .blind-row input { width: 18px; height: 18px; accent-color: #38bdf8; }
+    .att-row input { accent-color: #f59e0b; }
+    .att-tag { display: inline-block; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; background: rgba(245,158,11,0.18); color: #fbbf24; margin-left: 4px; }
+    .distractor { position: fixed; top: 14px; right: 14px; z-index: 60; width: 78px; height: 78px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 700 2.6rem/1 ui-monospace, monospace; color: #f8fafc; background: rgba(15,23,42,0.92); border: 2px solid rgba(245,158,11,0.55); box-shadow: 0 6px 24px rgba(0,0,0,0.4); pointer-events: none; transition: opacity .12s; }
+    .distractor.hidden { display: none; }
+    .distractor .dist-cap { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font: 600 0.55rem/1 system-ui, sans-serif; color: #fbbf24; letter-spacing: .04em; }
+    @media (max-width: 600px) { .distractor { width: 60px; height: 60px; font-size: 2rem; top: 8px; right: 8px; } }
+    @media (prefers-reduced-motion: reduce) { .distractor { transition: none; } }
     .ab-delta { margin-top: 8px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
     .ab-delta b { color: #e8eef9; }
     .sum-timeline { position: relative; height: 26px; background: #0d1424; border: 1px solid #22314f; border-radius: 8px; margin: 4px 0 12px; }
@@ -724,6 +731,7 @@
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="distractor hidden" id="distractor" aria-hidden="true"><span id="distDigit"></span><span class="dist-cap">7'leri say</span></div>
 
   <div class="wrap">
     <header>
@@ -1003,6 +1011,10 @@
         <input type="checkbox" id="blindToggle">
         <span><strong>Kör geri bildirim:</strong> tur sonu özetini ve A/B karşılaştırmasını protokol bitene kadar gizle (sonuçları görmek sonraki turlarda beklentiyi ve yanlış alarmı artırabilir).</span>
       </label>
+      <label class="blind-row att-row" for="attToggle">
+        <input type="checkbox" id="attToggle">
+        <span><strong>Yarı-dikkat modu (v8):</strong> tur boyunca köşede rakamlar yanıp söner; dinlerken <em>7</em>'leri aklından say. Dikkat kısmen bölündüğünde hayalet algının artıp artmadığını görmek için turlar "yarı-dikkatli" etiketiyle kaydedilir. Tur sürerken değiştirilemez.</span>
+      </label>
       <div style="overflow-x:auto;">
         <table class="history-table">
           <thead>
@@ -1053,6 +1065,7 @@
         <li><strong>Sekme Gizlenince Geçersiz Tur (v6):</strong> Protokol sırasında başka sekmeye geçmek dikkati bölünmüş, kısmen dinlenmiş bir tur üretir; tarayıcılar ayrıca arka plandaki zamanlayıcıları yavaşlatır. Bu tur kaydedilmez, aynı gizli koşul sekmeye dönünce kısa bir hazırlık sonrası baştan çalınır — böylece her koşul eşit dikkat ve eşit süreyle ölçülür.</li>
         <li><strong>Protokoller Arası Tutarlılık (v6):</strong> Tek bir protokolün farkı gürültülüdür. Farklı günlerde yapılan protokollerde "Zarf − Kontrol" farkının işaretinin ne kadar sıklıkla aynı kaldığına bakmak, tek bir büyük farktan daha güvenilir bir merak göstergesidir (ör. 4 protokolün 4'ünde pozitif). Yine de bu bir istatistiksel test değil, kişisel bir eğilim okumasıdır.</li>
         <li><strong>İşaret Testi (v7):</strong> Sıfır farkı olmayan protokollerde "zarf &gt; kontrol" sayısı, yazı-tura gibi %50 şansla beklenen dağılımla karşılaştırılır (tek yönlü binom işaret testi). Örneğin 5 protokolün 5'inde pozitif fark yalnızca şansla ~%3 olasılıkla çıkar (p ≈ 0,031); 3'te 3 ise p = 0,125'tir ve hiçbir sonuç ifade etmez. Az protokolde test doğası gereği güçsüzdür; ayrıca kişi deneyin amacını bildiği için beklenti etkisi bu testle ayıklanamaz. Bu yüzden p değeri bir "kanıt" değil, kaç protokol daha gerektiğine dair bir pusula olarak gösterilir.</li>
+        <li><strong>Yarı-Dikkat &amp; Hayalet Algı (v8):</strong> Dikkat tamamen sese verildiğinde beklenti en güçlüdür; ancak hafif bir görsel ikili görev de karar eşiğini değiştirebilir. Bir yandan bölünmüş dikkat ince akustik ayrıntıyı kaçırıp boşluğu daha çok öngörüyle doldurmaya, öte yandan "aramayı" bırakmak yanlış alarmı azaltmaya itebilir — hangi yönün baskın olduğu kişiden kişiye değişir. Bu yüzden iki ölçü yan yana gösterilir: olay/dk (ne sıklıkla bir şey duyuldu) ve kelime notu oranı (duyulanın ne kadarı söze döküldü). Rakam görevi bir "doğru cevap" testi değildir; yalnızca dikkatin gerçekten bölündüğünü kontrol etmek için tur sonunda kaç 7 gösterildiği söylenir. Karşılaştırmada ses koşulları havuzlandığı için en temiz okuma, aynı ses koşulunda odaklı ve yarı-dikkatli turları dönüşümlü kaydetmektir.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
     </details>
@@ -1919,6 +1932,9 @@
 
       history.unshift({
         cond: currentCond(),
+        att: state.attSemi ? "semi" : "focus",
+        dt: state.attSemi ? distTargets : undefined,
+        noted: state.events.filter(e => e.note).length,
         ts: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
         modeDesc,
         durSec: Math.round(state.elapsedSec),
@@ -1950,7 +1966,7 @@
       history.forEach(item => {
         const tr = document.createElement("tr");
         const cells = [
-          (item.ts ? item.ts + " · " : "") + item.modeDesc,
+          (item.ts ? item.ts + " · " : "") + item.modeDesc + (item.att === "semi" ? " [yarı-dikkat]" : ""),
           formatTime(item.durSec),
           String(item.count) + (item.count === 0 ? " (Kontrol)" : ""),
           String(item.rate),
@@ -1982,6 +1998,30 @@
       return agg;
     }
 
+    // --- v8: dikkat koşuluna göre toplama ---
+    function aggregateAttention() {
+      const agg = { focus: { runs: 0, sec: 0, n: 0, noted: 0 }, semi: { runs: 0, sec: 0, n: 0, noted: 0 } };
+      loadHistory().forEach(item => {
+        const dur = Number(item.durSec), cnt = Number(item.count);
+        if (!isFinite(dur) || dur <= 0 || !isFinite(cnt) || cnt < 0) return;
+        const a = agg[item.att === "semi" ? "semi" : "focus"];
+        a.runs++; a.sec += dur; a.n += cnt;
+        a.noted += isFinite(Number(item.noted)) ? Number(item.noted) : (Array.isArray(item.notes) ? item.notes.length : 0);
+      });
+      return agg;
+    }
+
+    function attentionText() {
+      const A = aggregateAttention();
+      if (!A.semi.runs) return "";
+      const f = A.focus, s = A.semi;
+      const pct = a => a.n ? Math.round(100 * Math.min(a.noted, a.n) / a.n) + "%" : "—";
+      const line = "Dikkat: odaklı " + f.runs + " tur, " + abRate(f).toFixed(2) + " olay/dk, kelime notu " + pct(f) +
+        " · yarı-dikkatli " + s.runs + " tur, " + abRate(s).toFixed(2) + " olay/dk, kelime notu " + pct(s);
+      const warn = (f.runs < 2 || s.runs < 2) ? " (her dikkat koşulunda 2 turdan az: oynak; koşullar da karışık olabilir)" : " (farklı ses koşulları birlikte havuzlandı)";
+      return line + warn;
+    }
+
     function abRate(a) {
       return a.n / Math.max(a.sec / 60, 1 / 60);
     }
@@ -1999,6 +2039,8 @@
         const d = abRate(agg.envelope) - abRate(agg.control);
         lines.push("Zarf − Kontrol: " + (d >= 0 ? "+" : "") + d.toFixed(2) + " olay/dk" + ((agg.control.runs < 2 || agg.envelope.runs < 2) ? " (koşul başına 2 turdan az: oynak)" : ""));
       }
+      const at = attentionText();
+      if (at) lines.push(at);
       lines.push("Not: oranlar toplam olay ÷ toplam dakika; boş turlar paydada. Tek kişilik küçük örnek, genellenemez.");
       return lines.join("\n");
     }
@@ -2060,6 +2102,15 @@
       } else {
         delta.textContent = "Zarf etkisini görmek için hem kontrol hem ~5 Hz zarf koşulunda tur kaydet.";
       }
+      const at = attentionText();
+      if (at) {
+        delta.appendChild(document.createElement("br"));
+        const sp = document.createElement("span");
+        sp.className = "att-tag";
+        sp.textContent = "v8";
+        delta.appendChild(sp);
+        delta.appendChild(document.createTextNode(" " + at));
+      }
     }
 
     function buildSummaryText(S, isNoise, isControl) {
@@ -2119,7 +2170,40 @@
       }
     }
 
+    // --- v8: Yarı-dikkat görsel ikili görev ---
+    const ATT_KEY = "hayaletSesler.attSemi";
+    let attPref = false;
+    try { attPref = localStorage.getItem(ATT_KEY) === "1"; } catch (_) {}
+    let distTimer = null, distHideTimer = null, distTargets = 0, distLast = -1;
+    const distEl = document.getElementById("distractor");
+    const distDigit = document.getElementById("distDigit");
+    function distStep() {
+      if (!state.running || !distEl) return;
+      let d;
+      if (Math.random() < 0.2 && distLast !== 7) d = 7;
+      else { do { d = Math.floor(Math.random() * 10); } while (d === 7 || d === distLast); }
+      distLast = d;
+      if (d === 7) distTargets++;
+      distDigit.textContent = String(d);
+      distEl.style.opacity = "1";
+      if (distHideTimer) clearTimeout(distHideTimer);
+      distHideTimer = setTimeout(() => { distEl.style.opacity = "0.15"; }, 550);
+    }
+    function startDistractor() {
+      stopDistractor();
+      if (!state.attSemi || !distEl) return;
+      distEl.classList.remove("hidden");
+      distStep();
+      distTimer = setInterval(distStep, 1250 + Math.floor(Math.random() * 300));
+    }
+    function stopDistractor() {
+      if (distTimer) { clearInterval(distTimer); distTimer = null; }
+      if (distHideTimer) { clearTimeout(distHideTimer); distHideTimer = null; }
+      if (distEl) distEl.classList.add("hidden");
+    }
+
     function startSession() {
+      if (state.elapsedSec === 0 || !("attSemi" in state)) { state.attSemi = attPref; distTargets = 0; distLast = -1; }
       try {
         ensureAudio();
       } catch (err) {
@@ -2152,6 +2236,9 @@
       syncTransportUI();
       updateScopeLabels();
       haptic(20);
+      startDistractor();
+      const attT = document.getElementById("attToggle");
+      if (attT) attT.disabled = true;
 
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
@@ -2187,10 +2274,16 @@
         clearInterval(timerInterval);
         timerInterval = null;
       }
+      stopDistractor();
+      const attT2 = document.getElementById("attToggle");
+      if (attT2 && !document.body.classList.contains("proto-lock")) attT2.disabled = false;
       syncTransportUI();
       updateScopeLabels();
       updateStats();
       if (saveRecord) {
+        if (wasRunning && state.attSemi && state.elapsedSec >= 10) {
+          setTimeout(() => showToast("Yarı-dikkat turu: 7 rakamı " + distTargets + " kez göründü — kendi sayınla karşılaştır."), 400);
+        }
         saveSessionToHistory();
         if (!suppressSummary && wasRunning) showSummary();
       }
@@ -2255,6 +2348,8 @@
       document.body.classList.toggle("proto-lock", on);
       const bt = document.getElementById("blindToggle");
       if (bt) bt.disabled = on;
+      const at = document.getElementById("attToggle");
+      if (at) at.disabled = on || state.running;
       document.getElementById("protoStartBtn").classList.toggle("hidden", on);
       document.getElementById("protoAbortBtn").classList.toggle("hidden", !on);
       const sel1 = document.getElementById("protoDur");
@@ -2927,6 +3022,17 @@
 
     document.getElementById("summaryCloseBtn").addEventListener("click", hideSummary);
     document.getElementById("summaryCopyBtn").addEventListener("click", () => copyText(lastSummaryText));
+    const attToggle = document.getElementById("attToggle");
+    if (attToggle) {
+      attToggle.checked = attPref;
+      attToggle.addEventListener("change", () => {
+        if (state.running) { attToggle.checked = attPref; return; }
+        attPref = attToggle.checked;
+        if (state.elapsedSec === 0) state.attSemi = attPref;
+        try { localStorage.setItem(ATT_KEY, attPref ? "1" : "0"); } catch (_) {}
+        showToast(attPref ? "Yarı-dikkat modu açık: sonraki turda köşedeki 7'leri say." : "Yarı-dikkat modu kapalı.");
+      });
+    }
     const blindToggle = document.getElementById("blindToggle");
     blindToggle.checked = blindMode;
     blindToggle.addEventListener("change", () => {

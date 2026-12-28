@@ -68,3 +68,12 @@
     - Bilimsel arka plana "İşaret Testi (v7)" maddesi eklendi; `<title>` (v7) ve `<meta name="description">` güncellendi.
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v8):** Araştırma notundaki *Yarı-Dikkat Modu* (isteğe bağlı basit görsel ikili görev, `dikkat: odaklı / yarı-dikkatli` etiketi ve iki ölçünün — olay/dk ile gerçek kelime oranı — yan yana gösterimi); kendi-ses ↔ sentetik kör varyant sonraki adaya ertelendi.
+
+- **v8 — 2026-12-28 10:32 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v7 önerisindeki *Yarı-Dikkat Modu* eklendi:
+    - **Görsel İkili Görev:** Yerel günlük kartında "Yarı-dikkat modu" anahtarı (tercih `localStorage`'da). Açıkken tur boyunca sağ üst köşede ~1,3 sn arayla rakamlar yanıp söner; dinleyici 7'leri aklından sayar (tuşa basmak gerekmez, işaretleme kanalı kirlenmez). Tur sonunda kaç 7 gösterildiği bildirimle söylenir (dikkat bölünmesinin gerçekleştiğini kontrol için). Tur ve protokol sürerken anahtar kilitli; mobilde küçülen kutu, `prefers-reduced-motion` desteği.
+    - **Dikkat Etiketi:** Kayıtlara `att` (focus/semi), gösterilen hedef sayısı ve kelime notlu olay sayısı eklendi; günlükte "[yarı-dikkat]" etiketi. Eski kayıtlar odaklı sayılır (geriye uyumlu).
+    - **İki Ölçü Yan Yana:** A/B kartının altında (ve düz metin dışa aktarımında) odaklı ↔ yarı-dikkatli turlar için olay/dk ve kelime notu oranı; 2 turdan az veya ses koşulları havuzlandığında uyarı.
+    - Bilimsel arka plana "Yarı-Dikkat & Hayalet Algı (v8)" maddesi eklendi; `<title>` (v8) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v9):** Yarı-dikkat karşılaştırmasını aynı ses koşuluna (ör. yalnız ~5 Hz zarf) göre ayıran filtre ve protokol sihirbazına "odaklı/yarı-dikkatli" dengeli dizi seçeneği; kendi-ses ↔ sentetik kör varyant hâlâ adayda.
