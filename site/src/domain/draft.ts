@@ -18,6 +18,7 @@ export const DRAFT_FILES: Record<DraftSection, string> = {
   research: 'active-research.md',
   publications: 'active-publication.md',
   products: 'active-product.html',
+  ai: 'active-ai.md',
 };
 export const PRODUCT_NOTES_FILE = 'active-product-notes.md';
 

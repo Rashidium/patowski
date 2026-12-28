@@ -22,3 +22,8 @@ it.each(Object.keys(ILLUSIONS))('draws %s without repeating ids between two cove
   expect(drawCover(cover, 'a')).toMatch(/^<svg[\s\S]*<\/svg>$/);
   expect(ids('a').filter((id) => ids('b').includes(id))).toEqual([]);
 });
+
+it('gives an AI guide a cover', () => {
+  const cover = chooseCover({ section: 'ai', date: '2026-12-28', slug: '2026-12-28-kv-cache', title: 'KV Cache' });
+  expect(Object.keys(ILLUSIONS)).toContain(cover.illusion);
+});

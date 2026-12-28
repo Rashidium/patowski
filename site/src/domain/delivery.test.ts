@@ -44,4 +44,11 @@ describe('parseDelivery', () => {
   ] as const)('rejects %s/%s because it breaks the naming rule', (section, name) => {
     expect(parseDelivery(section, name, '# X')).toBeNull();
   });
+  it('reads an AI guide with its masthead number and tagline', () => {
+    const source = '# AI Kalıpları · Rehber #001 — KV Cache\n\n*Önceki tokenları neden yeniden hesaplamayız?*\n\nMetin';
+    expect(parseDelivery('ai', '2026-12-28-kv-cache.md', source)).toMatchObject({
+      section: 'ai', slug: '2026-12-28-kv-cache', title: 'KV Cache', number: 1, summary: 'Önceki tokenları neden yeniden hesaplamayız?',
+    });
+    expect(parseDelivery('ai', '2026-12-28-rag.md', '# RAG\n\n| **Odak** | Arama ile üretimi birleştirmek. |')).toMatchObject({ title: 'RAG', summary: 'Arama ile üretimi birleştirmek.' });
+  });
 });

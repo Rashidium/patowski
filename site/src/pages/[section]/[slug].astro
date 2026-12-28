@@ -19,7 +19,7 @@ const { delivery } = Astro.props;
 const { section, slug, title, number, date } = delivery;
 const { agent } = SECTION_COPY[section];
 const summary = delivery.summary && plainText(delivery.summary);
-const numberLabel = number ? { research: `dosya ${number}, `, publications: `sayı ${number}, ` }[section as string] : '';
+const numberLabel = number ? { research: `dosya ${number}, `, publications: `sayı ${number}, `, ai: `rehber ${number}, ` }[section as string] : '';
 const others = siteCatalog().deliveries.filter((d) => d.section !== 'reports' && d !== delivery).slice(0, 4);
 ---
 <Page title={title} description={summary} current={section}>
@@ -35,7 +35,7 @@ const others = siteCatalog().deliveries.filter((d) => d.section !== 'reports' &&
       <ArticleBody source={delivery.body} />
     </article>
   )}
-  {(section === 'research' || section === 'publications') && (
+  {(section === 'research' || section === 'publications' || section === 'ai') && (
     <article>
       <div class="hero">
         <div class="hero-text">

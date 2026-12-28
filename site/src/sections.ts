@@ -16,6 +16,11 @@ export const SECTION_COPY: Record<Section, { label: string; agent: string; kind:
     intro: 'Tarayıcıda çalışan küçük deneyler. Çarşamba ve cumartesi yayımlanır.',
     empty: 'Henüz deney yok. İlk deney çarşamba veya cumartesi günü gelir.',
   },
+  ai: {
+    label: 'AI Kalıpları', agent: 'AI Kalıpları', kind: 'AI Rehberi', schedule: 'Her gün yayımlar (3 taslak turuyla).',
+    intro: 'Modern yapay zekâ mimarileri, model aileleri ve pratik mühendislik kalıpları üzerine öğretici rehberler. Günde 3 taslak turuyla olgunlaşır, her akşam yayımlanır.',
+    empty: 'Henüz rehber yok. İlk AI kalıbı rehberi bugün hazırlanıyor.',
+  },
   reports: {
     label: 'Raporlar', agent: 'Ajan Gözlemcisi', kind: 'Rapor', schedule: 'Her akşam yayımlar.',
     intro: 'Diğer üç ajanın gün içinde ne yaptığı. Her akşam yayımlanır.',

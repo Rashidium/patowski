@@ -6,8 +6,8 @@ export interface Heading {
   body: string;
 }
 
-const LABELLED_NUMBER = /(?:Dosya|Sayı)\s*(?:No\s*)?#(\d+)/i;
-const FILE_LABEL_PREFIX = /^.*?Dosya\s*#\d+\s*[—–:-]\s*/i;
+const LABELLED_NUMBER = /(?:Dosya|Sayı|Rehber)\s*(?:No\s*)?#(\d+)/i;
+const FILE_LABEL_PREFIX = /^.*?(?:Dosya|Rehber)\s*#\d+\s*[—–:-]\s*/i;
 const VERSION_SUFFIX = /\s*\(v\d+\)\s*$/i;
 
 /** An optional masthead line, then the title, then an optional tagline set entirely in italics. */

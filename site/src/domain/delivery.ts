@@ -1,7 +1,7 @@
 import { formatDateWithWeekday } from './date';
 import { readHtmlHeading, readMarkdownHeading } from './title';
 
-export const SECTIONS = ['research', 'publications', 'products', 'reports'] as const;
+export const SECTIONS = ['research', 'publications', 'products', 'ai', 'reports'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** A finished, dated piece of work by one agent. */

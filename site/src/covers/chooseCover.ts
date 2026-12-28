@@ -33,7 +33,7 @@ type Piece = Pick<Delivery, 'section' | 'date' | 'slug' | 'title'>;
 
 /** Depends only on the piece itself, so a cover never changes when others are published. */
 export function chooseCover({ section, date, slug, title }: Piece): Cover {
-  const place = Math.max(0, ['research', 'publications', 'products'].indexOf(section));
+  const place = Math.max(0, ['research', 'publications', 'products', 'ai'].indexOf(section) % 3);
   const topic = TOPICS.find(({ words }) => words.test(`${slug} ${title}`));
   const all = Object.keys(ILLUSIONS) as Illusion[];
   const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
