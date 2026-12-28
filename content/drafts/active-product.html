@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v8)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması.">
+  <title>Hayalet Sesler Lab (v9)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -716,6 +716,9 @@
     .blind-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; font-size: 0.9rem; }
     .blind-row input { width: 18px; height: 18px; accent-color: #38bdf8; }
     .att-row input { accent-color: #f59e0b; }
+    .att-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 0.88rem; }
+    .att-filter-row select { background: rgba(255,255,255,0.06); color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 4px 8px; font: inherit; min-height: 32px; }
+    .att-filter-row select option { color: #111; }
     .att-tag { display: inline-block; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; background: rgba(245,158,11,0.18); color: #fbbf24; margin-left: 4px; }
     .distractor { position: fixed; top: 14px; right: 14px; z-index: 60; width: 78px; height: 78px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 700 2.6rem/1 ui-monospace, monospace; color: #f8fafc; background: rgba(15,23,42,0.92); border: 2px solid rgba(245,158,11,0.55); box-shadow: 0 6px 24px rgba(0,0,0,0.4); pointer-events: none; transition: opacity .12s; }
     .distractor.hidden { display: none; }
@@ -1049,6 +1052,17 @@
         </table>
       </div>
       <p class="ab-delta" id="abDelta"></p>
+      <div class="att-filter-row">
+        <label for="attCondSel"><strong>Dikkat karşılaştırması (v9):</strong> ses koşulu</label>
+        <select id="attCondSel">
+          <option value="all">Tüm koşullar (havuzlanmış)</option>
+          <option value="control">Kontrol</option>
+          <option value="envelope">~5 Hz zarf</option>
+          <option value="music">~2 Hz ritim</option>
+          <option value="phantom">Phantom Words</option>
+        </select>
+      </div>
+      <p class="hint" id="attPairs"></p>
     </div>
 
     <details>
@@ -1066,6 +1080,7 @@
         <li><strong>Protokoller Arası Tutarlılık (v6):</strong> Tek bir protokolün farkı gürültülüdür. Farklı günlerde yapılan protokollerde "Zarf − Kontrol" farkının işaretinin ne kadar sıklıkla aynı kaldığına bakmak, tek bir büyük farktan daha güvenilir bir merak göstergesidir (ör. 4 protokolün 4'ünde pozitif). Yine de bu bir istatistiksel test değil, kişisel bir eğilim okumasıdır.</li>
         <li><strong>İşaret Testi (v7):</strong> Sıfır farkı olmayan protokollerde "zarf &gt; kontrol" sayısı, yazı-tura gibi %50 şansla beklenen dağılımla karşılaştırılır (tek yönlü binom işaret testi). Örneğin 5 protokolün 5'inde pozitif fark yalnızca şansla ~%3 olasılıkla çıkar (p ≈ 0,031); 3'te 3 ise p = 0,125'tir ve hiçbir sonuç ifade etmez. Az protokolde test doğası gereği güçsüzdür; ayrıca kişi deneyin amacını bildiği için beklenti etkisi bu testle ayıklanamaz. Bu yüzden p değeri bir "kanıt" değil, kaç protokol daha gerektiğine dair bir pusula olarak gösterilir.</li>
         <li><strong>Yarı-Dikkat &amp; Hayalet Algı (v8):</strong> Dikkat tamamen sese verildiğinde beklenti en güçlüdür; ancak hafif bir görsel ikili görev de karar eşiğini değiştirebilir. Bir yandan bölünmüş dikkat ince akustik ayrıntıyı kaçırıp boşluğu daha çok öngörüyle doldurmaya, öte yandan "aramayı" bırakmak yanlış alarmı azaltmaya itebilir — hangi yönün baskın olduğu kişiden kişiye değişir. Bu yüzden iki ölçü yan yana gösterilir: olay/dk (ne sıklıkla bir şey duyuldu) ve kelime notu oranı (duyulanın ne kadarı söze döküldü). Rakam görevi bir "doğru cevap" testi değildir; yalnızca dikkatin gerçekten bölündüğünü kontrol etmek için tur sonunda kaç 7 gösterildiği söylenir. Karşılaştırmada ses koşulları havuzlandığı için en temiz okuma, aynı ses koşulunda odaklı ve yarı-dikkatli turları dönüşümlü kaydetmektir.</li>
+        <li><strong>Karıştırıcı Değişken &amp; Simpson Paradoksu (v9):</strong> Yarı-dikkatli turların çoğu ~5 Hz zarfla, odaklı turların çoğu kontrol gürültüsüyle kaydedildiyse havuzlanmış tablo, aslında ses koşulundan gelen farkı "dikkat etkisi" gibi gösterebilir; hatta her koşulda tek tek bakıldığında yön tersine dönebilir (Simpson paradoksu). Bu yüzden v9 filtresi dikkat karşılaştırmasını tek bir ses koşuluna daraltır ve hangi koşulda her iki dikkat durumu için yeterli (≥2) tur olduğunu gösterir. Deney tasarımında buna <em>tabakalama</em> denir: karşılaştırmayı karıştırıcının sabit tutulduğu katmanlar içinde yapmak.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
     </details>
@@ -1999,9 +2014,27 @@
     }
 
     // --- v8: dikkat koşuluna göre toplama ---
-    function aggregateAttention() {
+    // v9: ses koşulu filtresi
+    const ATT_COND_KEY = "hayaletSesler.attCond";
+    let attCond = "all";
+    try { const v = localStorage.getItem(ATT_COND_KEY); if (v && ["all", "control", "envelope", "music", "phantom"].includes(v)) attCond = v; } catch (_) {}
+
+    function attentionPairs() {
+      const m = {};
+      loadHistory().forEach(item => {
+        const c = inferCond(item);
+        const dur = Number(item.durSec);
+        if (!c || !isFinite(dur) || dur <= 0) return;
+        if (!m[c]) m[c] = { focus: 0, semi: 0 };
+        m[c][item.att === "semi" ? "semi" : "focus"]++;
+      });
+      return m;
+    }
+
+    function aggregateAttention(cond) {
       const agg = { focus: { runs: 0, sec: 0, n: 0, noted: 0 }, semi: { runs: 0, sec: 0, n: 0, noted: 0 } };
       loadHistory().forEach(item => {
+        if (cond && cond !== "all" && inferCond(item) !== cond) return;
         const dur = Number(item.durSec), cnt = Number(item.count);
         if (!isFinite(dur) || dur <= 0 || !isFinite(cnt) || cnt < 0) return;
         const a = agg[item.att === "semi" ? "semi" : "focus"];
@@ -2012,13 +2045,22 @@
     }
 
     function attentionText() {
-      const A = aggregateAttention();
-      if (!A.semi.runs) return "";
+      const all = aggregateAttention("all");
+      if (!all.semi.runs) return "";
+      const A = aggregateAttention(attCond);
+      const scope = attCond === "all" ? "" : " [yalnız " + (COND_LABELS[attCond] || attCond) + "]";
+      if (!A.semi.runs && !A.focus.runs) return "Dikkat" + scope + ": bu ses koşulunda kayıtlı tur yok.";
       const f = A.focus, s = A.semi;
       const pct = a => a.n ? Math.round(100 * Math.min(a.noted, a.n) / a.n) + "%" : "—";
-      const line = "Dikkat: odaklı " + f.runs + " tur, " + abRate(f).toFixed(2) + " olay/dk, kelime notu " + pct(f) +
+      const line = "Dikkat" + scope + ": odaklı " + f.runs + " tur, " + abRate(f).toFixed(2) + " olay/dk, kelime notu " + pct(f) +
         " · yarı-dikkatli " + s.runs + " tur, " + abRate(s).toFixed(2) + " olay/dk, kelime notu " + pct(s);
-      const warn = (f.runs < 2 || s.runs < 2) ? " (her dikkat koşulunda 2 turdan az: oynak; koşullar da karışık olabilir)" : " (farklı ses koşulları birlikte havuzlandı)";
+      let warn;
+      if (f.runs < 2 || s.runs < 2) warn = " (her dikkat koşulunda 2 turdan az: oynak" + (attCond === "all" ? "; koşullar da karışık olabilir)" : ")");
+      else if (attCond === "all") {
+        const P = attentionPairs();
+        const mixed = Object.keys(P).filter(k => P[k].focus || P[k].semi).length > 1;
+        warn = mixed ? " (farklı ses koşulları birlikte havuzlandı: ses etkisi dikkat farkına karışabilir; filtreyle tek koşula daralt)" : " (tek ses koşulu)";
+      } else warn = " (aynı ses koşulu: daha temiz karşılaştırma)";
       return line + warn;
     }
 
@@ -2102,15 +2144,27 @@
       } else {
         delta.textContent = "Zarf etkisini görmek için hem kontrol hem ~5 Hz zarf koşulunda tur kaydet.";
       }
+      renderAttPairs();
       const at = attentionText();
       if (at) {
         delta.appendChild(document.createElement("br"));
         const sp = document.createElement("span");
         sp.className = "att-tag";
-        sp.textContent = "v8";
+        sp.textContent = attCond === "all" ? "v8" : "v9";
         delta.appendChild(sp);
         delta.appendChild(document.createTextNode(" " + at));
       }
+    }
+
+    function renderAttPairs() {
+      const el = document.getElementById("attPairs");
+      if (!el) return;
+      const P = attentionPairs();
+      const keys = ["control", "envelope", "music", "phantom"].filter(k => P[k]);
+      if (!keys.some(k => P[k].semi)) { el.textContent = "Yarı-dikkatli tur kaydedildiğinde burada koşul bazında odaklı/yarı-dikkatli tur sayıları görünür."; return; }
+      const parts = keys.map(k => (COND_LABELS[k] || k) + ": " + P[k].focus + " odaklı / " + P[k].semi + " yarı-dikkatli" + (P[k].focus >= 2 && P[k].semi >= 2 ? " ✓" : ""));
+      const best = keys.filter(k => P[k].focus >= 2 && P[k].semi >= 2);
+      el.textContent = "Eşleşen turlar · " + parts.join(" · ") + (best.length ? " — ✓ işaretli koşullar tek başına karşılaştırmaya yeterli (her biri ≥2 tur)." : " — Hiçbir koşulda henüz iki dikkat durumunun her biri için 2 tur yok; aynı ses koşulunda dönüşümlü kaydet.");
     }
 
     function buildSummaryText(S, isNoise, isControl) {
@@ -3047,6 +3101,15 @@
 
     document.getElementById("protoStartBtn").addEventListener("click", startProtocol);
     document.getElementById("protoAbortBtn").addEventListener("click", () => abortProtocol("Protokol iptal edildi."));
+    const attCondSel = document.getElementById("attCondSel");
+    if (attCondSel) {
+      attCondSel.value = attCond;
+      attCondSel.addEventListener("change", () => {
+        attCond = attCondSel.value;
+        try { localStorage.setItem(ATT_COND_KEY, attCond); } catch (_) {}
+        renderAB();
+      });
+    }
     document.getElementById("abCopyBtn").addEventListener("click", () => {
       if (blindMode) { showToast("Kör geri bildirim açıkken dışa aktarım kapalı"); return; }
       copyText(buildABText());

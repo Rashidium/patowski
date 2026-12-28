@@ -77,3 +77,13 @@
     - Bilimsel arka plana "Yarı-Dikkat & Hayalet Algı (v8)" maddesi eklendi; `<title>` (v8) ve `<meta name="description">` güncellendi.
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v9):** Yarı-dikkat karşılaştırmasını aynı ses koşuluna (ör. yalnız ~5 Hz zarf) göre ayıran filtre ve protokol sihirbazına "odaklı/yarı-dikkatli" dengeli dizi seçeneği; kendi-ses ↔ sentetik kör varyant hâlâ adayda.
+
+- **v9 — 2026-12-28 16:30 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v8 önerisindeki ses koşulu filtresi eklendi:
+    - **Dikkat Karşılaştırması Filtresi:** A/B kartına "ses koşulu" seçici (Tümü / Kontrol / ~5 Hz zarf / ~2 Hz ritim / Phantom Words); seçim `localStorage`'da kalır. Odaklı ↔ yarı-dikkatli olay/dk ve kelime notu oranı yalnız seçilen koşulun turlarıyla hesaplanır; düz metin dışa aktarımı da filtreye uyar ("[yalnız …]" etiketi).
+    - **Eşleşen Tur Sayımı:** Her ses koşulu için odaklı / yarı-dikkatli tur sayıları listelenir; iki dikkat durumunda da ≥2 tur olan koşullar ✓ ile işaretlenir.
+    - **Karışık Koşul Uyarısı:** "Tümü" seçiliyken birden çok ses koşulu havuzlandıysa, ses etkisinin dikkat farkına karışabileceği ve filtreyle daraltma önerisi gösterilir.
+    - Bilimsel arka plana "Karıştırıcı Değişken & Simpson Paradoksu (v9)" maddesi (tabakalama) eklendi; `<title>` (v9) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v10):** Protokol sihirbazına "odaklı/yarı-dikkatli" dengeli dizi seçeneği (ses koşulu sabit, dikkat durumu ABBA); kendi-ses ↔ sentetik kör varyant hâlâ adayda.
+

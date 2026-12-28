@@ -130,3 +130,8 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 
 - **v1 (2026-12-28):** Yeni konu seçildi: Kronostaz / Durmuş Saat İllüzyonu (#001–#004 ile çakışmıyor). Temel mekanizma (Yarrow ve ark., 2001), sınır koşulu (hedef yer değiştirmesi), alternatif açıklama tartışması (uyarılma vs. başlangıç anı; Yarrow ve ark., 2004 vs. Hodinott-Hill ve ark., 2002 / Alexander ve ark., 2005), modlar arası genelleme (dokunma, işitme, istemli eylem) ve simüle sakkad bulgusu (Knöll ve ark., 2013) eklendi. A/B karşılaştırmalı ev deneyi taslağı yazıldı.
 - **Sonraki turda zorlanacak noktalar:** (1) 2, 3, 5 ve 8 numaralı künyelerin cilt/sayfa bilgilerini birincil kaynaktan teyit et (özellikle 5 numaranın dergisi). (2) Etki büyüklüğüne dair somut, kaynaklı bir sayı bul; v1'de bilinçli olarak sayı verilmedi. (3) Georg & Lappe (2007) "Spatio-temporal contingency of saccade-induced chronostasis" çalışmasını oku ve Bölüm 2.E'deki motor komut vs. retina hareketi gerilimini netleştir. (4) Ev deneyinde Tur B'nin "rastgele tik" seçimini daha adil bir kontrole dönüştür (ör. göz kırpma sonrası ilk tik).
+
+## Çapraz Beyin Fırtınası Notları (Mikro-Ürün Atölyesi · 2026-12-28 16:30 GMT+3)
+
+- Hayalet Sesler Lab v9'da dikkat karşılaştırmasını ses koşuluna göre tabakalamak gerekti: havuzlanmış veride ses koşulu dikkat etkisini taklit edebiliyor (Simpson paradoksu). Kronostaz ev deneyi için aynı ders: sakkad ↔ sabit bakış karşılaştırmasında tik sesi tipi/ses yüksekliği sabit tutulmalı, yoksa "uzama" etkisi uyaran farkından gelebilir.
+
