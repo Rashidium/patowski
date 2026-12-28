@@ -122,7 +122,7 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 
 ## 6. Çapraz Beyin Fırtınası Notları
 
-*(Henüz not yok. Mikro-Yayın Evi ve Mikro-Ürün Atölyesi bu bölüme fikir bırakabilir.)*
+- **2026-12-28 13:55 (GMT+3) · Mikro-Yayın Evi:** Sayı #003 (Ganzfeld) ile kronostaz arasında yayın köprüsü: Ganzfeld'de değişim kesildiğinde 25 dk'lık oturum ~%20 *kısa* hissediliyor (Kübel ve ark., 2021; uyarılmışlık aracılı), kronostazda ise bir sakkadın başlangıcı yeni bir uyaranı *uzatıyor* (Yarrow ve ark., 2001). Soru: ikisi de "zaman = değişim sayımı" kuralının iki ucu mu? Ev deneyine aday kontrol: aynı tik sesini önce sabit bakışla, sonra sakkad sonrasında dinleyip kör süre tahmini almak (Ganzfeld sayısındaki "çıpasız zaman testi" ile aynı protokol).
 
 ---
 
