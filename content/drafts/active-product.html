@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v11)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı.">
+  <title>Hayalet Sesler Lab (v12)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı. v12: dikkat protokolü geçmişinde her protokolün ikili görev doğruluğu ve düşük doğruluk işareti, yalnız doğruluğu %70 ve üzeri protokollerle duyarlılık analizi görünümü ve geç girilen sayımların geçmişe otomatik yansıması.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -1102,6 +1102,7 @@
         <li><strong>Yarı-Dikkat &amp; Hayalet Algı (v8):</strong> Dikkat tamamen sese verildiğinde beklenti en güçlüdür; ancak hafif bir görsel ikili görev de karar eşiğini değiştirebilir. Bir yandan bölünmüş dikkat ince akustik ayrıntıyı kaçırıp boşluğu daha çok öngörüyle doldurmaya, öte yandan "aramayı" bırakmak yanlış alarmı azaltmaya itebilir — hangi yönün baskın olduğu kişiden kişiye değişir. Bu yüzden iki ölçü yan yana gösterilir: olay/dk (ne sıklıkla bir şey duyuldu) ve kelime notu oranı (duyulanın ne kadarı söze döküldü). Rakam görevi bir "doğru cevap" testi değildir; yalnızca dikkatin gerçekten bölündüğünü kontrol etmek için tur sonunda kaç 7 gösterildiği söylenir. Karşılaştırmada ses koşulları havuzlandığı için en temiz okuma, aynı ses koşulunda odaklı ve yarı-dikkatli turları dönüşümlü kaydetmektir.</li>
         <li><strong>Tabakalamadan Tasarıma (v10):</strong> v9 filtresi karıştırıcıyı veriden sonra ayıklar; v10 dikkat protokolü ise onu baştan sabit tutar: dört turun hepsi aynı ~5 Hz zarfla çalınır, değişen tek şey dikkat durumudur ve sıra dengelidir (ABBA), böylece yorgunluk ya da alışma iki duruma eşit dağılır. Bir uyarı: yarı-dikkatli turda daha az "kelime" bildirmek, daha az algılamak demek olmayabilir; ikili görev <em>bildirme</em> kapasitesini de düşürür (algı ile rapor ayrımı). İkili görev sırasında beklenmedik uyaranların fark edilmemesi literatürde <em>dikkatsizlik körlüğü</em> / <em>dikkatsizlik sağırlığı</em> (inattentional deafness) olarak bilinir.</li>
         <li><strong>İkili Görev Doğruluğu &amp; Manipülasyon Kontrolü (v11):</strong> Yarı-dikkat etiketi ancak görev gerçekten yapıldıysa anlamlıdır; köşedeki rakamlara hiç bakmadan sese odaklanan biri "yarı-dikkatli" turu fiilen odaklı geçirmiş olur. Bu yüzden tur sonunda önce kendi saydığın 7 sayısı sorulur, gerçek sayı ancak sonra gösterilir (önce gösterilseydi yanıtı etkilerdi). Doğruluk 1 − |sayım − gerçek| / gerçek ile hesaplanır. Deney psikolojisinde buna <em>manipülasyon kontrolü</em> denir: bağımsız değişkenin (burada dikkat bölünmesi) gerçekten uygulandığını ayrıca ölçmek. İkili görev araştırmalarında ikincil görev performansı da raporlanır; çünkü bir koşulda birincil görev "iyileşiyorsa" bunun nedeni ikincil görevin bırakılması (kaynak takası) olabilir. Düşük doğruluklu turlar silinmez, yalnızca işaretlenir — sonradan veri ayıklamak da bir seçici raporlama biçimidir.</li>
+        <li><strong>Duyarlılık Analizi (v12):</strong> Dikkat protokolü geçmişi her protokolün yarı-dikkatli turlarındaki ortalama ikili görev doğruluğunu gösterir ve %70 altını ⚠ ile işaretler. İsteğe bağlı görünüm, ortalama Δ ve işaret testini yalnız eşiği geçen protokollerle yeniden hesaplar. Bu, ön kayıtlı çalışmalardaki <em>sağlamlık (robustness) kontrolüne</em> benzer: ana sonuç her zaman tüm veriyle raporlanır, dışlama kuralı ise veriye bakmadan önce sabitlenir (burada %70). Eşiği sonuca bakarak oynatmak, araştırmacı serbestlik dereceleri (<em>researcher degrees of freedom</em>, "çatallanan yollar bahçesi") sorununa yol açar. İki görünümde de etki aynı yöndeyse, sonucun görevi ihmal edilen turlara dayanmadığı söylenebilir; yön değişiyorsa "yarı-dikkat" etkisi büyük olasılıkla dikkatin gerçekte bölünmemesinden kaynaklanır. Geç girilen sayımlar geçmişe otomatik yansır; v12 öncesi protokollerde tur eşlemesi olmadığı için doğruluk "?" görünür.</li>
         <li><strong>Karıştırıcı Değişken &amp; Simpson Paradoksu (v9):</strong> Yarı-dikkatli turların çoğu ~5 Hz zarfla, odaklı turların çoğu kontrol gürültüsüyle kaydedildiyse havuzlanmış tablo, aslında ses koşulundan gelen farkı "dikkat etkisi" gibi gösterebilir; hatta her koşulda tek tek bakıldığında yön tersine dönebilir (Simpson paradoksu). Bu yüzden v9 filtresi dikkat karşılaştırmasını tek bir ses koşuluna daraltır ve hangi koşulda her iki dikkat durumu için yeterli (≥2) tur olduğunu gösterir. Deney tasarımında buna <em>tabakalama</em> denir: karşılaştırmayı karıştırıcının sabit tutulduğu katmanlar içinde yapmak.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
@@ -2330,6 +2331,7 @@
       } catch (_) {}
       renderHistory();
       renderAB();
+      renderProtoAttHistory();
       if (dc === null) { showToast("7 rakamı " + shown + " kez göründü (sayım kaydedilmedi)."); return; }
       const acc = dualAcc(dc, shown);
       showToast("7 rakamı " + shown + " kez göründü, sen " + dc + " saydın → ikili görev doğruluğu %" + Math.round(100 * acc) + (acc < 0.7 ? " (düşük: dikkat sese kaymış olabilir)" : ""));
@@ -2426,6 +2428,7 @@
         const askDt = wasRunning && state.attSemi && state.elapsedSec >= 10;
         const shownDt = distTargets;
         const savedId = saveSessionToHistory();
+        lastSavedRecId = savedId || null;
         if (askDt && savedId) askDualTask(savedId, shownDt);
         if (!suppressSummary && wasRunning) showSummary();
       }
@@ -2463,6 +2466,8 @@
     }
 
     const ATT_PROTO_KEY = "hayalet_sesler_lab_att_proto_history";
+    const ATT_SENS_KEY = "hayalet_sesler_lab_att_sens";
+    let lastSavedRecId = null;
     const PROTO_LBL = { control: "Kontrol (düz gürültü)", envelope: "~5 Hz konuşma zarfı", focus: "Odaklı (~5 Hz zarf)", semi: "Yarı-dikkatli (~5 Hz zarf)" };
     function protoLetter(c) { return (c === "control" || c === "focus") ? "A" : "B"; }
 
@@ -2541,8 +2546,11 @@
           ? "Tur " + (proto.idx + 1) + "/4 · " + (proto.order[proto.idx] === "semi" ? "yarı-dikkatli: köşedeki 7'leri say, duyduğunda 1 / 2 / 3" : "odaklı: gözünü kapat, duyduğunda 1 / 2 / 3") + " · kalan " + left + " sn"
           : "Tur " + (proto.idx + 1) + "/4 · koşul gizli · kalan " + left + " sn · gözünü kapat, duyduğunda 1 / 2 / 3");
         if (state.elapsedSec >= proto.durSec) {
-          proto.results.push({ cond: proto.order[proto.idx], durSec: Math.round(state.elapsedSec), count: state.events.length });
+          const rres = { cond: proto.order[proto.idx], durSec: Math.round(state.elapsedSec), count: state.events.length };
+          proto.results.push(rres);
+          lastSavedRecId = null;
           stopSession(true);
+          if (lastSavedRecId) rres.rid = lastSavedRecId;
           if (proto.results.length >= 4) { protoCue(880); finishProtocol(); return; }
           protoCue(660);
           proto.phase = "rest";
@@ -2691,23 +2699,81 @@
       box.appendChild(pEl);
       let list = [];
       try { const a = JSON.parse(localStorage.getItem(ATT_PROTO_KEY) || "[]"); if (Array.isArray(a)) list = a.filter(x => x && typeof x.d === "number" && isFinite(x.d)); } catch (_) {}
-      list.unshift({ at: Date.now(), order: p.order.map(protoLetter).join("-"), durSec: p.durSec, rf: Number(rf.toFixed(3)), rs: Number(rs.toFixed(3)), d: Number(d.toFixed(3)), voids: p.voidCount || 0 });
+      list.unshift({ at: Date.now(), order: p.order.map(protoLetter).join("-"), durSec: p.durSec, rf: Number(rf.toFixed(3)), rs: Number(rs.toFixed(3)), d: Number(d.toFixed(3)), voids: p.voidCount || 0, ids: p.results.filter(r => r.cond === "semi" && r.rid).map(r => r.rid) });
       try { localStorage.setItem(ATT_PROTO_KEY, JSON.stringify(list.slice(0, 12))); } catch (_) {}
       renderProtoAttHistory();
       setProtoStatus("Dikkat protokolü tamamlandı · sıra: " + p.order.map(protoLetter).join("-") + " (A = odaklı, B = yarı-dikkatli; ses her turda ~5 Hz zarf).");
     }
 
+    // --- v12: Protokol başına ikili görev doğruluğu & duyarlılık analizi ---
+    function loadAttProtoList() {
+      try { const a = JSON.parse(localStorage.getItem(ATT_PROTO_KEY) || "[]"); if (Array.isArray(a)) return a.filter(x => x && typeof x.d === "number" && isFinite(x.d)); } catch (_) {}
+      return [];
+    }
+    // Protokolün yarı-dikkatli turlarındaki sayımlardan ortalama doğruluk; sayım yoksa null (bilinmiyor)
+    function attProtoAcc(x, hist) {
+      if (!x || !Array.isArray(x.ids) || !x.ids.length) return null;
+      const accs = x.ids.map(id => hist.find(h => h && h.id === id)).filter(h => h && typeof h.dc === "number" && typeof h.dt === "number").map(h => dualAcc(h.dc, h.dt)).filter(v => v !== null && isFinite(v));
+      return accs.length ? accs.reduce((s, v) => s + v, 0) / accs.length : null;
+    }
+    function attStatLine(label, list) {
+      if (!list.length) return label + ": protokol yok.";
+      const mean = list.reduce((s, x) => s + x.d, 0) / list.length;
+      const st = signTest(list);
+      let t = label + ": " + list.length + " protokol · ortalama Δ (yarı − odaklı) " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + " olay/dk";
+      if (st.n >= 1) t += " · işaret testi " + st.k + "/" + st.n + ", tek yönlü p ≈ " + st.p.toFixed(3) + (st.n < 5 ? " (5'ten az protokolde 0,05 altına inemez)" : "");
+      return t + ".";
+    }
+    function attProtoSummary() {
+      const list = loadAttProtoList();
+      let hist = [];
+      try { hist = loadHistory(); } catch (_) {}
+      const rows = list.map(x => ({ x, acc: attProtoAcc(x, hist) }));
+      const ok = rows.filter(r => r.acc !== null && r.acc >= 0.7).map(r => r.x);
+      const low = rows.filter(r => r.acc !== null && r.acc < 0.7).length;
+      const unk = rows.filter(r => r.acc === null).length;
+      return { list, rows, ok, low, unk };
+    }
     function renderProtoAttHistory() {
       const el = document.getElementById("protoAttHistory");
       if (!el) return;
-      let list = [];
-      try { const a = JSON.parse(localStorage.getItem(ATT_PROTO_KEY) || "[]"); if (Array.isArray(a)) list = a.filter(x => x && typeof x.d === "number" && isFinite(x.d)); } catch (_) {}
-      if (!list.length) { el.textContent = "Dikkat protokolü geçmişi: henüz yok (sihirbazda “Dikkat” seçeneğiyle başlat; ses protokollerinden ayrı tutulur)."; return; }
-      const mean = list.reduce((s, x) => s + x.d, 0) / list.length;
-      const st = signTest(list);
-      let txt = "Dikkat protokolleri: " + list.length + " · ortalama Δ (yarı − odaklı) " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + " olay/dk · son: " + list.slice(0, 4).map(x => (x.d >= 0 ? "+" : "") + x.d.toFixed(2)).join(", ");
-      if (st.n >= 1) txt += " · işaret testi " + st.k + "/" + st.n + ", tek yönlü p ≈ " + st.p.toFixed(3) + (st.n < 5 ? " (5'ten az protokolde 0,05 altına inemez)" : "");
-      el.textContent = txt + ".";
+      el.innerHTML = "";
+      const sm = attProtoSummary();
+      if (!sm.list.length) { el.textContent = "Dikkat protokolü geçmişi: henüz yok (sihirbazda “Dikkat” seçeneğiyle başlat; ses protokollerinden ayrı tutulur)."; return; }
+      let sens = false;
+      try { sens = localStorage.getItem(ATT_SENS_KEY) === "1"; } catch (_) {}
+      const main = document.createElement("div");
+      main.textContent = attStatLine("Dikkat protokolleri (tümü)", sm.list) + " Son: " + sm.rows.slice(0, 4).map(r => (r.x.d >= 0 ? "+" : "") + r.x.d.toFixed(2) + (r.acc === null ? " [7: ?]" : " [7: %" + Math.round(100 * r.acc) + (r.acc < 0.7 ? " ⚠" : "") + "]")).join(", ") + ".";
+      el.appendChild(main);
+      const flag = document.createElement("div");
+      flag.textContent = "İkili görev kontrolü: " + sm.ok.length + " protokol ≥%70" + (sm.low ? " · " + sm.low + " protokol ⚠ %70 altı (yarı-dikkat etiketi şüpheli)" : "") + (sm.unk ? " · " + sm.unk + " protokolde sayım yok/eski kayıt" : "") + ".";
+      el.appendChild(flag);
+      const lab = document.createElement("label");
+      lab.style.display = "inline-flex"; lab.style.alignItems = "center"; lab.style.gap = "8px"; lab.style.minHeight = "36px"; lab.style.cursor = "pointer";
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = sens; cb.style.width = "18px"; cb.style.height = "18px";
+      cb.addEventListener("change", () => { try { localStorage.setItem(ATT_SENS_KEY, cb.checked ? "1" : "0"); } catch (_) {} renderProtoAttHistory(); });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode("Duyarlılık analizi: yalnız ikili görev doğruluğu ≥%70 protokoller"));
+      el.appendChild(lab);
+      if (sens) {
+        const sv = document.createElement("div");
+        let t = attStatLine("Duyarlılık (≥%70)", sm.ok);
+        if (sm.ok.length && sm.ok.length < sm.list.length) {
+          const mAll = sm.list.reduce((s, x) => s + x.d, 0) / sm.list.length;
+          const mOk = sm.ok.reduce((s, x) => s + x.d, 0) / sm.ok.length;
+          t += (Math.sign(mAll) !== Math.sign(mOk) && Math.abs(mAll - mOk) >= 0.1) ? " İşaret değişti: sonuç, görevi ihmal edilen protokollere bağlı görünüyor." : " Yön korunuyor: sonuç düşük doğruluklu protokollere bağlı değil gibi.";
+        } else if (sm.ok.length === sm.list.length) t += " Tüm protokoller eşiği geçti; iki görünüm aynı.";
+        t += " Ana sonuç her zaman tüm protokollerle raporlanır; bu görünüm yalnız sağlamlık kontrolüdür.";
+        sv.textContent = t;
+        el.appendChild(sv);
+      }
+    }
+
+    function buildAttProtoText() {
+      const sm = attProtoSummary();
+      if (!sm.list.length) return "";
+      return ["", "Dikkat protokolleri (A = odaklı, B = yarı-dikkatli)", attStatLine("tümü", sm.list), attStatLine("duyarlılık, ikili görev ≥%70", sm.ok), "düşük doğruluk: " + sm.low + " · sayımsız: " + sm.unk].join("\n");
     }
 
     // --- v6: Sekme görünürlüğü koruması ---
@@ -2780,6 +2846,8 @@
       const st = signTest(list);
       lines.push("ortalama Δ: " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + " olay/dk");
       lines.push("işaret testi: " + st.k + "/" + st.n + " zarf > kontrol, tek yönlü p ≈ " + st.p.toFixed(3));
+      const attTxt = buildAttProtoText();
+      if (attTxt) lines.push(attTxt);
       lines.push("Not: kişisel merak ölçümüdür, klinik veya bilimsel kanıt değildir.");
       return lines.join("\n");
     }

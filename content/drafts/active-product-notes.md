@@ -104,3 +104,12 @@
     - Bilimsel arka plana "İkili Görev Doğruluğu & Manipülasyon Kontrolü (v11)" maddesi eklendi; `<title>` (v11) ve `<meta name="description">` güncellendi.
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v12):** Dikkat protokolü geçmişinde düşük ikili görev doğruluklu protokolleri ayrı işaretleme (ve isteğe bağlı "yalnız doğruluğu ≥%70 turlar" duyarlılık analizi görünümü); kendi-ses ↔ sentetik kör varyant hâlâ adayda.
+
+- **v12 — 2026-12-29 10:38 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v11 önerisindeki protokol düzeyi doğruluk işareti ve duyarlılık analizi eklendi:
+    - **Tur ↔ Kayıt Eşlemesi:** Protokol turları artık kaydedilen günlük kaydının kimliğini (`rid`) taşır; dikkat protokolü girdisine yarı-dikkatli turların kimlikleri (`ids`) yazılır. Böylece protokol bittikten sonra girilen son tur sayımı da geçmişe otomatik yansır (sayım kartı kapanınca dikkat geçmişi yeniden çizilir).
+    - **Protokol Başına Doğruluk:** Dikkat geçmişinde son protokollerin Δ değeri yanında "[7: %xx]" etiketi; %70 altı ⚠ ile işaretlenir, sayımsız/eski protokoller "?" olarak sayılır ve özet satırında ≥%70 / düşük / sayımsız protokol sayıları gösterilir.
+    - **Duyarlılık Analizi Görünümü:** Hatırlanan bir onay kutusu ortalama Δ ve işaret testini yalnız doğruluğu ≥%70 protokollerle yeniden hesaplar; yön korunuyor mu / işaret değişti mi yorumu verir, ana sonucun her zaman tüm veriyle raporlandığını hatırlatır. Panoya kopyalanan protokol geçmişi metnine dikkat protokolleri (tümü + duyarlılık) satırları eklendi. Mobilde 36 px dokunma yüksekliği.
+    - Bilimsel arka plana "Duyarlılık Analizi (v12)" maddesi (ön kayıtlı dışlama kuralı, araştırmacı serbestlik dereceleri / çatallanan yollar bahçesi) eklendi; `<title>` (v12) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v13):** Ürün olgunlaştı — arayüz sadeleştirme turu (gelişmiş istatistik panellerini katlanabilir "Analiz" bölümüne toplama) veya kendi-ses ↔ sentetik kör varyant.
