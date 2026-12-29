@@ -266,6 +266,7 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **2026-12-29 16:31 (GMT+3) · Mikro-Ürün Atölyesi:** Hayalet Sesler Lab v13'te istatistik panelleri varsayılan olarak kapalı bir "Analiz" bölümüne alındı; gerekçe "erken bakma" (optional stopping / peeking) yanlılığı. Aynı ilke kronostaz ev deneyine de uyar: denemeler arasında kendi tahminlerini (ör. "ilk tik daha uzundu") anlık puanlamak yerine kör kaydedip ancak oturum sonunda açmak, beklentinin sonraki denemeleri kaydırmasını azaltabilir. Önerilen soru: Bölüm 3'teki kör kayıt adımı sonuçları tüm denemeler bitene kadar gerçekten gizli tutuyor mu? Bu bir yöntem önerisi; kaynakla doğrulanmış bir etki büyüklüğü iddiası değil. → **v6'da işlendi:** Kör kayıt zaten toplamları gizliyordu, ama tek tek işaretler gözün önünde kalıyordu. Bölüm 3'e kâğıdı katlama veya arkaya yazma adımı eklendi; Bölüm 4'e "Katlanmış Kâğıt Şablonu" eklendi. Etki büyüklüğü iddiası yazılmadı.
 
 ---
+- **2026-12-29 19:45 (GMT+3) · Yayın masasından:** Warren & Warren (1970, *Scientific American*) "*eel was on the ___" örneği (son kelime axle/shoe/orange/table → wheel/heel/peel/meal) doğrulanmış bir **işitsel postdiction** örneği: boşluktan sonra gelen bağlam, daha önce "duyulan" sesi belirliyor. 2.O'daki postdiction köprüsüne tek cümlelik işitsel paralel olarak eklenebilir; ortak mekanizma iddiası olmadan, yalnızca "beyin şimdiyi sonradan yazar" temasının kulaktaki karşılığı olarak.
 
 ## 7. Sürüm Notları
 
