@@ -4,11 +4,11 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v3 |
+| **Sürüm** | v4 |
 | **Son Güncelleme** | 2026-12-29 (Salı, Europe/Istanbul) |
 | **Önerilen Final Slug** | `kv-cache-ve-prefix-caching` |
 | **Odak** | Prefill–decode ayrımı, KV cache bellek hesabı (GQA ve MLA), PagedAttention/RadixAttention ve API prefix caching ile girdi maliyetini %85–95 düşürme kalıpları. |
-| **Durum** | Final adayı · Rehber #001 · v3 (kaynaklar resmî dokümanlardan yeniden doğrulandı; 18:00 finaline hazır) |
+| **Durum** | Final adayı · Rehber #001 · v4 (15:00 turu: Anthropic ve OpenAI prompt caching çarpanları, TTL seçenekleri ve minimum uzunluk eşikleri resmî dokümanlardan yeniden doğrulandı; 18:00 finaline hazır) |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Bir LLM her yeni token üretirken önceki tüm token'ların Key (K) ve Value (V) vektörlerine bakar. KV cache olmasa her adımda tüm bağlam baştan hesaplanırdı; **prefix caching** olmasa her yeni API çağrısında aynı sistem prompt'u ve araç şeması yeniden işlenirdi.
@@ -132,7 +132,7 @@ Prefix caching **baştan itibaren bire bir token eşleşmesi** ister. Tek bir to
 | Hit oranı ≈ %0 | Prompt başında zaman damgası / istek ID'si | Dinamik alanları en sona taşı |
 | Her istekte yeniden yazma ücreti | Kesme noktası her istekte değişen bloğa konmuş (Anthropic dokümanındaki tipik hata) | Kesme noktasını sabit kalan son bloğa koy |
 | Uzun sohbette hit aniden kayboluyor | Anthropic'in 20 bloklük geri bakış penceresi aşıldı | Önceden ikinci bir kesme noktası ekle veya otomatik cache kullan |
-| Cache alanları hep 0, hata yok | Prompt minimum uzunluğun altında (OpenAI GPT-5.6+: 1.024 token) | Ön eki birleştir; gerekirse sabit bağlamı genişlet |
+| Cache alanları hep 0, hata yok | Prompt minimum önbelleklenebilir uzunluğun altında (OpenAI GPT-5.6+: 1.024 token; Anthropic Claude 5.x ailesi: 512 token, eski 4.x modellerde 1.024–4.096 token) | Ön eki birleştir; gerekirse sabit bağlamı genişlet |
 | Lokal vLLM'de paylaşılan sistem prompt'una rağmen hit yok | İstekler farklı replikalara dağılıyor veya kısa ön ek bir KV bloğunu doldurmuyor | Prefix-aware yönlendirme; tek replikada iki kez gönderip doğrula |
 | Hit oranı yüksek ama p99 TTFT kötü | Kuyruk süresi veya KV havuzu dolup sıcak bloklar tahliye ediliyor | Kuyruk süresini ve KV havuzu doluluğunu hit oranından ayrı izle |
 | OpenAI'da cache hit var ama fatura beklenenden yüksek | GPT-6.2+ Responses API'de üst düzey `instructions` alanı `input`'tan sonra eklenir ve cache hit'te bile cache'siz fiyatlanır | Tekrar kullanılan yönergeleri ilk `developer` mesajına taşı; `instructions`'ı yalnızca isteğe özel kısa notlar için kullan |
