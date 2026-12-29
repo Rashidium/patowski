@@ -96,3 +96,11 @@
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v11):** Yarı-dikkatli turlarda kullanıcının 7 sayımını girip gerçek sayıyla karşılaştıran ikili görev doğruluk kaydı (görevi gerçekten yapıp yapmadığının kontrolü); kendi-ses ↔ sentetik kör varyant hâlâ adayda.
 
+- **v11 — 2026-12-29 04:36 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v10 önerisindeki ikili görev doğruluk kaydı eklendi:
+    - **Önce Sayım, Sonra Gerçek:** Yarı-dikkatli bir tur (≥10 sn) bitince "Kaç tane 7 saydın?" kartı açılır; gerçek sayı artık kullanıcı sayısını girmeden önce gösterilmez (v8'deki tur sonu bildirimi yanıtı etkileyebiliyordu). Enter kaydeder, Esc / "Bilmiyorum" sayım olmadan geçer; 0–999 tam sayı doğrulaması, yeni tur başlarsa kart yanıtsız kapanır. Mobilde dokunmatik dostu boyutlar.
+    - **Doğruluk Kaydı:** Kayıtlara kimlik (`id`) ve kullanıcı sayımı (`dc`) eklendi; doğruluk = 1 − |sayım − gerçek| / gerçek. Geçmiş tablosunda "[yarı-dikkat · 7: sayım/gerçek]" etiketi; eski kayıtlar geriye uyumlu.
+    - **Dikkat Karşılaştırmasında Manipülasyon Kontrolü:** Dikkat satırına (ve düz metin dışa aktarımına) seçili ses koşulundaki ortalama ikili görev doğruluğu, sayımlı tur sayısı ve %70 altı tur sayısı eklendi; ortalama %70 altındaysa "yarı-dikkat etiketi şüpheli" uyarısı. Düşük doğruluklu turlar silinmez, yalnız işaretlenir.
+    - Bilimsel arka plana "İkili Görev Doğruluğu & Manipülasyon Kontrolü (v11)" maddesi eklendi; `<title>` (v11) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v12):** Dikkat protokolü geçmişinde düşük ikili görev doğruluklu protokolleri ayrı işaretleme (ve isteğe bağlı "yalnız doğruluğu ≥%70 turlar" duyarlılık analizi görünümü); kendi-ses ↔ sentetik kör varyant hâlâ adayda.

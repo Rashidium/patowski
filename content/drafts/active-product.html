@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v10)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi.">
+  <title>Hayalet Sesler Lab (v11)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -725,6 +725,13 @@
     .distractor .dist-cap { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font: 600 0.55rem/1 system-ui, sans-serif; color: #fbbf24; letter-spacing: .04em; }
     @media (max-width: 600px) { .distractor { width: 60px; height: 60px; font-size: 2rem; top: 8px; right: 8px; } }
     @media (prefers-reduced-motion: reduce) { .distractor { transition: none; } }
+    .dt-card { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 1200; width: min(92vw, 360px); padding: 14px 16px; border-radius: 14px; background: #0f172a; color: #f8fafc; border: 1px solid #fbbf24; box-shadow: 0 12px 32px rgba(0,0,0,.45); font: 400 0.95rem/1.4 system-ui, sans-serif; }
+    .dt-card.hidden { display: none; }
+    .dt-card .dt-sub { margin: 4px 0 10px; font-size: 0.8rem; color: #cbd5e1; }
+    .dt-card .dt-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .dt-card input { width: 84px; min-height: 40px; padding: 6px 8px; font: 700 1.1rem/1 ui-monospace, monospace; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; }
+    .dt-card input.bad { border-color: #f87171; }
+    @media (max-width: 600px) { .dt-card { top: 76px; } .dt-card button { min-height: 40px; } }
     .ab-delta { margin-top: 8px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
     .ab-delta b { color: #e8eef9; }
     .sum-timeline { position: relative; height: 26px; background: #0d1424; border: 1px solid #22314f; border-radius: 8px; margin: 4px 0 12px; }
@@ -735,6 +742,15 @@
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="distractor hidden" id="distractor" aria-hidden="true"><span id="distDigit"></span><span class="dist-cap">7'leri say</span></div>
+  <div class="dt-card hidden" id="dtCard" role="dialog" aria-modal="false" aria-labelledby="dtTitle">
+    <strong id="dtTitle">Kaç tane 7 saydın?</strong>
+    <p class="dt-sub">Gerçek sayıyı görmeden önce kendi sayını gir (Enter: kaydet, Esc: bilmiyorum).</p>
+    <div class="dt-row">
+      <input type="number" id="dtInput" min="0" max="999" step="1" inputmode="numeric" aria-label="Saydığın 7 sayısı">
+      <button class="btn-sm" id="dtSaveBtn" type="button">Kaydet</button>
+      <button class="btn-ghost btn-sm" id="dtSkipBtn" type="button">Bilmiyorum</button>
+    </div>
+  </div>
 
   <div class="wrap">
     <header>
@@ -1020,7 +1036,7 @@
       </label>
       <label class="blind-row att-row" for="attToggle">
         <input type="checkbox" id="attToggle">
-        <span><strong>Yarı-dikkat modu (v8):</strong> tur boyunca köşede rakamlar yanıp söner; dinlerken <em>7</em>'leri aklından say. Dikkat kısmen bölündüğünde hayalet algının artıp artmadığını görmek için turlar "yarı-dikkatli" etiketiyle kaydedilir. Tur sürerken değiştirilemez.</span>
+        <span><strong>Yarı-dikkat modu (v8):</strong> tur boyunca köşede rakamlar yanıp söner; dinlerken <em>7</em>'leri aklından say. Dikkat kısmen bölündüğünde hayalet algının artıp artmadığını görmek için turlar "yarı-dikkatli" etiketiyle kaydedilir. Tur sürerken değiştirilemez. <em>v11:</em> tur bitince önce kendi saydığın 7 sayısı sorulur, gerçek sayı ancak sonra gösterilir (ikili görev doğruluğu).</span>
       </label>
       <div style="overflow-x:auto;">
         <table class="history-table">
@@ -1085,6 +1101,7 @@
         <li><strong>İşaret Testi (v7):</strong> Sıfır farkı olmayan protokollerde "zarf &gt; kontrol" sayısı, yazı-tura gibi %50 şansla beklenen dağılımla karşılaştırılır (tek yönlü binom işaret testi). Örneğin 5 protokolün 5'inde pozitif fark yalnızca şansla ~%3 olasılıkla çıkar (p ≈ 0,031); 3'te 3 ise p = 0,125'tir ve hiçbir sonuç ifade etmez. Az protokolde test doğası gereği güçsüzdür; ayrıca kişi deneyin amacını bildiği için beklenti etkisi bu testle ayıklanamaz. Bu yüzden p değeri bir "kanıt" değil, kaç protokol daha gerektiğine dair bir pusula olarak gösterilir.</li>
         <li><strong>Yarı-Dikkat &amp; Hayalet Algı (v8):</strong> Dikkat tamamen sese verildiğinde beklenti en güçlüdür; ancak hafif bir görsel ikili görev de karar eşiğini değiştirebilir. Bir yandan bölünmüş dikkat ince akustik ayrıntıyı kaçırıp boşluğu daha çok öngörüyle doldurmaya, öte yandan "aramayı" bırakmak yanlış alarmı azaltmaya itebilir — hangi yönün baskın olduğu kişiden kişiye değişir. Bu yüzden iki ölçü yan yana gösterilir: olay/dk (ne sıklıkla bir şey duyuldu) ve kelime notu oranı (duyulanın ne kadarı söze döküldü). Rakam görevi bir "doğru cevap" testi değildir; yalnızca dikkatin gerçekten bölündüğünü kontrol etmek için tur sonunda kaç 7 gösterildiği söylenir. Karşılaştırmada ses koşulları havuzlandığı için en temiz okuma, aynı ses koşulunda odaklı ve yarı-dikkatli turları dönüşümlü kaydetmektir.</li>
         <li><strong>Tabakalamadan Tasarıma (v10):</strong> v9 filtresi karıştırıcıyı veriden sonra ayıklar; v10 dikkat protokolü ise onu baştan sabit tutar: dört turun hepsi aynı ~5 Hz zarfla çalınır, değişen tek şey dikkat durumudur ve sıra dengelidir (ABBA), böylece yorgunluk ya da alışma iki duruma eşit dağılır. Bir uyarı: yarı-dikkatli turda daha az "kelime" bildirmek, daha az algılamak demek olmayabilir; ikili görev <em>bildirme</em> kapasitesini de düşürür (algı ile rapor ayrımı). İkili görev sırasında beklenmedik uyaranların fark edilmemesi literatürde <em>dikkatsizlik körlüğü</em> / <em>dikkatsizlik sağırlığı</em> (inattentional deafness) olarak bilinir.</li>
+        <li><strong>İkili Görev Doğruluğu &amp; Manipülasyon Kontrolü (v11):</strong> Yarı-dikkat etiketi ancak görev gerçekten yapıldıysa anlamlıdır; köşedeki rakamlara hiç bakmadan sese odaklanan biri "yarı-dikkatli" turu fiilen odaklı geçirmiş olur. Bu yüzden tur sonunda önce kendi saydığın 7 sayısı sorulur, gerçek sayı ancak sonra gösterilir (önce gösterilseydi yanıtı etkilerdi). Doğruluk 1 − |sayım − gerçek| / gerçek ile hesaplanır. Deney psikolojisinde buna <em>manipülasyon kontrolü</em> denir: bağımsız değişkenin (burada dikkat bölünmesi) gerçekten uygulandığını ayrıca ölçmek. İkili görev araştırmalarında ikincil görev performansı da raporlanır; çünkü bir koşulda birincil görev "iyileşiyorsa" bunun nedeni ikincil görevin bırakılması (kaynak takası) olabilir. Düşük doğruluklu turlar silinmez, yalnızca işaretlenir — sonradan veri ayıklamak da bir seçici raporlama biçimidir.</li>
         <li><strong>Karıştırıcı Değişken &amp; Simpson Paradoksu (v9):</strong> Yarı-dikkatli turların çoğu ~5 Hz zarfla, odaklı turların çoğu kontrol gürültüsüyle kaydedildiyse havuzlanmış tablo, aslında ses koşulundan gelen farkı "dikkat etkisi" gibi gösterebilir; hatta her koşulda tek tek bakıldığında yön tersine dönebilir (Simpson paradoksu). Bu yüzden v9 filtresi dikkat karşılaştırmasını tek bir ses koşuluna daraltır ve hangi koşulda her iki dikkat durumu için yeterli (≥2) tur olduğunu gösterir. Deney tasarımında buna <em>tabakalama</em> denir: karşılaştırmayı karıştırıcının sabit tutulduğu katmanlar içinde yapmak.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
@@ -1950,7 +1967,9 @@
         modeDesc = "Phantom · " + src + " (%" + state.offsetPct + ", " + state.tempoMs + "ms)";
       }
 
+      const recId = Date.now();
       history.unshift({
+        id: recId,
         cond: currentCond(),
         att: state.attSemi ? "semi" : "focus",
         dt: state.attSemi ? distTargets : undefined,
@@ -1967,6 +1986,7 @@
       } catch (_) {}
       renderHistory();
       renderAB();
+      return recId;
     }
 
     function renderHistory() {
@@ -1986,7 +2006,7 @@
       history.forEach(item => {
         const tr = document.createElement("tr");
         const cells = [
-          (item.ts ? item.ts + " · " : "") + item.modeDesc + (item.att === "semi" ? " [yarı-dikkat]" : ""),
+          (item.ts ? item.ts + " · " : "") + item.modeDesc + (item.att === "semi" ? " [yarı-dikkat" + (typeof item.dc === "number" && typeof item.dt === "number" ? " · 7: " + item.dc + "/" + item.dt : "") + "]" : ""),
           formatTime(item.durSec),
           String(item.count) + (item.count === 0 ? " (Kontrol)" : ""),
           String(item.rate),
@@ -2066,7 +2086,16 @@
         const mixed = Object.keys(P).filter(k => P[k].focus || P[k].semi).length > 1;
         warn = mixed ? " (farklı ses koşulları birlikte havuzlandı: ses etkisi dikkat farkına karışabilir; filtreyle tek koşula daralt)" : " (tek ses koşulu)";
       } else warn = " (aynı ses koşulu: daha temiz karşılaştırma)";
-      return line + warn;
+      const accs = loadHistory().filter(it => it && it.att === "semi" && (attCond === "all" || inferCond(it) === attCond))
+        .map(it => dualAcc(it.dc, it.dt)).filter(v => v !== null);
+      let dtLine = "";
+      if (accs.length) {
+        const mean = accs.reduce((x, y) => x + y, 0) / accs.length;
+        const low = accs.filter(v => v < 0.7).length;
+        dtLine = " · ikili görev doğruluğu ort. %" + Math.round(100 * mean) + " (" + accs.length + " sayımlı tur" + (low ? ", " + low + " tanesi %70 altı" : "") + ")" +
+          (mean < 0.7 ? " — görev çoğunlukla ihmal edilmiş olabilir; yarı-dikkat etiketi şüpheli" : "");
+      } else if (s.runs) dtLine = " · ikili görev doğruluğu: sayım girilmiş yarı-dikkatli tur yok";
+      return line + warn + dtLine;
     }
 
     function abRate(a) {
@@ -2261,7 +2290,61 @@
       if (distEl) distEl.classList.add("hidden");
     }
 
+    // --- v11: İkili görev doğruluk kaydı (manipülasyon kontrolü) ---
+    const dtCard = document.getElementById("dtCard");
+    const dtInput = document.getElementById("dtInput");
+    let dtPending = null;
+    function dualAcc(dc, dt) {
+      if (typeof dc !== "number" || typeof dt !== "number" || !isFinite(dc) || !isFinite(dt)) return null;
+      if (dt <= 0) return dc === 0 ? 1 : 0;
+      return Math.max(0, 1 - Math.abs(dc - dt) / dt);
+    }
+    function askDualTask(id, shown) {
+      if (!dtCard || !dtInput) { showToast("Yarı-dikkat turu: 7 rakamı " + shown + " kez göründü."); return; }
+      dtPending = { id, shown };
+      dtInput.value = "";
+      dtInput.classList.remove("bad");
+      dtCard.classList.remove("hidden");
+      setTimeout(() => { try { dtInput.focus({ preventScroll: true }); } catch (_) {} }, 60);
+    }
+    function closeDualTask(save) {
+      if (!dtPending) return;
+      const { id, shown } = dtPending;
+      let dc = null;
+      if (save) {
+        const raw = String(dtInput.value).trim();
+        const v = Number(raw);
+        if (raw === "" || !Number.isInteger(v) || v < 0 || v > 999) { dtInput.classList.add("bad"); showToast("0–999 arası bir tam sayı gir ya da \"Bilmiyorum\"u seç."); return; }
+        dc = v;
+      }
+      dtPending = null;
+      dtCard.classList.add("hidden");
+      try { dtInput.blur(); } catch (_) {}
+      try {
+        const h = loadHistory();
+        const rec = h.find(x => x && x.id === id);
+        if (rec) {
+          if (dc === null) rec.dcSkip = true; else { rec.dc = dc; delete rec.dcSkip; }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(h.slice(0, 20)));
+        }
+      } catch (_) {}
+      renderHistory();
+      renderAB();
+      if (dc === null) { showToast("7 rakamı " + shown + " kez göründü (sayım kaydedilmedi)."); return; }
+      const acc = dualAcc(dc, shown);
+      showToast("7 rakamı " + shown + " kez göründü, sen " + dc + " saydın → ikili görev doğruluğu %" + Math.round(100 * acc) + (acc < 0.7 ? " (düşük: dikkat sese kaymış olabilir)" : ""));
+    }
+    if (dtCard) {
+      document.getElementById("dtSaveBtn").addEventListener("click", () => closeDualTask(true));
+      document.getElementById("dtSkipBtn").addEventListener("click", () => closeDualTask(false));
+      dtInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); closeDualTask(true); }
+        else if (e.key === "Escape") { e.preventDefault(); closeDualTask(false); }
+      });
+    }
+
     function startSession() {
+      if (dtPending) closeDualTask(false);
       if (state.elapsedSec === 0 || !("attSemi" in state)) { state.attSemi = attPref; distTargets = 0; distLast = -1; }
       try {
         ensureAudio();
@@ -2340,10 +2423,10 @@
       updateScopeLabels();
       updateStats();
       if (saveRecord) {
-        if (wasRunning && state.attSemi && state.elapsedSec >= 10) {
-          setTimeout(() => showToast("Yarı-dikkat turu: 7 rakamı " + distTargets + " kez göründü — kendi sayınla karşılaştır."), 400);
-        }
-        saveSessionToHistory();
+        const askDt = wasRunning && state.attSemi && state.elapsedSec >= 10;
+        const shownDt = distTargets;
+        const savedId = saveSessionToHistory();
+        if (askDt && savedId) askDualTask(savedId, shownDt);
         if (!suppressSummary && wasRunning) showSummary();
       }
     }
