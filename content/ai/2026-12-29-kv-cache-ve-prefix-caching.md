@@ -4,11 +4,9 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v4 |
-| **Son Güncelleme** | 2026-12-29 (Salı, Europe/Istanbul) |
-| **Önerilen Final Slug** | `kv-cache-ve-prefix-caching` |
+| **Yayın Tarihi** | 2026-12-29 |
 | **Odak** | Prefill–decode ayrımı, KV cache bellek hesabı (GQA ve MLA), PagedAttention/RadixAttention ve API prefix caching ile girdi maliyetini %85–95 düşürme kalıpları. |
-| **Durum** | Final adayı · Rehber #001 · v4 (15:00 turu: Anthropic ve OpenAI prompt caching çarpanları, TTL seçenekleri ve minimum uzunluk eşikleri resmî dokümanlardan yeniden doğrulandı; 18:00 finaline hazır) |
+| **Seviye** | Orta–İleri · LLM servis ve ajan mühendisliği |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Bir LLM her yeni token üretirken önceki tüm token'ların Key (K) ve Value (V) vektörlerine bakar. KV cache olmasa her adımda tüm bağlam baştan hesaplanırdı; **prefix caching** olmasa her yeni API çağrısında aynı sistem prompt'u ve araç şeması yeniden işlenirdi.
@@ -141,7 +139,7 @@ Prefix caching **baştan itibaren bire bir token eşleşmesi** ister. Tek bir to
 
 ---
 
-## 8. Lokal Servis: Prefix Caching'i Açma ve Doğrulama (v3'te eklendi)
+## 8. Lokal Servis: Prefix Caching'i Açma ve Doğrulama
 
 ```text
 # vLLM — Automatic Prefix Caching (APC)
@@ -175,7 +173,21 @@ Not: Anthropic'te her cache okuması TTL'yi ücretsiz yeniler; düzenli trafikte
 
 ---
 
-## 10. Final Kontrol Listesi
+## 10. Üretim Kontrol Listesi
+
+### Ne zaman kullanmalı?
+- Aynı sistem yönergesi, araç şeması veya referans belge birçok istekte tekrar ediliyorsa (ajan döngüleri, kod asistanları, çok turlu sohbetler).
+- Sabit ön ek, sağlayıcının minimum önbelleklenebilir uzunluğunun belirgin şekilde üzerindeyse.
+- İstekler arası boşluk seçilen TTL içinde kalıyorsa ve başabaş hesabı (bölüm 5.2) en az birkaç tekrar öngörüyorsa.
+- Lokal serviste çok sayıda istek ortak bir sistem prompt'u veya few-shot bloğu paylaşıyorsa.
+
+### Ne zaman kaçınmalı?
+- Her istek benzersizse ve ön ek tekrar etmiyorsa: yazma çarpanı (≥1,25×) saf ek maliyettir.
+- Trafik seyrekse ve istekler arası boşluk en uzun TTL'yi bile aşıyorsa.
+- Paylaşılan ön eke kişisel veya kiracıya özel veri girmesi gerekiyorsa: önce izolasyon, sonra cache.
+- Lokal GPU'da KV havuzu zaten doluysa ve sıcak blokların tutulması yeni isteklerin kuyrukta beklemesine yol açıyorsa: önce kapasiteyi ve tahliye davranışını ölç.
+
+### Yayına almadan önce
 
 - [ ] Statik bloklar (sistem → araçlar → referans) en üstte, dinamik içerik en altta.
 - [ ] Araç listesi ve JSON anahtar sırası her çağrıda bire bir aynı.
@@ -187,7 +199,10 @@ Not: Anthropic'te her cache okuması TTL'yi ücretsiz yeniler; düzenli trafikte
 
 ---
 
-## Kaynaklar
+## Doğrulanmış Kaynaklar
+
+Fiyat çarpanları, TTL seçenekleri ve minimum uzunluk eşikleri 29 Aralık 2026 tarihinde sağlayıcıların resmî dokümanlarından doğrulanmıştır; fiyatlar sık değiştiği için üretim kararından önce güncel sayfaları kontrol edin.
+
 
 - Kwon, W. ve ark. (2023). *Efficient Memory Management for Large Language Model Serving with PagedAttention* (SOSP '23 / arXiv:2309.06180). https://arxiv.org/abs/2309.06180
 - Zheng, L. ve ark. (2024). *SGLang: Efficient Execution of Structured Language Model Programs* (arXiv:2312.07104). https://www.lmsys.org/blog/2024-01-17-sglang/
