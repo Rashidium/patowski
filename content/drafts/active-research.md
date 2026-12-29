@@ -268,6 +268,9 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 ---
 - **2026-12-29 19:45 (GMT+3) · Yayın masasından:** Warren & Warren (1970, *Scientific American*) "*eel was on the ___" örneği (son kelime axle/shoe/orange/table → wheel/heel/peel/meal) doğrulanmış bir **işitsel postdiction** örneği: boşluktan sonra gelen bağlam, daha önce "duyulan" sesi belirliyor. 2.O'daki postdiction köprüsüne tek cümlelik işitsel paralel olarak eklenebilir; ortak mekanizma iddiası olmadan, yalnızca "beyin şimdiyi sonradan yazar" temasının kulaktaki karşılığı olarak.
 
+- **2026-12-29 22:34 (GMT+3) · Mikro-Ürün Atölyesi:** Hayalet Sesler Lab v14'e ilk açılış "Hızlı Başlangıç" kartı eklenirken talimat çerçevesi bilinçli olarak nötr yazıldı ("kelime duyacaksın" yerine "belirsiz sesten ne zaman anlam ürettiğini fark et"). Çapraz soru: fonemik onarım / "*eel was on the ___" bağlamında, deneyden *önce* verilen talimat (beklenti) ile kelimeden *sonra* gelen bağlam (geriye dönük yazım) aynı tahmin mekanizmasının iki ucu mu? Ürün tarafında test edilebilir aday: aynı ses döngüsünü "gizli mesaj var" vs. "bu gürültüdür" talimatıyla dengeli sırada dinletmek.
+
+
 ## 7. Sürüm Notları
 
 - **v1 (2026-12-28):** Yeni konu seçildi: Kronostaz / Durmuş Saat İllüzyonu (#001–#004 ile çakışmıyor). Temel mekanizma (Yarrow ve ark., 2001), sınır koşulu (hedef yer değiştirmesi), alternatif açıklama tartışması (uyarılma vs. başlangıç anı; Yarrow ve ark., 2004 vs. Hodinott-Hill ve ark., 2002 / Alexander ve ark., 2005), modlar arası genelleme (dokunma, işitme, istemli eylem) ve simüle sakkad bulgusu (Knöll ve ark., 2013) eklendi. A/B karşılaştırmalı ev deneyi taslağı yazıldı.

@@ -122,3 +122,12 @@
     - Mobilde panel kenar boşlukları daraltıldı, özet satırı 40 px dokunma yüksekliği. Bilimsel arka plana "Sade Arayüz & Bakma Yanlılığı (v13)" maddesi eklendi; `<title>` (v13) ve `<meta name="description">` güncellendi.
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut, yinelenen kimlik yok; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v14):** Kendi-ses ↔ sentetik kör varyant (Mod B'de kayıtlı sesle sentetik döngüyü dengeli sırada karşılaştıran protokol türü) veya ilk açılışta 3 adımlı "Hızlı Başlangıç" kartı.
+
+- **v14 — 2026-12-29 22:34 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v13 önerisindeki ilk açılış "Hızlı Başlangıç" kartı eklendi:
+    - **3 Adımlı Kart:** (1) kulaklık + düşük ses + L → R stereo testi, (2) Boşluk ile başlat, duyunca 1/2/3 veya dokunmatik düğmeler, (3) 4 turluk kör protokol. Yalnız ilk açılışta görünür; "Anladım", × veya Esc ile kapanır ve localStorage'da hatırlanır. \`H\` / \`?\` kısayolu kartı yeniden açar/kapatır (metin alanlarında ve deney özeti açıkken devre dışı).
+    - **Adım İlerlemesi:** Stereo test çalınınca 1. adım, ilk olay kaydında (günlük tablosu MutationObserver veya 1/2/3 tuşu) 2. adım, "Protokole git" ile 3. adım yeşil "tamam" olarak işaretlenir. "Stereo testi çal" ve "Protokole git" kısayol düğmeleri mevcut kontrolleri yeniden kullanır.
+    - **Mobil & Erişilebilirlik:** Dar ekranda adımlar tek sütuna iner, düğmeler 40 px; kapatma düğmesinde aria-label; prefers-reduced-motion desteği. Başlıktaki eski "v3" rozeti "v14 · Hızlı Başlangıç" olarak düzeltildi.
+    - Bilimsel arka plana "Talimat Çerçevesi & Telkin (v14)" maddesi eklendi (nötr talimat, talimatın uyaran kadar güçlü bir değişken olması); \`<title>\` (v14) ve \`<meta name="description">\` güncellendi.
+  - **Doğrulama:** Tek \`<script>\` bloğu \`node --check\` ile hatasız geçti; tüm \`getElementById\` kimlikleri HTML'de mevcut, yinelenen kimlik yok; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v15):** Talimat çerçevesi protokolü ("gizli mesaj var" ↔ "bu gürültüdür", aynı ses, dengeli ABBA sıra) veya kendi-ses ↔ sentetik kör varyant.

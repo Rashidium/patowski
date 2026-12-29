@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v13)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı. v12: dikkat protokolü geçmişinde her protokolün ikili görev doğruluğu ve düşük doğruluk işareti, yalnız doğruluğu %70 ve üzeri protokollerle duyarlılık analizi görünümü ve geç girilen sayımların geçmişe otomatik yansıması. v13: istatistik panellerini (protokol geçmişi, işaret testi, A/B ve dikkat karşılaştırması) tek bir katlanabilir Analiz bölümünde toplayan sade arayüz, hatırlanan aç/kapa tercihi, N kısayolu ve protokol sonunda kör mod kapalıysa otomatik açılma.">
+  <title>Hayalet Sesler Lab (v14)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı. v12: dikkat protokolü geçmişinde her protokolün ikili görev doğruluğu ve düşük doğruluk işareti, yalnız doğruluğu %70 ve üzeri protokollerle duyarlılık analizi görünümü ve geç girilen sayımların geçmişe otomatik yansıması. v13: istatistik panellerini (protokol geçmişi, işaret testi, A/B ve dikkat karşılaştırması) tek bir katlanabilir Analiz bölümünde toplayan sade arayüz, hatırlanan aç/kapa tercihi, N kısayolu ve protokol sonunda kör mod kapalıysa otomatik açılma; v14: ilk açılışta 3 adımlı Hızlı Başlangıç kartı (H / ? ile yeniden açılır, kulaklık ve ses seviyesi kontrolü, protokole tek dokunuşla geçiş).">
   <style>
     :root {
       --bg: #0b0f17;
@@ -742,6 +742,23 @@
     .sum-timeline { position: relative; height: 26px; background: #0d1424; border: 1px solid #22314f; border-radius: 8px; margin: 4px 0 12px; }
     .sum-timeline em { position: absolute; top: 4px; width: 3px; height: 16px; border-radius: 2px; transform: translateX(-1px); }
     .sum-timeline .half { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #3a4c70; }
+
+    /* v14: HIZLI BAŞLANGIÇ KARTI */
+    .qs-card { position: relative; margin: 14px 0; padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, rgba(99,102,241,.16), rgba(16,185,129,.10)); border: 1px solid rgba(148,163,184,.25); }
+    .qs-card.hidden { display: none; }
+    .qs-card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+    .qs-sub { margin: 0 0 12px; opacity: .8; font-size: .9rem; }
+    .qs-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .qs-steps li { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; background: rgba(15,23,42,.45); border: 1px solid rgba(148,163,184,.15); font-size: .9rem; line-height: 1.4; transition: border-color .25s, background .25s; }
+    .qs-steps li.done { border-color: rgba(16,185,129,.6); background: rgba(16,185,129,.10); }
+    .qs-num { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: rgba(99,102,241,.35); }
+    .qs-steps li.done .qs-num { background: rgba(16,185,129,.55); }
+    .qs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .qs-actions .hint { margin: 0; font-size: .8rem; opacity: .7; }
+    .qs-close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: inherit; font-size: 1.3rem; cursor: pointer; min-width: 36px; min-height: 36px; opacity: .7; }
+    .qs-close:hover, .qs-close:focus-visible { opacity: 1; }
+    @media (max-width: 760px) { .qs-steps { grid-template-columns: 1fr; } .qs-card { padding: 14px 12px; } .qs-actions button { min-height: 40px; } }
+    @media (prefers-reduced-motion: reduce) { .qs-steps li { transition: none; } }
   </style>
 </head>
 <body>
@@ -760,10 +777,28 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Hayalet Sesler Lab <span class="badge">v3 · Deney Özeti &amp; Ses Cilası</span></h1>
+        <h1>Hayalet Sesler Lab <span class="badge">v14 · Hızlı Başlangıç</span></h1>
         <p class="subtitle">Beynin pasif bir mikrofon değil, öngörücü bir anlam üreticisidir. Gürültü renkleri, konuşma zarfı modülasyonu ve zaman kaymalı stereo hecelerle kendi işitsel pareidolia eşiğini test et.</p>
       </div>
     </header>
+
+    <!-- v14: HIZLI BAŞLANGIÇ KARTI -->
+    <section class="qs-card hidden" id="qsCard" aria-labelledby="qsTitle">
+      <button class="qs-close" id="qsCloseBtn" type="button" aria-label="Hızlı Başlangıç kartını kapat">×</button>
+      <h2 id="qsTitle">Hızlı Başlangıç · 3 adımda ilk hayalet kelime</h2>
+      <p class="qs-sub">Doğru bir sonuç yok: amaç, beyninin belirsiz sesten ne zaman anlam ürettiğini fark etmek.</p>
+      <ol class="qs-steps">
+        <li id="qsStep1"><span class="qs-num">1</span><span><strong>Kulaklık tak, sesi kıs.</strong> Sesi rahatsız etmeyecek kadar düşük tut; <em>L → R Stereo Test</em> ile sol/sağ kanalı doğrula.</span></li>
+        <li id="qsStep2"><span class="qs-num">2</span><span><strong>Başlat ve dinle.</strong> <kbd>Boşluk</kbd> ile başlat; bir kelime duyduğunda <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> (sol / orta / sağ) bas ya da alttaki düğmelere dokun.</span></li>
+        <li id="qsStep3"><span class="qs-num">3</span><span><strong>Kör protokolü dene.</strong> 4 turluk sihirbaz koşulları dengeli sırayla değiştirir; böylece beklentin sonucu daha az etkiler.</span></li>
+      </ol>
+      <div class="qs-actions">
+        <button class="btn-ghost btn-sm" id="qsTestBtn" type="button">Stereo testi çal</button>
+        <button class="btn-ghost btn-sm" id="qsProtoBtn" type="button">Protokole git</button>
+        <button class="btn-sm" id="qsDoneBtn" type="button">Anladım</button>
+        <p class="hint">Kartı istediğin zaman <kbd>H</kbd> veya <kbd>?</kbd> ile yeniden açabilirsin.</p>
+      </div>
+    </section>
 
     <!-- STEREO OUTPUT PROFILE & L/R CALIBRATION -->
     <div class="calib-strip">
@@ -1116,6 +1151,7 @@
         <li><strong>Tabakalamadan Tasarıma (v10):</strong> v9 filtresi karıştırıcıyı veriden sonra ayıklar; v10 dikkat protokolü ise onu baştan sabit tutar: dört turun hepsi aynı ~5 Hz zarfla çalınır, değişen tek şey dikkat durumudur ve sıra dengelidir (ABBA), böylece yorgunluk ya da alışma iki duruma eşit dağılır. Bir uyarı: yarı-dikkatli turda daha az "kelime" bildirmek, daha az algılamak demek olmayabilir; ikili görev <em>bildirme</em> kapasitesini de düşürür (algı ile rapor ayrımı). İkili görev sırasında beklenmedik uyaranların fark edilmemesi literatürde <em>dikkatsizlik körlüğü</em> / <em>dikkatsizlik sağırlığı</em> (inattentional deafness) olarak bilinir.</li>
         <li><strong>İkili Görev Doğruluğu &amp; Manipülasyon Kontrolü (v11):</strong> Yarı-dikkat etiketi ancak görev gerçekten yapıldıysa anlamlıdır; köşedeki rakamlara hiç bakmadan sese odaklanan biri "yarı-dikkatli" turu fiilen odaklı geçirmiş olur. Bu yüzden tur sonunda önce kendi saydığın 7 sayısı sorulur, gerçek sayı ancak sonra gösterilir (önce gösterilseydi yanıtı etkilerdi). Doğruluk 1 − |sayım − gerçek| / gerçek ile hesaplanır. Deney psikolojisinde buna <em>manipülasyon kontrolü</em> denir: bağımsız değişkenin (burada dikkat bölünmesi) gerçekten uygulandığını ayrıca ölçmek. İkili görev araştırmalarında ikincil görev performansı da raporlanır; çünkü bir koşulda birincil görev "iyileşiyorsa" bunun nedeni ikincil görevin bırakılması (kaynak takası) olabilir. Düşük doğruluklu turlar silinmez, yalnızca işaretlenir — sonradan veri ayıklamak da bir seçici raporlama biçimidir.</li>
         <li><strong>Duyarlılık Analizi (v12):</strong> Dikkat protokolü geçmişi her protokolün yarı-dikkatli turlarındaki ortalama ikili görev doğruluğunu gösterir ve %70 altını ⚠ ile işaretler. İsteğe bağlı görünüm, ortalama Δ ve işaret testini yalnız eşiği geçen protokollerle yeniden hesaplar. Bu, ön kayıtlı çalışmalardaki <em>sağlamlık (robustness) kontrolüne</em> benzer: ana sonuç her zaman tüm veriyle raporlanır, dışlama kuralı ise veriye bakmadan önce sabitlenir (burada %70). Eşiği sonuca bakarak oynatmak, araştırmacı serbestlik dereceleri (<em>researcher degrees of freedom</em>, "çatallanan yollar bahçesi") sorununa yol açar. İki görünümde de etki aynı yöndeyse, sonucun görevi ihmal edilen turlara dayanmadığı söylenebilir; yön değişiyorsa "yarı-dikkat" etkisi büyük olasılıkla dikkatin gerçekte bölünmemesinden kaynaklanır. Geç girilen sayımlar geçmişe otomatik yansır; v12 öncesi protokollerde tur eşlemesi olmadığı için doğruluk "?" görünür.</li>
+        <li><strong>Talimat Çerçevesi &amp; Telkin (v14):</strong> Hızlı Başlangıç kartı bilinçli olarak "kelime duyacaksın" demez; "belirsiz sesten ne zaman anlam ürettiğini fark et" der. Deney talimatındaki küçük ifade farkları bile (ör. "bu kayıtta gizli mesajlar var" ile "bu gürültüdür") katılımcıların kaç anlamlı kelime bildirdiğini belirgin biçimde değiştirebilir; işitsel pareidolia çalışmalarında talimat, uyaranın kendisi kadar güçlü bir değişkendir. Bu yüzden talimat tüm koşullarda aynı ve nötr tutulur.</li>
         <li><strong>Sade Arayüz &amp; Bakma Yanlılığı (v13):</strong> İstatistikler deney sırasında sürekli görünür olduğunda katılımcı ara sonuçlara bakıp beklentisini günceller; klinik denemelerde bu yüzden ara analizler sınırlandırılır ve "erken bakma" (<em>optional stopping / peeking</em>) yanlış pozitif oranını şişirir. Analiz panelinin varsayılan olarak kapalı olması, kör geri bildirim modunun hafif bir tamamlayıcısıdır: veri her zaman kaydedilir ve hesaplanır, ama göz önünde değildir. Ayrıca daha az görsel öğe, dinleme sırasında görsel dikkat yükünü azaltır — işitsel algı deneyinde ekran ne kadar sakin olursa, "yarı-dikkat" koşulu dışında dikkat o kadar sese kalır.</li>
         <li><strong>Karıştırıcı Değişken &amp; Simpson Paradoksu (v9):</strong> Yarı-dikkatli turların çoğu ~5 Hz zarfla, odaklı turların çoğu kontrol gürültüsüyle kaydedildiyse havuzlanmış tablo, aslında ses koşulundan gelen farkı "dikkat etkisi" gibi gösterebilir; hatta her koşulda tek tek bakıldığında yön tersine dönebilir (Simpson paradoksu). Bu yüzden v9 filtresi dikkat karşılaştırmasını tek bir ses koşuluna daraltır ve hangi koşulda her iki dikkat durumu için yeterli (≥2) tur olduğunu gösterir. Deney tasarımında buna <em>tabakalama</em> denir: karşılaştırmayı karıştırıcının sabit tutulduğu katmanlar içinde yapmak.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
@@ -3428,6 +3464,57 @@
       }
     });
     updateMeta();
+  })();
+  // v14: Hızlı Başlangıç kartı (ilk açılış, H / ? kısayolu, adım ilerlemesi)
+  (function () {
+    const card = document.getElementById("qsCard");
+    if (!card) return;
+    const KEY = "hayaletSesler.qsSeen.v1";
+    const steps = [1, 2, 3].map(i => document.getElementById("qsStep" + i));
+    let seen = false;
+    try { seen = localStorage.getItem(KEY) === "1"; } catch (_) {}
+    function markStep(i) { const el = steps[i - 1]; if (el) el.classList.add("done"); }
+    function show() {
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function hide(remember) {
+      card.classList.add("hidden");
+      if (remember) { try { localStorage.setItem(KEY, "1"); } catch (_) {} }
+    }
+    if (!seen) card.classList.remove("hidden");
+    const by = id => document.getElementById(id);
+    const closeBtn = by("qsCloseBtn"), doneBtn = by("qsDoneBtn"), testBtn = by("qsTestBtn"), protoBtn = by("qsProtoBtn");
+    if (closeBtn) closeBtn.addEventListener("click", () => hide(true));
+    if (doneBtn) doneBtn.addEventListener("click", () => hide(true));
+    if (testBtn) testBtn.addEventListener("click", () => {
+      const lr = by("lrTestBtn");
+      if (lr) { lr.click(); markStep(1); }
+    });
+    if (protoBtn) protoBtn.addEventListener("click", () => {
+      const pc = by("protoCard");
+      if (pc) { pc.scrollIntoView({ behavior: "smooth", block: "start" }); markStep(3); }
+    });
+    const lrBtn = by("lrTestBtn");
+    if (lrBtn) lrBtn.addEventListener("click", () => markStep(1));
+    const hb = by("historyBody");
+    if (hb && typeof MutationObserver === "function") {
+      new MutationObserver(() => markStep(2)).observe(hb, { childList: true });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      const st = by("summaryTitle");
+      if (st && st.offsetParent !== null) return;
+      if (e.key === "Escape" && !card.classList.contains("hidden")) { hide(true); return; }
+      if (e.key === "h" || e.key === "H" || e.key === "?") {
+        e.preventDefault();
+        if (card.classList.contains("hidden")) show(); else hide(true);
+      } else if (e.key === "1" || e.key === "2" || e.key === "3") {
+        markStep(2);
+      }
+    });
   })();
   </script>
 </body>
