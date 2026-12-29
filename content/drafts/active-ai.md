@@ -4,17 +4,17 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v2 |
+| **Sürüm** | v3 |
 | **Son Güncelleme** | 2026-12-29 (Salı, Europe/Istanbul) |
 | **Önerilen Final Slug** | `kv-cache-ve-prefix-caching` |
 | **Odak** | Prefill–decode ayrımı, KV cache bellek hesabı (GQA ve MLA), PagedAttention/RadixAttention ve API prefix caching ile girdi maliyetini %85–95 düşürme kalıpları. |
-| **Durum** | Aktif taslak · Rehber #001 · v2 (dünkü v1 henüz yayımlanmadığı için bugün olgunlaştırılarak sürdürülüyor) |
+| **Durum** | Final adayı · Rehber #001 · v3 (kaynaklar resmî dokümanlardan yeniden doğrulandı; 18:00 finaline hazır) |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Bir LLM her yeni token üretirken önceki tüm token'ların Key (K) ve Value (V) vektörlerine bakar. KV cache olmasa her adımda tüm bağlam baştan hesaplanırdı; **prefix caching** olmasa her yeni API çağrısında aynı sistem prompt'u ve araç şeması yeniden işlenirdi.
 > - **İki faz, iki darboğaz:** **Prefill** hesaplama ağırlıklıdır ve İlk Token Süresi'ni (TTFT) belirler; **decode** bellek bant genişliği ağırlıklıdır.
 > - **Lokal servis:** vLLM'in **PagedAttention**'ı KV cache israfını **%4'ün altına** indirir ve verimi 2–4× artırır; SGLang'in **RadixAttention**'ı ortak ön ekleri radix ağacında tutarak çok çağrılı iş yüklerinde 6,4×'e kadar throughput artışı raporlar.
-> - **API ekonomisi (Aralık 2026, resmî dokümanlar):** Anthropic'te 5 dk cache yazma 1,25×, 1 saat 2×, okuma 0,1× (Sonnet 5.5/5.6'da 0,05×). OpenAI'da GPT-5.6 ve sonrası için 30 dk yazma 1,25×, 12 saat yazma 2,5×, okuma 0,1× (bazı GPT-6.x modellerinde 0,05×). Minimum önbelleklenebilir uzunluk OpenAI GPT-5.6+ için 1.024 token.
+> - **API ekonomisi (Aralık 2026, resmî dokümanlar):** Anthropic'te 5 dk cache yazma 1,25×, 1 saat 2×, okuma ve yenileme 0,1× (Sonnet/Opus 5.5–5.6'da 0,05×, bazı üst seviye modellerde 0,025×). OpenAI'da GPT-5.6 ve sonrası için 30 dk yazma 1,25×, 12 saat yazma 2,5×, okuma 0,1× (bazı GPT-6.x modellerinde 0,05×). Minimum önbelleklenebilir uzunluk OpenAI GPT-5.6+ için 1.024 token.
 > - **Altın kural:** Prompt'un tepesine zaman damgası, rastgele ID veya kullanıcıya özel değişken koymak tüm ön ek eşleşmesini bozar. Statik katmanlar en üstte, dinamik içerik en altta.
 
 ---
@@ -28,7 +28,7 @@ Modern bir yapay zekâ uygulamasında tek bir kullanıcı sorusu neredeyse hiçb
 3. Sabit referans belgeleri veya kod tabanı özeti (10.000–80.000 token)
 4. Büyüyen konuşma geçmişi ve son kullanıcı mesajı
 
-10 turlu bir ajan oturumunda, her turda 50.000 token'lık sabit bağlamı yeniden göndermek toplamda 500.000 girdi token'ı demektir. **Prefix caching** devreye girdiğinde bu sabit ön ekin KV tensörleri bir kez hesaplanır, sonraki 9 turda doğrudan önbellekten okunur. Sonuç hem faturada **%90–95'e varan indirim** hem de uzun bağlamlarda **TTFT'de (Time-To-First-Token) %70'e varan düşüştür**.
+10 turlu bir ajan oturumunda, her turda 50.000 token'lık sabit bağlamı yeniden göndermek toplamda 500.000 girdi token'ı demektir. **Prefix caching** devreye girdiğinde bu sabit ön ekin KV tensörleri bir kez hesaplanır, sonraki 9 turda doğrudan önbellekten okunur. Sonuç hem faturada **%85–95 bandında indirim** hem de uzun bağlamlarda **TTFT'de (Time-To-First-Token) belirgin düşüştür** (gecikme hesabı için bkz. 5.3).
 
 ---
 
@@ -56,7 +56,7 @@ Lokal veya kendi sunucunda (Qwen, Llama, DeepSeek vb.) model çalıştırırken 
 
 ---
 
-## 4. KV Cache Bellek Hesabı: GQA ve MLA Neden Önemli? (v2'de eklendi)
+## 4. KV Cache Bellek Hesabı: GQA ve MLA Neden Önemli?
 
 Standart (GQA dahil) attention için token başına KV cache boyutu:
 
@@ -84,12 +84,12 @@ Okuma notları:
 
 | Sağlayıcı | Eşleşme Biçimi | Yazma Çarpanı | Okuma Çarpanı | Minimum / Not | Kullanım Alanı (izleme) |
 |---|---|---|---|---|---|
-| **Anthropic** | Otomatik (`cache_control` üst düzey) veya en fazla 4 açık kesme noktası; `tools → system → messages` sırası | 1,25× (5 dk) · 2× (1 sa) | 0,1× (Sonnet 5.5/5.6'da 0,05×) | 20 bloklük geri bakış penceresi; minimumun altındaki prompt hata vermeden önbelleklenmez | `cache_creation_input_tokens`, `cache_read_input_tokens` |
-| **OpenAI** | Varsayılan açık, örtük kesme noktaları; Responses API'de açık mod ve `prompt_cache_key` | 1,25× (30 dk) · 2,5× (12 sa, Responses API) | 0,1× (GPT-6.1/6.2/6.3'ün bazı varyantlarında 0,05×) | GPT-5.6+ için en az 1.024 token | `usage.input_tokens_details.cached_tokens` |
-| **DeepSeek API** | Otomatik, diskte; "best-effort", ön ek birimi tam eşleşmeli | Ayrı yazma ücreti yok | Cache hit token'ları ayrı ve düşük fiyatlanır | Cache birkaç saat–birkaç gün içinde temizlenir | `prompt_cache_hit_tokens`, `prompt_cache_miss_tokens` |
+| **Anthropic** | Otomatik (`cache_control` üst düzey) veya en fazla 4 açık kesme noktası; `tools → system → messages` sırası | 1,25× (5 dk) · 2× (1 sa) | 0,1× (Sonnet/Opus 5.5–5.6'da 0,05×; bazı üst modellerde 0,025×); okuma TTL'yi ücretsiz yeniler | 20 bloklük geri bakış penceresi; minimumun altındaki prompt hata vermeden önbelleklenmez; Amazon Bedrock'ta otomatik cache yok, açık kesme noktası gerekir | `cache_creation_input_tokens`, `cache_read_input_tokens` |
+| **OpenAI** | Varsayılan açık; GPT-5.6+'da cache yönlendirmesi otomatik, `prompt_cache_key` yalnızca müşteri bazlı ayrım ve muhasebe için; TTL `prompt_cache_options.ttl` ile seçilir | 1,25× (30 dk) · 2,5× (12 sa, Responses API) | 0,1× (GPT-6.1/6.2/6.3'ün bazı varyantlarında 0,05×) | GPT-5.6+ için en az 1.024 token | `usage.input_tokens_details.cached_tokens` |
+| **DeepSeek API** | Otomatik, diskte; "best-effort", ön ek birimi tam eşleşmeli | Ayrı yazma ücreti yok | Hit/miss oranı ≈ 0,02× (`deepseek-flash`: 0,003 $ vs 0,15 $ / 1M, yoğun olmayan saat) · ≈ 0,033× (`deepseek-v4-pro`) | Cache birkaç saat–birkaç gün içinde temizlenir | `prompt_cache_hit_tokens`, `prompt_cache_miss_tokens` |
 
 ### 5.1 Maliyet Hesabı — 20 Adımlı Ajan Oturumu
-Varsayım: 30.000 token sabit ön ek (sistem + araçlar + referans), Claude Sonnet 5.6 fiyatları (girdi 2 $/1M, 5 dk yazma 2,50 $/1M, okuma 0,10 $/1M).
+Varsayım: 30.000 token sabit ön ek (sistem + araçlar + referans), Claude Sonnet 5.6 fiyatları (girdi 2 $/1M, 5 dk yazma 2,50 $/1M, okuma 0,10 $/1M — yani bu modelde okuma çarpanı 0,05×).
 
 - **Cache olmadan:** `20 × 30.000 × 2 $/1M = 1,20 $`
 - **5 dk cache ile:** `30.000 × 2,50 $/1M (0,075 $) + 19 × 30.000 × 0,10 $/1M (0,057 $) = 0,132 $` → **%89 tasarruf**
@@ -125,7 +125,7 @@ Prefix caching **baştan itibaren bire bir token eşleşmesi** ister. Tek bir to
 
 ---
 
-## 7. Üretimdeki Hata Modları ve Anti-Pattern'ler (v2'de eklendi)
+## 7. Üretimdeki Hata Modları ve Anti-Pattern'ler
 
 | Belirti | Kök neden | Düzeltme |
 |---|---|---|
@@ -134,15 +134,56 @@ Prefix caching **baştan itibaren bire bir token eşleşmesi** ister. Tek bir to
 | Uzun sohbette hit aniden kayboluyor | Anthropic'in 20 bloklük geri bakış penceresi aşıldı | Önceden ikinci bir kesme noktası ekle veya otomatik cache kullan |
 | Cache alanları hep 0, hata yok | Prompt minimum uzunluğun altında (OpenAI GPT-5.6+: 1.024 token) | Ön eki birleştir; gerekirse sabit bağlamı genişlet |
 | Lokal vLLM'de paylaşılan sistem prompt'una rağmen hit yok | İstekler farklı replikalara dağılıyor veya kısa ön ek bir KV bloğunu doldurmuyor | Prefix-aware yönlendirme; tek replikada iki kez gönderip doğrula |
-| Hit oranı yüksek ama p99 TTFT kötü | Kuyruk süresi veya KV havuzu dolup sıcak bloklar tahliye ediliyor | Kuyruk metriklerini (ör. vLLM `request_queue_time`) ve tahliye oranını ayrı izle |
+| Hit oranı yüksek ama p99 TTFT kötü | Kuyruk süresi veya KV havuzu dolup sıcak bloklar tahliye ediliyor | Kuyruk süresini ve KV havuzu doluluğunu hit oranından ayrı izle |
+| OpenAI'da cache hit var ama fatura beklenenden yüksek | GPT-6.2+ Responses API'de üst düzey `instructions` alanı `input`'tan sonra eklenir ve cache hit'te bile cache'siz fiyatlanır | Tekrar kullanılan yönergeleri ilk `developer` mesajına taşı; `instructions`'ı yalnızca isteğe özel kısa notlar için kullan |
 | Araç listesi her turda farklı | Dinamik araç alt kümesi veya rastgele sıralama | Sabit, sıralı tam araç listesi; gerekirse araçları devre dışı bırakma talimatıyla yönet |
 | Çok kiracılı sistemde gizlilik endişesi | Farklı kiracıların ortak önbellek havuzu | Kiracıya özgü cache anahtarı/izolasyonu kullan; paylaşılan ön eke kişisel veri koyma |
 
 ---
 
-## 8. Tur 3 İçin Derinleştirme Notları
+## 8. Lokal Servis: Prefix Caching'i Açma ve Doğrulama (v3'te eklendi)
 
-- **Tur 3:** Kaynak doğrulaması (özellikle model bazlı 0,05× istisnaları ve DeepSeek güncel fiyatı), vLLM ve SGLang'de prefix caching'i açma/izleme için kısa yapılandırma örneği, 5 dk vs 1 sa TTL karar ağacı, fazlalıkların budanması ve final kontrol listesi.
+```text
+# vLLM — Automatic Prefix Caching (APC)
+vllm serve Qwen/Qwen3-32B --enable-prefix-caching
+# Python: LLM(model="Qwen/Qwen3-32B", enable_prefix_caching=True)
+
+# SGLang — RadixAttention varsayılan olarak açıktır
+python -m sglang.launch_server --model-path Qwen/Qwen3-32B
+# Karşılaştırma için kapatmak: --disable-radix-cache
+```
+
+Bilinmesi gerekenler:
+- vLLM yalnızca prompt başındaki **tam dolu blokların** en uzun önbellekli dizisini yeniden kullanır. Her bloğun hash'i kendinden önceki tüm token'ları kapsar; tek bir token farkı o bloğu ve sonrasındaki her bloğu yeniden hesaplatır.
+- **Doğrulama testi:** Aynı uzun prompt'u aynı replikaya iki kez gönder; ikinci istekte TTFT belirgin düşmüyorsa ön ek eşleşmiyor, blok doldurulmuyor veya istekler farklı replikalara gidiyordur.
+- Çok replikalı kurulumda round-robin yük dengeleme hit oranını replika sayısına bölebilir; **prefix-aware routing** (aynı ön eki aynı replikaya yönlendirme) kullan.
+
+---
+
+## 9. TTL Karar Ağacı (API)
+
+```text
+Aynı ön ek tekrar kullanılacak mı?
+├─ Hayır → cache yazma (her yazma ≥1,25× ödetir)
+└─ Evet → istekler arası tipik boşluk?
+   ├─ < 5 dk (Anthropic) / < 30 dk (OpenAI GPT-5.6+) → varsayılan TTL (1,25× yazma)
+   ├─ 5 dk – 1 sa (Anthropic) → 1 sa TTL (2× yazma; 2. tekrarda kâra geçer)
+   └─ 30 dk – 12 sa (OpenAI, Responses API) → "12h" (2,5× yazma; 2. tekrarda kâra geçer)
+```
+
+Not: Anthropic'te her cache okuması TTL'yi ücretsiz yeniler; düzenli trafikte 5 dk TTL fiilen çok daha uzun yaşar. OpenAI'da TTL bir **asgari** süredir, silme garantisi değildir.
+
+---
+
+## 10. Final Kontrol Listesi
+
+- [ ] Statik bloklar (sistem → araçlar → referans) en üstte, dinamik içerik en altta.
+- [ ] Araç listesi ve JSON anahtar sırası her çağrıda bire bir aynı.
+- [ ] Ön ek, sağlayıcının minimum önbelleklenebilir uzunluğunun üzerinde.
+- [ ] Kullanım alanları (`cached_tokens`, `cache_read_input_tokens`, `prompt_cache_hit_tokens`) loglanıyor ve hit oranı panelde izleniyor.
+- [ ] TTL, gerçek istekler arası boşluğa göre seçildi (bölüm 9).
+- [ ] Çok kiracılı sistemde kiracı bazlı cache anahtarı veya izolasyon var; paylaşılan ön ekte kişisel veri yok.
+- [ ] Lokal serviste prefix caching açık, prefix-aware routing yapılandırıldı, iki istekli doğrulama testi geçti.
 
 ---
 
@@ -150,8 +191,8 @@ Prefix caching **baştan itibaren bire bir token eşleşmesi** ister. Tek bir to
 
 - Kwon, W. ve ark. (2023). *Efficient Memory Management for Large Language Model Serving with PagedAttention* (SOSP '23 / arXiv:2309.06180). https://arxiv.org/abs/2309.06180
 - Zheng, L. ve ark. (2024). *SGLang: Efficient Execution of Structured Language Model Programs* (arXiv:2312.07104). https://www.lmsys.org/blog/2024-01-17-sglang/
-- Anthropic — *Prompt caching* dokümantasyonu. https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- OpenAI — *Prompt caching* kılavuzu. https://platform.openai.com/docs/guides/prompt-caching
-- DeepSeek API — *Context Caching*. https://api-docs.deepseek.com/guides/kv_cache/
+- Anthropic — *Prompt caching* dokümantasyonu (fiyat tablosu, otomatik cache, 20 blok geri bakış). https://docs.claude.com/en/docs/build-with-claude/prompt-caching
+- OpenAI — *Prompt caching* kılavuzu (GPT-5.6+ yazma/okuma çarpanları, TTL seçenekleri). https://platform.openai.com/docs/guides/prompt-caching
+- DeepSeek API — *Context Caching* ve *Models & Pricing*. https://api-docs.deepseek.com/guides/kv_cache/ · https://api-docs.deepseek.com/quick_start/pricing
+- vLLM — *Automatic Prefix Caching*. https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html
 - Qwen3-8B / Qwen3-32B ve DeepSeek-V3 model yapılandırmaları (Hugging Face `config.json`). https://huggingface.co/Qwen/Qwen3-32B · https://huggingface.co/deepseek-ai/DeepSeek-V3
-- Silicon & AI Pulse (Aralık 2026). *vLLM Prefix Caching: Check Hits, Debug High TTFT*. https://www.aisiliconpulse.com/2026/12/vllm-prefix-caching-when-it-helps-and.html
