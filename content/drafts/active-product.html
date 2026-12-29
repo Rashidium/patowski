@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Hayalet Sesler Lab (v12)</title>
-  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı. v12: dikkat protokolü geçmişinde her protokolün ikili görev doğruluğu ve düşük doğruluk işareti, yalnız doğruluğu %70 ve üzeri protokollerle duyarlılık analizi görünümü ve geç girilen sayımların geçmişe otomatik yansıması.">
+  <title>Hayalet Sesler Lab (v13)</title>
+  <meta name="description" content="İşitsel pareidolia ve Phantom Words algı deneyi: spektral gürültü renkleri, ~5 Hz konuşma zarfı, Türkçe stereo hece döngüleri, tıklamasız ses geçişleri, oturum sonu deney özeti (ilk algı gecikmesi, olaylar arası aralık kümelenmesi, yön dağılımı, adaptasyon eğimi) klavye/dokunmatik hızlı kayıt, telkin etkisini azaltan kör geri bildirim modu, kontrol ↔ konuşma zarfı A/B karşılaştırma tablosu panoya kopyalanabilir düz metin özet, rastgele dengeli sıralı (ABBA) 4 turluk kör protokol sihirbazı, A/B tablosunun düz metin dışa aktarımı, mobilde kart görünümü, sekme gizlenince geçersiz sayılıp yeniden çalınan protokol turu birden çok protokolü yan yana gösteren yerel protokol geçmişi, protokoller arası işaret testi (tek yönlü binom p değeri) ve geçmişin panoya düz metin olarak kopyalanması. v8: isteğe bağlı yarı-dikkat modu (görsel rakam ikili görevi), dikkat etiketi ve odaklı/yarı-dikkatli algı oranı ile kelime-notu oranının yan yana karşılaştırması. v9: dikkat karşılaştırmasını tek bir ses koşuluna daraltan filtre, koşul bazında eşleşen odaklı/yarı-dikkatli tur sayımı ve karışık koşul uyarısı. v10: protokol sihirbazında ses koşulu sabit (~5 Hz zarf) tutulup odaklı/yarı-dikkatli turların dengeli sırada çalındığı dikkat protokolü, ayrı dikkat protokolü geçmişi ve işaret testi. v11: yarı-dikkatli turdan sonra gerçek sayı gösterilmeden önce kullanıcının saydığı 7 sayısını soran ikili görev doğruluk kaydı (manipülasyon kontrolü), turlarda sayım/gerçek etiketi ve dikkat karşılaştırmasında ortalama ikili görev doğruluğu ile düşük doğruluk uyarısı. v12: dikkat protokolü geçmişinde her protokolün ikili görev doğruluğu ve düşük doğruluk işareti, yalnız doğruluğu %70 ve üzeri protokollerle duyarlılık analizi görünümü ve geç girilen sayımların geçmişe otomatik yansıması. v13: istatistik panellerini (protokol geçmişi, işaret testi, A/B ve dikkat karşılaştırması) tek bir katlanabilir Analiz bölümünde toplayan sade arayüz, hatırlanan aç/kapa tercihi, N kısayolu ve protokol sonunda kör mod kapalıysa otomatik açılma.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -607,6 +607,11 @@
       font-size: 0.86rem;
       color: var(--muted);
     }
+    .analysis-panel { padding: 14px 12px; }
+    .analysis-panel > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .analysis-panel .card { margin-top: 12px; background: transparent; }
+    .analysis-panel[open] > summary { margin-bottom: 4px; }
+    @media (max-width: 640px) { .analysis-panel { padding: 12px 8px; } .analysis-panel > summary { min-height: 40px; } }
     .hidden { display: none !important; }
     .warn-box {
       font-size: 0.81rem;
@@ -1015,13 +1020,7 @@
       <div class="proto-steps" id="protoSteps"></div>
       <p class="proto-status" id="protoStatus" aria-live="polite">Hazır. Başlamadan önce ses seviyesini konfor bandına ayarla.</p>
       <div id="protoResult"></div>
-      <!-- v6: Protokol geçmişi -->
-      <div class="proto-history" id="protoHistoryWrap">
-        <div class="proto-history-head"><b>Protokol Geçmişi</b> <span><button type="button" class="ghost-btn" id="protoHistCopyBtn">Kopyala</button> <button type="button" class="ghost-btn" id="protoHistClearBtn">Temizle</button></span></div>
-        <div id="protoHistory"></div>
-        <div id="protoAttHistory" class="proto-hist-sum"></div>
       </div>
-    </div>
 
     <!-- LOCAL SESSION HISTORY -->
     <div class="card">
@@ -1056,7 +1055,20 @@
       </div>
     </div>
 
-    <!-- v4: KOŞUL KARŞILAŞTIRMASI -->
+    <!-- v13: KATLANABİLİR ANALİZ PANELİ -->
+    <details class="analysis-panel" id="analysisPanel">
+      <summary>Analiz — Protokol Geçmişi, A/B &amp; Dikkat Karşılaştırması <span class="tag" id="analysisMeta">0 tur</span></summary>
+      <p class="hint" style="margin-top:10px;">v13 · Sade görünüm: deney sırasında yalnız ses, kayıtçı, protokol sihirbazı ve günlük açık kalır. İstatistik panelleri burada toplanır; aç/kapa tercihin hatırlanır ve bir protokol bittiğinde (kör geri bildirim kapalıysa) panel kendiliğinden açılır. Klavye: <kbd>N</kbd>. Tüm hesaplar panel kapalıyken de arka planda güncel tutulur.</p>
+      <div class="card analysis-card">
+        <h2><span>Protokol Geçmişi &amp; İşaret Testi</span></h2>
+        <!-- v6: Protokol geçmişi -->
+      <div class="proto-history" id="protoHistoryWrap">
+        <div class="proto-history-head"><b>Protokol Geçmişi</b> <span><button type="button" class="ghost-btn" id="protoHistCopyBtn">Kopyala</button> <button type="button" class="ghost-btn" id="protoHistClearBtn">Temizle</button></span></div>
+        <div id="protoHistory"></div>
+        <div id="protoAttHistory" class="proto-hist-sum"></div>
+      </div>
+      </div>
+      <!-- v4: KOŞUL KARŞILAŞTIRMASI -->
     <div class="card">
       <h2>
         <span>Koşul Karşılaştırması (A/B)</span>
@@ -1084,6 +1096,7 @@
       </div>
       <p class="hint" id="attPairs"></p>
     </div>
+    </details>
 
     <details>
       <summary>Bilimsel Arka Plan — Neden Olmayan Kelimeler Duyuyoruz?</summary>
@@ -1103,6 +1116,7 @@
         <li><strong>Tabakalamadan Tasarıma (v10):</strong> v9 filtresi karıştırıcıyı veriden sonra ayıklar; v10 dikkat protokolü ise onu baştan sabit tutar: dört turun hepsi aynı ~5 Hz zarfla çalınır, değişen tek şey dikkat durumudur ve sıra dengelidir (ABBA), böylece yorgunluk ya da alışma iki duruma eşit dağılır. Bir uyarı: yarı-dikkatli turda daha az "kelime" bildirmek, daha az algılamak demek olmayabilir; ikili görev <em>bildirme</em> kapasitesini de düşürür (algı ile rapor ayrımı). İkili görev sırasında beklenmedik uyaranların fark edilmemesi literatürde <em>dikkatsizlik körlüğü</em> / <em>dikkatsizlik sağırlığı</em> (inattentional deafness) olarak bilinir.</li>
         <li><strong>İkili Görev Doğruluğu &amp; Manipülasyon Kontrolü (v11):</strong> Yarı-dikkat etiketi ancak görev gerçekten yapıldıysa anlamlıdır; köşedeki rakamlara hiç bakmadan sese odaklanan biri "yarı-dikkatli" turu fiilen odaklı geçirmiş olur. Bu yüzden tur sonunda önce kendi saydığın 7 sayısı sorulur, gerçek sayı ancak sonra gösterilir (önce gösterilseydi yanıtı etkilerdi). Doğruluk 1 − |sayım − gerçek| / gerçek ile hesaplanır. Deney psikolojisinde buna <em>manipülasyon kontrolü</em> denir: bağımsız değişkenin (burada dikkat bölünmesi) gerçekten uygulandığını ayrıca ölçmek. İkili görev araştırmalarında ikincil görev performansı da raporlanır; çünkü bir koşulda birincil görev "iyileşiyorsa" bunun nedeni ikincil görevin bırakılması (kaynak takası) olabilir. Düşük doğruluklu turlar silinmez, yalnızca işaretlenir — sonradan veri ayıklamak da bir seçici raporlama biçimidir.</li>
         <li><strong>Duyarlılık Analizi (v12):</strong> Dikkat protokolü geçmişi her protokolün yarı-dikkatli turlarındaki ortalama ikili görev doğruluğunu gösterir ve %70 altını ⚠ ile işaretler. İsteğe bağlı görünüm, ortalama Δ ve işaret testini yalnız eşiği geçen protokollerle yeniden hesaplar. Bu, ön kayıtlı çalışmalardaki <em>sağlamlık (robustness) kontrolüne</em> benzer: ana sonuç her zaman tüm veriyle raporlanır, dışlama kuralı ise veriye bakmadan önce sabitlenir (burada %70). Eşiği sonuca bakarak oynatmak, araştırmacı serbestlik dereceleri (<em>researcher degrees of freedom</em>, "çatallanan yollar bahçesi") sorununa yol açar. İki görünümde de etki aynı yöndeyse, sonucun görevi ihmal edilen turlara dayanmadığı söylenebilir; yön değişiyorsa "yarı-dikkat" etkisi büyük olasılıkla dikkatin gerçekte bölünmemesinden kaynaklanır. Geç girilen sayımlar geçmişe otomatik yansır; v12 öncesi protokollerde tur eşlemesi olmadığı için doğruluk "?" görünür.</li>
+        <li><strong>Sade Arayüz &amp; Bakma Yanlılığı (v13):</strong> İstatistikler deney sırasında sürekli görünür olduğunda katılımcı ara sonuçlara bakıp beklentisini günceller; klinik denemelerde bu yüzden ara analizler sınırlandırılır ve "erken bakma" (<em>optional stopping / peeking</em>) yanlış pozitif oranını şişirir. Analiz panelinin varsayılan olarak kapalı olması, kör geri bildirim modunun hafif bir tamamlayıcısıdır: veri her zaman kaydedilir ve hesaplanır, ama göz önünde değildir. Ayrıca daha az görsel öğe, dinleme sırasında görsel dikkat yükünü azaltır — işitsel algı deneyinde ekran ne kadar sakin olursa, "yarı-dikkat" koşulu dışında dikkat o kadar sese kalır.</li>
         <li><strong>Karıştırıcı Değişken &amp; Simpson Paradoksu (v9):</strong> Yarı-dikkatli turların çoğu ~5 Hz zarfla, odaklı turların çoğu kontrol gürültüsüyle kaydedildiyse havuzlanmış tablo, aslında ses koşulundan gelen farkı "dikkat etkisi" gibi gösterebilir; hatta her koşulda tek tek bakıldığında yön tersine dönebilir (Simpson paradoksu). Bu yüzden v9 filtresi dikkat karşılaştırmasını tek bir ses koşuluna daraltır ve hangi koşulda her iki dikkat durumu için yeterli (≥2) tur olduğunu gösterir. Deney tasarımında buna <em>tabakalama</em> denir: karşılaştırmayı karıştırıcının sabit tutulduğu katmanlar içinde yapmak.</li>
         <li><strong>Dengeli Sıralama (v5 Protokolü):</strong> Aynı koşulu hep önce dinlemek, yorgunluk, alışma veya giderek artan beklentiyi koşul etkisi gibi gösterebilir. A-B-B-A / B-A-A-B gibi dengeli diziler doğrusal sıra etkilerini iki koşula eşit dağıtır; koşulu gizlemek ve sonuçları en sona saklamak ise talep özelliklerini (katılımcının "ne bulunması beklendiğini" tahmin edip ona göre yanıt vermesi) azaltır. Yine de tek bir 4 turluk protokol kişisel bir ölçüm değil, küçük bir merak deneyidir.</li>
       </ul>
@@ -3369,6 +3383,51 @@
       showToast("Protokol geçmişi temizlendi");
     });
     drawScope();
+  })();
+  // v13: Katlanabilir analiz paneli (durum hatırlama, otomatik açılma, özet etiketi)
+  (function () {
+    const panel = document.getElementById("analysisPanel");
+    const meta = document.getElementById("analysisMeta");
+    if (!panel || !meta) return;
+    const KEY = "hayaletSesler.analysisOpen";
+    try { if (localStorage.getItem(KEY) === "1") panel.open = true; } catch (_) {}
+    panel.addEventListener("toggle", () => {
+      try { localStorage.setItem(KEY, panel.open ? "1" : "0"); } catch (_) {}
+    });
+    function countRows(id) {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      let n = 0;
+      for (const tr of el.querySelectorAll("tr")) if (!tr.querySelector(".empty-msg")) n++;
+      return n;
+    }
+    function updateMeta() {
+      const n = countRows("historyBody");
+      meta.textContent = n + " tur";
+    }
+    const hb = document.getElementById("historyBody");
+    if (hb && typeof MutationObserver === "function") new MutationObserver(updateMeta).observe(hb, { childList: true });
+    const pr = document.getElementById("protoResult");
+    const blind = document.getElementById("blindToggle");
+    if (pr && typeof MutationObserver === "function") {
+      new MutationObserver(() => {
+        if (pr.textContent.trim() && !(blind && blind.checked && document.getElementById("protoAbortBtn") && !document.getElementById("protoAbortBtn").classList.contains("hidden"))) {
+          if (!panel.open && !(blind && blind.checked)) panel.open = true;
+        }
+      }).observe(pr, { childList: true, subtree: true });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      const st = document.getElementById("summaryTitle");
+      if (st && st.offsetParent !== null) return;
+      if (e.key === "n" || e.key === "N") {
+        panel.open = !panel.open;
+        if (panel.open) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    updateMeta();
   })();
   </script>
 </body>

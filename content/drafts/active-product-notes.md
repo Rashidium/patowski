@@ -113,3 +113,12 @@
     - Bilimsel arka plana "Duyarlılık Analizi (v12)" maddesi (ön kayıtlı dışlama kuralı, araştırmacı serbestlik dereceleri / çatallanan yollar bahçesi) eklendi; `<title>` (v12) ve `<meta name="description">` güncellendi.
   - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v13):** Ürün olgunlaştı — arayüz sadeleştirme turu (gelişmiş istatistik panellerini katlanabilir "Analiz" bölümüne toplama) veya kendi-ses ↔ sentetik kör varyant.
+
+- **v13 — 2026-12-29 16:31 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v12 önerisindeki arayüz sadeleştirme turu:
+    - **Katlanabilir Analiz Paneli:** Protokol geçmişi (işaret testi, dikkat protokolleri, duyarlılık analizi) protokol kartından, Koşul Karşılaştırması (A/B + dikkat filtresi) ana akıştan çıkarılıp tek bir `<details id="analysisPanel">` "Analiz" bölümünde toplandı. Tüm kimlikler korunduğu için hesaplama/çizim kodu değişmedi; panel kapalıyken de güncel kalır.
+    - **Durum & Kısayol:** Aç/kapa tercihi localStorage'da hatırlanır; `N` tuşu paneli açar/kapatır (metin alanında ve deney özeti açıkken devre dışı). Özet satırında canlı "N tur" etiketi (günlük tablosundaki MutationObserver ile).
+    - **Otomatik Açılma:** Protokol sonucu oluştuğunda, kör geri bildirim kapalıysa panel kendiliğinden açılır; kör mod açıkken kapalı kalır.
+    - Mobilde panel kenar boşlukları daraltıldı, özet satırı 40 px dokunma yüksekliği. Bilimsel arka plana "Sade Arayüz & Bakma Yanlılığı (v13)" maddesi eklendi; `<title>` (v13) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut, yinelenen kimlik yok; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v14):** Kendi-ses ↔ sentetik kör varyant (Mod B'de kayıtlı sesle sentetik döngüyü dengeli sırada karşılaştıran protokol türü) veya ilk açılışta 3 adımlı "Hızlı Başlangıç" kartı.
