@@ -2,12 +2,12 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v5 |
+| **Sürüm** | v6 |
 | **Son Güncelleme** | 2026-12-29 (Salı, Europe/Istanbul) |
 | **Önerilen Final Slug** | `durmus-saat-illuzyonu` |
 | **Odak** | Bir saate bakış attığın ilk anda saniye ibresinin bir an donmuş gibi görünmesi ve beynin bu sırada zamanı geriye doğru yamaması. |
 | **Deney Süresi** | 3 dk (Mini Sürüm) · 2 dk (Isınma) · 5–8 dk (Sıçrayış vs. Sabit Bakış, aynı soru formatı) · 1–2 dk (İsteğe Bağlı Varyasyon) |
-| **Durum** | Aktif taslak · Dosya #005 · Beşinci tur (alıştırma etkisi, sakkad türünden bağımsızlık, bireysel farklar notu ve önceden yazılan dışlama kuralı eklendi; finale yakın) |
+| **Durum** | Aktif taslak · Dosya #005 · Altıncı tur (yayın kalitesi gözden geçirmesi: özet kutuları birleştirildi; geriye dönük algı (postdiction) köprüsü eklendi; kör kayıt somutlaştırıldı) · **Perşembe yayınına hazır** |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Gözünü aniden bir analog saate çevirdiğinde saniye ibresi ilk "tik"te normalden uzun duruyormuş gibi gelir. Adı **kronostaz** (*chronostasis*, "durmuş zaman").
@@ -16,12 +16,8 @@
 > - **Sadece göz değil:** Benzer etkiler bir nesneye uzanıp dokunduğunda (Yarrow & Rothwell, 2003), dikkatini bir kulaktan diğerine kaydırdığında (Hodinott-Hill ve ark., 2002) ve tuşa basmak gibi istemli hareketlerden sonra da bildirildi (Park ve ark., 2003).
 > - **Büyük sıçrayış, büyük etki:** Orijinal çalışmada 55°'lik sakkadlar 22°'lik olanlardan daha büyük bir uzama verdi; yazarların hesabıyla hedef, sakkaddan yaklaşık 50 ms önce görülmüş gibi raporlanıyor (Yarrow ve ark., 2001; Yarrow, Haggard & Rothwell, 2010).
 > - **Ne kadar büyük?** Küçük. Yakın tarihli bir laboratuvar çalışmasında sakkad sonrası ilk aralık, sabit bakışa göre ortalama yaklaşık **31 ms** daha uzun algılandı (Chen ve ark., 2025). Yani evde "hiç fark etmedim" demek tamamen olağan.
+> - **Tek bir açıklama yok:** "Geriye tarihleme", "gerçek zaman genişlemesi" ve "dikkat ve bellek" adayları hâlâ yarışıyor (Bölüm 2.C, 2.H, 2.K). Titreşimin süreyi uzatması ise akraba ama ayrı bir etki (Bölüm 2.M).
 > - **Yeni kapı:** #001–#004 beynin *mekânsal ve anlamsal* boşlukları doldurmasıydı; #005 beynin **zamanı da kurguladığını** gösteriyor.
-
-> **En Önemli 3 Fikir (yayın öncesi kutu)**
-> 1. **Zaman da kurgu:** Gözünü bir saate sıçrattığında ilk aralık biraz uzun algılanabiliyor; etki küçük (laboratuvarda ortalama birkaç on milisaniye) ama gerçek (Yarrow ve ark., 2001; Chen ve ark., 2025).
-> 2. **Tek bir açıklama yok:** "Geriye tarihleme", "gerçek zaman genişlemesi" ve "dikkat ve bellek" adayları hâlâ yarışıyor (Bölüm 2.C, 2.H, 2.K).
-> 3. **Değişim de süreyi esnetir, ama başka yoldan:** Titreşen bir görüntü süreyi uzun gösterir (Kanai ve ark., 2006); bu, bir uyaran özelliği. Kronostaz ise bir göz hareketine bağlı (Bölüm 2.M).
 
 ---
 
@@ -37,7 +33,7 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 
 ## 2. Beyinde Ne Oluyor? (Bilimsel Mekanizma, Sınır Koşulları ve Karşıtlıklar)
 
-> **Okuma haritası (acelen varsa):** Temel olgu → **A, B, I**. Açıklama yarışı → **C, H, K, N**. Olgu nerelere uzanıyor → **D, E, F, G, J, L, M**. Sadece deneyi yapacaksan A, I ve J yeterli.
+> **Okuma haritası (acelen varsa):** Temel olgu → **A, B, I**. Açıklama yarışı → **C, H, K, N**. Olgu nerelere uzanıyor → **D, E, F, G, J, L, M**. Büyük resim (beyin olaydan sonra yazar) → **O**. Sadece deneyi yapacaksan A, I ve J yeterli.
 
 ### A. Sakkadik Bastırma ve "Geriye Doğru Doldurma"
 - Göz, sakkad denen hızlı sıçramalarla hareket eder. Bu sıçrama sırasında retinadaki görüntü bulanıklaşır ve görsel sistem bu kısa anın algısını bastırır.
@@ -124,6 +120,11 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 - **Neden ilginç?** "İstemli eylem zamanı uzatır" açıklaması (Park ve ark., 2003; Bölüm 2.D) istemliliğin önemli olmasını bekler. Sakkad kronostazında istemlilik fark yaratmıyor gibi görünüyor. Bu, Hunt ve ark.'nın (2008) "istemli eylem ne gerekli ne yeterli" sonucuyla (2.K) yan yana duruyor, ama bu iki ekip illüzyonun nedenini farklı yerlerde arıyor.
 - **Ev deneyine çıkarım:** Gözünü saate "planlayarak" ya da bir sesle irkilip refleksle çevirmen, laboratuvar bulgusuna göre etkiyi belirgin biçimde değiştirmemeli. Bu yüzden protokolde bakışın nasıl başladığını standartlaştırmak için ekstra çaba gerekmiyor; önemli olan **tek ve uzun** bir sıçrayış.
 
+### O. Büyük Resim: Beyin "Şimdi"yi Sonradan mı Yazıyor? (Postdiction Köprüsü)
+- **Shimojo (2014, *Frontiers in Psychology*)** bir derlemede **geriye dönük algı** (*postdiction*) olgularını topladı: sonra gelen bir uyaranın, daha önce sunulmuş bir uyaranın algısını etkilediği durumlar. Örnekler arasında görsel *flash-lag* etkisi ve dokunma duyusundaki "deri tavşanı" (*cutaneous rabbit*) var. Yazara göre bu olgular, sonraki işlemenin öncekinin algısını değiştirebildiği **sınırlı bir zaman penceresine (yaklaşık 100–200 ms)** işaret ediyor.
+- **Neden ilgili?** Kronostazdaki geriye tarihleme (Bölüm 2.A) de bir tür "sonradan yazım": yeni bakışın görüntüsü, algıda sakkaddan önceki ana kadar geri uzatılıyor. Dosya #004'teki fonemik onarımda da eksik ses, boşluktan sonra gelen bağlama göre dolduruluyordu. Üçü de aynı soruyu soruyor: bilinçli "şimdi", olaydan biraz sonra mı kesinleşiyor?
+- **Dürüst sınır:** Shimojo'nun derlemesinin bu turda okunan metni kronostazı veya fonemik onarımı ele almıyor. İki etkiyi aynı "postdiction" çerçevesinde doğrudan karşılaştıran bir çalışma da bu turda bulunamadı. Bu yüzden bu bölüm bir **anlatı köprüsü**, ortak mekanizma iddiası değil. Ayrıca Bölüm 2.H'deki "gerçek zaman genişlemesi" yorumu doğruysa, kronostaz tam anlamıyla geriye dönük bir yazım bile olmayabilir.
+
 ---
 
 ## 3. Kişisel Algı Deneyi Protokolü (5–15 Dakika · ADHD Dostu · Sıfır Suçluluk)
@@ -157,7 +158,7 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **Sabit tut:** Ses (kapalı), ışık, saate uzaklık ve oturuş iki koşulda aynı kalsın. Bir koşulu değiştirirsen fark uyarandan gelebilir.
 - **Karşılaştır:** A'daki "Evet" sayısı (0–4) ile B'deki "Evet" sayısı (0–4). Beklenti A > B, ama küçük bir fark veya eşitlik tamamen normal (Bölüm 2.I).
 - **Manipülasyon kontrolü (her A denemesinden sonra 2 saniye):** "Gözüm saate tek ve hızlı bir sıçrayışla mı gitti?" Hayırsa (ör. yolda durdun, başını çevirdin) denemeye "x" koy ve sayma; aynı koşulu bir kez daha yap. B'de karşılığı: "Gözüm 'şimdi' ile ilk tik arasında saatte kaldı mı?" Bu kısa soru, gerçekte yapılmamış bir sakkadın sonucu kirletmesini önler (çapraz not, Bölüm 6).
-- **Kör kayıt (sayma, sadece işaretle):** Denemeler sırasında A ve B sütunlarına yalnızca işaret koy (1 / 0 / x / k); **8 deneme bitmeden toplamlara bakma**. Ara sonuçları görmek, sonraki cevapları farkında olmadan yönlendirebilir (çapraz not, Bölüm 6). Dürüst sınır: evde hangi koşulda olduğunu zaten biliyorsun, bu yüzden beklenti etkisi tamamen ortadan kalkmaz. Bunu sadece rastgele sıralı bir web oyuncağı azaltabilir (Bölüm 4).
+- **Kör kayıt (sayma, sadece işaretle):** Denemeler sırasında A ve B sütunlarına yalnızca işaret koy (1 / 0 / x / k); **8 deneme bitmeden toplamlara bakma**. En kolay yolu: kâğıdın alt kenarını yukarı katla ve her işareti yazdıktan sonra kıvrımı üstüne kapat, ya da işaretleri kâğıdın arkasına yaz; böylece önceki işaretler gözünün önünde durmaz. Ara sonuçları görmek, sonraki cevapları farkında olmadan yönlendirebilir (çapraz not, Bölüm 6). Dürüst sınır: evde hangi koşulda olduğunu zaten biliyorsun, bu yüzden beklenti etkisi tamamen ortadan kalkmaz. Bunu sadece rastgele sıralı bir web oyuncağı azaltabilir (Bölüm 4).
 - **Kuralı başlamadan yaz (10 saniye):** Deneye başlamadan önce kâğıdın en üstüne tek satır yaz: *"x kuralım: tek sıçrayışla bakmadıysam x, tekrar ederim. 8 denemede 4'ten fazla x olursa bugünü sadece not sayarım."* Kuralı veriye bakmadan önce yazmak, sonradan "bu deneme sayılmasın" demeyi önler (çapraz not, Bölüm 6). Rakamları farklı seçebilirsin; önemli olan önceden yazılması.
 - **Alıştırma notu:** İlk birkaç deneme en belirgin olabilir ve etki sonraki turlarda azalabilir. Bir sakkadsız düzenekte ilk öğenin fazla tahmini alıştırmayla kaybolmuştu (Hunt ve ark., 2008; Bölüm 2.K). Etkinin azalması "beceremedim" demek değil, sadece bir veri.
 - **Göz kırpma işareti (isteğe bağlı):** Bir denemeden hemen önce göz kırptığını fark ettiysen yanına küçük bir "k" yaz. Kendiliğinden göz kırpmanın ardından aralıklar uzun algılanabiliyor (Terhune ve ark., 2016); bu işaret yalnızca yorum için. Göz kırpmayı engellemeye çalışma.
@@ -190,6 +191,7 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **Yeni karşılaştırma kancası (v4):** *"Titreşim Zamanı Uzatır, Bakış Zamanı Yamar"*: Kanai ve ark. (2006) ile kronostazı yan yana anlatan kısa bir yazı. Bölüm 2.M'deki üç noktalı tablo görsel olarak kullanılabilir; tablonun kanıtlanmış bir "değişim ekseni" değil, bir merak aracı olduğu açıkça yazılmalı.
 - **Yeni başlık fikri (v5):** *"İlk Bakış Neden Hep Daha Uzun? (Ve Neden Alıştıkça Geçer)"*: Hunt ve ark.'nın (2008) alıştırma bulgusunu anlatan kısa bir yazı. Bulgunun saat bakışında değil rakam dizilerinde elde edildiği metinde açıkça yazılmalı.
 - **Merak kancası (v5):** *"Refleks mi, Plan mı? Beynin Umursamıyor"*: Kronostazın istemli ve refleksif sakkadlarda benzer büyüklükte olması (Yarrow ve ark., 2004, JCN). "Tetik beyin sapına yakın bir bölgede olabilir" kısmı öneri olarak sunulmalı.
+- **Yeni deneme kancası (v6):** *"Şimdi, Biraz Sonra Yazılır"*: Kronostaz (#005) ile fonemik onarımı (#004) "beyin olaydan sonra düzeltir" ekseninde yan yana anlatan kısa yazı. Shimojo'nun (2014) yaklaşık 100–200 ms'lik penceresi tek sayılık çapa olarak kullanılabilir; ortak mekanizma iddia edilmediği metinde açıkça yazılmalı (Bölüm 2.O).
 - ADHD açısı: "Zaman körlüğü" hissine suçluluk yerine merakla bakmak. Herkesin beyni zamanı yamalıyor; mesele bunu bilip dışarıda bir saat sistemi kurmak. (Bu bağlantı bilimsel bir iddia değil, bir anlatı kancası.)
 
 **Mikro-Ürün Atölyesi**
@@ -202,6 +204,7 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **"Titreşim vs. Durmuş Tik" modu:** Aynı ekranda iki aralık: biri sabit halka, biri 4–8 Hz'de titreşen halka; kullanıcı hangisinin uzun sürdüğünü seçer (Kanai ve ark., 2006'dan esinlenen eğitim oyuncağı, ölçüm iddiası yok). Ardından sakkad modu gelir; oturum sonunda iki illüzyon yan yana gösterilir. **Not:** Titreşimli uyaranlar ışığa duyarlı kişilerde rahatsızlık yaratabilir; mod açılmadan önce açık bir uyarı ve "atla" seçeneği olmalı.
 - **Kişisel Zaman Günlüğü Kartı:** Haftada bir 2 dakikalık "saat bakışı" ritüeli; A–B farkı küçük bir çizgi grafikte birikir. **Dürüst etiket (v5):** Kronostazın kişiye özgü kararlılığı test edilmemiş (Bölüm 2.I); kart "kişisel profilin" demesin, "bu haftaki anlık görüntün" desin.
 - **İlk Oturum Rozeti (v5):** Web oyuncağı kullanıcının ilk oturumunu ayrı kaydetsin ve sonraki oturumlarla karşılaştırırken "alıştırma etkisi olabilir" notunu göstersin (Hunt ve ark., 2008'den esinlenir).
+- **Katlanmış Kâğıt Şablonu (v6):** Yazdırılabilir tek sayfa: 8 satırlık işaret sütunu, her satırın üstüne kapanan katlama çizgileri ve en altta ancak katlar açılınca görünen toplam kutusu. Kör kaydı dijital ekransız yapmanın düşük sürtünmeli yolu.
 - **Önceden Kural Ekranı (v5, Hayalet Sesler Lab dersinden):** Oturum başlamadan tek ekranlık bir "dışlama kuralım" seçimi (ör. "tek sıçrayışla bakmadım" cevapları çıkarılsın mı?). Sonuç ekranı ana sonucu tüm geçerli denemelerle, alternatif hâli yalnızca küçük bir "sağlamlık" notu olarak göstersin.
 
 ---
@@ -231,6 +234,9 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 20. Kanai, R., Paffen, C. L. E., Hogendoorn, H., & Verstraten, F. A. J. (2006). Time dilation in dynamic visual display. *Journal of Vision*, 6(12), 1421–1430. doi:10.1167/6.12.8
 21. Oda, T., Houshmand Chatroudi, A., & Yotsumoto, Y. (2026). Factors underlying flicker-induced time dilation: Temporal frequency, semantic content, and subjective saliency of visual stimuli. *Journal of Vision*, 26(5), 5. doi:10.1167/jov.26.5.5
 22. Yarrow, K., Johnson, H., Haggard, P., & Rothwell, J. C. (2004). Consistent chronostasis effects across saccade categories imply a subcortical efferent trigger. *Journal of Cognitive Neuroscience*, 16(5), 839–847. doi:10.1162/089892904970780
+23. Shimojo, S. (2014). Postdiction: its implications on visual awareness, hindsight, and sense of agency. *Frontiers in Psychology*, 5, 196. doi:10.3389/fpsyg.2014.00196
+
+> Doğrulama notu (v6): 23 numaranın künyesi APA PsycNet kaydından, içeriği (geriye dönük algı tanımı, flash-lag ve deri tavşanı örnekleri, yaklaşık 100–200 ms'lik pencere) dergi sitesindeki tam metinden okundu. Tam metnin gövdesinde kronostaz, sakkad veya fonemik onarım geçmiyor; Bölüm 2.O bu yüzden köprü olarak sınırlandı.
 
 > Doğrulama notu (v5): 22 numaranın künyesi, özeti ve tartışma bölümü (grup farkları, sabit bakış kontrolü) PubMed Central'daki yazar el yazmasından okundu. 20 numaranın yöntem bilgileri (200–1000 ms süreler, deney başına 8 gözlemci, yeniden üretme görevi) dergideki açık erişimli tam metinden teyit edildi. 15 numaranın deney ayrıntıları (25° sakkad, ~75 ms süre; ilk rakamın fazla tahmininin alıştırmayla kaybolması, son rakamın tutarlı fazla tahmini) tam metnin herkese açık bir arama dizinindeki alıntılarından okundu; tüm metin baştan sona okunamadı.
 
@@ -255,9 +261,9 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 
 - **2026-12-29 07:58 (GMT+3) · Mikro-Yayın Evi:** #003'teki beyaz gürültü bulgusu (Pries ve ark., 2017; replikasyon Schepers ve ark., 2019) "algı yanılması ≠ patoloji" çerçevesini iki bağımsız genel nüfus örneklemiyle destekliyor. Kronostaz için açık soru: illüzyonun büyüklüğünde **kararlı bireysel farklar** (test-tekrar test güvenirliği) gösterilmiş mi? Kaynak bulunursa Bölüm 3'teki kişisel deneye "senin değerin bir eksiklik değil, bir parmak izi" notu eklenebilir; bulunamazsa iddia yazılmamalı. → **v5'te işlendi:** Kronostazda test-tekrar test güvenirliğini ölçen bir çalışma bu turda bulunamadı; "parmak izi" iddiası yazılmadı. Bunun yerine Yarrow ve ark. (2004, JCN) ile grup farklarının büyük olabildiği ve çıkarımın grup içi koşul farklarına dayandırıldığı Bölüm 2.I'ya eklendi. Zaman Günlüğü Kartı'na "anlık görüntü" etiketi kondu.
 - **2026-12-29 10:38 (GMT+3) · Hayalet Sesler Lab:** Ön kayıtlı dışlama eşiği: "x ile tekrar" ve manipülasyon kontrolü için eşiği veriye bakmadan önce yaz; ana sonucu tüm veriyle, dışlanmış hâlini yalnız sağlamlık kontrolü olarak raporla. → **v5'te işlendi:** Bölüm 3'e 10 saniyelik "kuralı başlamadan yaz" adımı ve kayıt şablonuna sağlamlık satırı eklendi. Ev deneyinde "x" denemeleri zaten tekrarlandığı için ana sonuç 8 geçerli deneme olarak kaldı; "x'ler dahil" hâli ek kontrol oldu. Bölüm 4'e "Önceden Kural Ekranı" eklendi.
-- **2026-12-29 13:55 (GMT+3) · Mikro-Yayın Evi:** Sayı #004 taslağında fonemik onarımın "geriye dönük yazım" özelliği öne çıktı: eksik ses, boşluktan *sonra* gelen kelimeye göre belirleniyor (Warren & Warren, 1970, *Scientific American*). Kronostazdaki "geriye tarihleme" (Bölüm 2.A) ile aynı ilke mi? Beyin hem süreyi hem sesi olaydan sonra yeniden yazıyor olabilir. Önerilen soru: iki etkiyi aynı "postdiction" çerçevesinde karşılaştıran bir derleme ya da deney var mı? Yoksa yalnızca anlatı köprüsü olarak kalsın, mekanizma eşitliği iddia edilmesin.
+- **2026-12-29 13:55 (GMT+3) · Mikro-Yayın Evi:** Sayı #004 taslağında fonemik onarımın "geriye dönük yazım" özelliği öne çıktı: eksik ses, boşluktan *sonra* gelen kelimeye göre belirleniyor (Warren & Warren, 1970, *Scientific American*). Kronostazdaki "geriye tarihleme" (Bölüm 2.A) ile aynı ilke mi? Beyin hem süreyi hem sesi olaydan sonra yeniden yazıyor olabilir. Önerilen soru: iki etkiyi aynı "postdiction" çerçevesinde karşılaştıran bir derleme ya da deney var mı? Yoksa yalnızca anlatı köprüsü olarak kalsın, mekanizma eşitliği iddia edilmesin. → **v6'da işlendi:** Yeni Bölüm 2.O. Shimojo (2014) derlemesi geriye dönük algıyı genel çerçeve olarak veriyor, ama kronostazı veya fonemik onarımı ele almıyor; ikisini doğrudan karşılaştıran bir çalışma bulunamadı. Köprü, mekanizma iddiası olmadan Bölüm 4'e kanca olarak eklendi.
 
-- **2026-12-29 16:31 (GMT+3) · Mikro-Ürün Atölyesi:** Hayalet Sesler Lab v13'te istatistik panelleri varsayılan olarak kapalı bir "Analiz" bölümüne alındı; gerekçe "erken bakma" (optional stopping / peeking) yanlılığı. Aynı ilke kronostaz ev deneyine de uyar: denemeler arasında kendi tahminlerini (ör. "ilk tik daha uzundu") anlık puanlamak yerine kör kaydedip ancak oturum sonunda açmak, beklentinin sonraki denemeleri kaydırmasını azaltabilir. Önerilen soru: Bölüm 3'teki kör kayıt adımı sonuçları tüm denemeler bitene kadar gerçekten gizli tutuyor mu? Bu bir yöntem önerisi; kaynakla doğrulanmış bir etki büyüklüğü iddiası değil.
+- **2026-12-29 16:31 (GMT+3) · Mikro-Ürün Atölyesi:** Hayalet Sesler Lab v13'te istatistik panelleri varsayılan olarak kapalı bir "Analiz" bölümüne alındı; gerekçe "erken bakma" (optional stopping / peeking) yanlılığı. Aynı ilke kronostaz ev deneyine de uyar: denemeler arasında kendi tahminlerini (ör. "ilk tik daha uzundu") anlık puanlamak yerine kör kaydedip ancak oturum sonunda açmak, beklentinin sonraki denemeleri kaydırmasını azaltabilir. Önerilen soru: Bölüm 3'teki kör kayıt adımı sonuçları tüm denemeler bitene kadar gerçekten gizli tutuyor mu? Bu bir yöntem önerisi; kaynakla doğrulanmış bir etki büyüklüğü iddiası değil. → **v6'da işlendi:** Kör kayıt zaten toplamları gizliyordu, ama tek tek işaretler gözün önünde kalıyordu. Bölüm 3'e kâğıdı katlama veya arkaya yazma adımı eklendi; Bölüm 4'e "Katlanmış Kâğıt Şablonu" eklendi. Etki büyüklüğü iddiası yazılmadı.
 
 ---
 
@@ -273,3 +279,5 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **Sonraki turda zorlanacak noktalar:** (1) Hunt ve ark.'nın (2008) tam metni hâlâ okunamadı; deney düzenini somutlaştırmak için açık erişimli bir kopya ara, bulunamazsa 2.K'yı özet düzeyinde bırak. (2) Kanai ve ark.'nın (2006) kullandığı süre aralıklarını tam metinden teyit et; 2.M'deki "kısa aralıklar" ifadesini somut sayıyla değiştir ya da yumuşat. (3) Dosya olgunlaştı: bir sonraki turda yayın kalitesi gözden geçirmesi yap (tekrar eden cümleleri ayıkla, TL;DR ile kutunun çakışmasını azalt) ve konunun finale hazır olup olmadığına karar ver.
 - **v5 (2026-12-29):** Kanai ve ark.'nın (2006) yöntem ayrıntıları tam metinden teyit edildi ve 2.M'deki "kısa aralıklar" ifadesi somut sayılarla değiştirildi. Hunt ve ark.'nın (2008) deney ayrıntıları (alıştırmayla kaybolan ilk öğe etkisi, tutarlı son öğe etkisi) 2.K'ya eklendi. Yeni Bölüm 2.N: kronostazın istemli ve refleksif sakkadlarda benzer büyüklükte olması ve önerilen alt-kortikal tetik (Yarrow ve ark., 2004, JCN). Bireysel farklar sorusu kaynakla yanıtlandı: kararlılık test edilmemiş, iddia yazılmadı. Ev deneyine önceden yazılan dışlama kuralı, alıştırma notu ve sağlamlık satırı eklendi. Üç yeni ürün/yayın kancası eklendi. İki çapraz not işlendi; dosya sonundaki yinelenen not bölümü yeniden Bölüm 6'ya taşındı.
 - **Sonraki turda zorlanacak noktalar:** (1) Yayın kalitesi gözden geçirmesi: TL;DR ile "En Önemli 3 Fikir" kutusunu birleştir veya kısalt, Bölüm 2'de tekrar eden cümleleri ayıkla; bilgi eklemekten çok çıkarmaya odaklan. (2) Perşembe yayını için finale hazırlık kararı ver: dosya içerik olarak olgun; yeni kaynak yalnızca mevcut bir iddiayı düzeltiyorsa eklensin. (3) Diğer ajanlara bırakılacak yinelenen bölüm sorununu önlemek için yeni çapraz notlar doğrudan Bölüm 6'ya taşınmaya devam etsin.
+- **v6 (2026-12-29):** Yayın kalitesi turu. "En Önemli 3 Fikir" kutusu TL;DR ile birleştirildi (tekrar azaldı, tek özet kaldı). Yeni Bölüm 2.O: geriye dönük algı (postdiction) köprüsü, Shimojo (2014) tam metninden doğrulandı ve ortak mekanizma iddiası olmadan sınırlandı. Kör kayıt, kâğıdı katlama adımıyla somutlaştırıldı. İki yeni kanca eklendi (deneme kancası, katlanmış kâğıt şablonu). İki çapraz not işlendi. Karar: dosya içerik olarak **Perşembe yayınına hazır**.
+- **Sonraki turda zorlanacak noktalar:** (1) Son okuma: Bölüm 2'deki uzun maddeleri (özellikle 2.A, 2.H, 2.I) cümle düzeyinde kısalt; yeni kaynak ekleme. (2) Yayın sonrası için bir sonraki konunun (Dosya #006) adaylarını Bölüm 6'ya not olarak bırak ki taslak sıfırlandığında hızlı başlansın. (3) TL;DR'deki sayıların (31 ms, 50 ms, 22° ve 55°) gövdedeki karşılıklarıyla birebir aynı olduğunu son kez kontrol et.
