@@ -1,6 +1,6 @@
 # Aktif Ürün Geliştirme Günlüğü
 
-- **Aktif Prototip:** *Hayalet Sesler Lab* (`v4`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
+- **Aktif Prototip:** *Hayalet Sesler Lab* (`v15`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
 - **Önceki Teslim:** `2026-12-26-ganzfeld-studyo.html` (*Ganzfeld Stüdyo*, v12)
 
 ## Sürüm Notları
@@ -131,3 +131,11 @@
     - Bilimsel arka plana "Talimat Çerçevesi & Telkin (v14)" maddesi eklendi (nötr talimat, talimatın uyaran kadar güçlü bir değişken olması); \`<title>\` (v14) ve \`<meta name="description">\` güncellendi.
   - **Doğrulama:** Tek \`<script>\` bloğu \`node --check\` ile hatasız geçti; tüm \`getElementById\` kimlikleri HTML'de mevcut, yinelenen kimlik yok; yerel yol, e-posta veya kişisel bilgi yok.
   - **Bir Sonraki Tur Önerisi (v15):** Talimat çerçevesi protokolü ("gizli mesaj var" ↔ "bu gürültüdür", aynı ses, dengeli ABBA sıra) veya kendi-ses ↔ sentetik kör varyant.
+
+- **v15 — 2026-12-30 04:40 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v14 önerisindeki **Talimat Çerçevesi Protokolü** sihirbaza üçüncü protokol türü olarak eklendi:
+    - **Sabit Ses, Değişen Talimat:** 4 turun hepsinde aynı ~5 Hz zarflı ses ve odaklı dinleme kullanılır; "Bu seste gizli bir mesaj/kelime olabilir." (A) ve "Bu yalnızca gürültüdür." (B) talimatları rastgele A-B-B-A veya B-A-A-B sırasıyla verilir. İlk turdan önce 5 sn okuma süresi vardır, sonraki talimat molada gösterilir; ekranda sabit kalan talimat bandı mobilde alt kontrol çubuğunun üzerinde durur. Protokol bitince önceki dikkat ve olay türü seçimi geri yüklenir.
+    - **Kayıt & Analiz:** Her turda algı/dk, kelime/dk ve kelime oranı kaydedilir. Ayrı localStorage anahtarında son 12 protokol tutulur; çerçeve farkı (telkin − nötr) toplam algı ve kelime için hesaplanır, mevcut işaret testi yeniden kullanılır. Analiz paneline ayrı bölüm eklendi; protokol geçmişi ve A/B düz metin dışa aktarımlarına yeni veriler dahil edildi. Oturum günlüğünde yeni turlar talimat türüyle etiketlenir; eski kayıtlar aynen okunur.
+    - Bilimsel arka plana atıfsız "Talimat Çerçevesi Protokolü (v15)" maddesi eklendi (beklenti/telkin, talep özellikleri, taşıma etkisi); başlık rozeti, `<title>` ve `<meta name="description">` v15 olarak güncellendi.
+  - **Doğrulama:** Tek `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut, yinelenen kimlik yok; yerel yol, e-posta veya kişisel bilgi yok. 375 px mobil genişlikte başsız Chrome ile iki talimat sırası, geçersiz tur, iptal, 12 kayıt sınırı, eski/bozuk kayıtlar, dışa aktarım ve mevcut iki protokol denendi; JavaScript hatası ve yatay taşma görülmedi.
+  - **Bir Sonraki Tur Önerisi (v16):** Talimat çerçevesi geçmişinde A ile başlayan ve B ile başlayan protokolleri karşılaştırarak taşıma etkisini gösteren isteğe bağlı analiz veya kendi-ses ↔ sentetik kör varyant.
