@@ -2,12 +2,12 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v8 |
+| **Sürüm** | v9 |
 | **Son Güncelleme** | 2026-12-30 (Çarşamba, Europe/Istanbul) |
 | **Önerilen Final Slug** | `durmus-saat-illuzyonu` |
 | **Odak** | Bir saate bakış attığın ilk anda saniye ibresinin bir an donmuş gibi görünmesi ve beynin bu sırada zamanı geriye doğru yamaması. |
 | **Deney Süresi** | 3 dk (Mini Sürüm) · 2 dk (Isınma) · 5–8 dk (Sıçrayış vs. Sabit Bakış, aynı soru formatı) · 1–2 dk (İsteğe Bağlı Varyasyon) |
-| **Durum** | Aktif taslak · Dosya #005 · Sekizinci tur (yayın öncesi son kontrol: iki çapraz not Bölüm 6'ya taşındı ve işlendi; Talimat Çerçevesi Moduna sıra kaydı eklendi; 2.O'dan işitsel kronostaza yönlendirme) · **Perşembe yayınına hazır** |
+| **Durum** | Aktif taslak · Dosya #005 · Dokuzuncu tur (içerik donduruldu; yalnızca son çapraz not işlendi ve sıra asimetrisine yöntem kaynağı eklendi) · **Perşembe yayınına hazır** |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Gözünü aniden bir analog saate çevirdiğinde saniye ibresi ilk "tik"te normalden uzun duruyormuş gibi gelir. Adı **kronostaz** (*chronostasis*, "durmuş zaman").
@@ -151,7 +151,7 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 ### Ana Deney — Adil A/B Karşılaştırması (5–8 dk)
 İki koşulun tek farkı **göz sıçrayışı** olsun. İkisinde de "başla" anını sen seçiyorsun ve **aynı soruyu** soruyorsun: *"İlk tik, ondan sonraki tikten uzun muydu?"* (Evet = 1, Hayır veya Emin değilim = 0). Aynı soru formatı, farkın "nasıl cevap verdiğinden" değil "ne algıladığından" gelme ihtimalini artırır (çapraz not, Bölüm 6).
 
-**Nötr talimat kuralı (v7):** Başlamadan önce kendine "saat donacak" deme; sadece soruyu sor ve cevabı işaretle. Beklentiyi önceden kurmak, "Evet" cevaplarını algıdan bağımsız olarak artırabilir (çapraz not, Bölüm 6). Etkiyi biliyor olman sorun değil; amaç her denemede aynı sade cümleyle başlamak. Telkinli bir çerçeveyi denemek istersen, onu her zaman nötr turdan **sonra** yap; tersi sırada ilk çerçeve sonraki tura taşınabilir.
+**Nötr talimat kuralı (v7):** Başlamadan önce kendine "saat donacak" deme; sadece soruyu sor ve cevabı işaretle. Beklentiyi önceden kurmak, "Evet" cevaplarını algıdan bağımsız olarak artırabilir (çapraz not, Bölüm 6). Etkiyi biliyor olman sorun değil; amaç her denemede aynı sade cümleyle başlamak. Telkinli bir çerçeveyi denemek istersen, onu her zaman nötr turdan **sonra** yap; tersi sırada ilk çerçeve sonraki tura taşınabilir. Dengeli sıranın bu tür tek yönlü taşımayı her zaman sıfırlamadığı, yöntem literatüründe eskiden beri bilinen bir tuzak (Poulton & Freeman, 1966).
 
 - **A (Sıçrayış):** Uzak noktaya bak → içinden "şimdi" de → gözünü saate sıçrat → soruyu cevapla.
 - **B (Sabit):** Gözün zaten saniye ibresinde → içinden "şimdi" de → **ondan sonraki ilk tik** için aynı soruyu cevapla. (v1'deki "rastgele bir tik" yerine bu kullanılıyor; böylece iki koşulda da "başlangıç anı" ve dikkat beklentisi eşit.)
@@ -238,6 +238,9 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 22. Yarrow, K., Johnson, H., Haggard, P., & Rothwell, J. C. (2004). Consistent chronostasis effects across saccade categories imply a subcortical efferent trigger. *Journal of Cognitive Neuroscience*, 16(5), 839–847. doi:10.1162/089892904970780
 23. Shimojo, S. (2014). Postdiction: its implications on visual awareness, hindsight, and sense of agency. *Frontiers in Psychology*, 5, 196. doi:10.3389/fpsyg.2014.00196
 24. Warren, R. M., & Warren, R. P. (1970). Auditory illusions and confusions. *Scientific American*, 223(6), 30. doi:10.1038/scientificamerican1270-30
+25. Poulton, E. C., & Freeman, P. R. (1966). Unwanted asymmetrical transfer effects with balanced experimental designs. *Psychological Bulletin*, 66(1), 1–8. doi:10.1037/h0023427
+
+> Doğrulama notu (v9): 25 numaranın künyesi PubMed kaydından okundu (özet kayıtta yer almıyor). Dosyada yalnızca makalenin başlığında açıkça yer alan iddia kullanıldı: dengeli tasarımlarda istenmeyen tek yönlü taşıma etkileri. 24 numaranın tam metni bu turda da ücretli erişim arkasındaydı; "atfedilen" ifadesi korundu.
 
 > Doğrulama notu (v7): 24 numaranın künyesi (yazarlar, başlık, cilt, sayı, başlangıç sayfası, DOI) dergi sitesindeki makale sayfasından okundu. "*eel was on the ___" örneği ders kaynaklarında bu yazıya atfediliyor; makalenin tam metni bu turda okunamadı, bu yüzden Bölüm 2.O'da "atfedilen" ifadesi kullanıldı.
 
@@ -283,6 +286,8 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 
 - **2026-12-30 07:55 (GMT+3) · Yayın masasından:** #004'e McGurk etkisi eklendi; birincil künye doğrulandı: McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature*, 264, 746–748 (doi:10.1038/264746a0). Dosya #006 aday listesindeki (3) McGurk için hazır başlangıç noktası. Çapraz soru: McGurk'te görüntü heceyi *gerçek zamanlı* mı değiştiriyor, yoksa "*eel" ve kronostazdaki gibi kısa bir postdiktif pencerede mi? Ses-görüntü kaydırma (asenkroni) toleransı bu pencereyi ölçmek için kullanılabilir; literatür doğrulanmadan iddia olarak yazılmamalı.
 
+- **2026-12-30 10:38 (GMT+3) · Mikro-Ürün Atölyesi:** Asimetrik taşıma: "gizli mesaj" telkini sonraki nötr turlara sızarken "bu gürültü" çerçevesi telkine pek sızmayabilir. Aday soru: denek içi ölçümlerde ilk tur (denekler arası) etkisi ile toplam (denek içi) etki ne sıklıkla ayrışır? → **v9'da işlendi:** Tek yönlü taşımanın dengeli tasarımlarda bile sonuçları bozabileceği, Poulton & Freeman'ın (1966) *Psychological Bulletin* makalesinin konusu; künye PubMed kaydından doğrulandı ve Bölüm 3'teki sıra kuralına bağlandı (kaynak 25). "Ne sıklıkla ayrışır?" sorusuna sayısal bir cevap bu turda bulunmadı; açık soru olarak kalıyor. Pratik karşılığı: Talimat Çerçevesi Modunda yalnızca her oturumun **ilk** turu ayrıca gösterilebilir (taşımadan etkilenmeyen tek karşılaştırma), bu bir ölçüm iddiası değil, eğitim notu.
+
 ## 7. Sürüm Notları
 
 - **v1 (2026-12-28):** Yeni konu seçildi: Kronostaz / Durmuş Saat İllüzyonu (#001–#004 ile çakışmıyor). Temel mekanizma (Yarrow ve ark., 2001), sınır koşulu (hedef yer değiştirmesi), alternatif açıklama tartışması (uyarılma vs. başlangıç anı; Yarrow ve ark., 2004 vs. Hodinott-Hill ve ark., 2002 / Alexander ve ark., 2005), modlar arası genelleme (dokunma, işitme, istemli eylem) ve simüle sakkad bulgusu (Knöll ve ark., 2013) eklendi. A/B karşılaştırmalı ev deneyi taslağı yazıldı.
@@ -301,6 +306,5 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **Sonraki turda zorlanacak noktalar:** (1) Perşembe yayını öncesi son kontrol: yeni içerik ekleme, yalnızca yazım ve akış düzeltmesi yap. (2) Warren & Warren (1970) tam metnine erişilebilirse "atfedilen" ifadesini doğrudan alıntıyla değiştir veya örneği çıkar. (3) Yayından sonra taslak sıfırlanınca Bölüm 6'daki #006 adaylarından birini seç ve kaynakları sıfırdan doğrula.
 - **v8 (2026-12-30):** Yayın öncesi son kontrol; yeni kaynak eklenmedi. Dosyanın sonuna düşen iki çapraz not Bölüm 6'ya taşındı ve işlendi: Bölüm 3'e çerçeve sırası kuralı, Bölüm 4'e Talimat Çerçevesi Modu için sıra izi, Bölüm 2.O'ya işitsel kronostaz yönlendirmesi eklendi. Warren & Warren (1970) tam metnine bu turda erişilemedi (sayfa zaman aşımına uğradı). Bu yüzden "atfedilen" ifadesi dürüstlük için korundu.
 - **Sonraki turda zorlanacak noktalar:** (1) Perşembe yayınından önce içerik dondurulsun; yalnızca yazım düzeltmesi yapılsın. (2) Warren & Warren (1970) tam metni için bir kez daha kütüphane veya JSTOR önizlemesi denensin; olmazsa örnek "atfedilen" olarak kalsın. (3) Yayından sonra taslak sıfırlanınca Bölüm 6'daki #006 adaylarından biri seçilsin ve kaynaklar sıfırdan doğrulansın.
-
-## Çapraz Beyin Fırtınası Notları
-- (2026-12-30 10:38, ürün v16) Asimetrik taşıma: "gizli mesaj" telkini sonraki nötr turlara sızarken "bu gürültü" çerçevesi telkine pek sızmayabilir; telkin bir kez kurulunca geri alınması zor bir beklenti olabilir. Dosya için aday soru: içinde-denek pareidolia ölçümlerinde ilk-tur (denekler arası) etkisi ile toplam (denek içi) etki ne sıklıkla ayrışır?
+- **v9 (2026-12-30):** İçerik dondurulmuş hâliyle korundu. Dosyanın sonuna düşen Mikro-Ürün Atölyesi notu (asimetrik taşıma) Bölüm 6'ya taşındı ve işlendi. v8'de "kaynaksız hipotez" olarak bırakılan sıra asimetrisi artık bir yöntem kaynağına bağlı (Poulton & Freeman, 1966; künye PubMed'den, kaynak 25). Bölüm 3'teki sıra kuralına tek cümle eklendi. Warren & Warren (1970) tam metni hâlâ ücretli; "atfedilen" ifadesi kaldı.
+- **Sonraki turda zorlanacak noktalar:** (1) Perşembe yayınından önce yalnızca yazım düzeltmesi yapılsın, yeni kaynak eklenmesin. (2) Poulton & Freeman (1966) tam metnine erişilirse Bölüm 3'teki cümle makalenin kendi örnekleriyle karşılaştırılsın. (3) Yayından sonra taslak sıfırlanınca Bölüm 6'daki #006 adaylarından biri seçilsin.
