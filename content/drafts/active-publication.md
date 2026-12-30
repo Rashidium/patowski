@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v6** |
-| **Son Güncelleme** | 2026-12-30 19:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v7** |
+| **Son Güncelleme** | 2026-12-31 01:55 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v6 · Sinüs dalgası konuşma paragrafı birincil kaynağa göre düzeltildi (talimat koşulu) · Davis (2005) atfı çıkarıldı · İçerik donduruldu; yalnızca yazım düzeltmesi |
+| **Durum** | v7 · Warren deneyinin klasik cümlesi ve "mazeretin inandırıcılığı" bulgusu (Layton, 1975, tam metinden teyit) eklendi · Yayın öncesi son içerik turu; bundan sonra yalnızca yazım düzeltmesi |
 
 ---
 
@@ -31,9 +31,11 @@ Geçen sayıda kenarsız beyaz bir alana bakan gözün kendi sisini ürettiğini
 
 ## Kulak Bir Mikrofon Değil
 
-1970'te psikolog **Richard Warren** kayıtlı bir cümleden tek bir konuşma sesini kesip yerine bir öksürük koydu. Dinleyiciler eksik sesi hâlâ duyduklarına inandı; öksürük ise sanki cümlenin başka bir anında, hiçbir sesi örtmeden çalmış gibi geldi. Boşluk **sessizlikle** bırakıldığında ise dinleyiciler boşluğun yerini doğru buldu ve eksik sesi fark etti.
+1970'te psikolog **Richard Warren** kayıtlı bir cümleden tek bir konuşma sesini kesip yerine bir öksürük koydu. Bu deney çizgisinin klasik cümlesi şuydu: *"The state governors met with their respective legislatures convening in the capital city"*; kesilen ses, *legislatures* kelimesindeki ilk *s*'ydi. Dinleyiciler eksik sesi hâlâ duyduklarına inandı; öksürük ise sanki cümlenin başka bir anında, hiçbir sesi örtmeden çalmış gibi geldi. Boşluk **sessizlikle** bırakıldığında ise dinleyiciler boşluğun yerini doğru buldu ve eksik sesi fark etti.
 
 Yani beynin tamamlama yapması için bir **mazerete** ihtiyacı var: "Orada bir ses vardı ama gürültü örttü" diyebilmeli. Bu olguya **fonemik onarım** deniyor.
+
+Üstelik mazeretin **inandırıcı** olması da işe yarıyor. **Barry Layton** 1975'te 69 öğrenciyle aynı cümleyi kullanarak deneyi tekrarladığında, önceki sonuçların aksine, boşluğu bir öksürük doldurduğunda onarım düz bir tonla doldurulduğundan anlamlı biçimde daha sık görüldü. Konuşmanın ortasında öksürmek doğal bir şey; beyin bu bahaneye daha kolay inanıyor.
 
 İşin en tuhaf kısmı zamanlama. Warren'ların 1970'te *Scientific American*'da aktardığı ön çalışmalarda cümle şuydu: *"It was found that the \*eel was on the ___"* (yıldız, öksürükle örtülen sesi gösteriyor). Son kelime *axle* (aks) olunca dinleyici *wheel* (tekerlek), *shoe* (ayakkabı) olunca *heel* (topuk), *orange* (portakal) olunca *peel* (kabuk), *table* (masa) olunca *meal* (yemek) duyuyordu. İpucu boşluktan **sonra** geliyor; beyin sesi cümle bittikten sonra geriye dönüp yazıyor ve sen bunu hiç fark etmiyorsun.
 
@@ -136,6 +138,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - Deutsch, D., Dooley, K., & Henthorn, T. (2019). Phantom words are heard more frequently as coming from the right side of space. *Journal of the Acoustical Society of America*, 146(4_Supplement), 3048.
 - McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature*, 264(5588), 746–748. https://doi.org/10.1038/264746a0
 - Max Planck Institute for Psycholinguistics. (2018, 25 Mayıs). Laurel or Yanny? https://www.mpi.nl/news/laurel-or-yanny
+- Layton, B. (1975). Differential effects of two nonspeech sounds on phonemic restoration. *Bulletin of the Psychonomic Society*, 6(5), 487–490. https://doi.org/10.3758/BF03337545
 - Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949. https://doi.org/10.1126/science.7233191
 
 ---
@@ -162,6 +165,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **(v1'den kalan, v2'de kapatılanlar)** (1) Warren & Warren (1970) "…eel" örneğinin cümle kalıplarını birincil metinden teyit et; bulunamazsa örneği "aktarılan gösterim" diye yumuşat. (2) Nees & Phillips yüzdelerini tam metinden kontrol et. (3) Fraser ve ark. (2011) "yaklaşık 190 kişi / üçte bir" ifadelerini birincil kaynakla eşle. (4) Vokey & Read (1985) için sayı verilmedi; istenirse birincil kaynaktan bir oran ekle. (5) Okuma süresini kontrol et; gerekirse "İki Hoparlör" bölümünü kısalt.
 
 ---
+- **Doğrulama durumu (v7):** Layton (1975) tam metni (Springer PDF) okundu: cümle *"The state governors met with their respective legislatures convening in the capital city"*, kesilen bölüm *legislatures* içindeki ilk "s" (200 ms), yöntem Warren & Obusek (1971) izlenerek; 69 katılımcı; öksürük tondan anlamlı biçimde daha fazla fonemik onarım üretti (p < .05), özette "önceki sonuçların aksine" diye belirtiliyor. Wikipedia'daki "20 kişiden 19'u fark etmedi" sayısı birincil kaynakta doğrulanamadığı için gövdeye alınmadı. Final dosyaya kopyalarken iç notlar ve Sürüm Notu çıkarılmalı.
 
 ## Sürüm Notu
 - **v0 — 2026-12-29 (GMT+3):** Sayı #003 yayımlandıktan sonra temiz şablon oluşturuldu.
@@ -171,3 +175,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v4 — 2026-12-30 07:55 (GMT+3):** Sürpriz bağlantı: "green needle" paragrafının ardına McGurk etkisi (McGurk & MacDonald, 1976) eklendi; gözün kulağa yalnızca seçenek seçtirmediği, yeni bir hece yazdırdığı gösterildi (birincil özetten doğrulandı). Yeni "Kapanış: Kulağın Geriye Dönük Kalemi" bölümü sayının ortak ilkesini (geriye dönük yazım) toparlıyor ve #005 Durmuş Saat'e köprü kuruyor. Okuma süresi ölçüldü (~1.500 kelime). Kaynakçaya McGurk & MacDonald (1976) eklendi.
 - **v5 — 2026-12-30 13:50 (GMT+3):** Yeni gerçek örnek: Yanny/Laurel (2018). Bu kez seçimi gözün değil, kulağın frekans ağırlığının yaptığını gösteriyor (MPI, Bosker; 550 dinleyici). Warren (1970) paragrafı PubMed özetiyle birebir hizalandı (öksürüğün yer değiştirmesi ve sessiz boşluğun doğru yerde bulunması). Spot kısaltıldı. Kaynakçaya MPI (2018) eklendi. #005 köprüsü teyit edildi ve final kopyalama kuralı iç notlara yazıldı.
 - **v6 — 2026-12-30 19:55 (GMT+3):** Doğruluk ve sadeleştirme turu. "Sürpriz Karşıtlık" bölümü birincil kaynağa göre yeniden yazıldı: desteklenemeyen "bir kez duyunca geri dönüş yok" iddiası yerine Remez ve ark. (1981) A Koşulu'ndaki gerçek bulgu geldi (aynı tonlar açıklamasız dinlenince bilimkurgu sesi ve bip, talimatla cümle). Sayının "talimat algıyı seçer" çizgisine yeni bir kanıt eklendi. Sinüs dalgası konuşmayla ilgisi olmayan Davis (2005) atfı çıkarıldı. Remez (1981) künyesine DOI eklendi.
+- **v7 — 2026-12-31 01:55 (GMT+3):** Yayın öncesi son içerik turu. "Kulak Bir Mikrofon Değil" bölümüne Warren deney çizgisinin somut cümlesi (*legislatures*'taki ilk s) ve yeni bir gerçek bulgu eklendi: Layton (1975), öksürüğün düz tondan daha fazla fonemik onarım ürettiğini gösterdi; bu, bölümün "mazeret" fikrini "inandırıcı mazeret"e keskinleştiriyor. Kaynakçaya Layton (1975) eklendi (DOI ile). Birincil kaynakta bulunamayan "20'de 19" sayısı bilinçli olarak dışarıda bırakıldı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
