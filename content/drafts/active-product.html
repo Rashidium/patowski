@@ -2,24 +2,43 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Durmuş Saat Testi (v1)</title>
-<meta name="description" content="Durmuş Saat Testi v1: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. Temel mekanik sürümü.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Durmuş Saat Testi (v2)</title>
+<meta name="description" content="Durmuş Saat Testi v2: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v2: dokunmatik ve mobil uyum (dikey ekranda üst-alt yerleşim, büyük dokunma alanları), fiksasyonun kaybolmasıyla verilen sıçra ipucu, deneme sayısı seçimi, tuş tekrarı kilidi, geri alma ve iptal.">
 <style>
-  body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-  header{max-width:760px;padding:16px;text-align:center}
-  h1{font-size:1.5rem;margin:.4em 0}
-  p{line-height:1.45;color:#ccc}
-  #stage{position:relative;width:min(760px,96vw);height:260px;background:#000;border:1px solid #333;border-radius:10px;margin:8px 0}
-  #fix{position:absolute;top:50%;left:12%;transform:translate(-50%,-50%);font-size:40px;color:#f55}
+  :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
+  *{box-sizing:border-box}
+  html,body{touch-action:manipulation}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;align-items:center;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  header{max-width:760px;padding:14px 16px 4px;text-align:center}
+  h1{font-size:1.5rem;margin:.3em 0}
+  p{line-height:1.45;color:var(--sub)}
+  #stage{position:relative;width:min(760px,96vw);height:260px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;user-select:none;-webkit-user-select:none;cursor:pointer;outline:none}
+  #stage:focus-visible{border-color:#888}
+  #fix{position:absolute;top:50%;left:12%;transform:translate(-50%,-50%);font-size:44px;color:var(--accent);transition:opacity .05s}
+  #fix.gone{opacity:0}
   #clock{position:absolute;top:50%;left:82%;transform:translate(-50%,-50%);font-size:96px;font-variant-numeric:tabular-nums;color:#fff;min-width:1.2em;text-align:center}
+  #hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.8rem;color:#777;pointer-events:none}
+  @media (orientation:portrait) and (max-width:700px){
+    #stage{height:min(62vh,460px)}
+    #fix{top:14%;left:50%}
+    #clock{top:78%;left:50%;font-size:min(26vw,110px)}
+  }
   #msg{min-height:3em;text-align:center;max-width:760px;padding:0 12px}
-  button{font-size:1rem;padding:10px 18px;margin:6px;border-radius:8px;border:1px solid #555;background:#222;color:#eee;cursor:pointer}
+  #progress{width:min(760px,96vw);height:6px;background:#222;border-radius:3px;overflow:hidden;margin:2px 0 8px;display:none}
+  #bar{height:100%;width:0;background:#6c6;transition:width .2s}
+  .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;padding:0 8px}
+  button,select{font-size:1rem;padding:12px 18px;min-height:48px;border-radius:10px;border:1px solid #555;background:#222;color:var(--txt);cursor:pointer}
   button:hover{background:#333}
+  button:disabled{opacity:.4;cursor:default}
   #answer{display:none}
-  table{border-collapse:collapse;margin:10px auto}
-  td,th{border:1px solid #444;padding:4px 10px;text-align:center}
+  #answer button{flex:1 1 40%;min-height:64px;font-size:1.1rem}
+  label{color:var(--sub);align-self:center}
+  table{border-collapse:collapse;margin:10px auto;font-size:.9rem}
+  td,th{border:1px solid #444;padding:4px 8px;text-align:center}
+  .tablewrap{overflow-x:auto;max-width:96vw}
   #result{max-width:760px;padding:0 12px 30px}
+  kbd{background:#222;border:1px solid #555;border-radius:4px;padding:0 4px;font-size:.85em}
 </style>
 </head>
 <body>
@@ -27,56 +46,110 @@
   <h1>Durmuş Saat Testi</h1>
   <p>Gözünü aniden bir saate çevirdiğinde saniye ibresi ilk anda donmuş gibi görünebilir. Buna <b>kronostaz</b> denir. Bu test, ilk rakamın sana ne kadar uzun göründüğünü iki koşulda ölçer: gözünü sıçratarak (<b>Sıçrayış</b>) ve zaten sayaca bakarken (<b>Sabit Bakış</b>).</p>
 </header>
-<div id="stage"><div id="fix">+</div><div id="clock">–</div></div>
-<div id="msg">Başlamak için bir koşul seç.</div>
-<div id="controls">
-  <button id="startSac">Sıçrayış koşulu (10 deneme)</button>
-  <button id="startFix">Sabit Bakış koşulu (10 deneme)</button>
+<div id="stage" tabindex="0" role="button" aria-label="Deney alanı: denemeyi başlatmak için dokun"><div id="fix">+</div><div id="clock">–</div><div id="hint"></div></div>
+<div id="progress"><div id="bar"></div></div>
+<div id="msg" aria-live="polite">Başlamak için deneme sayısını ve bir koşulu seç.</div>
+<div id="controls" class="row">
+  <label for="reps">Deneme:</label>
+  <select id="reps"><option value="2">10 (hızlı)</option><option value="3" selected>15</option><option value="4">20 (daha güvenilir)</option></select>
+  <button id="startSac">Sıçrayış koşulu</button>
+  <button id="startFix">Sabit Bakış koşulu</button>
 </div>
-<div id="trialCtl" style="display:none"><button id="go">Deneme başlat (Boşluk)</button></div>
+<div id="trialCtl" class="row" style="display:none">
+  <button id="go">Deneme başlat (Boşluk)</button>
+  <button id="undo" disabled>Son yanıtı geri al (U)</button>
+  <button id="abort">Koşulu iptal et (Esc)</button>
+</div>
 <div id="answer">
   <p style="text-align:center">İlk rakam (1), sonraki rakamlara göre nasıl göründü?</p>
-  <button id="shorter">Daha kısa (←)</button>
-  <button id="longer">Daha uzun (→)</button>
+  <div class="row"><button id="shorter">Daha kısa (←)</button><button id="longer">Daha uzun (→)</button></div>
 </div>
 <div id="result"></div>
+<p style="max-width:760px;padding:0 12px;font-size:.85rem;color:#888;text-align:center">Kısayollar: <kbd>Boşluk</kbd>/<kbd>Enter</kbd> başlat · <kbd>←</kbd>/<kbd>→</kbd> yanıt · <kbd>U</kbd> geri al · <kbd>Esc</kbd> iptal. Dokunmatikte deney alanına dokunarak da başlatabilirsin.</p>
 <script>
 "use strict";
 const DURS=[600,800,1000,1200,1400];
 const REF=1000;
+const LOCK_MS=250;
 const $=id=>document.getElementById(id);
 const data={sac:[],fix:[]};
-let cond=null,queue=[],current=null,running=false,timers=[];
+let cond=null,queue=[],total=0,current=null,phase="idle",timers=[],lastAct=0,history=[];
+const touch=matchMedia("(pointer:coarse)").matches;
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function locked(){const n=performance.now();if(n-lastAct<LOCK_MS)return true;lastAct=n;return false;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function setHint(t){$("hint").textContent=t;}
+function updateProgress(){
+  const done=total-queue.length-(phase==="running"||phase==="answer"?1:0);
+  $("bar").style.width=(total?Math.max(0,done)/total*100:0)+"%";
+  $("undo").disabled=history.length===0;
+}
+function baseMsg(){
+  return cond==="sac"
+    ?"Gözünü kırmızı <b>+</b> işaretine dik. Hazır olunca başlat: <b>+ kaybolduğu anda gözünü sayaca sıçrat</b>."
+    :"Gözünü doğrudan sayaca dik ve orada tut. Hazır olunca başlat.";
+}
+function showReady(){
+  phase="ready";
+  $("trialCtl").style.display="flex";$("answer").style.display="none";
+  $("fix").classList.remove("gone");
+  $("msg").innerHTML=baseMsg()+"<br><small>Kalan deneme: "+queue.length+" / "+total+"</small>";
+  setHint(touch?"Başlatmak için buraya dokun":"Başlatmak için Boşluk");
+  updateProgress();
+}
 
 function startCondition(c){
-  cond=c;queue=shuffle(DURS.concat(DURS));
-  $("controls").style.display="none";$("trialCtl").style.display="block";$("result").innerHTML="";
+  if(phase==="running"||phase==="answer")return;
+  const reps=parseInt($("reps").value,10)||3;
+  cond=c;queue=[];for(let r=0;r<reps;r++)queue=queue.concat(DURS);shuffle(queue);
+  total=queue.length;history=[];data[c]=[];
+  $("controls").style.display="none";$("progress").style.display="block";$("result").innerHTML="";
   $("fix").style.visibility=c==="sac"?"visible":"hidden";
-  $("msg").innerHTML=c==="sac"
-    ?"Gözünü kırmızı <b>+</b> işaretine dik. Hazır olunca Boşluk'a bas ve <b>aynı anda gözünü sağdaki sayaca sıçrat</b>."
-    :"Gözünü doğrudan sağdaki sayaca dik ve orada tut. Hazır olunca Boşluk'a bas.";
   $("clock").textContent="–";
+  showReady();
+  $("stage").focus({preventScroll:true});
 }
 
 function runTrial(){
-  if(running||!cond||queue.length===0)return;
-  running=true;current=queue.pop();
-  $("trialCtl").style.display="none";
+  if(phase!=="ready"||queue.length===0||locked())return;
+  phase="running";current=queue.pop();
+  $("trialCtl").style.display="none";setHint("");
+  if(cond==="sac")$("fix").classList.add("gone");
   const seq=[current,REF,REF,REF];
   let t=0;
   seq.forEach((d,i)=>{timers.push(setTimeout(()=>{$("clock").textContent=String(i+1);},t));t+=d;});
-  timers.push(setTimeout(()=>{$("clock").textContent="–";$("answer").style.display="block";},t));
+  timers.push(setTimeout(()=>{
+    $("clock").textContent="–";phase="answer";timers=[];
+    $("answer").style.display="block";$("msg").innerHTML="İlk rakam daha kısa mı, daha uzun mu göründü?";
+    setHint("");updateProgress();
+  },t));
+  updateProgress();
 }
 
 function answer(longer){
-  if(!running||$("answer").style.display!=="block")return;
-  data[cond].push({d:current,longer:longer});
-  $("answer").style.display="none";running=false;timers=[];
-  if(queue.length===0){finishCondition();}
-  else{$("trialCtl").style.display="block";$("msg").innerHTML+=" <br><small>Kalan deneme: "+queue.length+"</small>";
-       $("msg").innerHTML=$("msg").innerHTML.replace(/(<br><small>.*?<\/small>)+/g,"<br><small>Kalan deneme: "+queue.length+"</small>");}
+  if(phase!=="answer"||locked())return;
+  data[cond].push({d:current,longer:longer});history.push(current);
+  current=null;
+  if(queue.length===0)finishCondition();else showReady();
+}
+
+function undo(){
+  if(phase!=="ready"||history.length===0||locked())return;
+  data[cond].pop();queue.push(history.pop());
+  showReady();
+  $("msg").innerHTML+="<br><small>Son yanıt geri alındı; o deneme tekrar sorulacak.</small>";
+}
+
+function abortCondition(){
+  if(!cond||phase==="idle")return;
+  clearTimers();
+  data[cond]=[];history=[];queue=[];cond=null;phase="idle";
+  $("clock").textContent="–";$("fix").classList.remove("gone");$("fix").style.visibility="visible";
+  $("trialCtl").style.display="none";$("answer").style.display="none";$("progress").style.display="none";
+  $("controls").style.display="flex";setHint("");
+  $("msg").textContent="Koşul iptal edildi; o koşulun verisi silindi.";
+  showResults();
 }
 
 function pse(rows){
@@ -85,48 +158,72 @@ function pse(rows){
     const a=p[i],b=p[i+1];
     if(a===null||b===null)continue;
     if(a===0.5)return {p,pse:DURS[i]};
-    if((a<0.5&&b>=0.5)){return {p,pse:DURS[i]+(0.5-a)/(b-a)*(DURS[i+1]-DURS[i])};}
+    if(a<0.5&&b>=0.5)return {p,pse:DURS[i]+(0.5-a)/(b-a)*(DURS[i+1]-DURS[i])};
   }
   if(p[DURS.length-1]===0.5)return {p,pse:DURS[DURS.length-1]};
   return {p,pse:null};
 }
 
 function finishCondition(){
-  $("controls").style.display="block";$("trialCtl").style.display="none";
-  $("msg").textContent="Koşul tamamlandı. Diğer koşulu da dene ve sonuçları karşılaştır.";
+  phase="idle";
+  $("controls").style.display="flex";$("trialCtl").style.display="none";$("answer").style.display="none";
+  $("progress").style.display="none";$("fix").classList.remove("gone");setHint("");
+  const other=cond==="sac"?"fix":"sac";
+  $("msg").textContent=data[other].length?"İki koşul da tamamlandı. Sonuçlar aşağıda.":"Koşul tamamlandı. Şimdi diğer koşulu dene ve sonuçları karşılaştır.";
+  cond=null;
   showResults();
 }
 
 function showResults(){
-  let h="<table><tr><th>İlk rakam süresi</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
+  const conds=["sac","fix"].filter(c=>data[c].length);
+  if(!conds.length){$("result").innerHTML="";return;}
+  let h="<div class='tablewrap'><table><tr><th>İlk rakam</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
   const out={};
-  for(const c of ["sac","fix"]){
-    if(!data[c].length)continue;
+  for(const c of conds){
     const r=pse(data[c]);out[c]=r.pse;
-    h+="<tr><td>"+(c==="sac"?"Sıçrayış":"Sabit Bakış")+"</td>"+r.p.map(v=>"<td>"+(v===null?"–":Math.round(v*100)+"% uzun")+"</td>").join("")+
+    h+="<tr><td>"+(c==="sac"?"Sıçrayış":"Sabit Bakış")+"</td>"+r.p.map(v=>"<td>"+(v===null?"–":Math.round(v*100)+"%")+"</td>").join("")+
        "<td>"+(r.pse===null?"belirsiz":Math.round(r.pse)+" ms")+"</td></tr>";
   }
-  h+="</table>";
+  h+="</table></div><p><small>Hücreler: ilk rakamı \"daha uzun\" bulduğun denemelerin yüzdesi.</small></p>";
   h+="<p><b>PSE</b> (öznel eşitlik noktası): ilk rakamın sana sonraki 1000 ms'lik rakamlarla eşit göründüğü süre. PSE ne kadar düşükse, ilk rakam o kadar <i>uzamış</i> algılanıyor demektir.</p>";
   if(out.sac!=null&&out.fix!=null){
     const diff=Math.round(out.fix-out.sac);
     h+="<p>Sabit Bakış PSE − Sıçrayış PSE = <b>"+diff+" ms</b>. "+(diff>0
       ?"Gözünü sıçrattığında ilk rakam daha uzun görünmüş: kronostaz yönünde bir sonuç."
-      :"Bu turda kronostaz yönünde bir fark görünmedi. 10 deneme az; tekrarlamak ya da sıçrayışı tuşla daha eş zamanlı yapmak sonucu değiştirebilir.")+"</p>";
+      :"Bu turda kronostaz yönünde bir fark görünmedi. Deneme sayısını artırmak ya da gözü + kaybolur kaybolmaz sıçratmak sonucu değiştirebilir.")+"</p>";
+  }else if(conds.some(c=>out[c]==null)){
+    h+="<p><small>PSE \"belirsiz\" ise yanıtların 600–1400 ms aralığında %50 çizgisini düzgün geçmedi; daha fazla denemeyle tekrar dene.</small></p>";
   }
-  h+="<p><small>Arka plan: Yarrow ve ark. (2001, <i>Nature</i>) laboratuvarda sakkadın hemen ardından görülen ilk sayacın belirgin biçimde uzun algılandığını gösterdi; beyin sakkad sırasındaki bulanık boşluğu yeni görüntüyü geriye doğru uzatarak dolduruyor olabilir. Bu tarayıcı sürümünde göz hareketi ölçülmüyor; sayaç tuşa bastığın anda başlıyor, bu yüzden etki laboratuvardakinden küçük ya da gürültülü çıkabilir.</small></p>";
+  h+="<p><small>Arka plan: Yarrow ve ark. (2001, <i>Nature</i>) laboratuvarda sakkadın hemen ardından görülen ilk sayacın belirgin biçimde uzun algılandığını gösterdi; beyin sakkad sırasındaki bulanık boşluğu yeni görüntüyü geriye doğru uzatarak dolduruyor olabilir. Bu tarayıcı sürümünde göz hareketi ölçülmüyor; sayaç başlattığın anda (+ kaybolurken) başlıyor, bu yüzden etki laboratuvardakinden küçük ya da gürültülü çıkabilir. Dikey telefon ekranında sıçrayış mesafesi kısa olduğundan etki daha da küçük olabilir; mümkünse yatay ekran veya bilgisayar kullan.</small></p>";
   $("result").innerHTML=h;
 }
 
 $("startSac").onclick=()=>startCondition("sac");
 $("startFix").onclick=()=>startCondition("fix");
 $("go").onclick=runTrial;
+$("undo").onclick=undo;
+$("abort").onclick=abortCondition;
 $("shorter").onclick=()=>answer(false);
 $("longer").onclick=()=>answer(true);
+$("stage").addEventListener("pointerdown",e=>{if(phase==="ready"){e.preventDefault();runTrial();}});
 document.addEventListener("keydown",e=>{
-  if(e.code==="Space"){e.preventDefault();runTrial();}
-  else if(e.key==="ArrowLeft")answer(false);
-  else if(e.key==="ArrowRight")answer(true);
+  if(e.repeat){if(["Space","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();return;}
+  const tag=(e.target&&e.target.tagName)||"";
+  if(e.code==="Space"||e.code==="Enter"||e.code==="NumpadEnter"){
+    if(tag==="SELECT")return;
+    if(phase==="ready"){e.preventDefault();runTrial();}
+    else if(phase==="running"||phase==="answer")e.preventDefault();
+  }
+  else if(e.key==="ArrowLeft"){if(phase==="answer"){e.preventDefault();answer(false);}}
+  else if(e.key==="ArrowRight"){if(phase==="answer"){e.preventDefault();answer(true);}}
+  else if(e.key==="u"||e.key==="U")undo();
+  else if(e.key==="Escape")abortCondition();
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&phase==="running"){
+    clearTimers();queue.push(current);current=null;$("clock").textContent="–";
+    showReady();$("msg").innerHTML+="<br><small>Sekme gizlendiği için deneme iptal edildi ve sıraya geri kondu.</small>";
+  }
 });
 </script>
 </body>
