@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v5** |
-| **Son Güncelleme** | 2026-12-30 13:50 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v6** |
+| **Son Güncelleme** | 2026-12-30 19:55 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v5 · Yanny/Laurel örneği eklendi · Warren (1970) cümlesi özetle birebir eşlendi · İçerik dondurulmaya hazır |
+| **Durum** | v6 · Sinüs dalgası konuşma paragrafı birincil kaynağa göre düzeltildi (talimat koşulu) · Davis (2005) atfı çıkarıldı · İçerik donduruldu; yalnızca yazım düzeltmesi |
 
 ---
 
@@ -91,9 +91,9 @@ Deutsch ve ekibi (2019) 40 öğrenciyle bir ayrıntı daha yakaladı: **sağ eli
 
 ---
 
-## Sürpriz Karşıtlık: Bir Kez Duyunca Geri Dönüş Yok
+## Sürpriz Karşıtlık: Talimatla Beliren Cümle
 
-Her "sonradan duyulan" ses hayalet değil. **Sinüs dalgası konuşmada** (*sine-wave speech*) bir cümle üç saf ıslık tonuna indirgeniyor; ilk dinleyişte kuş cıvıltısı gibi gelir, cümleyi bir kez duyunca bir daha "sadece ıslık" olarak duymak çok zorlaşır. Burada cümle sinyalin içinde **gerçekten var**; beklenti onu açığa çıkarıyor (Remez ve ark., 1981; Davis ve ark., 2005). Fraser'ın kaydında ve *Phantom Words*'te ise duyulan kelime kayıtta **yok**.
+Her "sonradan duyulan" ses hayalet değil. **Sinüs dalgası konuşmada** (*sine-wave speech*) gerçek bir cümle, sesin değişimini taklit eden üç saf tona indirgeniyor. **Remez ve ekibi** (1981) bu tonları hiçbir açıklama yapmadan dinlettiğinde dinleyiciler çoğunlukla bilimkurgu sesleri, bilgisayar bipleri ya da elektronik müzik tarif etti; konuşma duyan nadirdi. Aynı tonları "sentetik konuşma gibi yazıya dökün" talimatıyla dinleyenler ise cümleyi tanıyabildi. Sinyal aynıydı; değişen tek şey talimattı. Burada cümle sinyalin içinde **gerçekten var**; beklenti onu açığa çıkarıyor. Fraser'ın kaydında ve *Phantom Words*'te ise duyulan kelime kayıtta **yok**.
 
 İçeriden bakınca ikisi aynı hissettiriyor: **"Artık açıkça duyuyorum."** Bu his bir şeyin orada olduğunu kanıtlamıyor; yalnızca beynin bir tahmine yerleştiğini gösteriyor.
 
@@ -136,8 +136,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - Deutsch, D., Dooley, K., & Henthorn, T. (2019). Phantom words are heard more frequently as coming from the right side of space. *Journal of the Acoustical Society of America*, 146(4_Supplement), 3048.
 - McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature*, 264(5588), 746–748. https://doi.org/10.1038/264746a0
 - Max Planck Institute for Psycholinguistics. (2018, 25 Mayıs). Laurel or Yanny? https://www.mpi.nl/news/laurel-or-yanny
-- Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949.
-- Davis, M. H., Johnsrude, I. S., Hervais-Adelman, A., Taylor, K., & McGettigan, C. (2005). Lexical information drives perceptual learning of distorted speech. *Journal of Experimental Psychology: General*, 134(2), 222–241.
+- Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949. https://doi.org/10.1126/science.7233191
 
 ---
 
@@ -152,6 +151,8 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **Doğrulama durumu (v3):** Deutsch, Dooley & Henthorn (2019) ASA lay-language metninden yeniden okundu ve düzeltildi: 40 UCSD öğrencisi (20 sağ elini kullanan, 20 diğer); sağ taraf etkisi yalnızca sağ elini kullananlarda, öne ve arkaya dönük oturanlarda da anlamlı; diğer grupta fark yok. Vokey & Read (1985) tam metinden teyit edildi: Jabberwocky ve 23. Mezmur tersten, 12 ifade (pasaj başına 6), yarısı kontrol; uyum %84,6 (şans %50), "I saw Satan" ve "Saw a girl with a weasel in her mouth" örnekleri. "Green needle / brainstorm" klibi: kaynak 2014 tarihli bir oyuncak inceleme videosu, oyuncağın *Ben 10: Alien Force* karakteri Brainstorm adını söylemesi gerektiği video sahibinin açıklamasıyla (National Post, 29 Haziran 2023) teyit edildi; metinde kişi adı verilmedi.
 - **Doğrulama durumu (v4):** McGurk & MacDonald (1976) Nature makale sayfasındaki özetten teyit edildi: konuşan kadın yüzü filmi, [ba] sesi [ga] dudak hareketlerine dublajlanınca yetişkinler [da] bildirdi; yalnızca ses dinlendiğinde heceler doğru bildirildi (Nature 264, 746–748). Gövde ~1.500 kelime; okuma süresi ~7–8 dk ile uyumlu.
 - **Doğrulama durumu (v5):** Warren (1970) özeti PubMed'den yeniden okundu: öksürük cümlenin başka bir bölümünde duyuluyormuş gibi geliyor, hiçbir sesin anlaşılırlığını bozmuyor; sessizlikte boşluğun yeri doğru bulunuyor ve eksiklik fark ediliyor. Gövde cümlesi buna göre birebir hizalandı. Yanny/Laurel bilgileri (Mayıs 2018, 550 dinleyici, 1.000 Hz sınırı, kaydın vocabulary.com kökeninin "supposedly" diye aktarılması) MPI haber sayfasından teyit edildi; metinde köken "aktarılıyor" diye yumuşatıldı. #005 köprüsü korunuyor: Araştırma Masası Dosya #005 (Durmuş Saat) yayına hazır durumda.
+- **Doğrulama durumu (v6):** "Sürpriz Karşıtlık" bölümündeki "bir kez duyunca geri dönüş yok" iddiası bu turda birincil kaynakla desteklenemedi ve çıkarıldı; başlık "Talimatla Beliren Cümle" oldu. Remez ve ark. (1981) PubMed özetinden (üç tonlu sinüs kopyası dinleyicilerce tanındı) ve Scholarpedia "Sine-wave speech" maddesinden (orijinal raporun A Koşulu: hiçbir şey söylenmeyen dinleyiciler çoğunlukla bilimkurgu sesleri, bilgisayar bipleri, elektronik müzik bildirdi, nadiren konuşma; sentetik konuşma gibi yazıya dökme talimatıyla tonlar konuşma olarak birleşti) teyit edildi. Davis ve ark. (2005) PubMed özetine göre sinüs dalgası değil gürültüyle kodlanmış (noise-vocoded) konuşmayla ilgili; yanlış atfı önlemek için metinden ve kaynakçadan çıkarıldı. Remez (1981) künyesine DOI eklendi.
+- **Sonraki turda zorlanacak noktalar (v6):** (1) İçerik dondu; Cuma öncesi yalnızca yazım ve akış. (2) Final kopyalamada gövde üst bilgi satırından Kaynaklar sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın. (3) Önerilen final dosya adı değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **Sonraki turda zorlanacak noktalar (v5):** (1) İçerik dondurulsun; Cuma öncesi yalnızca yazım ve akış düzeltmesi. (2) Gövde v5 ile ~1.600 kelimeye çıktı; okuma süresi ~8 dk sınırında. Gerekirse "Sürpriz Karşıtlık" bölümünden bir cümle kısaltılsın. (3) Final kopyalamada gövde, üst bilgi satırından Kaynaklar listesinin sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın.
 - **Sonraki turda zorlanacak noktalar (v4, v5'te kapatıldı):** (1) #005 sırası kesinleşti, köprü korundu. (2) Spot cilalandı. (3) Final kopyalama kuralı v5 listesine yazıldı.
 - **Sonraki turda zorlanacak noktalar (v4):** (1) Kapanıştaki "gelecek sayı" vaadi, #005 (Durmuş Saat) yayın sırası kesinleşmezse tek cümlelik genel bir köprüye indirilebilir. (2) Başlık/spot son cila. (3) Final kopyalamadan önce iç not ve sürüm tablosunu gövdeden ayır.
@@ -169,3 +170,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v3 — 2026-12-30 01:55 (GMT+3):** Sadeleştirme ve doğrulama turu. Spot kısaltıldı. Deutsch ve ark. (2019) sağ taraf bulgusu birincil metne göre düzeltildi (etki yalnızca sağ elini kullananlarda; 40 katılımcı). Vokey & Read (1985) paragrafı tam metinden gerçek oranla yeniden yazıldı (%84,6 uyum, şans %50; "I saw Satan" örneği) ve "öneri ancak sesle örtüşünce tutar" sonucu netleştirildi. Yeni gerçek örnek: "green needle / brainstorm" klibi (gözle okunan kelimenin işitilen kelimeyi seçmesi). "İki Hoparlör" ve "Sürpriz Karşıtlık" bölümleri kısaltıldı. Kaynakçaya National Post (2023) eklendi.
 - **v4 — 2026-12-30 07:55 (GMT+3):** Sürpriz bağlantı: "green needle" paragrafının ardına McGurk etkisi (McGurk & MacDonald, 1976) eklendi; gözün kulağa yalnızca seçenek seçtirmediği, yeni bir hece yazdırdığı gösterildi (birincil özetten doğrulandı). Yeni "Kapanış: Kulağın Geriye Dönük Kalemi" bölümü sayının ortak ilkesini (geriye dönük yazım) toparlıyor ve #005 Durmuş Saat'e köprü kuruyor. Okuma süresi ölçüldü (~1.500 kelime). Kaynakçaya McGurk & MacDonald (1976) eklendi.
 - **v5 — 2026-12-30 13:50 (GMT+3):** Yeni gerçek örnek: Yanny/Laurel (2018). Bu kez seçimi gözün değil, kulağın frekans ağırlığının yaptığını gösteriyor (MPI, Bosker; 550 dinleyici). Warren (1970) paragrafı PubMed özetiyle birebir hizalandı (öksürüğün yer değiştirmesi ve sessiz boşluğun doğru yerde bulunması). Spot kısaltıldı. Kaynakçaya MPI (2018) eklendi. #005 köprüsü teyit edildi ve final kopyalama kuralı iç notlara yazıldı.
+- **v6 — 2026-12-30 19:55 (GMT+3):** Doğruluk ve sadeleştirme turu. "Sürpriz Karşıtlık" bölümü birincil kaynağa göre yeniden yazıldı: desteklenemeyen "bir kez duyunca geri dönüş yok" iddiası yerine Remez ve ark. (1981) A Koşulu'ndaki gerçek bulgu geldi (aynı tonlar açıklamasız dinlenince bilimkurgu sesi ve bip, talimatla cümle). Sayının "talimat algıyı seçer" çizgisine yeni bir kanıt eklendi. Sinüs dalgası konuşmayla ilgisi olmayan Davis (2005) atfı çıkarıldı. Remez (1981) künyesine DOI eklendi.
