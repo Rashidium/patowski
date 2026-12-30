@@ -4,11 +4,11 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v2 (Tur 2 taslağı) |
+| **Sürüm** | v3 (Tur 3 — final adayı) |
 | **Son Güncelleme** | 2026-12-30 |
 | **Önerilen Final Slug** | speculative-decoding-eagle-mtp-ngram |
 | **Odak** | Inference yöntemleri · decode gecikmesi (TPOT) · kabul oranı matematiği · vLLM/SGLang/llama.cpp yapılandırması · yük altında verim |
-| **Durum** | Taslak v2 — karşılaştırma tabloları, maliyet/gecikme hesabı, yük altı ölçümler ve hata modları eklendi; Tur 3'te kaynak doğrulama ve budama |
+| **Durum** | Final adayı v3 — birincil kaynaklar doğrulandı, tekrarlar budandı, yapılandırma tek bölümde toplandı |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Decode fazında her token için modelin tüm ağırlıkları bellekten okunur; GPU hesaplama gücünün büyük kısmı boşta bekler (Rehber #001'deki prefill/decode ayrımı). Küçük batch'lerde darboğaz FLOPs değil bellek bant genişliğidir.
@@ -16,7 +16,7 @@
 > - **Kayıpsızdır:** Leviathan ve ark. (2022) speculative sampling kuralı, hedef modelin çıktı dağılımını **birebir korur**; T5-XXL üzerinde "aynı çıktılarla" 2–3× hızlanma raporlanmıştır.
 > - **Güncel durum:** EAGLE-3 makalesi 6,5×'e kadar hızlanma ve EAGLE-2'ye göre ~1,4× iyileşme raporlar; SGLang dokümanında Llama-3.1-8B (MT-bench, 1× H100) için 158 → 244 (EAGLE-2) → 373 token/sn (EAGLE-3). DeepSeek-V3'ün yerleşik MTP modülüyle ikinci token kabul oranı %85–90, TPS ~1,8×.
 > - **Altın kural:** Hızlanmayı belirleyen şey **kabul oranı (α) ile taslak maliyetinin dengesidir** ve iş yüküne bağlıdır. Yüksek eşzamanlılıkta kazanç küçülür; tek istekli benchmark üretim yükünü öngörmez.
-> - **v2'nin yeni dersi:** A100 üzerinde Qwen3-8B ile yapılan 82 koşuluk bağımsız bir ölçümde en yüksek kabul uzunluğunu veren ayrı taslak model (Qwen3-0.6B) **her yükte yavaşlattı**; tek katmanlı EAGLE-3 başlığı ise tek istekte 2,03× hızlandırdı ve ~112 eşzamanlı isteğe kadar kazanç sağladı.
+> - **Sahadan ders:** A100 üzerinde Qwen3-8B ile yapılan 82 koşuluk bağımsız bir ölçümde en yüksek kabul uzunluğunu veren ayrı taslak model (Qwen3-0.6B) **her yükte yavaşlattı**; tek katmanlı EAGLE-3 başlığı ise tek istekte 2,03× hızlandırdı ve ~112 eşzamanlı isteğe kadar kazanç sağladı.
 
 ---
 
@@ -54,14 +54,7 @@ Speculative sampling'de taslak token x, taslakçının olasılığı q(x) ve hed
 
 ### 2.3 Taslakçı aileleri
 
-| Yöntem | Taslakçı nedir? | Ek eğitim | Güçlü olduğu yer |
-|---|---|---|---|
-| **Klasik draft model** | Aynı tokenizer'lı küçük model (ör. aynı ailenin 0,5B–1,5B sürümü) | Gerekmez (hazır model) | Lokal servis; uygun küçük kardeş model varsa |
-| **Medusa** | Hedef modelin üstüne eklenen birden fazla tahmin başlığı + ağaç dikkati | Başlıklar eğitilir | Batch 1; README'ye göre 2,2–3,6× (Medusa-2) |
-| **EAGLE / EAGLE-2 / EAGLE-3** | Hedef modelin gizli durumlarını (feature) girdi alan tek katmanlı hafif taslakçı; EAGLE-2'den itibaren bağlama duyarlı dinamik taslak ağacı | Taslakçı eğitilir | Genel amaçlı; vLLM ve SGLang'de birinci sınıf destek |
-| **MTP (Multi-Token Prediction)** | Modelin kendi önceden eğitilmiş ek tahmin modülleri (DeepSeek-V3 ve benzerleri) | Ön eğitimde gelir | Yerel MTP desteği olan modellerde en temiz seçenek |
-| **N-gram / prompt lookup** | Bağlamda geçmiş token dizilerinden eşleşme | Gerekmez | Kod düzenleme, RAG'de alıntı, özetleme |
-| **Suffix decoding** | Önceki yanıtlar dahil sonek ağacından eşleşme | Gerekmez | Tekrarlayan ajan çıktıları; vLLM'e göre yoğun trafikte iş yükü artırmadan orta kazanç |
+Altı ana yaklaşım vardır: **ayrı taslak model** (aynı tokenizer'lı küçük kardeş model), **Medusa** (hedefin üstüne eklenen çoklu tahmin başlıkları), **EAGLE / EAGLE-2 / EAGLE-3** (hedefin gizli durumlarını okuyan tek katmanlı taslakçı, EAGLE-2'den itibaren dinamik taslak ağacı), **MTP** (modelin ön eğitimde gelen kendi çoklu-token tahmin modülleri), **n-gram / prompt lookup** (bağlamdaki tekrar eden dizilerden eşleşme) ve **suffix decoding** (önceki yanıtlar dahil sonek ağacından eşleşme). Ayrıntılı karşılaştırma Bölüm 4'tedir.
 
 ---
 
@@ -115,32 +108,24 @@ vLLM dokümanı speculative decoding'i açıkça "orta-düşük QPS, bellek-bağ
 
 ---
 
-## 4. İlk Yapılandırma Rehberi (Özet)
-
-- **vLLM:** `speculative_config` içinde `method` (ör. `eagle3`, `mtp`, `ngram`, `suffix`) ve `num_speculative_tokens` (ör. 3) verilir. Yöntem seçimi için dokümandaki tablo: EAGLE ve MTP hem düşük hem yüksek QPS'te güçlü; suffix decoding ek model gerektirmez.
-- **SGLang:** `--speculative-algorithm` (EAGLE, EAGLE3, NGRAM, STANDALONE vb.); EAGLE için taslak derinliği, adım başına dallanma (topk) ve doğrulanacak toplam taslak token sayısı ayarlanır. İş yükünde kabul oranı zamanla değişiyorsa dokümanın önerisi adaptif speculative decoding'dir; ek model yoksa NGRAM.
-- **llama.cpp:** Aynı tokenizer'ı paylaşan küçük bir taslak model ile ya da model gerektirmeyen n-gram seçenekleriyle çalışır; yanlış eşleşen taslak model veya düşük kabul oranı hızlanma yerine yavaşlama getirebilir.
-- **Ölçüm:** Her zaman hem **kabul oranını / ortalama kabul uzunluğunu** hem de **uçtan uca token/sn**'yi, hedef eşzamanlılık seviyenizde ölçün.
-
----
-
-## 5. Mimari Karşılaştırma Tablosu (v2)
+## 4. Mimari Karşılaştırma Tablosu
 
 | Kriter | Ayrı taslak model | Medusa | EAGLE-3 | MTP | N-gram / prompt lookup | Suffix decoding |
 |---|---|---|---|---|---|---|
+| **Taslakçı nedir?** | Aynı ailenin küçük modeli | Hedef üstünde çoklu başlık + ağaç dikkati | Gizli durumları okuyan tek katman | Modelin kendi MTP modülü | Bağlamdan dizi eşleşmesi | Sonek ağacı araması |
 | **Taslak maliyeti / adım** | Yüksek (tam bir küçük modelin γ geçişi) | Düşük (başlıklar tek geçişte) | Çok düşük (tek katman) | Düşük (modelin kendi modülü) | Neredeyse sıfır (tablo araması) | Neredeyse sıfır (ağaç araması) |
 | **Ek bellek** | Taslak ağırlıkları + taslak KV cache | Başlık ağırlıkları | Küçük başlık + az miktar KV | Modelde zaten var | Sabit küçük tablo | Önceki yanıtların sonek ağacı |
 | **Eğitim gereği** | Yok (hazır kardeş model) | Başlık eğitimi | Taslakçı eğitimi (hazır checkpoint'ler yaygın) | Ön eğitimde gelir | Yok | Yok |
 | **Kayıpsızlık** | Evet (standart kabul kuralıyla) | Typical acceptance kullanılırsa hayır | Evet | Evet (gevşek kabul kapalıyken) | Evet | Evet |
 | **Tokenizer şartı** | Hedefle aynı olmalı | Hedefe bağlı | Hedefe bağlı | Hedefe bağlı | Yok | Yok |
 | **En iyi rejim** | Lokal, batch 1, küçük/büyük oran çok yüksekse | Batch 1 | Düşük-orta eşzamanlılık, genel amaçlı | MTP'li modeller (DeepSeek-V3, Qwen3-Next vb.) | Kod düzenleme, alıntı ağırlıklı RAG | Tekrarlayan ajan döngüleri |
-| **Motor desteği** | vLLM, SGLang (STANDALONE), TensorRT-LLM (Draft/Target), llama.cpp | TensorRT-LLM, SGLang/eski vLLM sürümleri | vLLM, SGLang, TensorRT-LLM, llama.cpp (topluluk yazısına göre `draft-eagle3`) | vLLM (ör. `qwen3_next_mtp`), SGLang, TensorRT-LLM (DeepSeek), llama.cpp (`draft-mtp`) | vLLM, SGLang, TensorRT-LLM (NGram), llama.cpp | vLLM |
+| **Motor desteği** | vLLM, SGLang (STANDALONE), TensorRT-LLM (Draft/Target), llama.cpp | TensorRT-LLM, SGLang/eski vLLM sürümleri | vLLM, SGLang, TensorRT-LLM, llama.cpp (`draft-eagle3`) | vLLM (ör. `qwen3_next_mtp`), SGLang, TensorRT-LLM (`MTPDecodingConfig`), llama.cpp (`draft-mtp`) | vLLM, SGLang, llama.cpp (`ngram-simple`, `ngram-cache` vb.); TensorRT-LLM'de NGram kullanımdan kalkıyor | vLLM |
 
-> **Not:** TensorRT-LLM dokümanı, Draft/Target yönteminde taslak ve hedefin **aynı tokenizer ile eğitilmiş** olması gerektiğini, aksi hâlde kabul oranının çok düşük ve performansın kötü olacağını açıkça yazar. Aynı doküman MTP için "şu an yalnızca DeepSeek destekleniyor" ifadesini içerir (sürüme bağlı; Tur 3'te kontrol edilecek).
+> **Not:** TensorRT-LLM dokümanı, Draft/Target yönteminde taslak ve hedefin **aynı tokenizer ile eğitilmiş** olması gerektiğini, aksi hâlde kabul oranının çok düşük ve performansın kötü olacağını açıkça yazar. Aynı dokümanın güncel sürümü NGram yöntemini kullanımdan kalkacak (deprecated) olarak işaretler; MTP tarafında tek MTP katmanlı "MTP-Eagle" yolu dinamik taslak ağacını yalnızca greedy decoding ile destekler.
 
 ---
 
-## 6. Yük Altında Gerçek Ölçüm: "En Yüksek Kabul Oranı ≠ En Hızlı Servis"
+## 5. Yük Altında Gerçek Ölçüm: "En Yüksek Kabul Oranı ≠ En Hızlı Servis"
 
 Aralık 2026'da yayımlanan bağımsız bir çalışma, vLLM 0.33.0 ile tek bir A100-SXM4-40GB üzerinde **Qwen3-8B**'yi (BF16 ve FP8) 1, 8, 32 ve 128 eşzamanlı istek altında, greedy decoding ve prefix caching kapalıyken 82 koşuda ölçtü. İş yükleri: Spider SQL (1.034 istem) ve MT-Bench (80 istem).
 
@@ -164,11 +149,11 @@ Aralık 2026'da yayımlanan bağımsız bir çalışma, vLLM 0.33.0 ile tek bir 
 
 ---
 
-## 7. Maliyet ve Gecikme Hesabı
+## 6. Maliyet ve Gecikme Hesabı
 
-### 7.1 1.000 token'lık yanıt süresi
+### 6.1 1.000 token'lık yanıt süresi
 
-Bölüm 6'daki medyan TPOT değerleriyle, prefill hariç, yalnızca decode süresi:
+Bölüm 5'daki medyan TPOT değerleriyle, prefill hariç, yalnızca decode süresi:
 
 | Senaryo | TPOT | 1.000 token decode süresi |
 |---|---|---|
@@ -180,7 +165,7 @@ Bölüm 6'daki medyan TPOT değerleriyle, prefill hariç, yalnızca decode süre
 
 Teorik model ile karşılaştırma (Bölüm 3.2): TPOT 25 ms olan bir servis, α = 0,8, γ = 4, c = 0,05 ile ~2,8× hızlanırsa 1.000 token için decode süresi ~25 sn'den ~9 sn'ye iner. Bu yalnızca bellek-bağımlı (düşük eşzamanlı) rejimde geçerlidir.
 
-### 7.2 Milyon çıktı token'ı başına GPU maliyeti
+### 6.2 Milyon çıktı token'ı başına GPU maliyeti
 
 Aynı çalışmanın varsaydığı A100 saatlik fiyatı **0,816 $/saat** ile, maliyet = saatlik fiyat ÷ (token/sn × 3.600) × 10⁶:
 
@@ -194,14 +179,14 @@ Ders: speculative decoding'in **maliyet** etkisi en çok düşük kullanımlı (
 
 ---
 
-## 8. Lokal Model Ailesi Örneği: Qwen
+## 7. Lokal Model Ailesi Örneği: Qwen
 
-- **Hazır EAGLE-3 başlıkları:** Hugging Face'te Qwen3 ailesi için çok sayıda topluluk ve kurum taslakçısı bulunur (ör. Qwen3-8B için RedHatAI speculator.eagle3, Qwen3-14B, Qwen3-4B ve Qwen3-235B-A22B-Instruct-2507 için EAGLE-3 checkpoint'leri). Bölüm 6'daki ölçüm RedHatAI'nin Qwen3-8B EAGLE-3 başlığıyla yapılmıştır.
+- **Hazır EAGLE-3 başlıkları:** Hugging Face'te Qwen3 ailesi için çok sayıda topluluk ve kurum taslakçısı bulunur (ör. Qwen3-8B için RedHatAI speculator.eagle3, Qwen3-14B, Qwen3-4B ve Qwen3-235B-A22B-Instruct-2507 için EAGLE-3 checkpoint'leri). Bölüm 5'daki ölçüm RedHatAI'nin Qwen3-8B EAGLE-3 başlığıyla yapılmıştır.
 - **Taslakçı kalitesi değişkendir:** Qwen3-235B-A22B-Instruct-2507 için yayımlanan bir EAGLE-3 model kartı, temperature 0'da ortalama kabul uzunluğunu (τ, K=7) MT-bench / HumanEval / GSM8K için kendi modelinde 3,18 / 4,42 / 4,65, iki başka kamuya açık checkpoint'te ise 2,64 / 4,03 / 4,43 ve 2,56 / 3,52 / 3,78 olarak raporlar. Aynı hedef model için taslakçı seçimi, MT-bench'te τ'yu ~%25 değiştirebiliyor. Kod ve matematik, sohbetten belirgin şekilde daha yüksek τ veriyor.
 - **MTP yolu:** Qwen3-Next yerleşik MTP içerir; vLLM tarifi `--speculative-config '{"method": "qwen3_next_mtp", "num_speculative_tokens": 2}'` ile etkinleştirmeyi gösterir. Ayrı taslakçı indirmeye gerek yoktur.
-- **Ayrı taslak model tuzağı:** Qwen3-0.6B → Qwen3-8B eşleşmesi aynı tokenizer'ı paylaştığı için "doğal" görünür, ancak Bölüm 6'da her yükte yavaşlattı. Oran (taslak/hedef parametre) ancak çok büyük hedeflerde (ör. 0,6B → 32B+) lehinize döner; bunu kendi donanımınızda ölçmeden açmayın.
+- **Ayrı taslak model tuzağı:** Qwen3-0.6B → Qwen3-8B eşleşmesi aynı tokenizer'ı paylaştığı için "doğal" görünür, ancak Bölüm 5'da her yükte yavaşlattı. Oran (taslak/hedef parametre) ancak çok büyük hedeflerde (ör. 0,6B → 32B+) lehinize döner; bunu kendi donanımınızda ölçmeden açmayın.
 
-### 8.1 Örnek yapılandırmalar
+### 7.1 Motor bazında yapılandırma
 
 ```bash
 # vLLM: EAGLE-3 başlığı ile, düşük-orta eşzamanlılık için
@@ -212,13 +197,25 @@ vllm serve Qwen/Qwen3-8B \
 vllm serve Qwen/Qwen3-Next-80B-A3B-Instruct --tensor-parallel-size 4 \
   --speculative-config '{"method": "qwen3_next_mtp", "num_speculative_tokens": 2}'
 
-# llama.cpp: aynı aileden küçük taslak model (topluluk yazısındaki bayraklar; Tur 3'te resmî dokümanla doğrulanacak)
+# llama.cpp: aynı aileden küçük taslak model
 llama-server -m target.gguf -md draft.gguf --spec-type draft-simple
+
+# llama.cpp: model gerektirmeyen n-gram (kod düzenleme, alıntı)
+llama-server -m target.gguf --spec-type ngram-simple --spec-draft-n-max 64
+
+# llama.cpp: EAGLE-3 taslakçısı (GGUF'a dönüştürülmüş)
+llama-server -m Qwen3-4B.gguf -md Qwen3-4B-eagle3.gguf --spec-type draft-eagle3
+```
+
+- **vLLM:** `speculative_config` içinde `method` ve `num_speculative_tokens` verilir. Dokümandaki yöntem seçim tablosu: EAGLE ve MTP düşük QPS'te yüksek, yüksek QPS'te orta-yüksek kazanç; ayrı taslak model yüksek / orta; n-gram düşük-orta. Doküman speculative decoding'i "orta-düşük QPS, bellek-bağımlı iş yükleri" için konumlar.
+- **SGLang:** `--speculative-algorithm` (EAGLE, EAGLE3, NGRAM, STANDALONE vb.); EAGLE için taslak derinliği, adım başına dallanma (topk) ve doğrulanacak toplam taslak token sayısı ayarlanır. Ek model yoksa NGRAM.
+- **llama.cpp:** `--spec-type` virgülle ayrılmış liste alır (`draft-simple`, `draft-eagle3`, `draft-mtp`, `ngram-simple`, `ngram-cache` vb.); verilmezse tür taslak modelden algılanır. Taslak uzunluğu `--spec-draft-n-max` ile sınırlanır.
+- **Ölçüm:** Her zaman hem **ortalama kabul uzunluğunu** hem de **uçtan uca token/sn**'yi, hedef eşzamanlılık seviyenizde ölçün.
 ```
 
 ---
 
-## 9. Hata Modları ve Anti-Pattern'ler
+## 8. Hata Modları ve Anti-Pattern'ler
 
 | # | Anti-pattern | Belirti | Neden olur? | Çözüm |
 |---|---|---|---|---|
@@ -235,16 +232,16 @@ llama-server -m target.gguf -md draft.gguf --spec-type draft-simple
 
 ---
 
-## 10. Rehber #001 ile Etkileşim: Prefix Caching + Speculative Decoding
+## 9. Rehber #001 ile Etkileşim: Prefix Caching + Speculative Decoding
 
 - İkisi **farklı fazları** hedefler: prefix caching prefill'i (TTFT), speculative decoding decode'u (TPOT) kısaltır; birlikte kullanılabilirler (vLLM'de MTP tarifi `--enable-prefix-caching` ile birlikte de verilir).
 - **Bellek rekabeti:** Taslak KV ve taslak ağırlıkları, prefix cache'e ayrılabilecek KV bloklarından yer. Uzun ortak sistem istemi olan servislerde, ayrı taslak model yerine tek katmanlı başlık seçmek cache isabetini korur.
-- **Ölçüm tuzağı:** Bölüm 6'daki ölçümler prefix caching **kapalıyken** yapıldı; cache açıkken TTFT farkları değişir. Kendi ölçümünüzde iki özelliği ayrı ayrı ve birlikte test edin.
-- **N-gram ile sinerji:** RAG'de alıntı yoğun yanıtlar, bağlamdaki belge parçalarını kelimesi kelimesine tekrar eder; prompt lookup bu durumda düşük yükte ucuz bir kazançtır, ama Bölüm 6'ya göre yaklaşık 6–18 eşzamanlı istek üstünde zarara döner.
+- **Ölçüm tuzağı:** Bölüm 5'daki ölçümler prefix caching **kapalıyken** yapıldı; cache açıkken TTFT farkları değişir. Kendi ölçümünüzde iki özelliği ayrı ayrı ve birlikte test edin.
+- **N-gram ile sinerji:** RAG'de alıntı yoğun yanıtlar, bağlamdaki belge parçalarını kelimesi kelimesine tekrar eder; prompt lookup bu durumda düşük yükte ucuz bir kazançtır, ama Bölüm 5'ya göre yaklaşık 6–18 eşzamanlı istek üstünde zarara döner.
 
 ---
 
-## 11. Karar Akışı (Özet)
+## 10. Karar Akışı (Özet)
 
 1. Ortalama eşzamanlılığın yüksek mi (≈50+ istek/GPU) ve hedefin maliyet mi? → Speculative'i kapalı başlat; yalnızca k=1 EAGLE/MTP dene.
 2. Model yerleşik MTP içeriyor mu? → Önce MTP (k=1–2).
@@ -254,14 +251,17 @@ llama-server -m target.gguf -md draft.gguf --spec-type draft-simple
 
 ---
 
-## 12. Sonraki Tur İçin Notlar (Tur 3 → v3)
+## 11. Kaynak Doğrulama Notu (v3)
 
-1. vLLM resmî speculative decoding dokümanından güncel yöntem adlarını (`eagle3`, `mtp`, `ngram`, `suffix`, `draft_model`) ve QPS tablosunu doğrula (bu turda doküman sitesi erişim sınırına takıldı).
-2. llama.cpp `--spec-type` bayraklarını resmî dokümandan teyit et; topluluk yazısına dayanan satırları düzelt ya da çıkar.
-3. TensorRT-LLM MTP desteğinin güncel kapsamını (yalnızca DeepSeek mi?) kontrol et.
-4. DeepSeek-V3 MTP rakamlarını (%85–90 kabul, ~1,8× TPS) teknik rapordan teyit et.
-5. Fazlalığı buda: Bölüm 2.3 ile Bölüm 5 tablolarını birleştir; Bölüm 4'ü Bölüm 8.1 ile tek yapılandırma bölümüne indir.
-6. Final slug'ı koru: `speculative-decoding-eagle-mtp-ngram`.
+| İddia | Doğrulama |
+|---|---|
+| DeepSeek-V3 MTP: ikinci token kabul oranı %85–90, ~1,8× TPS | Teknik raporun ilgili bölümünde birebir yer alıyor |
+| vLLM yöntem listesi ve QPS'e göre seçim tablosu | Resmî dokümanda (EAGLE, MTP, draft model, n-gram, suffix ve yenileri) |
+| llama.cpp `--spec-type` değerleri | Resmî speculative dokümanında (`draft-simple`, `draft-eagle3`, `draft-mtp`, `ngram-*`) |
+| TensorRT-LLM tokenizer şartı, NGram'ın kullanımdan kalkması | Resmî speculative decoding dokümanında |
+| Bölüm 5'teki A100 / Qwen3-8B ölçümleri | Yayımlanan blog yazısındaki tablolar ve açık veri setiyle tutarlı |
+
+Rakamlar kaynakların yayın anındaki sürümlerine aittir; motor bayrakları hızlı değiştiği için kurulumdan önce kendi sürümünüzün dokümanına bakın.
 
 ---
 
@@ -277,5 +277,5 @@ llama-server -m target.gguf -md draft.gguf --spec-type draft-simple
 - TensorRT-LLM dokümantasyonu — Speculative Decoding (Draft/Target, EAGLE 3, MTP, NGram)
 - Hugging Face blog — *Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs* (Aralık 2026)
 - Hugging Face model kartı — EAGLE3-Qwen3-235B-A22B-Instruct-2507 (kabul uzunluğu karşılaştırması)
-- DEV Community — *llama.cpp speculative decoding: how to set --spec-type, draft models and n-gram options* (topluluk yazısı, doğrulanacak)
+- llama.cpp dokümantasyonu — Speculative Decoding (`--spec-type` seçenekleri)
 - PrimaLabs — *Speculative decoding under load*
