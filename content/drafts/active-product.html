@@ -1,1 +1,133 @@
-<!-- Aktif ürün taslağı: boş. Bir sonraki prototip döngüsü burada başlayacak. -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durmuş Saat Testi (v1)</title>
+<meta name="description" content="Durmuş Saat Testi v1: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. Temel mekanik sürümü.">
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  header{max-width:760px;padding:16px;text-align:center}
+  h1{font-size:1.5rem;margin:.4em 0}
+  p{line-height:1.45;color:#ccc}
+  #stage{position:relative;width:min(760px,96vw);height:260px;background:#000;border:1px solid #333;border-radius:10px;margin:8px 0}
+  #fix{position:absolute;top:50%;left:12%;transform:translate(-50%,-50%);font-size:40px;color:#f55}
+  #clock{position:absolute;top:50%;left:82%;transform:translate(-50%,-50%);font-size:96px;font-variant-numeric:tabular-nums;color:#fff;min-width:1.2em;text-align:center}
+  #msg{min-height:3em;text-align:center;max-width:760px;padding:0 12px}
+  button{font-size:1rem;padding:10px 18px;margin:6px;border-radius:8px;border:1px solid #555;background:#222;color:#eee;cursor:pointer}
+  button:hover{background:#333}
+  #answer{display:none}
+  table{border-collapse:collapse;margin:10px auto}
+  td,th{border:1px solid #444;padding:4px 10px;text-align:center}
+  #result{max-width:760px;padding:0 12px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Durmuş Saat Testi</h1>
+  <p>Gözünü aniden bir saate çevirdiğinde saniye ibresi ilk anda donmuş gibi görünebilir. Buna <b>kronostaz</b> denir. Bu test, ilk rakamın sana ne kadar uzun göründüğünü iki koşulda ölçer: gözünü sıçratarak (<b>Sıçrayış</b>) ve zaten sayaca bakarken (<b>Sabit Bakış</b>).</p>
+</header>
+<div id="stage"><div id="fix">+</div><div id="clock">–</div></div>
+<div id="msg">Başlamak için bir koşul seç.</div>
+<div id="controls">
+  <button id="startSac">Sıçrayış koşulu (10 deneme)</button>
+  <button id="startFix">Sabit Bakış koşulu (10 deneme)</button>
+</div>
+<div id="trialCtl" style="display:none"><button id="go">Deneme başlat (Boşluk)</button></div>
+<div id="answer">
+  <p style="text-align:center">İlk rakam (1), sonraki rakamlara göre nasıl göründü?</p>
+  <button id="shorter">Daha kısa (←)</button>
+  <button id="longer">Daha uzun (→)</button>
+</div>
+<div id="result"></div>
+<script>
+"use strict";
+const DURS=[600,800,1000,1200,1400];
+const REF=1000;
+const $=id=>document.getElementById(id);
+const data={sac:[],fix:[]};
+let cond=null,queue=[],current=null,running=false,timers=[];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startCondition(c){
+  cond=c;queue=shuffle(DURS.concat(DURS));
+  $("controls").style.display="none";$("trialCtl").style.display="block";$("result").innerHTML="";
+  $("fix").style.visibility=c==="sac"?"visible":"hidden";
+  $("msg").innerHTML=c==="sac"
+    ?"Gözünü kırmızı <b>+</b> işaretine dik. Hazır olunca Boşluk'a bas ve <b>aynı anda gözünü sağdaki sayaca sıçrat</b>."
+    :"Gözünü doğrudan sağdaki sayaca dik ve orada tut. Hazır olunca Boşluk'a bas.";
+  $("clock").textContent="–";
+}
+
+function runTrial(){
+  if(running||!cond||queue.length===0)return;
+  running=true;current=queue.pop();
+  $("trialCtl").style.display="none";
+  const seq=[current,REF,REF,REF];
+  let t=0;
+  seq.forEach((d,i)=>{timers.push(setTimeout(()=>{$("clock").textContent=String(i+1);},t));t+=d;});
+  timers.push(setTimeout(()=>{$("clock").textContent="–";$("answer").style.display="block";},t));
+}
+
+function answer(longer){
+  if(!running||$("answer").style.display!=="block")return;
+  data[cond].push({d:current,longer:longer});
+  $("answer").style.display="none";running=false;timers=[];
+  if(queue.length===0){finishCondition();}
+  else{$("trialCtl").style.display="block";$("msg").innerHTML+=" <br><small>Kalan deneme: "+queue.length+"</small>";
+       $("msg").innerHTML=$("msg").innerHTML.replace(/(<br><small>.*?<\/small>)+/g,"<br><small>Kalan deneme: "+queue.length+"</small>");}
+}
+
+function pse(rows){
+  const p=DURS.map(d=>{const r=rows.filter(x=>x.d===d);return r.length?r.filter(x=>x.longer).length/r.length:null;});
+  for(let i=0;i<DURS.length-1;i++){
+    const a=p[i],b=p[i+1];
+    if(a===null||b===null)continue;
+    if(a===0.5)return {p,pse:DURS[i]};
+    if((a<0.5&&b>=0.5)){return {p,pse:DURS[i]+(0.5-a)/(b-a)*(DURS[i+1]-DURS[i])};}
+  }
+  if(p[DURS.length-1]===0.5)return {p,pse:DURS[DURS.length-1]};
+  return {p,pse:null};
+}
+
+function finishCondition(){
+  $("controls").style.display="block";$("trialCtl").style.display="none";
+  $("msg").textContent="Koşul tamamlandı. Diğer koşulu da dene ve sonuçları karşılaştır.";
+  showResults();
+}
+
+function showResults(){
+  let h="<table><tr><th>İlk rakam süresi</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
+  const out={};
+  for(const c of ["sac","fix"]){
+    if(!data[c].length)continue;
+    const r=pse(data[c]);out[c]=r.pse;
+    h+="<tr><td>"+(c==="sac"?"Sıçrayış":"Sabit Bakış")+"</td>"+r.p.map(v=>"<td>"+(v===null?"–":Math.round(v*100)+"% uzun")+"</td>").join("")+
+       "<td>"+(r.pse===null?"belirsiz":Math.round(r.pse)+" ms")+"</td></tr>";
+  }
+  h+="</table>";
+  h+="<p><b>PSE</b> (öznel eşitlik noktası): ilk rakamın sana sonraki 1000 ms'lik rakamlarla eşit göründüğü süre. PSE ne kadar düşükse, ilk rakam o kadar <i>uzamış</i> algılanıyor demektir.</p>";
+  if(out.sac!=null&&out.fix!=null){
+    const diff=Math.round(out.fix-out.sac);
+    h+="<p>Sabit Bakış PSE − Sıçrayış PSE = <b>"+diff+" ms</b>. "+(diff>0
+      ?"Gözünü sıçrattığında ilk rakam daha uzun görünmüş: kronostaz yönünde bir sonuç."
+      :"Bu turda kronostaz yönünde bir fark görünmedi. 10 deneme az; tekrarlamak ya da sıçrayışı tuşla daha eş zamanlı yapmak sonucu değiştirebilir.")+"</p>";
+  }
+  h+="<p><small>Arka plan: Yarrow ve ark. (2001, <i>Nature</i>) laboratuvarda sakkadın hemen ardından görülen ilk sayacın belirgin biçimde uzun algılandığını gösterdi; beyin sakkad sırasındaki bulanık boşluğu yeni görüntüyü geriye doğru uzatarak dolduruyor olabilir. Bu tarayıcı sürümünde göz hareketi ölçülmüyor; sayaç tuşa bastığın anda başlıyor, bu yüzden etki laboratuvardakinden küçük ya da gürültülü çıkabilir.</small></p>";
+  $("result").innerHTML=h;
+}
+
+$("startSac").onclick=()=>startCondition("sac");
+$("startFix").onclick=()=>startCondition("fix");
+$("go").onclick=runTrial;
+$("shorter").onclick=()=>answer(false);
+$("longer").onclick=()=>answer(true);
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"){e.preventDefault();runTrial();}
+  else if(e.key==="ArrowLeft")answer(false);
+  else if(e.key==="ArrowRight")answer(true);
+});
+</script>
+</body>
+</html>
