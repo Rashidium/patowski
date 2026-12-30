@@ -2,20 +2,20 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v4** |
-| **Son Güncelleme** | 2026-12-30 07:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v5** |
+| **Son Güncelleme** | 2026-12-30 13:50 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v4 · McGurk köprüsü ve kapanış eklendi · Tüm sayılar birincil metinlerden doğrulandı · Final okumaya hazır |
+| **Durum** | v5 · Yanny/Laurel örneği eklendi · Warren (1970) cümlesi özetle birebir eşlendi · İçerik dondurulmaya hazır |
 
 ---
 
 *Üretim Çatısı · Mikro-Yayın Evi · Mini Bülten · Sayı #004 · 1 Ocak 2027 · ~7–8 dk okuma*
 
 # Orada Olmayan Kelimeler
-*Duş suyunda adını duymak, bozuk bir kayıtta hiç söylenmemiş bir cümleyi işitmek: kulak bir mikrofon değil, eksik sesi anında yazan bir tahmin makinesi.*
+*Duş suyunda adını duymak, bozuk bir kayıtta hiç söylenmemiş bir cümleyi işitmek: kulak bir mikrofon değil, eksik sesi tahminle yazan bir makine.*
 
 Bir dakikalık, cızırtılı, gizlice çekilmiş bir ses kaydı dinliyorsun. İnsanlar konuşuyor ama ne dedikleri seçilmiyor. Ardından biri sana kâğıda yazılmış tek bir cümle uzatıyor: kayıtta *"Adelaide bank account"* deniyor.
 
@@ -31,7 +31,7 @@ Geçen sayıda kenarsız beyaz bir alana bakan gözün kendi sisini ürettiğini
 
 ## Kulak Bir Mikrofon Değil
 
-1970'te psikolog **Richard Warren** kayıtlı bir cümleden tek bir konuşma sesini kesip yerine bir öksürük koydu. Dinleyiciler eksik sesi hâlâ duyduklarına inandı; öksürük ise cümlenin başka bir yerinde, hiçbir şeyi bozmadan "arka planda" çalmış gibi geldi. Aynı boşluk **sessizlikle** doldurulduğunda ise herkes eksikliği hemen fark etti.
+1970'te psikolog **Richard Warren** kayıtlı bir cümleden tek bir konuşma sesini kesip yerine bir öksürük koydu. Dinleyiciler eksik sesi hâlâ duyduklarına inandı; öksürük ise sanki cümlenin başka bir anında, hiçbir sesi örtmeden çalmış gibi geldi. Boşluk **sessizlikle** bırakıldığında ise dinleyiciler boşluğun yerini doğru buldu ve eksik sesi fark etti.
 
 Yani beynin tamamlama yapması için bir **mazerete** ihtiyacı var: "Orada bir ses vardı ama gürültü örttü" diyebilmeli. Bu olguya **fonemik onarım** deniyor.
 
@@ -68,6 +68,8 @@ Fraser ve meslektaşları (2011), gerçek bir cinayet davasındaki bozuk bir aci
 Ama kilidin bir sınırı var: önerilen ifade sesle **akustik olarak uyuşmak zorunda**. Araştırmacılar öbür gruba anlamca benzeyen ama kayıttaki seslere uymayan, deney için uydurulmuş bir cümle önerdi. İki grubun toplamında onu yazan yalnızca bir kişi oldu, o da en son aşamada. Beyin her şeyi uydurmuyor; belirsiz malzemeden **akla en yatkın** olanı seçiyor ve bir kez seçince bırakmakta zorlanıyor.
 
 Bu sınırın en eğlenceli kanıtı internetten geliyor. Bir oyuncak inceleme videosundan alınmış birkaç saniyelik bir ses, birkaç yılda bir sosyal medyada yeniden yayılıyor: ekranda *"green needle"* yazıyorsa onu, *"brainstorm"* yazıyorsa bunu duyuyorsun. Oyuncağın söylemesi gereken kelime *brainstorm*; ama cızırtılı ses iki okumaya da akustik olarak yetecek kadar açık. Gözün okuduğu şey, kulağın hangisine kilitleneceğini seçiyor.
+
+Bazen seçimi göz değil, kulağın kendi donanımı yapıyor. Mayıs 2018'de internet ikiye bölündü: aynı kısa kayıtta bir kısmı *"Laurel"*, bir kısmı *"Yanny"* duyuyordu. Kaydın bir sözlük sitesindeki *laurel* telaffuzundan geldiği aktarılıyor. Max Planck Psikodilbilim Enstitüsü'nden **Hans Rutger Bosker** konuyu hemen 550 dinleyiciyle inceledi. Ses analizine göre 1.000 Hz'in üstündeki frekanslar *Yanny*'ye, altındakiler *Laurel*'e daha yakındı. Yüksek frekansları daha iyi duyan ya da onlara daha çok ağırlık veren kulak *Yanny*'ye, ötekisi *Laurel*'e kayıyordu. Yine aynı formül: ne o ne bu olan bir ses ve onu tamamlayan bir dinleyici.
 
 Göz bazen seçmekle de kalmıyor, kulağa **yeni bir ses** yazdırıyor. **Harry McGurk ve John MacDonald** (1976), bir kadının konuşan yüzünü gösteren bir filmde tekrarlanan *"ba"* hecesini *"ga"* diyen dudak hareketlerinin üzerine dublajladı. Yetişkin izleyiciler ne *ba* ne *ga* duydu: ikisinin arasından *"da"* duydular. Aynı ses kaydını görüntüsüz dinlediklerinde ise heceyi doğru biçimde *ba* olarak bildirdiler. Bugün **McGurk etkisi** diye anılan bu illüzyon, duymanın baştan beri çok duyulu bir tahmin olduğunu gösteriyor.
 
@@ -133,6 +135,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - Chaya, L. (2023, 29 Haziran). Do you hear green needle or brainstorm? Why same audio sounds like two different words. *National Post*.
 - Deutsch, D., Dooley, K., & Henthorn, T. (2019). Phantom words are heard more frequently as coming from the right side of space. *Journal of the Acoustical Society of America*, 146(4_Supplement), 3048.
 - McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature*, 264(5588), 746–748. https://doi.org/10.1038/264746a0
+- Max Planck Institute for Psycholinguistics. (2018, 25 Mayıs). Laurel or Yanny? https://www.mpi.nl/news/laurel-or-yanny
 - Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949.
 - Davis, M. H., Johnsrude, I. S., Hervais-Adelman, A., Taylor, K., & McGettigan, C. (2005). Lexical information drives perceptual learning of distorted speech. *Journal of Experimental Psychology: General*, 134(2), 222–241.
 
@@ -148,6 +151,9 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **Doğrulama durumu (v2):** Warren & Warren (1970) "*eel" cümlesi ve dört bağlam kelimesi (axle/shoe/orange/table → wheel/heel/peel/meal) makalenin metninden teyit edildi; metin bunları "ön çalışmalar" olarak sunduğu için taslakta öyle anıldı. Fraser ve ark. (2011) tam metinden teyit edildi: 190 katılımcı (96 + 94), ipucusuz tek kişi Grup A içinde, öneri sonrası "about one-third", Tam Hikâye sonrası düşüş, son aşamada cümleyi duyanların arayanı daha suçlu bulması (t(188) = 5,56); uydurma "He shot them all" cümlesini iki gruptan yalnızca bir kişi yazdı. Nees & Phillips (2015) oranları (%99 / %48 / %40 / %1; uzlaşma %95 / %19 / %13) tam metinden teyit edildi. Mondegreen kökeni (Wright, Harper's, Kasım 1954) kaynakla teyit edildi.
 - **Doğrulama durumu (v3):** Deutsch, Dooley & Henthorn (2019) ASA lay-language metninden yeniden okundu ve düzeltildi: 40 UCSD öğrencisi (20 sağ elini kullanan, 20 diğer); sağ taraf etkisi yalnızca sağ elini kullananlarda, öne ve arkaya dönük oturanlarda da anlamlı; diğer grupta fark yok. Vokey & Read (1985) tam metinden teyit edildi: Jabberwocky ve 23. Mezmur tersten, 12 ifade (pasaj başına 6), yarısı kontrol; uyum %84,6 (şans %50), "I saw Satan" ve "Saw a girl with a weasel in her mouth" örnekleri. "Green needle / brainstorm" klibi: kaynak 2014 tarihli bir oyuncak inceleme videosu, oyuncağın *Ben 10: Alien Force* karakteri Brainstorm adını söylemesi gerektiği video sahibinin açıklamasıyla (National Post, 29 Haziran 2023) teyit edildi; metinde kişi adı verilmedi.
 - **Doğrulama durumu (v4):** McGurk & MacDonald (1976) Nature makale sayfasındaki özetten teyit edildi: konuşan kadın yüzü filmi, [ba] sesi [ga] dudak hareketlerine dublajlanınca yetişkinler [da] bildirdi; yalnızca ses dinlendiğinde heceler doğru bildirildi (Nature 264, 746–748). Gövde ~1.500 kelime; okuma süresi ~7–8 dk ile uyumlu.
+- **Doğrulama durumu (v5):** Warren (1970) özeti PubMed'den yeniden okundu: öksürük cümlenin başka bir bölümünde duyuluyormuş gibi geliyor, hiçbir sesin anlaşılırlığını bozmuyor; sessizlikte boşluğun yeri doğru bulunuyor ve eksiklik fark ediliyor. Gövde cümlesi buna göre birebir hizalandı. Yanny/Laurel bilgileri (Mayıs 2018, 550 dinleyici, 1.000 Hz sınırı, kaydın vocabulary.com kökeninin "supposedly" diye aktarılması) MPI haber sayfasından teyit edildi; metinde köken "aktarılıyor" diye yumuşatıldı. #005 köprüsü korunuyor: Araştırma Masası Dosya #005 (Durmuş Saat) yayına hazır durumda.
+- **Sonraki turda zorlanacak noktalar (v5):** (1) İçerik dondurulsun; Cuma öncesi yalnızca yazım ve akış düzeltmesi. (2) Gövde v5 ile ~1.600 kelimeye çıktı; okuma süresi ~8 dk sınırında. Gerekirse "Sürpriz Karşıtlık" bölümünden bir cümle kısaltılsın. (3) Final kopyalamada gövde, üst bilgi satırından Kaynaklar listesinin sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın.
+- **Sonraki turda zorlanacak noktalar (v4, v5'te kapatıldı):** (1) #005 sırası kesinleşti, köprü korundu. (2) Spot cilalandı. (3) Final kopyalama kuralı v5 listesine yazıldı.
 - **Sonraki turda zorlanacak noktalar (v4):** (1) Kapanıştaki "gelecek sayı" vaadi, #005 (Durmuş Saat) yayın sırası kesinleşmezse tek cümlelik genel bir köprüye indirilebilir. (2) Başlık/spot son cila. (3) Final kopyalamadan önce iç not ve sürüm tablosunu gövdeden ayır.
 - **Sonraki turda zorlanacak noktalar (v3, v4'te kapatıldı):** (1) okuma süresi ölçüldü; (4) #005 köprüsü kapanışa eklendi. (2) ve (3) v4 sonrasına taşındı.
 - **(v3 listesinin orijinali)** (1) Final okuma: okuma süresini yeniden ölç (hedef ~7 dk). (2) "Green needle" paragrafı için sabit bir kaynak bağlantısı (haber yazısı) kaynakçaya eklenebilir mi değerlendir; şu an metin içi genel anlatım. (3) Başlık ve spotta son cilalama. (4) #005 (Durmuş Saat) ile köprü cümlesi kapanışa eklenebilir.
@@ -162,3 +168,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v2 — 2026-12-29 19:45 (GMT+3):** Doğrulama turu. "…eel" örneği Warren & Warren (1970) metnindeki gerçek cümle ve dört bağlam kelimesiyle yeniden yazıldı. Fraser ve ark. (2011) paragrafı tam metne göre düzeltildi (ipucusuz tek kişi bir grubun içinde; tam hikâye sonrası oran düştü ama sıfırlanmadı) ve "akustik sınır" iddiası deneydeki uydurma kontrol cümlesiyle somutlaştırıldı. Nees & Phillips uzlaşma oranları (%95 / %19 / %13) eklendi. Yeni sürpriz örnek: mondegreen kelimesinin doğuşu (Sylvia Wright, 1954). Kaynakçaya Wright (1954) eklendi.
 - **v3 — 2026-12-30 01:55 (GMT+3):** Sadeleştirme ve doğrulama turu. Spot kısaltıldı. Deutsch ve ark. (2019) sağ taraf bulgusu birincil metne göre düzeltildi (etki yalnızca sağ elini kullananlarda; 40 katılımcı). Vokey & Read (1985) paragrafı tam metinden gerçek oranla yeniden yazıldı (%84,6 uyum, şans %50; "I saw Satan" örneği) ve "öneri ancak sesle örtüşünce tutar" sonucu netleştirildi. Yeni gerçek örnek: "green needle / brainstorm" klibi (gözle okunan kelimenin işitilen kelimeyi seçmesi). "İki Hoparlör" ve "Sürpriz Karşıtlık" bölümleri kısaltıldı. Kaynakçaya National Post (2023) eklendi.
 - **v4 — 2026-12-30 07:55 (GMT+3):** Sürpriz bağlantı: "green needle" paragrafının ardına McGurk etkisi (McGurk & MacDonald, 1976) eklendi; gözün kulağa yalnızca seçenek seçtirmediği, yeni bir hece yazdırdığı gösterildi (birincil özetten doğrulandı). Yeni "Kapanış: Kulağın Geriye Dönük Kalemi" bölümü sayının ortak ilkesini (geriye dönük yazım) toparlıyor ve #005 Durmuş Saat'e köprü kuruyor. Okuma süresi ölçüldü (~1.500 kelime). Kaynakçaya McGurk & MacDonald (1976) eklendi.
+- **v5 — 2026-12-30 13:50 (GMT+3):** Yeni gerçek örnek: Yanny/Laurel (2018). Bu kez seçimi gözün değil, kulağın frekans ağırlığının yaptığını gösteriyor (MPI, Bosker; 550 dinleyici). Warren (1970) paragrafı PubMed özetiyle birebir hizalandı (öksürüğün yer değiştirmesi ve sessiz boşluğun doğru yerde bulunması). Spot kısaltıldı. Kaynakçaya MPI (2018) eklendi. #005 köprüsü teyit edildi ve final kopyalama kuralı iç notlara yazıldı.
