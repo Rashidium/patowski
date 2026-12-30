@@ -1,6 +1,6 @@
 # Aktif Ürün Geliştirme Günlüğü
 
-- **Aktif Prototip:** *Hayalet Sesler Lab* (`v15`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
+- **Aktif Prototip:** *Hayalet Sesler Lab* (`v16`) — İşitsel Pareidolia ve *Phantom Words* Etkileşimli Algı Deneyi
 - **Önceki Teslim:** `2026-12-26-ganzfeld-studyo.html` (*Ganzfeld Stüdyo*, v12)
 
 ## Sürüm Notları
@@ -139,3 +139,13 @@
     - Bilimsel arka plana atıfsız "Talimat Çerçevesi Protokolü (v15)" maddesi eklendi (beklenti/telkin, talep özellikleri, taşıma etkisi); başlık rozeti, `<title>` ve `<meta name="description">` v15 olarak güncellendi.
   - **Doğrulama:** Tek `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut, yinelenen kimlik yok; yerel yol, e-posta veya kişisel bilgi yok. 375 px mobil genişlikte başsız Chrome ile iki talimat sırası, geçersiz tur, iptal, 12 kayıt sınırı, eski/bozuk kayıtlar, dışa aktarım ve mevcut iki protokol denendi; JavaScript hatası ve yatay taşma görülmedi.
   - **Bir Sonraki Tur Önerisi (v16):** Talimat çerçevesi geçmişinde A ile başlayan ve B ile başlayan protokolleri karşılaştırarak taşıma etkisini gösteren isteğe bağlı analiz veya kendi-ses ↔ sentetik kör varyant.
+
+- **v16 — 2026-12-30 10:38 (GMT+3 / Europe/Istanbul):**
+  - **Yapılan Geliştirme:** v15 önerisindeki **Sıra / Taşıma (carryover) Analizi** talimat çerçevesi geçmişine eklendi:
+    - **Başlangıç Sırasına Göre Ayrım:** Protokoller ilk turun talimatına göre (eski kayıtlarda `order` metninden) A-başlangıç (telkin) ve B-başlangıç (nötr) olarak gruplanır; her grubun ortalama çerçeve farkı (telkin − nötr) ve sıra farkı gösterilir. Her gruptan en az 2 protokol varsa yorum verilir: yön ters → "sıra/taşıma ile karışmış", büyüklük belirgin farklı → "taşıma olası", benzer → "belirgin iz yok (kanıt değil)". Başlangıç sıraları dengesizse uyarı çıkar.
+    - **Yalnız İlk Turlar Karşılaştırması:** Önceki talimattan etkilenmemiş ilk turların protokoller arası telkin ↔ nötr algı/dk ortalaması ve farkı (gürültülü ama taşımaya karşı en temiz ölçü).
+    - **Arayüz & Dışa Aktarım:** Analiz panelindeki talimat çerçevesi geçmişine aç/kapa durumu hatırlanan katlanabilir "Sıra / taşıma analizi" kutusu; düz metin protokol geçmişi dışa aktarımına aynı satırlar eklendi. Sırası okunamayan eski kayıtlar sayılır ama gruplanmaz.
+    - Bilimsel arka plana "Sıra & Taşıma Etkisi Analizi (v16)" maddesi (asimetrik taşıma, ilk-tur karşılaştırması) eklendi; başlık rozeti, `<title>` (v16) ve `<meta name="description">` güncellendi.
+  - **Doğrulama:** Tek `<script>` bloğu `node --check` ile hatasız geçti; tüm `getElementById` kimlikleri HTML'de mevcut; analiz fonksiyonu boş liste, dengeli/ters yönlü gruplar ve sırası okunamayan kayıtla node üzerinde denendi; yerel yol, e-posta veya kişisel bilgi yok.
+  - **Bir Sonraki Tur Önerisi (v17):** Kendi-ses ↔ sentetik kör varyant veya protokol türlerinin tümünde ortak "ilk tur" karşılaştırması.
+
