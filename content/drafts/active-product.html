@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Durmuş Saat Testi (v4)</title>
-<meta name="description" content="Durmuş Saat Testi v4: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v4: ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
+<title>Durmuş Saat Testi (v5)</title>
+<meta name="description" content="Durmuş Saat Testi v5: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v5: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
 <style>
   :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
   *{box-sizing:border-box}
@@ -82,11 +82,16 @@ const LOCK_MS=250;
 const MAX_DEV=50; // ms: ilk rakamın gerçek süresi hedeften bu kadar saparsa deneme tekrarlanır
 const $=id=>document.getElementById(id);
 const data={sac:[],fix:[]};
+let order=[]; // koşulların tamamlanma sırası (sıra etkisi kaydı)
+const SUGGEST=Math.random()<0.5?"sac":"fix"; // sıra etkisini dengelemek için rastgele önerilen başlangıç
 let frameMs=null; // ölçülen kare süresi (ms)
 const BOOT=600; // bootstrap yeniden örnekleme sayısı
 let cond=null,queue=[],total=0,current=null,phase="idle",rafId=0,lastAct=0,history=[],lastMeasured=null,devs=[];
 const touch=matchMedia("(pointer:coarse)").matches;
 let actx=null;
+
+$("msg").innerHTML="Başlamak için deneme sayısını ve bir koşulu seç. Sıra etkisini dengelemek için bu sefer önerilen başlangıç: <b>"+condName(SUGGEST)+"</b>.";
+$(SUGGEST==="sac"?"startSac":"startFix").style.borderColor="#6c6";
 
 window.addEventListener("error",e=>{
   $("feedback").className="warn";
@@ -113,6 +118,7 @@ function stopLoop(){if(rafId)cancelAnimationFrame(rafId);rafId=0;}
 function setHint(t){$("hint").textContent=t;}
 function feedback(t,warn){$("feedback").className=warn?"warn":"";$("feedback").textContent=t;}
 function condName(c){return c==="sac"?"Sıçrayış":"Sabit Bakış";}
+function dropOrder(c){order=order.filter(x=>x!==c);}
 
 // Ses yalnızca yanıt onayı için: sayaç rakamlarında tik çalmak süre yargısına işitsel bir ipucu ekler.
 function beep(freq){
@@ -150,7 +156,7 @@ function startCondition(c){
   if(phase==="running"||phase==="answer")return;
   const reps=parseInt($("reps").value,10)||3;
   cond=c;queue=[];for(let r=0;r<reps;r++)queue=queue.concat(DURS);shuffle(queue);
-  total=queue.length;history=[];data[c]=[];
+  total=queue.length;history=[];data[c]=[];dropOrder(c);
   $("controls").style.display="none";$("progress").style.display="block";$("result").innerHTML="";
   $("fix").style.visibility=c==="sac"?"visible":"hidden";
   $("clock").textContent="–";feedback("");
@@ -222,6 +228,7 @@ function undo(){
 function abortCondition(){
   if(!cond||phase==="idle")return;
   stopLoop();
+  dropOrder(cond);
   data[cond]=[];history=[];queue=[];cond=null;phase="idle";current=null;
   $("clock").textContent="–";$("fix").classList.remove("gone");$("fix").style.visibility="visible";
   $("trialCtl").style.display="none";$("answer").style.display="none";$("progress").style.display="none";
@@ -260,6 +267,7 @@ function finishCondition(){
   phase="idle";
   $("controls").style.display="flex";$("trialCtl").style.display="none";$("answer").style.display="none";
   $("progress").style.display="none";$("fix").classList.remove("gone");setHint("");
+  dropOrder(cond);order.push(cond);
   const other=cond==="sac"?"fix":"sac";
   $("msg").textContent=data[other].length?"İki koşul da tamamlandı. Sonuçlar aşağıda.":"Koşul tamamlandı. Şimdi diğer koşulu dene ve sonuçları karşılaştır.";
   beep(880);
@@ -297,7 +305,7 @@ function showResults(){
   if(!conds.length){$("result").innerHTML="";summaryText="";return;}
   let h="<div class='tablewrap'><table><tr><th>İlk rakam</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
   const out={},res={};
-  const lines=["Durmuş Saat Testi (v4) sonuçları"],boots={};
+  const lines=["Durmuş Saat Testi (v5) sonuçları"],boots={};
   for(const c of conds){
     const r=pse(data[c]);out[c]=r.pse;res[c]=r;
     boots[c]=bootPSE(data[c]);r.ci=r.pse===null?null:bootCI(boots[c]);
@@ -320,6 +328,11 @@ function showResults(){
         :"Aralık sıfırı içeriyor: fark bu deneme sayısıyla şans eseri de çıkmış olabilir; daha fazla denemeyle tekrar etmek güveni artırır.")+"</small></p>";
     }else h+="<p><small>Fark için güven aralığı hesaplanamadı (yeniden örneklemelerin çoğunda PSE tanımsız kaldı); daha fazla deneme gerekli.</small></p>";
     lines.push("Kronostaz tahmini (Sabit PSE - Sıçrayış PSE): "+diff+" ms"+(dci?" (%95 GA "+Math.round(dci[0])+" ile "+Math.round(dci[1])+")":""));
+    if(order.length===2){
+      const first=order[0],second=order[1];
+      h+="<p><small><b>Koşul sırası:</b> önce "+condName(first)+", sonra "+condName(second)+". İkinci koşulda alıştırma (sayaca alışma) ya da yorgunluk yargıları kaydırabilir. Bu bir sıra etkisidir ve kronostazla karışabilir. Deneyi bir kez de ters sırayla (önce "+condName(second)+") tekrarlayıp iki farkın ortalamasını almak bu etkiyi büyük ölçüde dengeler.</small></p>";
+      lines.push("Koşul sırası: "+condName(first)+" -> "+condName(second));
+    }
   }else if(conds.some(c=>out[c]==null)){
     h+="<p><small>PSE \"belirsiz\" ise yanıtların 600–1400 ms aralığında %50 çizgisini düzgün geçmedi; daha fazla denemeyle tekrar dene.</small></p>";
   }

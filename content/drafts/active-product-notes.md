@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v4
+- **Güncel Sürüm:** v5
 
 ## Sürüm Notları
 
@@ -14,3 +14,5 @@
   - **Sonraki tur önerisi (v4):** Uyarlamalı merdiven (staircase) seçeneğiyle PSE'yi daha az denemeyle bulma, ekran yenileme hızını ölçüp gösterme ve PSE için basit bootstrap güven aralığı.
 - **v4 (2026-12-31 10:45 GMT+3) — Güven aralığı ve ekran ölçümü:** Sayfa açılınca ~90 karenin ortanca aralığından ekran yenileme hızı ölçülüp denetim satırında gösteriliyor; 45 Hz altında güç tasarrufu uyarısı veriliyor, zamanlama kalitesi notu ölçülen kare süresine göre yazılıyor. Her koşulun PSE'si için 600 yeniden örneklemeli bootstrap %95 güven aralığı (tabloda, kopyalanan özette ve grafikte %50 çizgisi üzerinde yarı saydam bant) ve kronostaz farkı için güven aralığı eklendi; aralık sıfırı içeriyorsa "şans eseri olabilir" yorumu çıkıyor, yeniden örneklemelerin çoğunda PSE tanımsızsa aralık gösterilmiyor. Bootstrap yöntemi sayfada açıklandı. JS sözdizimi `node --check` ile doğrulandı; bootstrap fonksiyonları node'da örnek veriyle sınandı.
   - **Sonraki tur önerisi (v5):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iki iç içe merdiven) seçeneği ile daha az denemede PSE, ve sonuçlarda koşul sırası etkisine karşı "önce hangi koşul yapıldı" kaydı.
+- **v5 (2026-12-31 16:29 GMT+3) — Sıra etkisi kaydı ve dengeleme:** Koşulların tamamlanma sırası kaydediliyor (koşul yeniden başlatılır ya da iptal edilirse sıradan düşüyor). Sayfa her açılışta rastgele bir başlangıç koşulu öneriyor (düğmesi yeşil çerçeveli), böylece çok sayıda kullanıcıda sıra etkisi kendiliğinden dengeleniyor. İki koşul tamamlanınca sonuçlarda "önce X, sonra Y" satırı, alıştırma/yorgunluk kaynaklı sıra etkisinin kronostazla karışabileceği uyarısı ve ters sırayla tekrarlayıp iki farkın ortalamasını alma önerisi gösteriliyor; kopyalanan özete koşul sırası eklendi. Başlık/özet v5'e güncellendi. JS sözdizimi `node --check` ile doğrulandı.
+  - **Sonraki tur önerisi (v6):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneğiyle daha az denemede PSE ve ters sıra tekrarında iki turun farklarını otomatik birleştirme (sayfa içi oturum belleği).
