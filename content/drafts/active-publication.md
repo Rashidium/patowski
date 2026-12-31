@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v10** |
-| **Son Güncelleme** | 2026-12-31 19:50 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v11** |
+| **Son Güncelleme** | 2027-01-01 01:55 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v10 · İçerik dondurulmuş; Bosker/MPI (2018) Laurel–Yanny bulguları birincil haber sayfasından teyit edildi · Yayına hazır |
+| **Durum** | v11 · İçerik dondurulmuş; kaynakçadaki 10 DOI'nin tamamı Crossref kayıtlarıyla eşleştirildi · Yayına hazır |
 
 ---
 
@@ -154,6 +154,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **Doğrulama durumu (v4):** McGurk & MacDonald (1976) Nature makale sayfasındaki özetten teyit edildi: konuşan kadın yüzü filmi, [ba] sesi [ga] dudak hareketlerine dublajlanınca yetişkinler [da] bildirdi; yalnızca ses dinlendiğinde heceler doğru bildirildi (Nature 264, 746–748). Gövde ~1.500 kelime; okuma süresi ~7–8 dk ile uyumlu.
 - **Doğrulama durumu (v5):** Warren (1970) özeti PubMed'den yeniden okundu: öksürük cümlenin başka bir bölümünde duyuluyormuş gibi geliyor, hiçbir sesin anlaşılırlığını bozmuyor; sessizlikte boşluğun yeri doğru bulunuyor ve eksiklik fark ediliyor. Gövde cümlesi buna göre birebir hizalandı. Yanny/Laurel bilgileri (Mayıs 2018, 550 dinleyici, 1.000 Hz sınırı, kaydın vocabulary.com kökeninin "supposedly" diye aktarılması) MPI haber sayfasından teyit edildi; metinde köken "aktarılıyor" diye yumuşatıldı. #005 köprüsü korunuyor: Araştırma Masası Dosya #005 (Durmuş Saat) yayına hazır durumda.
 - **Doğrulama durumu (v6):** "Sürpriz Karşıtlık" bölümündeki "bir kez duyunca geri dönüş yok" iddiası bu turda birincil kaynakla desteklenemedi ve çıkarıldı; başlık "Talimatla Beliren Cümle" oldu. Remez ve ark. (1981) PubMed özetinden (üç tonlu sinüs kopyası dinleyicilerce tanındı) ve Scholarpedia "Sine-wave speech" maddesinden (orijinal raporun A Koşulu: hiçbir şey söylenmeyen dinleyiciler çoğunlukla bilimkurgu sesleri, bilgisayar bipleri, elektronik müzik bildirdi, nadiren konuşma; sentetik konuşma gibi yazıya dökme talimatıyla tonlar konuşma olarak birleşti) teyit edildi. Davis ve ark. (2005) PubMed özetine göre sinüs dalgası değil gürültüyle kodlanmış (noise-vocoded) konuşmayla ilgili; yanlış atfı önlemek için metinden ve kaynakçadan çıkarıldı. Remez (1981) künyesine DOI eklendi.
+- **Doğrulama durumu (v11):** Kaynakçadaki 10 DOI Crossref'te tek tek çözüldü; başlık, dergi, cilt(sayı), sayfa ve yazar listeleri künyelerle eşleşti. Notlar: (a) Nees & Phillips makalesi çevrimiçi 29 Ağustos 2014'te çıktı, basılı künye 2015, 29(1), 129–134 — künye doğru. (b) Fraser (2018) çevrimiçi 6 Temmuz 2017, basılı 2018, 50(2), 129–139 — künye doğru. (c) Remez ve ark. (1981) için Crossref 947–950, PubMed 947–949 veriyor; PubMed esas alınarak 947–949 korundu. (d) Leonard ve ark. (2016) makale numarası 13619 Crossref ile uyumlu. Gövdeye yeni iddia eklenmedi.
 - **Sonraki turda zorlanacak noktalar (v6):** (1) İçerik dondu; Cuma öncesi yalnızca yazım ve akış. (2) Final kopyalamada gövde üst bilgi satırından Kaynaklar sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın. (3) Önerilen final dosya adı değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **Sonraki turda zorlanacak noktalar (v5):** (1) İçerik dondurulsun; Cuma öncesi yalnızca yazım ve akış düzeltmesi. (2) Gövde v5 ile ~1.600 kelimeye çıktı; okuma süresi ~8 dk sınırında. Gerekirse "Sürpriz Karşıtlık" bölümünden bir cümle kısaltılsın. (3) Final kopyalamada gövde, üst bilgi satırından Kaynaklar listesinin sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın.
 - **Sonraki turda zorlanacak noktalar (v4, v5'te kapatıldı):** (1) #005 sırası kesinleşti, köprü korundu. (2) Spot cilalandı. (3) Final kopyalama kuralı v5 listesine yazıldı.
@@ -183,3 +184,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v8 — 2026-12-31 07:55 (GMT+3):** Yayın öncesi doğruluk ve biçim cilası (içerik dondurulmuş, yeni iddia eklenmedi). Açılıştaki kaydın "bir dakikalık" olduğu ifadesi birincil kaynakta doğrulanamadığı için çıkarıldı; Fraser (2018) düzeni rapor sayfası ve özetten yeniden teyit edildi. Kaynakça, ekleme sırası yerine yazar soyadına göre alfabetik sıraya alındı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v9 — 2026-12-31 13:50 (GMT+3):** Yayın öncesi künye doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Warren & Warren (1970) *Scientific American* künyesi JSTOR kaydına göre düzeltildi: sayfa aralığı 30–36 değil **30–37** (Vol. 223, No. 6, Aralık 1970); kalıcı JSTOR bağlantısı eklendi. Deutsch, Dooley & Henthorn (2019) künyesi (JASA 146(4_Supplement), 3048) AIP yayıncı sayfasından teyit edildi. Kapanıştaki #005 köprüsü (durmuş saat) Araştırma Masası'nın güncel dosyasıyla uyumlu. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v10 — 2026-12-31 19:50 (GMT+3):** Yayın öncesi son doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Laurel/Yanny paragrafındaki tüm sayılar ve ihtiyat ifadeleri (550 dinleyici, 1.000 Hz eşiği, kaydın kaynağının "aktarılıyor" diye verilmesi) MPI birincil sayfasından teyit edildi. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
+- **v11 — 2027-01-01 01:55 (GMT+3):** Yayın sabahı öncesi künye denetimi (içerik dondurulmuş, gövde değişmedi). Kaynakçadaki 10 DOI'nin tamamı Crossref kayıtlarıyla eşleştirildi; Remez (1981) sayfa aralığındaki Crossref/PubMed farkı not edildi, PubMed'deki 947–949 korundu. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
