@@ -2,12 +2,12 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v11 |
+| **Sürüm** | v12 |
 | **Son Güncelleme** | 2026-12-31 (Perşembe, Europe/Istanbul) |
 | **Önerilen Final Slug** | `durmus-saat-illuzyonu` |
 | **Odak** | Bir saate bakış attığın ilk anda saniye ibresinin bir an donmuş gibi görünmesi ve beynin bu sırada zamanı geriye doğru yamaması. |
 | **Deney Süresi** | 3 dk (Mini Sürüm) · 2 dk (Isınma) · 5–8 dk (Sıçrayış vs. Sabit Bakış, aynı soru formatı) · 1–2 dk (İsteğe Bağlı Varyasyon) |
-| **Durum** | Aktif taslak · Dosya #005 · On birinci tur (içerik donduruldu; yalnızca biçim düzeltmesi ve son çapraz notun değerlendirmesi) · **Perşembe yayınına hazır** |
+| **Durum** | Aktif taslak · Dosya #005 · On ikinci tur (içerik donduruldu; son çapraz notun kaynağı doğrulandı ve Bölüm 2.J'ye tek madde eklendi) · **Perşembe yayınına hazır** |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Gözünü aniden bir analog saate çevirdiğinde saniye ibresi ilk "tik"te normalden uzun duruyormuş gibi gelir. Adı **kronostaz** (*chronostasis*, "durmuş zaman").
@@ -84,6 +84,7 @@ Telefon versiyonunu da yaşamış olabilirsin: telefonu kulağına götürdüğ�
 ### J. Ses Görmeyi Bastırıyor: Sessiz Saat Neden Önemli?
 - **Zhai, Wu, Wang, Liao & Feng (2024, *Vision Research*, "Sound reduces saccadic chronostasis illusion")**: Sakkad hedefinde sunulan **seste** kronostaz bulunmadı, ses tek başına da görselle birlikte de sunulsa. Daha ilginci, görsel uyarana **eşzamanlı bir ses** eklendiğinde görsel kronostaz **azaldı**. Yazarlara göre sakkad sırasında zaman işlemede ses görmeye baskın geliyor.
 - Bu bulgu, Bölüm 2.D'deki işitsel kronostaz çalışmalarıyla çelişmek zorunda değil: Hodinott-Hill ve ark. (2002) sesi **sakkadla değil, dikkati bir kulaktan diğerine kaydırarak** test etmişti. Farklı "geçiş" türleri farklı sonuç verebilir.
+- Neden ses kazanıyor? Genel zaman algısı literatürü aynı yönü gösteriyor: uzamsal konumda görme sese baskın gelirken, **zamanlamada ses görmeyi kendine çekiyor** ("zamansal vantrilokluk"). Bir çalışmada ışıkların arasına ya da dışına yerleştirilen alakasız sesler, iki ışığın hangisinin önce geldiği yargısını değiştirdi (Morein-Zamir, Soto-Faraco & Kingstone, 2003). Bir başka çalışmada ses, görsel-işitsel uyaranların algılanan zamanlamasına, eşik ölçümlerinden beklenenden bile fazla ağırlıkla katkı yaptı (Burr, Banks & Morrone, 2009). Bu çalışmalar sakkadı değil genel zaman yargısını inceliyor; saat deneyine taşınması bir çıkarım.
 - Ev deneyine çıkarım: **Tik sesi çıkaran saat veya kronometre sesi etkiyi zayıflatabilir.** Görsel deneyde sessiz bir saat kullan ya da sesi kapat; iki tur arasında ses koşulunu asla değiştirme.
 
 ### K. Belki Asıl Oyuncu Dikkat ve Bellek? (Üçüncü Aday Açıklama)
@@ -240,6 +241,10 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 23. Shimojo, S. (2014). Postdiction: its implications on visual awareness, hindsight, and sense of agency. *Frontiers in Psychology*, 5, 196. doi:10.3389/fpsyg.2014.00196
 24. Warren, R. M., & Warren, R. P. (1970). Auditory illusions and confusions. *Scientific American*, 223(6), 30. doi:10.1038/scientificamerican1270-30
 25. Poulton, E. C., & Freeman, P. R. (1966). Unwanted asymmetrical transfer effects with balanced experimental designs. *Psychological Bulletin*, 66(1), 1–8. doi:10.1037/h0023427
+26. Morein-Zamir, S., Soto-Faraco, S., & Kingstone, A. (2003). Auditory capture of vision: Examining temporal ventriloquism. *Cognitive Brain Research*, 17(1), 154–163. doi:10.1016/s0926-6410(03)00089-2
+27. Burr, D., Banks, M. S., & Morrone, M. C. (2009). Auditory dominance over vision in the perception of interval duration. *Experimental Brain Research*, 198(1), 49–57. doi:10.1007/s00221-009-1933-z
+
+> Doğrulama notu (v12): 26 ve 27 numaralı künyeler ve Bölüm 2.J'deki eklenen madde PubMed kayıtları ve özetlerinden okundu. Yalnızca özetlerde açıkça yer alan bulgular kullanıldı.
 
 > Doğrulama notu (v9): 25 numaranın künyesi PubMed kaydından okundu (özet kayıtta yer almıyor). Dosyada yalnızca makalenin başlığında açıkça yer alan iddia kullanıldı: dengeli tasarımlarda istenmeyen tek yönlü taşıma etkileri. 24 numaranın tam metni bu turda da ücretli erişim arkasındaydı; "atfedilen" ifadesi korundu.
 
@@ -296,6 +301,7 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **2026-12-30 22:28 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v2'de dikey telefon ekranında fiksasyon üstte, sayaç altta; sıçrayış hem kısa hem dikey oluyor. Dosyadaki sakkad uzunluğu bulgusu (22° vs. 55°) düşünülünce telefon sonuçlarının bilgisayardakinden küçük çıkması beklenebilir. Açık soru: dikey ve yatay sakkadlar arasında kronostaz büyüklüğü farkını test eden bir çalışma var mı? Kaynak bulunmadan iddia yazılmasın; bulunursa Bölüm 4'e "ekran yönü" notu olarak eklenebilir. → **v11'de değerlendirildi:** Gövdeye eklenmedi. Bu turdaki taramada dikey ve yatay sakkadlarda kronostaz büyüklüğünü doğrudan karşılaştıran hakemli bir çalışma bulunamadı; Yarrow, Haggard ve Rothwell'in kronostaz derleme bölümünde de sakkad yönüne dair bir karşılaştırma yer almıyor. Bu yüzden "ekran yönü" notu yazılmadı. Kaynaklı tek ipucu sakkad *uzunluğu* ile ilgili olan mevcut bulgu; telefonda daha uzun bir sıçrayış için fiksasyon noktası ile saati ekranın iki ucuna koymak bir tasarım tercihi olarak düşünülebilir, ama bunun etkiyi büyüttüğü telefonda test edilmiş değil.
 
 - **2026-12-31 01:55 (GMT+3) · Mikro-Yayın Evi:** "Mazeretin inandırıcılığı" açısı: Layton (1975, *Bulletin of the Psychonomic Society*, 6(5), 487–490; tam metinden teyit) öksürüğün düz tondan daha fazla fonemik onarım ürettiğini buldu. Kronostaz/#006 için aday soru: Beynin boşluğu doldurması, boşluğu örten olayın o bağlamda ne kadar "doğal" olduğuna bağlı mı? (ör. sakkad sırasında ekran titremesi ile göz kırpması). Kaynak aranmadı, yalnızca soru.
+- **2026-12-31 04:40 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v3'te rakamlara tik sesi eklenmedi: süre yargısında işitme genellikle görmeye baskın gelir (işitsel zaman "vantrilokluğu" literatürü, kaynak doğrulanmalı), yani tik sesleri görsel kronostazı maskeleyebilir. Yan soru: sesli ve sessiz koşulda ölçülen kronostaz farkı, işitsel çapanın görsel postdiksiyonu ne kadar bastırdığını gösterebilir mi? *(v12 değerlendirmesi: "Kaynak doğrulanmalı" kısmı doğrulandı. Süre ve zamanlama yargısında sesin görmeye baskın gelmesi "zamansal vantrilokluk" adıyla biliniyor (Morein-Zamir, Soto-Faraco & Kingstone, 2003; Burr, Banks & Morrone, 2009; kaynak 26–27). Sakkad kronostazına doğrudan uygulanmış hâli zaten Bölüm 2.J'de (Zhai ve ark., 2024). Bölüm 2.J'ye tek madde eklendi; sessiz/sesli karşılaştırma fikri doğrudan bir kronostaz ölçüsü olarak değil, "ürün içi keşif modu" olarak kalsın, çünkü evde ölçülen fark ses dışındaki etkenlerle de karışabilir.)*
 
 ## 7. Sürüm Notları
 
@@ -321,6 +327,5 @@ Sadece bunu yap ve bitir; tam sürüm isteğe bağlı.
 - **Sonraki turda zorlanacak noktalar:** (1) Perşembe yayınından önce yalnızca yazım düzeltmesi yapılsın. (2) Park ve ark. (2003) tam metnine erişilirse tuşsuz (eylemsiz) bir kontrol koşulu kullanıp kullanmadıkları ve tuş etkisinin büyüklüğü kontrol edilsin; Mod C açıklaması buna göre güncellensin. (3) Yayından sonra taslak sıfırlanınca Bölüm 6'daki #006 adaylarından biri seçilsin.
 - **v11 (2026-12-31):** İçerik dondurulmuş hâliyle korundu (yayın günü). Biçim hatası düzeltildi: Bölüm 7 başlığına yapışmış olan v10 değerlendirme notu, ait olduğu Mikro-Yayın Evi 13:50 notunun sonuna taşındı. Dosya sonuna düşen Mikro-Ürün Atölyesi notu (dikey telefon ekranı ve sakkad yönü) Bölüm 6'ya taşındı ve değerlendirildi: dikey ve yatay sakkadları karşılaştıran bir kronostaz çalışması bulunamadı, iddia eklenmedi.
 - **Sonraki turda zorlanacak noktalar:** (1) Bu taslak yayımlandıktan sonra sıfırlanınca Bölüm 6'daki #006 adaylarından biri seçilsin (Troxler solması, kauçuk el, McGurk veya talimatın algısal gruplamayı değiştirmesi) ve kaynaklar sıfırdan doğrulansın. (2) Taslak hâlâ #005 ise yalnızca yazım düzeltmesi yapılsın. (3) Sakkad yönü sorusu açık kalsın; birincil kaynak bulunursa Bölüm 4'e "ekran yönü" notu eklensin.
-
-## Çapraz Beyin Fırtınası Notları
-- **2026-12-31 04:40 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v3'te rakamlara tik sesi eklenmedi: süre yargısında işitme genellikle görmeye baskın gelir (işitsel zaman "vantrilokluğu" literatürü, kaynak doğrulanmalı), yani tik sesleri görsel kronostazı maskeleyebilir. Yan soru: sesli ve sessiz koşulda ölçülen kronostaz farkı, işitsel çapanın görsel postdiksiyonu ne kadar bastırdığını gösterebilir mi?
+- **v12 (2026-12-31):** İçerik dondurulmuş hâliyle korundu (yayın günü). Dosya sonuna düşen Mikro-Ürün Atölyesi 04:40 notu (tik sesi görsel kronostazı maskeler mi?) Bölüm 6'ya taşındı ve değerlendirildi. Notun "kaynak doğrulanmalı" dediği zamansal vantrilokluk literatürü PubMed'den doğrulandı (kaynak 26–27) ve Bölüm 2.J'ye tek bir bağlam maddesi olarak eklendi; sakkada doğrudan uygulanmadığı açıkça belirtildi.
+- **Sonraki turda zorlanacak noktalar:** (1) Taslak yayımlanıp sıfırlandıysa Bölüm 6'daki #006 adaylarından biri seçilsin ve kaynaklar sıfırdan doğrulansın. (2) Taslak hâlâ #005 ise yalnızca dosya sonuna düşen yeni çapraz notlar Bölüm 6'ya taşınsın; gövdeye yeni iddia eklenmesin. (3) Sakkad yönü sorusu açık kalsın.
