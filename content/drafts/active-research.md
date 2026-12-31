@@ -2,18 +2,18 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v2 |
-| **Son Güncelleme** | 2026-12-31 (Perşembe, Europe/Istanbul) |
+| **Sürüm** | v3 |
+| **Son Güncelleme** | 2027-01-01 (Cuma, Europe/Istanbul) |
 | **Önerilen Final Slug** | `lastik-el-illuzyonu` |
 | **Odak** | Gözünün gördüğü dokunuşla elinin hissettiği dokunuş aynı anda olunca beynin sahte bir eli "benim elim" diye sahiplenmesi. |
 | **Deney Süresi** | 5 dk (Solo Ayna Sürümü) · 8–12 dk (Partnerli Eldiven Sürümü) |
-| **Durum** | Taslak · 6 saatlik iterasyon döngüsünün ikinci turu |
+| **Durum** | Taslak · 6 saatlik iterasyon döngüsünün üçüncü turu |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Gerçek elin görünmez bir yerdeyken, önündeki sahte bir el ile gerçek elin **aynı anda** fırçayla okşanırsa, birçok kişi dokunuşu sahte elde hissetmeye ve onu kendi eli gibi algılamaya başlar (Botvinick & Cohen, 1998).
 > - **Anahtar:** Zamanlama. Dokunuşlar senkron değilse sahiplenme hissi büyük ölçüde kaybolur (Tsakiris & Haggard, 2005; Rohde ve ark., 2011).
 > - **Beyinde:** Sahiplenme hissinin gücü, birden çok duyuyu birleştiren premotor korteks etkinliğiyle ilişkili bulundu (Ehrsson, Spence & Passingham, 2004).
-> - **Ne kadar sürer?** Parmak hareketli sürümde sahiplenme hissi ortalama yaklaşık 23 saniyede başladı; katılımcıların %90'ında yaklaşık 50 saniye içinde (Kalckert & Ehrsson, 2017, n = 117). Yani bir dakikalık tur çoğu kişi için yeterli.
+> - **Ne kadar sürer?** Klasik fırçalı sürümde sahiplenme hissinin ortalama yaklaşık 11 saniyede bildirildiği raporlanıyor (Ehrsson ve ark., 2004; Kalckert & Ehrsson, 2017'nin özetiyle). Parmak hareketli sürümde ortalama yaklaşık 23 saniye; katılımcıların %90'ında yaklaşık 50 saniye içinde (Kalckert & Ehrsson, 2017, n = 117). Yani bir buçuk dakikalık tur çoğu kişi için yeterli.
 > - **Hesap mantığı:** Beyin "bu görüntü ve bu his aynı kaynaktan mı geliyor?" diye olasılık hesabı yapıyor gibi davranıyor (Bayesçi nedensel çıkarım; Samad, Chung & Shams, 2015).
 > - **Sınır koşulu:** Sahte el gerçek elden uzaklaştıkça illüzyon zayıflıyor; bir çalışmada belirgin düşüş yaklaşık 30 cm'den sonra başladı (Lloyd, 2007).
 > - **Dürüst dipnot:** "Gerçek el soğuyor" bulgusu (Moseley ve ark., 2008) başka bir laboratuvarın beş denemesinde güvenilir şekilde tekrarlanamadı (de Haan ve ark., 2017). Beklenti ve telkine yatkınlığın ne kadar rol oynadığı da hâlâ tartışmalı (Lush ve ark., 2020; Ehrsson ve ark., 2022; Lush & Seth, 2022).
@@ -33,7 +33,7 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 
 ## 2. Beyinde Ne Oluyor? (Bilimsel Mekanizma, Sınır Koşulları ve Karşıtlıklar)
 
-> **Okuma haritası (acelen varsa):** Temel olgu → **A**. Beyin bölgeleri → **B**. Sınırlar → **C, D**. Tartışmalar → **E, F, G**. Hesap modeli, süre ve ses → **I, J, K**. Sadece deneyi yapacaksan A ve C yeterli.
+> **Okuma haritası (acelen varsa):** Temel olgu → **A**. Beyin bölgeleri → **B**. Sınırlar → **C, D**. Tartışmalar → **E, F, G**. Hesap modeli, süre ve ses → **I, J, K** (K'de klasik ve hareketli sürüm süreleri). Sadece deneyi yapacaksan A ve C yeterli.
 
 ### A. Görme + Dokunma = Sahiplenme
 - **Botvinick & Cohen (1998, *Nature*)**: Gizlenmiş gerçek el ile görünen lastik el eşzamanlı fırçalandığında katılımcılar dokunuşu lastik elde hissettiklerini bildirdi. Bu, illüzyonun klasik tanımı.
@@ -81,11 +81,20 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 
 ### K. Ne Kadar Beklemeli?
 - **Kalckert & Ehrsson (2017, *Front Psychol*)**: Parmak hareketli sürümde (117 kişi) sahiplenme hissi ortalama **yaklaşık 23 saniyede** başladı (aktif 22,8 sn; pasif 23,2 sn). Katılımcıların %90'ı için bu süre yaklaşık **50 saniye** içindeydi.
-- **Pratik çıkarım:** Bu yüzden ev protokolündeki turlar 90 saniye. Bir dakika geçip hâlâ bir şey hissetmiyorsan bu da veri; zorlamak gerekmiyor. (Not: Bu sayılar hareketli sürüme ait; fırçalı klasik sürüm için doğrudan aynı sayıyı varsayma.)
+- **Klasik fırçalı sürüm:** Kalckert & Ehrsson (2017) giriş bölümünde bu konuda bilginin sınırlı olduğunu belirtip iki çalışmayı özetliyor: Ehrsson ve ark. (2004)'te katılımcılar sahiplenme hissini ortalama **11,3 saniyede** (SS ± 7,0) bildirdi; Lloyd (2007)'de dokunuşun sahte elde hissedilmesi (sahiplenmeden ayrı, daha basit bir ölçü) ortalama **6,52 saniyede** başladı.
+- **Dikkat:** Bu iki sayı küçük laboratuvar örneklemlerinden geliyor ve farklı şeyleri ölçüyor (sahiplenme ≠ dokunuşun yer değiştirmesi). "Herkeste 11 saniye" diye sunma; "laboratuvarda ortalama, bazen daha hızlı, bazen hiç" diye sun.
+- **Pratik çıkarım:** Bu yüzden ev protokolündeki turlar 90 saniye ile 2 dakika arası. Bir dakika geçip hâlâ bir şey hissetmiyorsan bu da veri; zorlamak gerekmiyor.
 
 ---
 
 ## 3. Kişisel Algı Deneyi Protokolü (5–15 Dakika · ADHD Dostu · Sıfır Suçluluk)
+
+> **Başlamadan önce bilmen gereken 5 şey (30 sn okuma)**
+> 1. **Tek sır zamanlama.** Görülen ve hissedilen dokunuş aynı anda olunca his gelir; kaydırınca kaybolur.
+> 2. **Yakın koy.** Sahte el gerçek elin bir karış yakınında olsun (uzaklık arttıkça his zayıflar).
+> 3. **Sadece sahte ele bak.** Gerçek elini görmek büyüyü bozar.
+> 4. **İki tur kıyasla, tek tura güvenme.** Asıl veri senkron ile asenkron puan arasındaki fark.
+> 5. **Hiçbir şey hissetmemek de sonuç.** Laboratuvarlarda da herkes yaşamıyor.
 
 > **Altın kural:** Hissetmezsen deney başarısız olmadı. Araştırmalarda da herkes illüzyonu aynı güçte yaşamıyor. "Hiçbir şey olmadı" da geçerli, ilginç bir veri.
 
@@ -107,6 +116,7 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 
 0. **Sıra seç (10 sn):** Yazı-tura ile hangi turun (senkron/asenkron) önce geleceğini belirle ve not kartına yaz.
 1. **Kurulum (2 dk):** Sağ elini masaya koy, önüne kartonu dik koyarak gözden sakla. Sahte eli kartonun senin tarafına, gerçek eline paralel ve **bir karış kadar** yakın yerleştir (Lloyd, 2007'deki mesafe sınırını hatırla). Kolun bağlantı yerini havluyla ört.
+1b. **İsteğe bağlı "sadece bak" taban turu (30 sn):** Fırça yok. Sadece sahte ele bak ve 0–10 puanla: "Sahte el benim elim gibi geliyor." Samad ve ark. (2015)'te katılımcıların bir kısmı dokunma olmadan da illüzyon bildirdi; bu tur, fırçalamanın puana ne kadar **eklediğini** görmen için bir sıfır noktası verir. Acelen varsa atla.
 2. **Senkron tur (2 dk):** Sadece sahte ele bak. Yardımcın iki fırçayla gerçek elin ve sahte elin **aynı parmağının aynı noktasını, aynı anda ve aynı yönde** fırçalasın. Ritim düzensiz olabilir; önemli olan eşzamanlılık. Çoğu kişide his ilk bir dakika içinde başlıyor (bkz. K); başlamazsa da sorun yok.
    - **İsteğe bağlı sesli varyant:** Yardımcın her fırça darbesiyle aynı anda boştaki eliyle kalem ucunu masaya hafifçe vursun ("tık"). Bu, Radziun & Ehrsson (2018)'deki senkron ses koşulunun ev versiyonu. Sesli varyantı denersen asenkron turda da aynı sesi aynı ritimde (fırçayla birlikte kayarak) kullan ki tek fark zamanlama olsun.
 3. **Puanla (30 sn):** 0–10 iki cümle: (a) "Dokunuşu sahte elde hissediyorum." (b) "Sahte el benim elim gibi geliyor."
@@ -114,6 +124,13 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 5. **Asenkron tur (2 dk):** Aynı kurulum, ama fırçalar **yaklaşık yarım saniye kaydırılarak** sırayla vursun.
 6. **Tekrar puanla (30 sn):** Aynı iki cümle.
 7. **İsteğe bağlı kayma ölçümü (1 dk):** Senkron turdan hemen sonra gözlerini kapat, sol işaret parmağınla kartonun üstünde, sağ işaret parmağının altında olduğunu düşündüğün noktayı göster. Yardımcın gerçek konumla farkı cetvelle ölçsün. **Uyarı:** Rohde ve ark. (2011)'e göre kayma, sahiplenmeden bağımsız da olabilir.
+
+### İsteğe Bağlı: İkinci Gün Ters Sıra (ABBA Mantığı · 0 ek dakika bugün)
+Bir gün sonra (veya ne zaman aklına gelirse, hiç gelmezse de sorun değil) aynı sürümü **ters sırayla** tekrar et. Sonra iki küçük hesap:
+- **Gün 1 farkı (d1)** = senkron puan − asenkron puan · **Gün 2 farkı (d2)** = aynı hesap.
+- **Sıradan arınmış fark** ≈ (d1 + d2) / 2 → senkronun "gerçek" avantajına en yakın tahmin.
+- **Sıra payı** ≈ (d1 − d2) / 2 (Gün 1 senkron önceyse) → pozitifse "önce yapılan tur daha güçlü hissettiriyor" demektir; yorgunluk, alışma veya beklenti payının kaba göstergesi.
+Tek kişide iki günle bu sadece bir sezgi aracı, istatistiksel kanıt değil. Ama "fark gerçekten zamanlamadan mı geliyor?" sorusunu kendi verinle sormanın en ucuz yolu.
 
 **Güvenlik:** Sahte ele bıçak, çatal veya sivri cisimle "tehdit" denemesi yapma. Kimseyi korkutmak veya incitmek gerekmiyor; puan farkı yeterince ilginç.
 
@@ -126,6 +143,8 @@ Asenkron puan (a/b): __ / __
 Fark: __
 Kayma (cm, isteğe bağlı): __
 Uzanma testi sütunu (senkron / asenkron): __ / __
+"Sadece bak" taban puanı (isteğe bağlı): __
+Gün 2 (ters sıra) farkı d2 (isteğe bağlı): __
 His kaç saniyede başladı (tahmini): __
 Tek kelimeyle his: ________
 ```
@@ -139,6 +158,7 @@ Tek kelimeyle his: ________
 - **Kanca cümlesi:** "İki fırça, bir eldiven ve iki dakika: beynin 'benim' dediği şeyin sınırı sandığından daha esnek."
 - **Kısa seri fikri:** "Beden Haritası Hackleri" — lastik el, ayna kutusu, kendi eline dokunma illüzyonu (somatik sürüm).
 - **Kısa video/karusel kancası:** "Beynin her saniye bir olasılık hesabı yapıyor: 'Gördüğüm el ile hissettiğim el aynı şey mi?' Cevap bazen 'evet, şu eldiven benim.'" (Samad ve ark., 2015)
+- **İkinci sayı kancası:** "Yaklaşık 11 saniye: Laboratuvarda bir lastik elin 'senin' gibi hissettirmeye başlaması için bildirilen ortalama süre (klasik fırçalı sürüm)." (Ehrsson ve ark., 2004) — Kanca kullanılırken "ortalama" kelimesi düşürülmesin.
 - **Sayı kancası:** "Ortalama 23 saniye: Beynin bir eldiveni sahiplenmesi için gereken süre (hareketli sürümde)." (Kalckert & Ehrsson, 2017)
 - **Tartışma kancası:** "Bilim insanları bile tartışıyor: Bu illüzyon duyularından mı geliyor, beklentilerinden mi?" (Lush 2020 ↔ Ehrsson 2022 ↔ Lush & Seth 2022). Dürüst bilim hikâyesi olarak anlatılabilir: "Kontrol koşulu da ne kadar kontrol?"
 
@@ -147,13 +167,14 @@ Tek kelimeyle his: ________
 - **Ritim ses dosyası/uygulama fikri:** Partnere "şimdi fırçala" komutunu senkron turda düz, asenkron turda yarım saniye kaydırarak veren basit bir metronom. Sesli varyant için aynı zamanlamada "tık" sesi de çalabilir (Radziun & Ehrsson, 2018 esinli; etkinin evde çıkacağı garanti değil).
 - **Yazı-tura sıra kartı:** Kitin içine "önce hangisi?" yazan çift yüzlü küçük bir kart (yazı: senkron önce / tura: asenkron önce). Sıra etkisini oyunlaştıran sıfır maliyetli kontrol.
 - **Uzanma ızgarası şablonu:** Yapışkan nota çizilecek −2…+2 cetvelin yazdırılabilir hali.
+- **İki günlük ABBA kartı:** Gün 1 ve Gün 2 farklarını yazıp "sıradan arınmış fark" ile "sıra payı"nı tek satırda hesaplatan doldurmalı kart (Durmuş Saat Testi'ndeki ABBA hesabıyla aynı şablon; iki ürün ortak bir "Kendi Deneyini Dengele" sayfası paylaşabilir).
 - **"Bedenin Benim mi?" puan kartı:** Senkron ve asenkron puanlarını iki çubuk olarak gösteren mini görselleştirme.
 
 ---
 
 ## 5. Doğrulanmış Kaynakça
 - Botvinick, M., & Cohen, J. (1998). Rubber hands 'feel' touch that eyes see. *Nature*, 391(6669), 756. doi:10.1038/35784
-- de Haan, A. M., Van Stralen, H. E., Smit, M., Keizer, A., Van der Stigchel, S., & Dijkerman, H. C. (2017). No consistent cooling of the real hand in the rubber hand illusion. *Acta Psychologica*, 179, 68–77. PubMed 28735225
+- de Haan, A. M., Van Stralen, H. E., Smit, M., Keizer, A., Van der Stigchel, S., & Dijkerman, H. C. (2017). No consistent cooling of the real hand in the rubber hand illusion. *Acta Psychologica*, 179, 68–77. doi:10.1016/j.actpsy.2017.07.003
 - Ehrsson, H. H., Spence, C., & Passingham, R. E. (2004). That's my hand! Activity in premotor cortex reflects feeling of ownership of a limb. *Science*, 305(5685), 875–877. doi:10.1126/science.1097011
 - Ehrsson, H. H., Holmes, N. P., & Passingham, R. E. (2005). Touching a rubber hand: feeling of body ownership is associated with activity in multisensory brain areas. *Journal of Neuroscience*, 25(45), 10564–10573. doi:10.1523/JNEUROSCI.0800-05.2005
 - Ehrsson, H. H., Fotopoulou, A., Radziun, D., Longo, M. R., & Tsakiris, M. (2022). No specific relationship between hypnotic suggestibility and the rubber hand illusion. *Nature Communications*, 13, 564. doi:10.1038/s41467-022-28177-z
@@ -181,6 +202,7 @@ Tek kelimeyle his: ________
   - **→ v2'de işlendi:** İki ev sürümüne de "Adım 0: Sıra seç (yazı-tura)" eklendi, not kartına sıra satırı kondu; Mikro-Ürün için yazı-tura sıra kartı fikri eklendi.
 
 - **2026-12-31 22:30 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v6, sıra etkisini yalnızca uyarmakla kalmayıp ABBA mantığıyla ölçüyor: iki sıranın farklarının ortalaması sıra dengeli etkiyi, yarı farkı ise sıra etkisinin kendisini verir. Lastik el protokolünde de kişi iki gün ters sırayla tekrarlarsa aynı hesapla "beklenti/yorgunluk payı" kabaca ayrıştırılabilir; ev sürümüne isteğe bağlı "ikinci gün ters sıra" kutusu düşünülebilir.
+  - **→ v3'te işlendi:** Bölüm 3'e "İkinci Gün Ters Sıra (ABBA Mantığı)" kutusu, not kartına d2 satırı ve Mikro-Ürün için ortak ABBA kartı fikri eklendi.
 ---
 
 ## 7. Sürüm Notları
@@ -188,3 +210,5 @@ Tek kelimeyle his: ________
 - **Sonraki turda zorlanacak nokta:** (1) Lush 2020'de illüzyon ölçümünde kullanılan örneklem büyüklüğünü ve Lush ekibinin 2022 yanıtını doğrula. (2) İllüzyonun ne kadar yaygın olduğuna (katılımcıların yüzde kaçı) ve başlama süresine dair güvenilir bir sayı veya meta-analiz bul; bulunamazsa sayı verme. (3) Bayesçi nedensel çıkarım modeli gibi hesaplamalı açıklamaları ekle, ancak yalnızca doğrulanmış kaynakla. (4) Solo ayna sürümünde "bonus uzanma testi"ni daha ölçülebilir hale getir (ör. yapışkan notla hedef ızgarası).
 - **v2 (2026-12-31):** v1'in dört açık noktası işlendi. (1) Lush 2020 örneklemleri (156, 404, 353) PubMed'den doğrulandı; Lush & Seth (2022) karşı yanıtı ve Lush, Seth & Dienes (2021) "dolaylı ölçümler de beklentiden etkilenir" bulgusu E ve G'ye eklendi. (2) Genel bir yaygınlık yüzdesi doğrulanamadığı için sayı verilmedi; bunun yerine başlama süresi için doğrulanmış sayı eklendi (Kalckert & Ehrsson 2017: ortalama ≈23 sn, %90'ı ≈50 sn içinde, hareketli sürüm). (3) Bayesçi nedensel çıkarım modeli (Samad ve ark., 2015) yeni I bölümü olarak eklendi. (4) Uzanma testi yapışkan not ızgarasıyla (−2…+2) ölçülebilir hale getirildi. Çapraz notlar işlendi: sesli varyant (Radziun & Ehrsson 2018, yeni J bölümü) ve yazı-tura sıra kontrolü. Riemer ve ark. (2019) yöntem uyarısı A'ya eklendi. Kaynak sayısı 12 → 18.
 - **Sonraki turda zorlanacak nokta:** (1) Fırçalı klasik sürüm için doğrulanmış bir başlama süresi bul; yoksa K'deki "hareketli sürüm" sınırını koru. (2) Samad 2015'teki "dokunmasız illüzyon" bulgusunu ev protokolüne çok kısa bir "sadece bak" turu olarak eklemenin değerini tart (protokolü uzatmadan). (3) Bölüm 2 uzadı; ADHD okunurluğu için başa 5 maddelik "deneyden önce bilmen gereken tek şey" kutusu düşün. (4) Final yayından önce tüm DOI'leri bir kez daha kontrol et.
+- **v3 (2027-01-01):** v2'nin dört açık noktası işlendi. (1) Klasik fırçalı sürüm için başlama süresi bulundu: Ehrsson ve ark. (2004) ortalama 11,3 sn (SS ± 7,0) ve Lloyd (2007) dokunuş yer değiştirmesi 6,52 sn; ikisi de Kalckert & Ehrsson (2017) tam metninden doğrulandı, K ve TL;DR güncellendi, sayıların farklı şeyler ölçtüğü uyarısı eklendi. (2) Samad 2015'e dayanan 30 saniyelik isteğe bağlı "sadece bak" taban turu partnerli sürüme eklendi (atlanabilir, protokolü uzatmıyor). (3) Protokolün başına 5 maddelik "başlamadan önce bilmen gereken" kutusu kondu. (4) 18 DOI Crossref üzerinden tek tek kontrol edildi, hepsi doğru başlık/dergiye çözüldü; de Haan 2017 için eksik DOI eklendi. Çapraz not işlendi: isteğe bağlı ikinci gün ters sıra (ABBA) kutusu ve hesap formülü.
+- **Sonraki turda zorlanacak nokta:** (1) Bölüm 2 hâlâ uzun; final için E–G tartışmalarını tek bir "Bilim kavgası" kutusunda sıkıştırmayı dene. (2) Solo ayna sürümü için de hakemli bir başlama süresi veya etki büyüklüğü ara (Holmes ve ark. 2004 dışında); bulunamazsa sayı verme. (3) Kalckert & Ehrsson 2017'deki 11,3 sn özetini mümkünse Ehrsson 2004'ün kendi metninden birincil olarak doğrula. (4) Perşembe/Pazartesi final yayın penceresine hazırlık: başlık, Odak ve slug son kez gözden geçirilsin.
