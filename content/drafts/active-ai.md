@@ -4,11 +4,11 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v1 (Tur 1 — ilk taslak) |
+| **Sürüm** | v2 (Tur 2 — mimari karşılaştırma, maliyet/gecikme, hata modları) |
 | **Son Güncelleme** | 2026-12-31 |
 | **Önerilen Final Slug** | hybrid-search-rrf-reranking |
 | **Odak** | RAG mimarileri · hibrit arama (sparse + dense) · rank fusion · reranking · contextual retrieval · geri getirme token ekonomisi |
-| **Durum** | Taslak — Tur 2'de mimari karşılaştırma, maliyet/gecikme hesabı ve hata modları eklenecek |
+| **Durum** | Taslak — Tur 3'te kaynak doğrulama, budama ve final yayın hazırlığı |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Embedding (dense) arama anlamı iyi yakalar ama `TS-999` gibi hata kodlarını, ürün kodlarını, özel isimleri ve nadir terimleri kaçırabilir. BM25 ise tam tersini yapar: kelimeyi bulur, eş anlamlıyı bulamaz.
@@ -134,7 +134,7 @@ Varsayımlar: parça 400 token, sorgu 30 token, reranker'a 150 aday, modele 20 p
 | LLM bağlamı | 20 × 400 | ~8.000 input token |
 | Alternatif: reranker yok, 50 parça "garanti olsun" diye | 50 × 400 | ~20.000 input token |
 
-Reranker, ana LLM'e giden input token'ı küçültmenin en etkili yoludur: daha az ama daha doğru parça. Bedeli reranker çağrısının gecikmesi ve maliyetidir (Tur 2'de gerçek fiyat ve ms değerleriyle hesaplanacak).
+Reranker, ana LLM'e giden input token'ı küçültmenin en etkili yoludur: daha az ama daha doğru parça. Bedeli reranker çağrısının gecikmesi ve maliyetidir; gerçek fiyatlarla hesap Bölüm 7'dedir.
 
 Bağlamsallaştırmanın tek seferlik maliyeti: Anthropic, 800 token parça, 8K token belge, 50 token talimat ve parça başına 100 token bağlam varsayımıyla, prompt caching kullanarak **milyon belge token'ı başına 1,02 $** hesaplamıştır (Claude 3 Haiku ile, yayın tarihindeki fiyatlarla).
 
@@ -169,14 +169,123 @@ Postgres kullanan ekipler için tek veritabanında hibrit arama mümkündür: `t
 
 ---
 
-## 6. Sonraki Tur İçin Derinleştirme Notları (Tur 2)
+## 6. Mimari Karşılaştırma
 
-- [ ] **Mimari karşılaştırma tablosu:** RRF vs. ağırlıklı doğrusal kombinasyon (min-max / z-score normalizasyon) vs. öğrenilmiş füzyon; SPLADE (öğrenilmiş sparse) ve ColBERT (late interaction) nerede durur? BEIR'de ColBERT +%2,5, BM25 + cross-encoder +%11.
-- [ ] **Motor karşılaştırması:** Elasticsearch/OpenSearch RRF, Postgres (tsvector + pgvector), Qdrant/Weaviate/Milvus hibrit sorgu API'leri — kurulum karmaşıklığı ve özellik matrisi.
-- [ ] **Maliyet/gecikme hesabı:** Barındırılan reranker API fiyatları (Cohere, Voyage, Jina) ile lokal Qwen3-Reranker-0.6B'nin GPU'da 150 aday için ms cinsinden gecikmesi; bağlamsallaştırmanın güncel model fiyatlarıyla maliyeti.
-- [ ] **Hata modları ve anti-pattern'ler:** Türkçe için yanlış analizör (eklemeli dil, kök bulma), BM25'in stop-word / tokenizer uyumsuzluğu, embedding modeli değişince yeniden indeksleme unutulması, RRF'de k'yı körlemesine 60 bırakmak, reranker'a fazla uzun parça verip kesilmesi, "top_k'yı artır" refleksiyle bağlam şişirme, eval seti olmadan katman eklemek.
-- [ ] **Değerlendirme:** recall@K, nDCG@10, MRR; küçük bir altın soru seti (50–200 soru) ile katman başı ablation nasıl yapılır.
-- [ ] **Rehber #001 bağlantısı:** Contextual Retrieval'da belge prefix'inin önbelleklenmesi; vLLM/SGLang prefix caching ile lokal bağlamsallaştırma maliyeti.
+### 6.1 Füzyon yöntemleri: RRF mi, ağırlıklı skor mu?
+
+| Yöntem | Formül / fikir | Ayar ihtiyacı | Ne zaman seç? |
+|---|---|---|---|
+| **RRF** | Σ 1 / (k + sıra) | k (varsayılan 60), isteğe bağlı liste ağırlıkları | Etiketli soru yokken hızlı ve güvenli başlangıç |
+| **Konveks kombinasyon (CC)** | α · norm(dense) + (1 − α) · norm(BM25) | α ve normalizasyon (min-max, z-score) | 20–50 etiketli soru toplayabiliyorsan |
+| **DBSF (Qdrant)** | Her listenin skorlarını ortalama ± 3σ aralığına göre normalize edip toplar | Yok (sorgu başına istatistik) | Skor büyüklüğünü korumak ama ayar yapmamak istiyorsan |
+| **Öğrenilmiş füzyon / reranker** | Adayları cross-encoder veya LTR modeli yeniden sıralar | Model seçimi, aday sayısı | Kalite tavanına çıkmak gerektiğinde, füzyonun üstüne |
+
+Kritik bulgu: Bruch, Gai ve Ingber'in füzyon fonksiyonları analizi (ACM TOIS, arXiv:2210.11934) yaygın kanının aksine **RRF'nin parametrelerine duyarlı** olduğunu, **CC'nin hem alan içi hem alan dışı testlerde RRF'yi geçtiğini** ve CC'nin tek parametresi α'nın **az sayıda etiketli soruyla** ayarlanabildiğini gösterir. Pratik sonuç: RRF ile başla, küçük bir altın set oluşur oluşmaz CC'yi dene ve ikisini aynı sette ölç.
+
+### 6.2 Geri getirme ailesi: sparse, dense, late interaction, cross-encoder
+
+| Aile | Örnek | Doküman temsili | Sorgu anı maliyeti | Depolama | Konumu |
+|---|---|---|---|---|---|
+| Klasik sparse | BM25 | Ters indeks (terim → doküman) | Çok düşük | Düşük | 1. aşama |
+| Öğrenilmiş sparse | SPLADE | Ters indeks, model tarafından genişletilmiş terim ağırlıkları | Düşük–orta | Düşük–orta | 1. aşama, BM25 yerine/yanında |
+| Dense bi-encoder | Qwen3-Embedding, BGE-M3 | Parça başına tek vektör | Düşük (ANN) | Orta | 1. aşama |
+| Late interaction | ColBERT | Parça başına **token başına** vektör | Orta | Yüksek | 1. aşama veya hafif reranker |
+| Cross-encoder | Qwen3-Reranker, bge-reranker-v2-m3 | Önceden hesaplanmaz | Aday başına tam ileri geçiş | Yok | 2. aşama |
+| LLM reranker | Genel amaçlı LLM'e liste sıralatma | Önceden hesaplanmaz | En yüksek | Yok | Yalnızca çevrimdışı / düşük hacim |
+
+BEIR'deki tablo bu sıralamayı doğrular: ColBERT BM25'e göre yaklaşık +%2,5, BM25 + cross-encoder yaklaşık +%11 ortalama kazanç getirmiştir. ColBERT'in avantajı, doküman token vektörlerinin indeksleme anında bir kez hesaplanmasıdır; bedeli token düzeyinde vektör saklamanın depolama yüküdür.
+
+### 6.3 Motor / veritabanı karşılaştırması
+
+| Motor | Hibrit nasıl kurulur? | Yerleşik füzyon | Not |
+|---|---|---|---|
+| **Elasticsearch** | `rrf` retriever altında `standard` (BM25) + `knn` retriever'ları | RRF (`rank_constant` ≥ 1, varsayılan 60; `rank_window_size` liste başına aday) | `knn` için `k`, `rank_window_size`'dan büyükse sonuçlar kırpılır |
+| **OpenSearch** (2.19+) | Hybrid query + search pipeline | RRF ve normalizasyonlu skor kombinasyonu | Rank constant ≥ 1, varsayılan 60 |
+| **Qdrant** | Query API'de `prefetch` (sparse + dense alt sorgular) + ana sorgu | `rrf` ve `dbsf` (DBSF v1.11'den beri) | v1.20+ sürümünde full-text indeks üzerinden BM25 skorlaması; prefetch'ler 64 seviyeye kadar iç içe |
+| **Weaviate** | `hybrid` sorgusu | Sıra tabanlı ve göreli skor füzyonu | `alpha` = 1 saf vektör, 0 saf anahtar kelime |
+| **Postgres** | `tsvector` (sparse) + pgvector (dense) iki CTE | Yok — RRF SQL'de elle | Tek veritabanı, tek işlem; Türkçe için `turkish` metin arama yapılandırması kullanılmalı |
+
+Seçim kuralı: zaten Postgres kullanıyorsan ve korpus birkaç milyon parçanın altındaysa yeni bir sistem ekleme; ölçek, çok kiracılılık veya gelişmiş analizör ihtiyacı başladığında arama motoruna geç.
+
+---
+
+## 7. Maliyet ve Gecikme Hesabı
+
+### 7.1 Barındırılan reranker fiyatlandırma modelleri
+
+| Sağlayıcı | Faturalama birimi | Liste fiyatı (Aralık 2026) | Dikkat |
+|---|---|---|---|
+| Cohere Rerank 3.5 | "Search": 1 sorgu + en fazla 100 doküman | OpenRouter listesinde sağlayıcıya göre arama başına 0,001–0,002 $ | Sorgu dahil 500 token'ı aşan doküman otomatik bölünür, her parça ayrı doküman sayılır |
+| Voyage rerank-3 | Token: (sorgu token × doküman sayısı) + doküman token toplamı | 1M token başına 0,05 $ (rerank-3-lite: 0,02 $); ilk 200M token ücretsiz | Uzun sorgu her dokümanla çarpılır |
+| Lokal Qwen3-Reranker-0.6B | GPU saati | Donanım maliyeti | Ücretsiz ama kapasite planlaması ve operasyon yükü sende |
+
+### 7.2 Örnek hesap: bir sorgu için reranker gerçekten kâr eder mi?
+
+Varsayımlar Bölüm 3.5 ile aynı: 150 aday × 400 token, sorgu 30 token, modele 20 parça. Ana LLM input fiyatı **örnek olarak** 1M token başına 1 $ alınmıştır (kendi modelinin fiyatını koy).
+
+| Kalem | Hesap | Sorgu başına |
+|---|---|---|
+| Voyage rerank-3 | (30 × 150) + (150 × 400) = 64.500 token × 0,05 $ / 1M | ≈ 0,0032 $ |
+| Cohere Rerank 3.5 | 150 doküman → 2 search unit × 0,002 $ | ≈ 0,004 $ |
+| LLM input tasarrufu | 50 parça yerine 20 parça = 12.000 token × 1 $ / 1M | ≈ 0,012 $ |
+| **Net (Voyage ile)** | 0,012 − 0,0032 | **≈ +0,0088 $ kazanç** |
+
+1 milyon sorguda: reranker ≈ 3.200–4.000 $, LLM input tasarrufu ≈ 12.000 $. Üstelik daha az ama daha alakalı bağlam genellikle cevap kalitesini de artırır. Hesap tersine döner mi? LLM çok ucuzsa (ör. 0,10 $ / 1M input) tasarruf 0,0012 $'a düşer ve reranker yalnızca **kalite** için savunulabilir. Kural: reranker'ı maliyet değil önce kalite metriğiyle gerekçelendir, maliyet hesabını ikinci filtre yap.
+
+Aday sayısı kaldıracı: Cohere'de 100 ve 101 aday arasındaki fark faturayı **ikiye katlar**. Aday sayısını faturalama birimine göre seç (100, 200…), 150 gibi ara değerler bedava değildir.
+
+### 7.3 Gecikme bütçesi
+
+| Aşama | Tipik davranış | Kontrol kolu |
+|---|---|---|
+| BM25 + ANN (paralel) | Genellikle on milisaniyeler; ikisi paralel çalıştığı için toplam ≈ yavaş olanı | ANN parametreleri (ef, nprobe), liste boyu |
+| Füzyon | İhmal edilebilir (bellek içi sıralama) | — |
+| Cross-encoder | Aday sayısıyla **doğrusal** büyür | Aday sayısı, parça uzunluğu, model boyu, batch |
+| Barındırılan API | Ağ + kuyruk; OpenRouter, Cohere Rerank 3.5 için yaklaşık 0,15 s ortalama gecikme raporlar | Bölge, zaman aşımı, yedek yol |
+
+Temsili bir saha ölçümü (1M parça, tek A10 GPU, 500 sorgu; yazar "kesin değil, şekil olarak okuyun" uyarısıyla): ilk aşama tek başına nDCG 0,58; bge-reranker-v2-m3 ile top-100 → 0,71 (p50 ≈ 140 ms, p95 ≈ 320 ms); top-25 → 0,69 (p50 ≈ 45 ms, p95 ≈ 110 ms); ColBERT → 0,70 (≈ 35 / 90 ms); LLM rerank top-50 → 0,72 (≈ 700 / 1900 ms). Okuma: **en büyük sıçrama "reranker yok → herhangi bir reranker"** geçişidir; top-100'den top-25'e inmek 2 nDCG puanına karşılık gecikmeyi ~3 kat düşürür; LLM rerank kalitede az farkla kazanır, gecikmede bir büyüklük mertebesi kaybeder.
+
+Üretim kalıbı: reranker çağrısına **sert zaman aşımı** koy (ör. p95 hedefinin altında) ve aşılırsa füzyon sırasıyla devam et. Kalite biraz düşer ama arama kutusu asla donmaz.
+
+---
+
+## 8. Üretimdeki Hata Modları ve Anti-Pattern'ler
+
+| # | Belirti | Kök neden | Çözüm |
+|---|---|---|---|
+| 1 | "İstanbul" araması "istanbul" belgelerini bulmuyor | Türkçe olmayan küçük harf dönüşümü: genel Unicode kuralında "İ" → "i̇" (i + birleşik nokta), "I" → "i" | Türkçe'ye özel lowercase filtresi (Elasticsearch `turkish` analizörü `turkish_lowercase` içerir); Postgres'te `turkish` yapılandırması |
+| 2 | "faturamı", "faturanın" sorguları "fatura" belgesini kaçırıyor | Eklemeli dilde kök bulma yok | Türkçe stemmer veya morfolojik analizör; dense katman bu açığı kısmen kapatır |
+| 3 | "ACME'nin" ile "ACME" eşleşmiyor | Kesme işareti token'ın parçası kalıyor | Apostrophe token filtresi / ön işleme |
+| 4 | Embedding modeli güncellendi, alaka aniden çöktü | Eski vektörlerle yeni sorgu vektörleri farklı uzayda | Model sürümünü indeks meta verisine yaz; model değişince **tam yeniden indeksleme**, mavi-yeşil indeks geçişi |
+| 5 | Reranker doğru parçayı hiç görmüyor | İlk aşama recall'ı düşük; reranker geri getirmez, yalnızca yeniden sıralar | Önce recall@100'ü ölç; aday listesini ve sparse katmanı güçlendir |
+| 6 | Uzun parçalarda reranker skorları anlamsız | Parça reranker'ın maksimum uzunluğunda sessizce kesiliyor | Parça boyunu reranker limitine göre ayarla; Cohere'de 500 token üstü otomatik bölünür ve faturaya yansır |
+| 7 | "top_k'yı 50'ye çıkaralım, kaçmasın" | Bağlam şişirme: input token maliyeti ve "lost in the middle" etkisi | Recall sorununu geri getirmede çöz, bağlamda değil; reranker ile küçük top_k |
+| 8 | RRF'den sonra kalite beklenenden düşük | k'yı ve liste boylarını körlemesine varsayılanda bırakmak; bir liste çok kötüyse onu da eşit ağırlıkla katmak | Liste ağırlıkları veya CC dene; zayıf listeyi ölçüp gerekirse çıkar |
+| 9 | Contextual Retrieval faturası beklenenden yüksek | Belge prefix'i önbelleğe alınmıyor; her parça için belge yeniden faturalanıyor | Belgeyi prompt'un **başına** sabit koy, parçayı sona; prefix caching'i doğrula (Rehber #001) |
+| 10 | Katmanlar eklendi ama kimse iyileşmeyi kanıtlayamıyor | Eval seti yok | Bölüm 9'daki ablation'ı her değişiklikte çalıştır |
+
+---
+
+## 9. Değerlendirme: Katman Başına Ablation
+
+1. **Altın set:** 50–200 gerçek kullanıcı sorusu; her biri için doğru parça kimlikleri. Kod/kimlik soruları, Türkçe ekli sorular ve parafrazlar dengeli dağılsın.
+2. **Metrikler:** recall@100 (ilk aşamanın tavanı), recall@20 ve nDCG@10 (modele gidenin kalitesi), MRR (ilk doğru cevabın sırası), p50/p95 gecikme, sorgu başına maliyet.
+3. **Ablation sırası:** BM25 → dense → BM25 + dense (RRF) → + CC (α ayarlı) → + reranker (top-25 / top-100) → + contextual retrieval. Her satır tek bir değişiklik içersin.
+4. **Karar kuralı:** Bir katman, nDCG@10'da anlamlı iyileşme getirmiyorsa veya p95 bütçesini aşıyorsa eklenmez.
+
+| Konfigürasyon | recall@100 | nDCG@10 | p95 | $/1K sorgu |
+|---|---|---|---|---|
+| (kendi ölçümlerini doldur) | | | | |
+
+---
+
+## 10. Sonraki Tur İçin Notlar (Tur 3)
+
+- [ ] Kaynakları birincil kaynaklardan doğrula: BEIR makalesi (ColBERT ve cross-encoder kazanç oranları), MIRACL hibrit sayıları, Qwen3 model kartı skorları, Cohere/Voyage güncel fiyat sayfaları.
+- [ ] Temsili gecikme tablosunu birincil kaynak sayılmayacak şekilde etiketli tut veya daha sağlam bir ölçümle değiştir.
+- [ ] Fazlalığı buda: Bölüm 2 ve 6.2 arasındaki tekrarları birleştir; final hedefi okunabilir uzunluk.
+- [ ] Postgres hibrit RRF için kısa, çalışır SQL örneği ekle (tsvector + pgvector, `turkish` yapılandırması).
+- [ ] "Başlangıç reçetesi" kutusu: küçük ekip için varsayılan yığın ve parametreler.
 
 ---
 
@@ -184,7 +293,16 @@ Postgres kullanan ekipler için tek veritabanında hibrit arama mümkündür: `t
 
 - Anthropic — Introducing Contextual Retrieval: https://www.anthropic.com/research/contextual-retrieval
 - Cormack, Clarke, Büttcher (2009) — Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods, SIGIR: https://dl.acm.org/doi/10.1145/1571941.1572114
+- Bruch, Gai, Ingber — An Analysis of Fusion Functions for Hybrid Retrieval (arXiv:2210.11934): https://arxiv.org/abs/2210.11934
 - OpenSearch — Introducing reciprocal rank fusion for hybrid search (2.19): https://opensearch.org/blog/introducing-reciprocal-rank-fusion-hybrid-search/
-- Thakur ve ark. (2021) — BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models, NeurIPS Datasets & Benchmarks (özet: https://www.azcunadynamics.com/blog/beir-benchmark)
+- Elasticsearch — Reciprocal rank fusion: https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion
+- Elasticsearch — Language analyzers (turkish): https://www.elastic.co/guide/en/elasticsearch/reference/8.9/analysis-lang-analyzer.html
+- Qdrant — Hybrid Queries (prefetch, RRF, DBSF): https://qdrant.tech/documentation/concepts/hybrid-queries/
+- Weaviate — Hybrid search: https://docs.weaviate.io/weaviate/search/hybrid
+- Cohere — Pricing (Rerank search tanımı): https://cohere.com/pricing
+- OpenRouter — Cohere Rerank v3.5 fiyat ve gecikme: https://openrouter.ai/cohere/rerank-v3.5/pricing
+- Voyage AI — Pricing (rerankers): https://docs.voyageai.com/docs/pricing
+- Rerankers and the Latency Budget (temsili ölçüm, DEV Community): https://dev.to/gabrielanhaia/rerankers-and-the-latency-budget-when-cross-encoders-are-worth-it-3efc
+- Thakur ve ark. (2021) — BEIR, NeurIPS Datasets & Benchmarks (özet: https://www.azcunadynamics.com/blog/beir-benchmark)
 - Zhang ve ark. (2025) — Qwen3 Embedding (arXiv:2506.05176) ve model deposu: https://github.com/QwenLM/Qwen3-Embedding
 - pgvector-python — hibrit arama RRF örneği: https://github.com/pgvector/pgvector-python/tree/master/examples/hybrid_search
