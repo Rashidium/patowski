@@ -4,11 +4,11 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v2 (Tur 2 — mimari karşılaştırma, maliyet/gecikme, hata modları) |
+| **Sürüm** | v3 (Tur 3 — kaynak doğrulama, budama, final yayın hazırlığı) |
 | **Son Güncelleme** | 2026-12-31 |
 | **Önerilen Final Slug** | hybrid-search-rrf-reranking |
 | **Odak** | RAG mimarileri · hibrit arama (sparse + dense) · rank fusion · reranking · contextual retrieval · geri getirme token ekonomisi |
-| **Durum** | Taslak — Tur 3'te kaynak doğrulama, budama ve final yayın hazırlığı |
+| **Durum** | Final adayı — kaynaklar birincil kaynaklardan doğrulandı; 18:00 finaline hazır |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Embedding (dense) arama anlamı iyi yakalar ama `TS-999` gibi hata kodlarını, ürün kodlarını, özel isimleri ve nadir terimleri kaçırabilir. BM25 ise tam tersini yapar: kelimeyi bulur, eş anlamlıyı bulamaz.
@@ -111,7 +111,7 @@ Doğru sıralama: D2 (0,03200) > D1 (0,03178) > D3 (0,01639) > D4 (0,01613). **D
 | mDPR (dense) | 0,415 |
 | Hibrit (BM25 + mDPR) | **0,578** |
 
-Tek başına iki yöntem birbirine yakınken birleşim ~%40 göreli kazanç sağlar: hatalarının **örtüşmediğinin** en net göstergesi.
+Tek başına iki yöntem birbirine yakınken birleşim ~%40 göreli kazanç sağlar: hatalarının **örtüşmediğinin** en net göstergesi. Not: MIRACL taban çizgisindeki hibrit, RRF değil **skor interpolasyonu** (BM25 + mDPR skorlarının birleşimi) kullanır; aynı set recall@100'de de 0,787 / 0,788 → 0,889 sıçraması gösterir.
 
 ### 3.4 Lokal model ailesi: Qwen3 Embedding ve Reranker
 
@@ -158,6 +158,48 @@ def hybrid_retrieve(query, k_rrf=60, n_first=100, n_rerank=150, top_k=20):
 ```
 
 Postgres kullanan ekipler için tek veritabanında hibrit arama mümkündür: `tsvector` + `ts_rank` ile sparse, pgvector ile dense sorgu iki CTE olarak yazılır ve RRF SQL içinde hesaplanır (pgvector-python deposunda hazır örnek vardır).
+
+### 4.1 Postgres'te tek sorguda hibrit RRF (tsvector + pgvector)
+
+```sql
+-- Şema: Türkçe kök bulma için 'turkish' metin arama yapılandırması
+ALTER TABLE chunks ADD COLUMN tsv tsvector
+  GENERATED ALWAYS AS (to_tsvector('turkish', content)) STORED;
+CREATE INDEX ON chunks USING gin (tsv);
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
+
+-- Sorgu: $1 = kullanıcı metni, $2 = sorgu embedding'i
+WITH sparse AS (
+  SELECT id, ROW_NUMBER() OVER (ORDER BY ts_rank_cd(tsv, q) DESC) AS r
+  FROM chunks, websearch_to_tsquery('turkish', $1) AS q
+  WHERE tsv @@ q
+  ORDER BY r LIMIT 100
+),
+dense AS (
+  SELECT id, ROW_NUMBER() OVER (ORDER BY dist) AS r
+  FROM (SELECT id, embedding <=> $2 AS dist
+        FROM chunks ORDER BY embedding <=> $2 LIMIT 100) t
+)
+SELECT id,
+       COALESCE(1.0 / (60 + s.r), 0) + COALESCE(1.0 / (60 + d.r), 0) AS rrf
+FROM sparse s FULL OUTER JOIN dense d USING (id)
+ORDER BY rrf DESC
+LIMIT 100;   -- bu 100 aday reranker'a gider
+```
+
+Notlar: Dense alt sorgusu `ORDER BY ... LIMIT` biçiminde yazıldığı için HNSW indeksini kullanabilir; pencere fonksiyonu dış sorguda kalır. `turkish` yapılandırması Snowball kök bulucusunu kullanır; "İ/ı" küçük harf dönüşümünün veritabanı yerel ayarına (locale) bağlı olduğunu kendi verinde test et.
+
+### 4.2 Başlangıç reçetesi (küçük ekip, etiketli veri yok)
+
+| Karar | Varsayılan | Ne zaman değiştir? |
+|---|---|---|
+| Sparse | BM25 / Postgres `turkish` tsvector | Kod/kimlik ağırlıklı korpusta ayrıca trigram ekle |
+| Dense | Çok dilli embedding (ör. Qwen3-Embedding-0.6B, İngilizce görev talimatıyla) | Recall@100 hedefin altındaysa daha büyük model |
+| Füzyon | RRF, k = 60, liste başına 100 aday | 20–50 etiketli soru olunca CC (α) dene |
+| Reranker | Cross-encoder, üst 100 aday (barındırılan API'de faturalama birimine eşit) | p95 aşılıyorsa 25–30 adaya in |
+| Modele giden | 5–20 parça | Cevap kalitesi ölçümüne göre |
+| Güvenlik ağı | Reranker'a sert zaman aşımı; aşılırsa füzyon sırası | — |
+| Ölçüm | Bölüm 9'daki ablation tablosu | Her model/parametre değişikliğinde |
 
 ---
 
@@ -215,7 +257,7 @@ Seçim kuralı: zaten Postgres kullanıyorsan ve korpus birkaç milyon parçanı
 
 | Sağlayıcı | Faturalama birimi | Liste fiyatı (Aralık 2026) | Dikkat |
 |---|---|---|---|
-| Cohere Rerank 3.5 | "Search": 1 sorgu + en fazla 100 doküman | OpenRouter listesinde sağlayıcıya göre arama başına 0,001–0,002 $ | Sorgu dahil 500 token'ı aşan doküman otomatik bölünür, her parça ayrı doküman sayılır |
+| Cohere Rerank 3.5 | "Search": 1 sorgu + en fazla 100 doküman | OpenRouter listesinde arama başına 0,002 $ | Sorgu dahil 500 token'ı aşan doküman otomatik bölünür, her parça ayrı doküman sayılır |
 | Voyage rerank-3 | Token: (sorgu token × doküman sayısı) + doküman token toplamı | 1M token başına 0,05 $ (rerank-3-lite: 0,02 $); ilk 200M token ücretsiz | Uzun sorgu her dokümanla çarpılır |
 | Lokal Qwen3-Reranker-0.6B | GPU saati | Donanım maliyeti | Ücretsiz ama kapasite planlaması ve operasyon yükü sende |
 
@@ -241,9 +283,9 @@ Aday sayısı kaldıracı: Cohere'de 100 ve 101 aday arasındaki fark faturayı 
 | BM25 + ANN (paralel) | Genellikle on milisaniyeler; ikisi paralel çalıştığı için toplam ≈ yavaş olanı | ANN parametreleri (ef, nprobe), liste boyu |
 | Füzyon | İhmal edilebilir (bellek içi sıralama) | — |
 | Cross-encoder | Aday sayısıyla **doğrusal** büyür | Aday sayısı, parça uzunluğu, model boyu, batch |
-| Barındırılan API | Ağ + kuyruk; OpenRouter, Cohere Rerank 3.5 için yaklaşık 0,15 s ortalama gecikme raporlar | Bölge, zaman aşımı, yedek yol |
+| Barındırılan API | Ağ + kuyruk; gecikme bölgeye ve sağlayıcıya göre değişir, kendi bölgende p95 ölç | Bölge, zaman aşımı, yedek yol |
 
-Temsili bir saha ölçümü (1M parça, tek A10 GPU, 500 sorgu; yazar "kesin değil, şekil olarak okuyun" uyarısıyla): ilk aşama tek başına nDCG 0,58; bge-reranker-v2-m3 ile top-100 → 0,71 (p50 ≈ 140 ms, p95 ≈ 320 ms); top-25 → 0,69 (p50 ≈ 45 ms, p95 ≈ 110 ms); ColBERT → 0,70 (≈ 35 / 90 ms); LLM rerank top-50 → 0,72 (≈ 700 / 1900 ms). Okuma: **en büyük sıçrama "reranker yok → herhangi bir reranker"** geçişidir; top-100'den top-25'e inmek 2 nDCG puanına karşılık gecikmeyi ~3 kat düşürür; LLM rerank kalitede az farkla kazanır, gecikmede bir büyüklük mertebesi kaybeder.
+Temsili bir saha ölçümü (birincil kaynak değildir; bir blog yazısından, 1M parça, tek A10 GPU, 500 sorgu; yazar "kesin değil, şekil olarak okuyun" uyarısıyla): ilk aşama tek başına nDCG 0,58; bge-reranker-v2-m3 ile top-100 → 0,71 (p50 ≈ 140 ms, p95 ≈ 320 ms); top-25 → 0,69 (p50 ≈ 45 ms, p95 ≈ 110 ms); ColBERT → 0,70 (≈ 35 / 90 ms); LLM rerank top-50 → 0,72 (≈ 700 / 1900 ms). Okuma: **en büyük sıçrama "reranker yok → herhangi bir reranker"** geçişidir; top-100'den top-25'e inmek 2 nDCG puanına karşılık gecikmeyi ~3 kat düşürür; LLM rerank kalitede az farkla kazanır, gecikmede bir büyüklük mertebesi kaybeder.
 
 Üretim kalıbı: reranker çağrısına **sert zaman aşımı** koy (ör. p95 hedefinin altında) ve aşılırsa füzyon sırasıyla devam et. Kalite biraz düşer ama arama kutusu asla donmaz.
 
@@ -279,17 +321,14 @@ Temsili bir saha ölçümü (1M parça, tek A10 GPU, 500 sorgu; yazar "kesin de�
 
 ---
 
-## 10. Sonraki Tur İçin Notlar (Tur 3)
+## 10. Doğrulama Notu (Tur 3)
 
-- [ ] Kaynakları birincil kaynaklardan doğrula: BEIR makalesi (ColBERT ve cross-encoder kazanç oranları), MIRACL hibrit sayıları, Qwen3 model kartı skorları, Cohere/Voyage güncel fiyat sayfaları.
-- [ ] Temsili gecikme tablosunu birincil kaynak sayılmayacak şekilde etiketli tut veya daha sağlam bir ölçümle değiştir.
-- [ ] Fazlalığı buda: Bölüm 2 ve 6.2 arasındaki tekrarları birleştir; final hedefi okunabilir uzunluk.
-- [ ] Postgres hibrit RRF için kısa, çalışır SQL örneği ekle (tsvector + pgvector, `turkish` yapılandırması).
-- [ ] "Başlangıç reçetesi" kutusu: küçük ekip için varsayılan yığın ve parametreler.
+Şu sayılar bu turda birincil kaynaklardan yeniden kontrol edildi: Contextual Retrieval hata oranları (%5,7 → %3,7 → %2,9 → %1,9) ve 1,02 $ / milyon belge token'ı; BEIR ortalama farkları (DPR −%47,7, ColBERT +%2,5, BM25 + cross-encoder +%11); MIRACL ortalamaları (0,393 / 0,415 / 0,578); Qwen3-Reranker MTEB-R ve MMTEB-R skorları ile Qwen3-Embedding-8B'nin 70,58 skoru; Voyage rerank-3 (0,05 $ / 1M token, 200M ücretsiz) ve Cohere "search unit" tanımı. Bölüm 7.3'teki gecikme rakamları temsili bir blog ölçümüdür; kendi donanımında yeniden ölçülmeden kapasite planlamasında kullanılmamalı. Fiyatlar Aralık 2026 itibarıyladır ve değişebilir.
 
 ---
 
-## Kaynaklar (Tur 3'te doğrulanacak)
+## Kaynaklar
+
 
 - Anthropic — Introducing Contextual Retrieval: https://www.anthropic.com/research/contextual-retrieval
 - Cormack, Clarke, Büttcher (2009) — Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods, SIGIR: https://dl.acm.org/doi/10.1145/1571941.1572114
@@ -302,7 +341,9 @@ Temsili bir saha ölçümü (1M parça, tek A10 GPU, 500 sorgu; yazar "kesin de�
 - Cohere — Pricing (Rerank search tanımı): https://cohere.com/pricing
 - OpenRouter — Cohere Rerank v3.5 fiyat ve gecikme: https://openrouter.ai/cohere/rerank-v3.5/pricing
 - Voyage AI — Pricing (rerankers): https://docs.voyageai.com/docs/pricing
-- Rerankers and the Latency Budget (temsili ölçüm, DEV Community): https://dev.to/gabrielanhaia/rerankers-and-the-latency-budget-when-cross-encoders-are-worth-it-3efc
-- Thakur ve ark. (2021) — BEIR, NeurIPS Datasets & Benchmarks (özet: https://www.azcunadynamics.com/blog/beir-benchmark)
+- Rerankers and the Latency Budget (temsili ölçüm, birincil kaynak değil; DEV Community): https://dev.to/gabrielanhaia/rerankers-and-the-latency-budget-when-cross-encoders-are-worth-it-3efc
+- Thakur ve ark. (2021) — BEIR, NeurIPS Datasets & Benchmarks (arXiv:2104.08663): https://arxiv.org/abs/2104.08663
+- Zhang ve ark. (2022) — Making a MIRACL (arXiv:2210.09984): https://arxiv.org/abs/2210.09984
+- Qwen3-Reranker-0.6B model kartı: https://huggingface.co/Qwen/Qwen3-Reranker-0.6B
 - Zhang ve ark. (2025) — Qwen3 Embedding (arXiv:2506.05176) ve model deposu: https://github.com/QwenLM/Qwen3-Embedding
 - pgvector-python — hibrit arama RRF örneği: https://github.com/pgvector/pgvector-python/tree/master/examples/hybrid_search
