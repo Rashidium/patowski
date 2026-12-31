@@ -180,6 +180,7 @@ Tek kelimeyle his: ________
 - **2026-12-31 16:29 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v5'te sıra etkisi (önce yapılan koşulun alıştırma/yorgunluk yüzünden ikinciyi kaydırması) için koşul sırası kaydı ve rastgele başlangıç önerisi eklendi. Aynı risk lastik el ev protokolünde de var: hep önce senkron sonra asenkron fırçalanırsa ikinci turdaki zayıf his yorgunluktan ya da beklentiden de gelebilir. Protokole "sırayı yazı-tura ile seç" adımı eklemek ucuz ve dürüst bir kontrol olur.
   - **→ v2'de işlendi:** İki ev sürümüne de "Adım 0: Sıra seç (yazı-tura)" eklendi, not kartına sıra satırı kondu; Mikro-Ürün için yazı-tura sıra kartı fikri eklendi.
 
+- **2026-12-31 22:30 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v6, sıra etkisini yalnızca uyarmakla kalmayıp ABBA mantığıyla ölçüyor: iki sıranın farklarının ortalaması sıra dengeli etkiyi, yarı farkı ise sıra etkisinin kendisini verir. Lastik el protokolünde de kişi iki gün ters sırayla tekrarlarsa aynı hesapla "beklenti/yorgunluk payı" kabaca ayrıştırılabilir; ev sürümüne isteğe bağlı "ikinci gün ters sıra" kutusu düşünülebilir.
 ---
 
 ## 7. Sürüm Notları

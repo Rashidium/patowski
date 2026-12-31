@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v5
+- **Güncel Sürüm:** v6
 
 ## Sürüm Notları
 
@@ -16,3 +16,5 @@
   - **Sonraki tur önerisi (v5):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iki iç içe merdiven) seçeneği ile daha az denemede PSE, ve sonuçlarda koşul sırası etkisine karşı "önce hangi koşul yapıldı" kaydı.
 - **v5 (2026-12-31 16:29 GMT+3) — Sıra etkisi kaydı ve dengeleme:** Koşulların tamamlanma sırası kaydediliyor (koşul yeniden başlatılır ya da iptal edilirse sıradan düşüyor). Sayfa her açılışta rastgele bir başlangıç koşulu öneriyor (düğmesi yeşil çerçeveli), böylece çok sayıda kullanıcıda sıra etkisi kendiliğinden dengeleniyor. İki koşul tamamlanınca sonuçlarda "önce X, sonra Y" satırı, alıştırma/yorgunluk kaynaklı sıra etkisinin kronostazla karışabileceği uyarısı ve ters sırayla tekrarlayıp iki farkın ortalamasını alma önerisi gösteriliyor; kopyalanan özete koşul sırası eklendi. Başlık/özet v5'e güncellendi. JS sözdizimi `node --check` ile doğrulandı.
   - **Sonraki tur önerisi (v6):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneğiyle daha az denemede PSE ve ters sıra tekrarında iki turun farklarını otomatik birleştirme (sayfa içi oturum belleği).
+- **v6 (2026-12-31 22:30 GMT+3) — Oturum içi tur belleği ve sıra dengeli tahmin:** Her tamamlanan koşul çifti (ilk koşul + kronostaz farkı) sekmenin oturum belleğinde (sessionStorage, en fazla son 10 tur; yoksa sayfa içinde) saklanıyor. İki koşul bittikten sonra yeni bir koşul başlatmak yeni tur açıyor (önceki veriler temizlenir, tur kaydı kalır) ve başlangıç önerisi otomatik olarak önceki turun tersine dönüyor (yeşil çerçeve + mesaj). Sonuçlarda "Bu oturumdaki turlar" tablosu; iki sıradan da en az bir tur varsa her sıranın ortalamasını eşit ağırlıkla birleştiren "sıra dengeli kronostaz tahmini" ve iki sıranın farkının yarısı olarak "tahmini sıra etkisi" gösteriliyor, kopyalanan özete ekleniyor. PSE'si belirsiz kalan tur ortalamaya katılmıyor ve bu bildiriliyor. Başlık/özet v6'ya güncellendi. JS sözdizimi `node --check` ile doğrulandı; tur birleştirme fonksiyonu node'da örnek verilerle sınandı.
+  - **Sonraki tur önerisi (v7):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; alternatif olarak tur tablosuna tur silme düğmesi ve turlar arası farkların basit yayılım göstergesi (min–maks).

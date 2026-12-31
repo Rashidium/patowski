@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Durmuş Saat Testi (v5)</title>
-<meta name="description" content="Durmuş Saat Testi v5: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v5: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
+<title>Durmuş Saat Testi (v6)</title>
+<meta name="description" content="Durmuş Saat Testi v6: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v6: oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
 <style>
   :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
   *{box-sizing:border-box}
@@ -83,15 +83,23 @@ const MAX_DEV=50; // ms: ilk rakamın gerçek süresi hedeften bu kadar saparsa 
 const $=id=>document.getElementById(id);
 const data={sac:[],fix:[]};
 let order=[]; // koşulların tamamlanma sırası (sıra etkisi kaydı)
-const SUGGEST=Math.random()<0.5?"sac":"fix"; // sıra etkisini dengelemek için rastgele önerilen başlangıç
+const RKEY="durmus-saat-turlar"; // yalnızca bu sekmenin oturum belleği
+let rounds=[];
+try{rounds=JSON.parse(sessionStorage.getItem(RKEY)||"[]");if(!Array.isArray(rounds))rounds=[];
+  rounds=rounds.filter(r=>r&&(r.first==="sac"||r.first==="fix")&&typeof r.diff==="number"&&isFinite(r.diff)).slice(-10);}catch(err){rounds=[];}
+function saveRounds(){try{sessionStorage.setItem(RKEY,JSON.stringify(rounds));}catch(err){/* oturum belleği yoksa yalnızca bu sayfada tut */}}
+let pairDone=false; // iki koşul tamamlandıysa bir sonraki başlangıç yeni tur açar
+// Sıra etkisini dengelemek için önerilen başlangıç: önceki turun tersi, ilk turda rastgele.
+let suggest=rounds.length?(rounds[rounds.length-1].first==="sac"?"fix":"sac"):(Math.random()<0.5?"sac":"fix");
 let frameMs=null; // ölçülen kare süresi (ms)
 const BOOT=600; // bootstrap yeniden örnekleme sayısı
 let cond=null,queue=[],total=0,current=null,phase="idle",rafId=0,lastAct=0,history=[],lastMeasured=null,devs=[];
 const touch=matchMedia("(pointer:coarse)").matches;
 let actx=null;
 
-$("msg").innerHTML="Başlamak için deneme sayısını ve bir koşulu seç. Sıra etkisini dengelemek için bu sefer önerilen başlangıç: <b>"+condName(SUGGEST)+"</b>.";
-$(SUGGEST==="sac"?"startSac":"startFix").style.borderColor="#6c6";
+$("msg").innerHTML="Başlamak için deneme sayısını ve bir koşulu seç. Sıra etkisini dengelemek için bu sefer önerilen başlangıç: <b>"+condName(suggest)+"</b>"+(rounds.length?" (önceki turun tersi)":"")+".";
+function markSuggest(){$("startSac").style.borderColor=suggest==="sac"?"#6c6":"";$("startFix").style.borderColor=suggest==="fix"?"#6c6":"";}
+markSuggest();
 
 window.addEventListener("error",e=>{
   $("feedback").className="warn";
@@ -155,11 +163,13 @@ function showReady(){
 function startCondition(c){
   if(phase==="running"||phase==="answer")return;
   const reps=parseInt($("reps").value,10)||3;
+  const newRound=pairDone;
+  if(pairDone){data.sac=[];data.fix=[];order=[];devs=[];pairDone=false;}
   cond=c;queue=[];for(let r=0;r<reps;r++)queue=queue.concat(DURS);shuffle(queue);
   total=queue.length;history=[];data[c]=[];dropOrder(c);
   $("controls").style.display="none";$("progress").style.display="block";$("result").innerHTML="";
   $("fix").style.visibility=c==="sac"?"visible":"hidden";
-  $("clock").textContent="–";feedback("");
+  $("clock").textContent="–";feedback(newRound?"Yeni tur başladı; önceki turun farkı oturum belleğinde saklı.":"");
   showReady();
   $("stage").focus({preventScroll:true});
 }
@@ -270,6 +280,14 @@ function finishCondition(){
   dropOrder(cond);order.push(cond);
   const other=cond==="sac"?"fix":"sac";
   $("msg").textContent=data[other].length?"İki koşul da tamamlandı. Sonuçlar aşağıda.":"Koşul tamamlandı. Şimdi diğer koşulu dene ve sonuçları karşılaştır.";
+  if(order.length===2&&data.sac.length&&data.fix.length){
+    pairDone=true;
+    const a=pse(data.fix).pse,s=pse(data.sac).pse;
+    if(a!==null&&s!==null){rounds.push({first:order[0],diff:Math.round(a-s)});rounds=rounds.slice(-10);saveRounds();}
+    else $("msg").textContent+=" PSE'lerden biri belirsiz kaldığı için bu tur oturum ortalamasına eklenmedi.";
+    suggest=order[0]==="sac"?"fix":"sac";markSuggest();
+    $("msg").textContent+=" Sıra etkisini dengelemek için bir sonraki turu önce "+condName(suggest)+" ile başlat; iki sıranın sonucu otomatik birleştirilir.";
+  }
   beep(880);
   cond=null;
   showResults();
@@ -302,10 +320,14 @@ function chartSVG(res){
 let summaryText="";
 function showResults(){
   const conds=["sac","fix"].filter(c=>data[c].length);
-  if(!conds.length){$("result").innerHTML="";summaryText="";return;}
+  if(!conds.length){
+    const rs=roundsBlock();
+    $("result").innerHTML=rs.h?rs.h+"<div class='row'><button id='copy'>Sonuçları kopyala</button></div>":"";
+    summaryText=rs.lines.join("\n");if(rs.h)$("copy").onclick=copyResults;return;
+  }
   let h="<div class='tablewrap'><table><tr><th>İlk rakam</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
   const out={},res={};
-  const lines=["Durmuş Saat Testi (v5) sonuçları"],boots={};
+  const lines=["Durmuş Saat Testi (v6) sonuçları"],boots={};
   for(const c of conds){
     const r=pse(data[c]);out[c]=r.pse;res[c]=r;
     boots[c]=bootPSE(data[c]);r.ci=r.pse===null?null:bootCI(boots[c]);
@@ -330,7 +352,7 @@ function showResults(){
     lines.push("Kronostaz tahmini (Sabit PSE - Sıçrayış PSE): "+diff+" ms"+(dci?" (%95 GA "+Math.round(dci[0])+" ile "+Math.round(dci[1])+")":""));
     if(order.length===2){
       const first=order[0],second=order[1];
-      h+="<p><small><b>Koşul sırası:</b> önce "+condName(first)+", sonra "+condName(second)+". İkinci koşulda alıştırma (sayaca alışma) ya da yorgunluk yargıları kaydırabilir. Bu bir sıra etkisidir ve kronostazla karışabilir. Deneyi bir kez de ters sırayla (önce "+condName(second)+") tekrarlayıp iki farkın ortalamasını almak bu etkiyi büyük ölçüde dengeler.</small></p>";
+      h+="<p><small><b>Koşul sırası:</b> önce "+condName(first)+", sonra "+condName(second)+". İkinci koşulda alıştırma (sayaca alışma) ya da yorgunluk yargıları kaydırabilir. Bu bir sıra etkisidir ve kronostazla karışabilir. Deneyi bir kez de ters sırayla (önce "+condName(second)+") tekrarlayıp iki farkın ortalamasını almak bu etkiyi büyük ölçüde dengeler; sayfa iki sıranın sonucunu aşağıdaki tur tablosunda otomatik birleştirir.</small></p>";
       lines.push("Koşul sırası: "+condName(first)+" -> "+condName(second));
     }
   }else if(conds.some(c=>out[c]==null)){
@@ -341,6 +363,7 @@ function showResults(){
     h+="<p><small>Zamanlama kalitesi: ilk rakamın ölçülen süresi hedeften ortalama "+mad.toFixed(1)+" ms saptı (ekran yenileme hızına bağlı; "+(frameMs?"bu ekranda bir kare ≈ "+frameMs.toFixed(1)+" ms":"60 Hz'de bir kare ≈ 16,7 ms")+"; ortalama sapmanın yarım kare civarında olması normaldir). "+MAX_DEV+" ms'den fazla sapan denemeler otomatik tekrarlandı.</small></p>";
     lines.push("Ortalama zamanlama sapması: "+mad.toFixed(1)+" ms"+(frameMs?" | ekran ≈ "+Math.round(1000/frameMs)+" Hz":""));
   }
+  {const rs=roundsBlock();h+=rs.h;for(const l of rs.lines)lines.push(l);}
   h+="<div class='row'><button id='copy'>Sonuçları kopyala</button></div>";
   h+="<p><small>Arka plan: Yarrow ve ark. (2001, <i>Nature</i>) laboratuvarda sakkadın hemen ardından görülen ilk sayacın belirgin biçimde uzun algılandığını gösterdi; beyin sakkad sırasındaki bulanık boşluğu yeni görüntüyü geriye doğru uzatarak dolduruyor olabilir. Bu tarayıcı sürümünde göz hareketi ölçülmüyor; sayaç başlattığın anda (+ kaybolurken) başlıyor, bu yüzden etki laboratuvardakinden küçük ya da gürültülü çıkabilir. Dikey telefon ekranında sıçrayış mesafesi kısa olduğundan etki daha da küçük olabilir; mümkünse yatay ekran veya bilgisayar kullan.</small></p>";
   h+="<p><small>Güven aralığı nasıl hesaplanıyor? Her süre düzeyindeki yanıtların "+BOOT+" kez yerine koyarak yeniden örneklenip PSE'nin her seferinde yeniden bulunmasıyla (bootstrap). Bu, az denemeyle ölçülen bir PSE'nin ne kadar oynak olabileceğini gösterir; 10 denemelik hızlı turda aralığın geniş çıkması beklenir.</small></p>";
@@ -348,6 +371,31 @@ function showResults(){
   $("result").innerHTML=h;
   summaryText=lines.join("\n");
   $("copy").onclick=copyResults;
+}
+
+// Oturum turları: her tamamlanan koşul çifti {ilk koşul, kronostaz farkı} olarak saklanır.
+// İki sıra da varsa her sıranın ortalaması eşit ağırlıkla birleştirilir (sıra dengeli tahmin);
+// iki sıranın farkının yarısı, koşulların sırasının sonucu ne kadar kaydırdığının kaba tahminidir.
+function roundsBlock(){
+  if(!rounds.length)return {h:"",lines:[]};
+  const other=c=>c==="sac"?"fix":"sac";
+  let h="<h3 style='font-size:1rem;text-align:center'>Bu oturumdaki turlar</h3><div class='tablewrap'><table><tr><th>Tur</th><th>Sıra</th><th>Kronostaz farkı</th></tr>";
+  rounds.forEach((r,i)=>{h+="<tr><td>"+(i+1)+"</td><td>"+condName(r.first)+" → "+condName(other(r.first))+"</td><td>"+r.diff+" ms</td></tr>";});
+  h+="</table></div>";
+  const lines=["Oturum turları: "+rounds.map((r,i)=>(i+1)+") "+condName(r.first)+" önce: "+r.diff+" ms").join("; ")];
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const sf=rounds.filter(r=>r.first==="sac").map(r=>r.diff),ff=rounds.filter(r=>r.first==="fix").map(r=>r.diff);
+  if(sf.length&&ff.length){
+    const ms=mean(sf),mf=mean(ff),bal=Math.round((ms+mf)/2),oe=Math.round((ms-mf)/2);
+    h+="<p><b>Sıra dengeli kronostaz tahmini: "+bal+" ms</b> (önce Sıçrayış yapılan "+sf.length+" turun ortalaması "+Math.round(ms)+" ms, önce Sabit Bakış yapılan "+ff.length+" turun ortalaması "+Math.round(mf)+" ms; iki sıraya eşit ağırlık verildi).</p>";
+    h+="<p><small>Tahmini sıra etkisi: ±"+Math.abs(oe)+" ms. Bu, iki sıradaki farkların ayrılığının yarısıdır: sıfıra yakınsa hangi koşulla başladığın sonucu pek değiştirmemiş; büyükse alıştırma ya da yorgunluk sonucu kaydırıyor demektir ve tek turluk sonuçlara temkinli bakmak gerekir. Sıra dengeli tahmin bu kaymayı iki yönde eşit sayıp birbirine götürür.</small></p>";
+    lines.push("Sıra dengeli kronostaz tahmini: "+bal+" ms | tahmini sıra etkisi: ±"+Math.abs(oe)+" ms");
+  }else{
+    const need=sf.length?"fix":"sac";
+    h+="<p><small>Sıra dengeli tahmin için bir turu da önce "+condName(need)+" ile tamamla; iki sıranın farkları burada otomatik birleştirilecek.</small></p>";
+  }
+  h+="<p><small>Turlar yalnızca bu sekmenin oturum belleğinde tutulur (en fazla son 10 tur); sekme kapanınca silinir ve hiçbir yere gönderilmez.</small></p>";
+  return {h,lines};
 }
 
 function copyResults(){
