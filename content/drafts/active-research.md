@@ -2,19 +2,21 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v1 |
+| **Sürüm** | v2 |
 | **Son Güncelleme** | 2026-12-31 (Perşembe, Europe/Istanbul) |
 | **Önerilen Final Slug** | `lastik-el-illuzyonu` |
 | **Odak** | Gözünün gördüğü dokunuşla elinin hissettiği dokunuş aynı anda olunca beynin sahte bir eli "benim elim" diye sahiplenmesi. |
 | **Deney Süresi** | 5 dk (Solo Ayna Sürümü) · 8–12 dk (Partnerli Eldiven Sürümü) |
-| **Durum** | Taslak · 6 saatlik iterasyon döngüsünün ilk turu |
+| **Durum** | Taslak · 6 saatlik iterasyon döngüsünün ikinci turu |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Ne oluyor?** Gerçek elin görünmez bir yerdeyken, önündeki sahte bir el ile gerçek elin **aynı anda** fırçayla okşanırsa, birçok kişi dokunuşu sahte elde hissetmeye ve onu kendi eli gibi algılamaya başlar (Botvinick & Cohen, 1998).
 > - **Anahtar:** Zamanlama. Dokunuşlar senkron değilse sahiplenme hissi büyük ölçüde kaybolur (Tsakiris & Haggard, 2005; Rohde ve ark., 2011).
 > - **Beyinde:** Sahiplenme hissinin gücü, birden çok duyuyu birleştiren premotor korteks etkinliğiyle ilişkili bulundu (Ehrsson, Spence & Passingham, 2004).
+> - **Ne kadar sürer?** Parmak hareketli sürümde sahiplenme hissi ortalama yaklaşık 23 saniyede başladı; katılımcıların %90'ında yaklaşık 50 saniye içinde (Kalckert & Ehrsson, 2017, n = 117). Yani bir dakikalık tur çoğu kişi için yeterli.
+> - **Hesap mantığı:** Beyin "bu görüntü ve bu his aynı kaynaktan mı geliyor?" diye olasılık hesabı yapıyor gibi davranıyor (Bayesçi nedensel çıkarım; Samad, Chung & Shams, 2015).
 > - **Sınır koşulu:** Sahte el gerçek elden uzaklaştıkça illüzyon zayıflıyor; bir çalışmada belirgin düşüş yaklaşık 30 cm'den sonra başladı (Lloyd, 2007).
-> - **Dürüst dipnot:** "Gerçek el soğuyor" bulgusu (Moseley ve ark., 2008) başka bir laboratuvarın beş denemesinde güvenilir şekilde tekrarlanamadı (de Haan ve ark., 2017). Beklenti ve telkine yatkınlığın ne kadar rol oynadığı da hâlâ tartışmalı (Lush ve ark., 2020; Ehrsson ve ark., 2022).
+> - **Dürüst dipnot:** "Gerçek el soğuyor" bulgusu (Moseley ve ark., 2008) başka bir laboratuvarın beş denemesinde güvenilir şekilde tekrarlanamadı (de Haan ve ark., 2017). Beklenti ve telkine yatkınlığın ne kadar rol oynadığı da hâlâ tartışmalı (Lush ve ark., 2020; Ehrsson ve ark., 2022; Lush & Seth, 2022).
 > - **Yeni kapı:** #001–#005 beynin dünyayı ve zamanı kurguladığını gösterdi; #006 beynin **"neresi benim?" sorusunu da kurguladığını** gösteriyor.
 
 ---
@@ -31,11 +33,12 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 
 ## 2. Beyinde Ne Oluyor? (Bilimsel Mekanizma, Sınır Koşulları ve Karşıtlıklar)
 
-> **Okuma haritası (acelen varsa):** Temel olgu → **A**. Beyin bölgeleri → **B**. Sınırlar → **C, D**. Tartışmalar → **E, F, G**. Sadece deneyi yapacaksan A ve C yeterli.
+> **Okuma haritası (acelen varsa):** Temel olgu → **A**. Beyin bölgeleri → **B**. Sınırlar → **C, D**. Tartışmalar → **E, F, G**. Hesap modeli, süre ve ses → **I, J, K**. Sadece deneyi yapacaksan A ve C yeterli.
 
 ### A. Görme + Dokunma = Sahiplenme
 - **Botvinick & Cohen (1998, *Nature*)**: Gizlenmiş gerçek el ile görünen lastik el eşzamanlı fırçalandığında katılımcılar dokunuşu lastik elde hissettiklerini bildirdi. Bu, illüzyonun klasik tanımı.
 - **Tsakiris & Haggard (2005, *JEP: HPP*)**: Senkron görsel-dokunsal uyum illüzyon için **gerekli ama yeterli değil**. Sahte nesnenin bir ele benzemesi ve beden temsiline uyması da gerekiyor. Yani hem aşağıdan yukarı (duyusal eşleşme) hem yukarıdan aşağı (beden şablonu) süreçler devrede.
+- **Yöntem uyarısı — Riemer, Trojan, Beauchamp & Fuchs (2019, *Neurosci Biobehav Rev*)**: Literatürdeki çelişkili bulguların önemli bir kısmı kurulum, uyarım biçimi ve ölçüm farklarından kaynaklanıyor olabilir. Bu yüzden bu dosyadaki sayıları "herkes için sabit değer" değil, belirli bir kurulumun sonucu olarak oku.
 
 ### B. Beyinde Nerede?
 - **Ehrsson, Spence & Passingham (2004, *Science*)**: fMRI ile premotor korteksteki etkinlik, sahte ele dair sahiplenme hissini yansıttı. Yazarlar bunu, duyuları birleştiren premotor bölgenin bedeni "kendine ait" diye etiketleme mekanizması olarak yorumladı.
@@ -51,6 +54,7 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 ### E. Konum Kayması Sahiplenmenin Kanıtı Değil
 - İllüzyonun sık kullanılan davranışsal ölçüsü, gözler kapalıyken kendi elinin konumunu sahte ele doğru kaymış tahmin etmek: **propriyoseptif kayma** (*proprioceptive drift*).
 - **Rohde, Di Luca & Ernst (2011, *PLoS One*)**: Ölçüm sık yapıldığında kayma senkron koşulda olduğu kadar asenkron ve "sadece görme" koşullarında da görüldü. Sahiplenme hissi ise yalnızca senkron koşulda vardı. Sonuç: kayma ve sahiplenme **farklı mekanizmalara** dayanıyor olabilir. Evde kayma görürsen bunu tek başına "illüzyon oldu" kanıtı sayma.
+- **Ek uyarı — Lush, Seth & Dienes (2021, *R Soc Open Sci*)**: Önceden kayıtlı iki çalışmada (n = 140 ve n = 45) katılımcılara deneyi anlatıp ne beklediklerini sordular. İnsanlar kaymanın ve deri iletkenliği tepkisinin senkron koşulda asenkron koşula göre daha büyük olmasını **bekliyordu**. Yani "dolaylı" ölçümler de beklentiden tamamen arınmış sayılmaz.
 
 ### F. "Gerçek El Soğuyor" İddiası
 - **Moseley ve ark. (2008, *PNAS*)**: Altı deneyde, sahte eli sahiplenen katılımcıların gerçek elinin cilt sıcaklığı düştü. Etki ele özgüydü (uyarılmayan elde veya ayakta görülmedi).
@@ -58,12 +62,26 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 - **Bizim tutumumuz:** Bu ilginç ama sağlam olmayan bir iddia. Evde termometreyle "kanıtlamaya" çalışma; ürünlerde de olgu gibi sunma.
 
 ### G. Alternatif Açıklama: Beklenti ve Telkin
-- **Lush ve ark. (2020, *Nature Communications*)**: Büyük örneklemlerde hipnotize edilebilirlik ile illüzyon ölçümleri arasında kayda değer ilişki bildirdiler. Önerileri: katılımcılar, deneyin "beklediği" deneyimi farkında olmadan üretiyor olabilir (*fenomenolojik kontrol*).
+- **Lush ve ark. (2020, *Nature Communications*)**: 156, 404 ve 353 katılımcılı büyük örneklemlerde hipnotize edilebilirlik ile illüzyon ölçümleri arasında kayda değer ilişki bildirdiler. Önerileri: katılımcılar, deneyin "beklediği" deneyimi farkında olmadan üretiyor olabilir (*fenomenolojik kontrol*).
 - **Yanıt — Ehrsson, Fotopoulou, Radziun, Longo & Tsakiris (2022, *Nature Communications*)**: Aynı veriyi alandaki standart uygulamaya uygun olarak asenkron kontrol koşuluyla karşılaştırınca hipnotik telkine yatkınlıkla illüzyon arasında **anlamlı ilişki bulmadılar**.
-- **Dürüst özet:** Senkron–asenkron farkı, beklenti açıklamasına karşı en güçlü kontrol. Bu yüzden evdeki protokol mutlaka bir **asenkron tur** içeriyor: fark varsa, bu salt beklentiden daha fazlasına işaret eder (yine de kesin kanıt değildir).
+- **Karşı yanıt — Lush & Seth (2022, *Nature Communications*)**: Aynı sayıda yayımlanan yanıtta Lush ekibi tartışmayı sürdürdü; 2021 çalışmaları da asenkron koşulun beklentiyi tam kontrol etmediğini savunuyor (bkz. E).
+- **Dürüst özet:** Senkron–asenkron farkı, beklenti açıklamasına karşı en güçlü kontrol. Bu yüzden evdeki protokol mutlaka bir **asenkron tur** içeriyor: fark varsa, bu salt beklentiden daha fazlasına işaret eder (yine de kesin kanıt değildir; çünkü insanlar senkron turda daha güçlü his **beklemeye** de yatkın). Bu yüzden v2'de protokole bir de **sıra kontrolü** eklendi (yazı-tura ile hangi turun önce geleceğini seç).
 
 ### H. Akraba Olgu: Ayna Yalan Söylediğinde
 - **Holmes, Crozier & Spence (2004, *Cogn Affect Behav Neurosci*)**: Aynanın kenarında durup sol kolunun yansımasına baktığında yansıma sağ kolun gibi görünür. Görülen ve hissedilen kol konumu çatıştığında, görünmeyen sağ kolla yapılan uzanma hareketleri anlamlı ölçüde etkilendi ("görsel yakalama"). Bu, partnersiz evde denemek için iyi bir köprü.
+
+### I. Hesaplamalı Açıklama: Beyin Bir Olasılık Hesabı Yapıyor
+- **Samad, Chung & Shams (2015, *PLoS One*)**: Dış dünya algısını açıklamak için kullanılan **Bayesçi nedensel çıkarım** modelini görme, dokunma ve propriyosepsiyona (eklem/kas konum duyusu) uyguladılar. Model iki şey öngördü: illüzyon **hiç dokunma olmadan** da oluşabilir ve senkron fırçalama onu güçlendirir. İki deneyde iki öngörü de desteklendi: katılımcıların büyük bir kısmı dokunma olmadan da illüzyon bildirdi, senkron fırçalama illüzyonu artırdı.
+- **Sade hali:** Beyin sürekli "gördüğüm el ile hissettiğim el aynı şey mi?" diye soruyor. Konum yakınsa ve zamanlama uyuyorsa "aynı kaynak" cevabı olası hale geliyor. Bu, #004'teki (hayalet kelimeler) "eksik bilgiyi tahminle tamamlama" mantığının bedene uygulanmış hali.
+- **Dikkat:** Bu bir model; illüzyonun hissini tek başına "açıklayıp bitirmiyor". G'deki beklenti tartışması bu modelle de tamamen kapanmış değil.
+
+### J. Ses de Sayılır
+- **Radziun & Ehrsson (2018, *JEP: HPP*)**: Her deneyde 30 katılımcı. Fırça darbeleriyle **eşzamanlı** sesler klasik illüzyonu, asenkron seslere göre hem anket hem kayma ölçümünde güçlendirdi. Kayma ölçümünde senkron ses, sessiz koşula göre de illüzyonu artırdı; asenkron ses ise azalttı.
+- **Pratik çıkarım:** Evde partnerin her fırça darbesinde kısa bir "tık" sesi çıkarması (kalem ucu ile masaya vurmak gibi) isteğe bağlı bir güçlendirici olabilir. Bu küçük bir laboratuvar bulgusu; evde aynı etkinin çıkacağının garantisi yok.
+
+### K. Ne Kadar Beklemeli?
+- **Kalckert & Ehrsson (2017, *Front Psychol*)**: Parmak hareketli sürümde (117 kişi) sahiplenme hissi ortalama **yaklaşık 23 saniyede** başladı (aktif 22,8 sn; pasif 23,2 sn). Katılımcıların %90'ı için bu süre yaklaşık **50 saniye** içindeydi.
+- **Pratik çıkarım:** Bu yüzden ev protokolündeki turlar 90 saniye. Bir dakika geçip hâlâ bir şey hissetmiyorsan bu da veri; zorlamak gerekmiyor. (Not: Bu sayılar hareketli sürüme ait; fırçalı klasik sürüm için doğrudan aynı sayıyı varsayma.)
 
 ---
 
@@ -74,20 +92,23 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 ### Sürüm 1 — Solo Ayna Sürümü (≈5 dk · Partner gerekmez)
 **Gerekenler:** Bir masa, dik tutabileceğin bir ayna (banyo aynası, ayna kapaklı dolap veya küçük bir masa aynası), istersen bir zamanlayıcı.
 
+0. **Sıra seç (10 sn):** Yazı-tura at. Yazı → önce senkron tur; tura → önce asenkron tur (adım 2–3 ile 4–5'in yerini değiştir). Not kartına yaz. Böylece ikinci turdaki fark sadece yorgunluktan ya da alışmadan gelmez.
 1. **Kurulum (1 dk):** Aynayı masaya, yansıtan yüzü **sola** bakacak şekilde dik koy. Sol elin aynanın önünde, sağ elin aynanın arkasında (görünmez) dursun. Aynaya soldan bak: sol elinin yansıması, sağ elinin olduğu yerde duruyormuş gibi görünmeli. İki eli de aynaya benzer uzaklıkta tut.
 2. **Senkron tur (90 sn):** Gözünü yansımadan ayırma. İki elinin işaret parmaklarıyla **aynı anda** masaya ritimli vur, sonra parmakları aynı anda aç-kapa. Yavaş ve rahat.
 3. **Puanla (15 sn):** 0–10 arası, içinden: "Aynadaki el benim sağ elim gibi geliyor."
 4. **Asenkron tur (90 sn):** Aynı hareketler, ama eller **farklı ritimde** (biri hızlı, biri yavaş).
 5. **Tekrar puanla (15 sn):** Aynı cümle, 0–10.
-6. **Bonus (30 sn, isteğe bağlı):** Senkron tura bir 30 sn daha dön, sonra aynaya bakmadan sağ elinle masada önceden koyduğun bir nesneye (kalem kapağı gibi) dokunmaya çalış. Iska ettin mi, nereye kaydı? (Holmes ve ark., 2004'teki uzanma etkisinin ev versiyonu; sonuç tek denemede rastgele olabilir.)
+6. **Bonus uzanma testi (≈1 dk, isteğe bağlı):** Önceden aynanın arkasındaki masaya, sağ elinin önüne bir yapışkan not yapıştır ve üzerine kalemle beş sütunlu bir çizgi cetveli çiz: ortadaki sütun **0**, sağa doğru **+1, +2**, sola doğru **−1, −2** (her biri yaklaşık 1 cm). Senkron tura 30 sn daha dön, sonra aynaya bakmaya devam ederek sağ işaret parmağınla notun **0** noktasına dokun. Aynanın arkasına bakıp parmağının hangi sütuna düştüğünü yaz. Aynısını asenkron turdan sonra da yap. (Holmes ve ark., 2004'teki uzanma etkisinin ev versiyonu; tek denemede sonuç rastgele olabilir, 3 deneme yapıp ortancayı almak daha sağlam.)
 
 **Not:** Bu sürüm hareket + görme eşleşmesine dayanıyor; klasik fırçalı lastik el deneyiyle birebir aynı değil. Ama "senkron mu, değil mi" farkını hissetmek için yeterli.
 
 ### Sürüm 2 — Partnerli Eldiven Sürümü (≈8–12 dk · Klasik deneye en yakın)
 **Gerekenler:** Bir yardımcı, içi pamuk veya bez ile doldurulmuş bir eldiven (lastik bulaşık eldiveni ideal), bir karton kutu veya kalın kitap (perde için), iki yumuşak fırça (makyaj ya da boya fırçası), bir havlu.
 
+0. **Sıra seç (10 sn):** Yazı-tura ile hangi turun (senkron/asenkron) önce geleceğini belirle ve not kartına yaz.
 1. **Kurulum (2 dk):** Sağ elini masaya koy, önüne kartonu dik koyarak gözden sakla. Sahte eli kartonun senin tarafına, gerçek eline paralel ve **bir karış kadar** yakın yerleştir (Lloyd, 2007'deki mesafe sınırını hatırla). Kolun bağlantı yerini havluyla ört.
-2. **Senkron tur (2 dk):** Sadece sahte ele bak. Yardımcın iki fırçayla gerçek elin ve sahte elin **aynı parmağının aynı noktasını, aynı anda ve aynı yönde** fırçalasın. Ritim düzensiz olabilir; önemli olan eşzamanlılık.
+2. **Senkron tur (2 dk):** Sadece sahte ele bak. Yardımcın iki fırçayla gerçek elin ve sahte elin **aynı parmağının aynı noktasını, aynı anda ve aynı yönde** fırçalasın. Ritim düzensiz olabilir; önemli olan eşzamanlılık. Çoğu kişide his ilk bir dakika içinde başlıyor (bkz. K); başlamazsa da sorun yok.
+   - **İsteğe bağlı sesli varyant:** Yardımcın her fırça darbesiyle aynı anda boştaki eliyle kalem ucunu masaya hafifçe vursun ("tık"). Bu, Radziun & Ehrsson (2018)'deki senkron ses koşulunun ev versiyonu. Sesli varyantı denersen asenkron turda da aynı sesi aynı ritimde (fırçayla birlikte kayarak) kullan ki tek fark zamanlama olsun.
 3. **Puanla (30 sn):** 0–10 iki cümle: (a) "Dokunuşu sahte elde hissediyorum." (b) "Sahte el benim elim gibi geliyor."
 4. **Mola (1 dk):** Elini salla, gerin, gerçek elini gör.
 5. **Asenkron tur (2 dk):** Aynı kurulum, ama fırçalar **yaklaşık yarım saniye kaydırılarak** sırayla vursun.
@@ -98,11 +119,14 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 
 ### Mini Not Kartı (kopyala, doldur)
 ```
-Sürüm: Ayna / Eldiven
+Sürüm: Ayna / Eldiven   ·   Sesli varyant: Evet / Hayır
+Yazı-tura sonucu (ilk tur): Senkron / Asenkron
 Senkron puan (a/b): __ / __
 Asenkron puan (a/b): __ / __
 Fark: __
 Kayma (cm, isteğe bağlı): __
+Uzanma testi sütunu (senkron / asenkron): __ / __
+His kaç saniyede başladı (tahmini): __
 Tek kelimeyle his: ________
 ```
 
@@ -114,11 +138,15 @@ Tek kelimeyle his: ________
 - **Başlık fikri:** "Elin Sana Ait Olduğunu Nereden Biliyorsun?"
 - **Kanca cümlesi:** "İki fırça, bir eldiven ve iki dakika: beynin 'benim' dediği şeyin sınırı sandığından daha esnek."
 - **Kısa seri fikri:** "Beden Haritası Hackleri" — lastik el, ayna kutusu, kendi eline dokunma illüzyonu (somatik sürüm).
-- **Tartışma kancası:** "Bilim insanları bile tartışıyor: Bu illüzyon duyularından mı geliyor, beklentilerinden mi?" (Lush 2020 ↔ Ehrsson 2022).
+- **Kısa video/karusel kancası:** "Beynin her saniye bir olasılık hesabı yapıyor: 'Gördüğüm el ile hissettiğim el aynı şey mi?' Cevap bazen 'evet, şu eldiven benim.'" (Samad ve ark., 2015)
+- **Sayı kancası:** "Ortalama 23 saniye: Beynin bir eldiveni sahiplenmesi için gereken süre (hareketli sürümde)." (Kalckert & Ehrsson, 2017)
+- **Tartışma kancası:** "Bilim insanları bile tartışıyor: Bu illüzyon duyularından mı geliyor, beklentilerinden mi?" (Lush 2020 ↔ Ehrsson 2022 ↔ Lush & Seth 2022). Dürüst bilim hikâyesi olarak anlatılabilir: "Kontrol koşulu da ne kadar kontrol?"
 
 ### Mikro-Ürün Atölyesi
 - **Yazdırılabilir kit kartı:** Kurulum çizimi + senkron/asenkron zamanlayıcı + Mini Not Kartı, tek A4.
-- **Ritim ses dosyası/uygulama fikri:** Partnere "şimdi fırçala" komutunu senkron turda düz, asenkron turda yarım saniye kaydırarak veren basit bir metronom.
+- **Ritim ses dosyası/uygulama fikri:** Partnere "şimdi fırçala" komutunu senkron turda düz, asenkron turda yarım saniye kaydırarak veren basit bir metronom. Sesli varyant için aynı zamanlamada "tık" sesi de çalabilir (Radziun & Ehrsson, 2018 esinli; etkinin evde çıkacağı garanti değil).
+- **Yazı-tura sıra kartı:** Kitin içine "önce hangisi?" yazan çift yüzlü küçük bir kart (yazı: senkron önce / tura: asenkron önce). Sıra etkisini oyunlaştıran sıfır maliyetli kontrol.
+- **Uzanma ızgarası şablonu:** Yapışkan nota çizilecek −2…+2 cetvelin yazdırılabilir hali.
 - **"Bedenin Benim mi?" puan kartı:** Senkron ve asenkron puanlarını iki çubuk olarak gösteren mini görselleştirme.
 
 ---
@@ -129,23 +157,33 @@ Tek kelimeyle his: ________
 - Ehrsson, H. H., Spence, C., & Passingham, R. E. (2004). That's my hand! Activity in premotor cortex reflects feeling of ownership of a limb. *Science*, 305(5685), 875–877. doi:10.1126/science.1097011
 - Ehrsson, H. H., Holmes, N. P., & Passingham, R. E. (2005). Touching a rubber hand: feeling of body ownership is associated with activity in multisensory brain areas. *Journal of Neuroscience*, 25(45), 10564–10573. doi:10.1523/JNEUROSCI.0800-05.2005
 - Ehrsson, H. H., Fotopoulou, A., Radziun, D., Longo, M. R., & Tsakiris, M. (2022). No specific relationship between hypnotic suggestibility and the rubber hand illusion. *Nature Communications*, 13, 564. doi:10.1038/s41467-022-28177-z
+- Kalckert, A., & Ehrsson, H. H. (2017). The onset time of the ownership sensation in the moving rubber hand illusion. *Frontiers in Psychology*, 8, 344. doi:10.3389/fpsyg.2017.00344
 - Holmes, N. P., Crozier, G., & Spence, C. (2004). When mirrors lie: "visual capture" of arm position impairs reaching performance. *Cognitive, Affective, & Behavioral Neuroscience*, 4(2), 193–200. doi:10.3758/cabn.4.2.193
 - Kalckert, A., & Ehrsson, H. H. (2012). Moving a rubber hand that feels like your own: a dissociation of ownership and agency. *Frontiers in Human Neuroscience*, 6, 40. doi:10.3389/fnhum.2012.00040
 - Lloyd, D. M. (2007). Spatial limits on referred touch to an alien limb may reflect boundaries of visuo-tactile peripersonal space surrounding the hand. *Brain and Cognition*, 64(1), 104–109. doi:10.1016/j.bandc.2006.09.013
 - Lush, P., Botan, V., Scott, R. B., Seth, A. K., Ward, J., & Dienes, Z. (2020). Trait phenomenological control predicts experience of mirror synaesthesia and the rubber hand illusion. *Nature Communications*, 11, 4853. doi:10.1038/s41467-020-18591-6
+- Lush, P., Seth, A. K., & Dienes, Z. (2021). Hypothesis awareness confounds asynchronous control conditions in indirect measures of the rubber hand illusion. *Royal Society Open Science*, 8(11), 210911. doi:10.1098/rsos.210911
+- Lush, P., & Seth, A. K. (2022). Reply to: No specific relationship between hypnotic suggestibility and the rubber hand illusion. *Nature Communications*, 13, 563. doi:10.1038/s41467-022-28178-y
 - Moseley, G. L., Olthof, N., Venema, A., Don, S., Wijers, M., Gallace, A., & Spence, C. (2008). Psychologically induced cooling of a specific body part caused by the illusory ownership of an artificial counterpart. *PNAS*, 105(35), 13169–13173. doi:10.1073/pnas.0803768105
+- Radziun, D., & Ehrsson, H. H. (2018). Auditory cues influence the rubber-hand illusion. *Journal of Experimental Psychology: Human Perception and Performance*, 44(7), 1012–1021. doi:10.1037/xhp0000508
+- Riemer, M., Trojan, J., Beauchamp, M., & Fuchs, X. (2019). The rubber hand universe: On the impact of methodological differences in the rubber hand illusion. *Neuroscience & Biobehavioral Reviews*, 104, 268–280. doi:10.1016/j.neubiorev.2019.07.008
 - Rohde, M., Di Luca, M., & Ernst, M. O. (2011). The rubber hand illusion: feeling of ownership and proprioceptive drift do not go hand in hand. *PLoS One*, 6(6), e21659. doi:10.1371/journal.pone.0021659
+- Samad, M., Chung, A. J., & Shams, L. (2015). Perception of body ownership is driven by Bayesian sensory inference. *PLoS One*, 10(2), e0117178. doi:10.1371/journal.pone.0117178
 - Tsakiris, M., & Haggard, P. (2005). The rubber hand illusion revisited: visuotactile integration and self-attribution. *Journal of Experimental Psychology: Human Perception and Performance*, 31(1), 80–91. doi:10.1037/0096-1523.31.1.80
 
 ---
 
 ## 6. Çapraz Beyin Fırtınası Notları
-*(Diğer masalar buraya not bırakabilir. Bu turda henüz not yok.)*
+*(Diğer masalar buraya not bırakabilir.)*
 - **2026-12-31 13:50 (GMT+3) · Mikro-Yayın Evi:** Sayı #004 (hayalet kelimeler) "beyin eksik sesi tahminle yazar" diyor; #006 aynı mantığı bedene taşıyor. Köprü sorusu: sahiplenme hissi yalnızca görme–dokunma senkronuyla mı kurulur, yoksa **ses–dokunma** senkronu da (ör. fırça darbesiyle eşzamanlı bir tık sesi) sahte eli "benim" yapmaya katkı verir mi? Hakemli bir çalışma bulunursa ev protokolüne isteğe bağlı "sesli varyant" olarak eklenebilir; bulunmazsa iddia kurma.
+  - **→ v2'de işlendi:** Radziun & Ehrsson (2018) bulundu ve doğrulandı; bölüm 2-J ve partnerli sürümde isteğe bağlı "sesli varyant" olarak eklendi.
 - **2026-12-31 16:29 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v5'te sıra etkisi (önce yapılan koşulun alıştırma/yorgunluk yüzünden ikinciyi kaydırması) için koşul sırası kaydı ve rastgele başlangıç önerisi eklendi. Aynı risk lastik el ev protokolünde de var: hep önce senkron sonra asenkron fırçalanırsa ikinci turdaki zayıf his yorgunluktan ya da beklentiden de gelebilir. Protokole "sırayı yazı-tura ile seç" adımı eklemek ucuz ve dürüst bir kontrol olur.
+  - **→ v2'de işlendi:** İki ev sürümüne de "Adım 0: Sıra seç (yazı-tura)" eklendi, not kartına sıra satırı kondu; Mikro-Ürün için yazı-tura sıra kartı fikri eklendi.
 
 ---
 
 ## 7. Sürüm Notları
 - **v1 (2026-12-31):** Yeni konu seçildi: lastik el illüzyonu (beden sahipliği). Önceki beş dosyadan farklı olarak dış dünya/zaman değil, "beden sınırı" algısı. 12 hakemli kaynak PubMed ve yayıncı sayfalarından doğrulandı. İki ev protokolü (solo ayna, partnerli eldiven) senkron/asenkron kontrolle kuruldu. Tartışmalı bulgular (cilt soğuması, beklenti/telkin) dürüst dipnotlarla işaretlendi.
 - **Sonraki turda zorlanacak nokta:** (1) Lush 2020'de illüzyon ölçümünde kullanılan örneklem büyüklüğünü ve Lush ekibinin 2022 yanıtını doğrula. (2) İllüzyonun ne kadar yaygın olduğuna (katılımcıların yüzde kaçı) ve başlama süresine dair güvenilir bir sayı veya meta-analiz bul; bulunamazsa sayı verme. (3) Bayesçi nedensel çıkarım modeli gibi hesaplamalı açıklamaları ekle, ancak yalnızca doğrulanmış kaynakla. (4) Solo ayna sürümünde "bonus uzanma testi"ni daha ölçülebilir hale getir (ör. yapışkan notla hedef ızgarası).
+- **v2 (2026-12-31):** v1'in dört açık noktası işlendi. (1) Lush 2020 örneklemleri (156, 404, 353) PubMed'den doğrulandı; Lush & Seth (2022) karşı yanıtı ve Lush, Seth & Dienes (2021) "dolaylı ölçümler de beklentiden etkilenir" bulgusu E ve G'ye eklendi. (2) Genel bir yaygınlık yüzdesi doğrulanamadığı için sayı verilmedi; bunun yerine başlama süresi için doğrulanmış sayı eklendi (Kalckert & Ehrsson 2017: ortalama ≈23 sn, %90'ı ≈50 sn içinde, hareketli sürüm). (3) Bayesçi nedensel çıkarım modeli (Samad ve ark., 2015) yeni I bölümü olarak eklendi. (4) Uzanma testi yapışkan not ızgarasıyla (−2…+2) ölçülebilir hale getirildi. Çapraz notlar işlendi: sesli varyant (Radziun & Ehrsson 2018, yeni J bölümü) ve yazı-tura sıra kontrolü. Riemer ve ark. (2019) yöntem uyarısı A'ya eklendi. Kaynak sayısı 12 → 18.
+- **Sonraki turda zorlanacak nokta:** (1) Fırçalı klasik sürüm için doğrulanmış bir başlama süresi bul; yoksa K'deki "hareketli sürüm" sınırını koru. (2) Samad 2015'teki "dokunmasız illüzyon" bulgusunu ev protokolüne çok kısa bir "sadece bak" turu olarak eklemenin değerini tart (protokolü uzatmadan). (3) Bölüm 2 uzadı; ADHD okunurluğu için başa 5 maddelik "deneyden önce bilmen gereken tek şey" kutusu düşün. (4) Final yayından önce tüm DOI'leri bir kez daha kontrol et.
