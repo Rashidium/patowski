@@ -4,11 +4,9 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v3 (Tur 3 — kaynak doğrulama, budama, final yayın hazırlığı) |
-| **Son Güncelleme** | 2026-12-31 |
-| **Önerilen Final Slug** | hybrid-search-rrf-reranking |
+| **Yayın Tarihi** | 2026-12-31 |
 | **Odak** | RAG mimarileri · hibrit arama (sparse + dense) · rank fusion · reranking · contextual retrieval · geri getirme token ekonomisi |
-| **Durum** | Final adayı — kaynaklar birincil kaynaklardan doğrulandı; 18:00 finaline hazır |
+| **Seviye** | Orta–İleri · RAG ve arama altyapısı mühendisliği |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** Embedding (dense) arama anlamı iyi yakalar ama `TS-999` gibi hata kodlarını, ürün kodlarını, özel isimleri ve nadir terimleri kaçırabilir. BM25 ise tam tersini yapar: kelimeyi bulur, eş anlamlıyı bulamaz.
@@ -203,7 +201,7 @@ Notlar: Dense alt sorgusu `ORDER BY ... LIMIT` biçiminde yazıldığı için HN
 
 ---
 
-## 5. Ne Zaman Gerekmez?
+## 5. Ne Zaman Gerekmez? (Hızlı Eleme)
 
 - **Bilgi tabanı küçükse:** Anthropic, 200.000 token'dan (~500 sayfa) küçük bir bilgi tabanının doğrudan prompt'a konabileceğini, prompt caching ile bunun hızlı ve ucuz olduğunu not eder. RAG kurmadan önce "her şeyi bağlama koy + önbellekle" seçeneğini değerlendir.
 - **Sorgular tamamen kod/kimlik araması ise:** Sadece BM25 (veya düz `LIKE`/trigram) yeterli olabilir.
@@ -321,14 +319,40 @@ Temsili bir saha ölçümü (birincil kaynak değildir; bir blog yazısından, 1
 
 ---
 
-## 10. Doğrulama Notu (Tur 3)
+## 10. Üretim Kontrol Listesi
 
-Şu sayılar bu turda birincil kaynaklardan yeniden kontrol edildi: Contextual Retrieval hata oranları (%5,7 → %3,7 → %2,9 → %1,9) ve 1,02 $ / milyon belge token'ı; BEIR ortalama farkları (DPR −%47,7, ColBERT +%2,5, BM25 + cross-encoder +%11); MIRACL ortalamaları (0,393 / 0,415 / 0,578); Qwen3-Reranker MTEB-R ve MMTEB-R skorları ile Qwen3-Embedding-8B'nin 70,58 skoru; Voyage rerank-3 (0,05 $ / 1M token, 200M ücretsiz) ve Cohere "search unit" tanımı. Bölüm 7.3'teki gecikme rakamları temsili bir blog ölçümüdür; kendi donanımında yeniden ölçülmeden kapasite planlamasında kullanılmamalı. Fiyatlar Aralık 2026 itibarıyladır ve değişebilir.
+### Ne zaman kullanmalı?
+
+- Sorgularda kodlar, ürün/hata kimlikleri, özel isimler veya nadir teknik terimler doğal dil sorularıyla karışık geliyor — tek başına dense ya da tek başına BM25 birini kaçırıyor.
+- Çok dilli (ör. Türkçe soru, İngilizce doküman) veya Türkçe gibi eklemeli bir dilde arama yapılıyor; MIRACL'deki gibi iki yöntemin hataları örtüşmüyor.
+- Bilgi tabanı tek bir prompt'a sığmayacak kadar büyük (≈200K token üzeri) ve büyümeye devam ediyor.
+- Doğru parça genellikle ilk 50–100 adayda var ama ilk 5'e giremiyor — reranker'ın tam olarak çözdüğü sorun.
+- Parçalar bağlamsız okunduğunda anlamını yitiriyor (finansal raporlar, sözleşmeler, uzun teknik dokümanlar) — contextual retrieval adayı.
+
+### Ne zaman kaçınmalı?
+
+- Bilgi tabanı küçük: önce "hepsini bağlama koy + prompt caching" (Rehber #001) seçeneğini dene.
+- Sorgular tamamen kimlik/kod araması: BM25 veya trigram tek başına yeterli; dense ve reranker yalnızca gecikme ekler.
+- p95 gecikme bütçesi çok dar (<100 ms) ve aday listesini küçültmek de yetmiyor: reranker'ı kaldır, yalnızca RRF ile kal.
+- Altın soru seti ve recall@K ölçümü yok: hangi katmanın işe yaradığını bilemezsin; önce değerlendirme altyapısını kur.
+- İlk aşama recall@100 düşük: reranker eklemek bunu düzeltmez; önce parçalama, tokenizer/analyzer ve embedding modelini düzelt.
+
+### Yayına alma kontrolleri
+
+- [ ] 50–200 gerçek sorudan oluşan altın set hazır; kod/kimlik, Türkçe ekli ve parafraz soruları dengeli.
+- [ ] Bölüm 9'daki ablation tablosu kendi verinle dolduruldu; her katman nDCG@10 kazancı ve p95 maliyetiyle gerekçelendirildi.
+- [ ] BM25 tarafında dile uygun analyzer (Türkçe için küçük harf/İ-ı dönüşümü ve kök bulma) seçildi ve test edildi.
+- [ ] RRF k değeri (varsayılan 60) ve her alt sorgunun aday sayısı (ör. 50–100) belgelendi; ağırlıklı skor füzyonu kullanılıyorsa skorlar normalize edildi.
+- [ ] Reranker'a giden aday sayısı ve maksimum parça uzunluğu gecikme bütçesine göre sınırlandı; reranker zaman aşımında RRF sırasına düşen bir yedek yol var.
+- [ ] Embedding ve reranker model sürümleri indeks meta verisinde; model değişince tam yeniden indeksleme planı hazır.
+- [ ] Contextual retrieval kullanılıyorsa bağlam üretimi prompt caching ile yapılıyor ve indeksleme maliyeti hesaplandı.
+- [ ] Panelde recall@K (örneklem), sıfır sonuçlu sorgular, reranker gecikmesi ve sorgu başına maliyet izleniyor.
 
 ---
 
-## Kaynaklar
+## Doğrulanmış Kaynaklar
 
+Aşağıdaki sayılar birincil kaynaklarda kontrol edilmiştir: Contextual Retrieval hata oranları (%5,7 → %3,7 → %2,9 → %1,9) ve 1,02 $ / milyon belge token'ı; BEIR ortalama farkları (DPR −%47,7, ColBERT +%2,5, BM25 + cross-encoder +%11); MIRACL ortalamaları (0,393 / 0,415 / 0,578); Qwen3-Reranker MTEB-R ve MMTEB-R skorları ile Qwen3-Embedding-8B'nin 70,58 skoru; Voyage rerank-3 (0,05 $ / 1M token, 200M ücretsiz) ve Cohere "search unit" tanımı. Bölüm 7.3'teki gecikme rakamları temsili bir blog ölçümüdür; kendi donanımında yeniden ölçülmeden kapasite planlamasında kullanılmamalı. Fiyatlar Aralık 2026 itibarıyladır ve değişebilir.
 
 - Anthropic — Introducing Contextual Retrieval: https://www.anthropic.com/research/contextual-retrieval
 - Cormack, Clarke, Büttcher (2009) — Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods, SIGIR: https://dl.acm.org/doi/10.1145/1571941.1572114
