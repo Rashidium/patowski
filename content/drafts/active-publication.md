@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v9** |
-| **Son Güncelleme** | 2026-12-31 13:50 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v10** |
+| **Son Güncelleme** | 2026-12-31 19:50 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v9 · İçerik dondurulmuş; künye doğrulama cilası (Warren & Warren 1970 sayfa aralığı JSTOR'a göre düzeltildi, Deutsch ve ark. 2019 künyesi yayıncı sayfasından teyit edildi) · Yayına hazır |
+| **Durum** | v10 · İçerik dondurulmuş; Bosker/MPI (2018) Laurel–Yanny bulguları birincil haber sayfasından teyit edildi · Yayına hazır |
 
 ---
 
@@ -169,6 +169,8 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **Doğrulama durumu (v8):** Fraser (2018) için araştırma grubunun rapor sayfası ve dergi özeti yeniden tarandı: uydurma "Adelaide bank account" ifadesi, polis transkriptindeki "at the start we made a pact" cümlesi ve önce ipucusuz ("cold") dinleme düzeni teyit edildi; araştırma dosyasındaki %100 (%68 kesinlikle + %32 sanırım) gövdeyle uyumlu. Kaydın uzunluğuna ("bir dakikalık") dair birincil bir kayıt bulunamadığı için ifade açılıştan çıkarıldı. Gövde ~1.690 kelime (Kaynaklar hariç).
 - **Sonraki turda zorlanacak noktalar (v8):** (1) Taslak yayımlanana kadar içerik dondurulmuş kalsın; yalnızca yazım. (2) Final kopyalamada gövde üst bilgi satırından Kaynaklar sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın. (3) Final dosya adı: `2027-01-01-hayalet-kelimeler.md`.
 
+- **Doğrulama durumu (v10):** Laurel/Yanny paragrafı MPI'nin 25 Mayıs 2018 tarihli birincil haber sayfasından yeniden okundu: 550 dinleyici, kaydın vocabulary.com'daki erkek sesli *laurel* telaffuzundan geldiğinin "supposedly" (aktarılıyor) diye verilmesi, >1000 Hz'in Yanny'ye, <1000 Hz'in Laurel'e yakın olması ve yüksek frekansları daha iyi duyan/ağırlık veren dinleyicinin Yanny'ye kayması teyit edildi. Gövdedeki "aktarılıyor" ihtiyatı kaynağın dilini doğru yansıtıyor; değişiklik gerekmedi. Gövde dondurulmuş kaldı.
+
 ## Sürüm Notu
 - **v0 — 2026-12-29 (GMT+3):** Sayı #003 yayımlandıktan sonra temiz şablon oluşturuldu.
 - **v1 — 2026-12-29 13:55 (GMT+3):** Konu seçildi: işitsel pareidolia ve hayalet kelimeler (#003'te verilen söz). Uydurma cümle deneyiyle (Fraser, 2018) açılan tam taslak yazıldı: fonemik onarım ve geriye dönük yazım (Warren; Leonard ve ark.), "ne net ne boş" eşiği (Nees & Phillips), telkin kilidi ve fonetik sınırı (Fraser ve ark., 2011; Vokey & Read), *Phantom Words* (Deutsch), sürpriz karşıtlık olarak sinüs dalgası konuşma, 3 dakikalık sıfır suçluluk deneyi. Temel iddialar birincil özetlerden ve araştırma grubunun açıklama sayfasından teyit edildi.
@@ -180,3 +182,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v7 — 2026-12-31 01:55 (GMT+3):** Yayın öncesi son içerik turu. "Kulak Bir Mikrofon Değil" bölümüne Warren deney çizgisinin somut cümlesi (*legislatures*'taki ilk s) ve yeni bir gerçek bulgu eklendi: Layton (1975), öksürüğün düz tondan daha fazla fonemik onarım ürettiğini gösterdi; bu, bölümün "mazeret" fikrini "inandırıcı mazeret"e keskinleştiriyor. Kaynakçaya Layton (1975) eklendi (DOI ile). Birincil kaynakta bulunamayan "20'de 19" sayısı bilinçli olarak dışarıda bırakıldı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v8 — 2026-12-31 07:55 (GMT+3):** Yayın öncesi doğruluk ve biçim cilası (içerik dondurulmuş, yeni iddia eklenmedi). Açılıştaki kaydın "bir dakikalık" olduğu ifadesi birincil kaynakta doğrulanamadığı için çıkarıldı; Fraser (2018) düzeni rapor sayfası ve özetten yeniden teyit edildi. Kaynakça, ekleme sırası yerine yazar soyadına göre alfabetik sıraya alındı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v9 — 2026-12-31 13:50 (GMT+3):** Yayın öncesi künye doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Warren & Warren (1970) *Scientific American* künyesi JSTOR kaydına göre düzeltildi: sayfa aralığı 30–36 değil **30–37** (Vol. 223, No. 6, Aralık 1970); kalıcı JSTOR bağlantısı eklendi. Deutsch, Dooley & Henthorn (2019) künyesi (JASA 146(4_Supplement), 3048) AIP yayıncı sayfasından teyit edildi. Kapanıştaki #005 köprüsü (durmuş saat) Araştırma Masası'nın güncel dosyasıyla uyumlu. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
+- **v10 — 2026-12-31 19:50 (GMT+3):** Yayın öncesi son doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Laurel/Yanny paragrafındaki tüm sayılar ve ihtiyat ifadeleri (550 dinleyici, 1.000 Hz eşiği, kaydın kaynağının "aktarılıyor" diye verilmesi) MPI birincil sayfasından teyit edildi. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
