@@ -85,10 +85,10 @@ Belge her parça için tekrar gönderildiğinden bu adım **prompt caching** ile
 
 | Doküman | BM25 sırası | Dense sırası | RRF katkısı | RRF skoru | Birleşik sıra |
 |---|---|---|---|---|---|
-| D1 | 1 | 5 | 1/61 + 1/65 = 0,01639 + 0,01538 | **0,03178** | 1 |
-| D2 | 3 | 2 | 1/63 + 1/62 = 0,01587 + 0,01613 | **0,03200** | — |
-| D3 | — | 1 | 1/61 | 0,01639 | — |
-| D4 | 2 | — | 1/62 | 0,01613 | — |
+| D1 | 1 | 5 | 1/61 + 1/65 = 0,01639 + 0,01538 | **0,03178** | 2 |
+| D2 | 3 | 2 | 1/63 + 1/62 = 0,01587 + 0,01613 | **0,03200** | 1 |
+| D3 | — | 1 | 1/61 | 0,01639 | 3 |
+| D4 | 2 | — | 1/62 | 0,01613 | 4 |
 
 Doğru sıralama: D2 (0,03200) > D1 (0,03178) > D3 (0,01639) > D4 (0,01613). **Ders:** İki listede de "iyi ama birinci değil" olan D2, yalnızca bir listede birinci olan D3'ü geçer. RRF **tutarlılığı ödüllendirir**. Bu, hem kelime hem anlam olarak ilgili parçaların öne çıkması demektir.
 
