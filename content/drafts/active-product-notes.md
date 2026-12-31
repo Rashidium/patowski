@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v2
+- **Güncel Sürüm:** v3
 
 ## Sürüm Notları
 
@@ -10,3 +10,5 @@
   - **Sonraki tur önerisi (v2):** Dokunmatik/mobil uyum (sayaç ve fiksasyonun dikey yerleşimi, büyük dokunma alanları), fiksasyon işaretinin kaybolmasıyla tetiklenen "sıçra" ipucu, deneme sayısı seçimi ve tuş tekrarlarına karşı kilit.
 - **v2 (2026-12-30 22:28 GMT+3) — Etkileşim, klavye/dokunmatik, mobil uyum:** Dikey dar ekranda fiksasyon üstte, sayaç altta (dikey sıçrayış); büyük dokunma alanları, deney alanına dokunarak başlatma, çift dokunma yakınlaştırması kapatıldı. Sıçrayış koşulunda + işaretinin kaybolması "şimdi sıçra" ipucu oldu ve sayaçla aynı anda tetikleniyor. Deneme sayısı seçimi (10/15/20), ilerleme çubuğu, tuş tekrarı (e.repeat) ve 250 ms çift basış kilidi, Enter ile başlatma, U ile son yanıtı geri alma, Esc ile koşulu iptal etme eklendi. Sekme gizlenirse yarım kalan deneme iptal edilip sıraya geri konuyor. Aynı koşul tekrar başlatılınca eski veri karışmıyor; "belirsiz" PSE için açıklama eklendi. Faz durumu (hazır/çalışıyor/yanıt) tek değişkene toplandı. JS sözdizimi `node --check` ile doğrulandı.
   - **Sonraki tur önerisi (v3):** Hafif ses cilası (isteğe bağlı tik sesi, sessiz mod varsayılan), sayaç geçişlerinde requestAnimationFrame ile kare hizalı zamanlama ve sapma ölçümü (gerçek süre kaydı), sonuç grafiği (psikometrik eğri, SVG), sonuçları kopyalama ve deneme başına geri bildirim.
+- **v3 (2026-12-31 04:40 GMT+3) — Görsel/ses cilası, hata kontrolü, geri bildirim:** Sayaç zamanlaması setTimeout yerine requestAnimationFrame ile kare hizalı yapıldı; fiksasyonun kaybolması ve "1" rakamı aynı karede çiziliyor, her rakamın gerçek başlangıç anı kaydediliyor. İlk rakam ya da referans rakamlar hedeften 50 ms'den fazla saparsa deneme güvenilmez sayılıp sıraya geri konuyor; sonuçlarda ortalama zamanlama sapması raporlanıyor. Sonuçlara SVG psikometrik eğri (iki koşul renkli, %50 çizgisi ve PSE işaretleri) ve "Sonuçları kopyala" düğmesi (pano API'si + yedek yöntem) eklendi. Deneme başına geri bildirim satırı (yanıt, sıra, ölçülen süre), isteğe bağlı onay sesi (varsayılan kapalı; rakamlarda tik yok, nedeni sayfada açıklandı), genel hata yakalayıcı eklendi. JS sözdizimi `node --check` ile doğrulandı.
+  - **Sonraki tur önerisi (v4):** Uyarlamalı merdiven (staircase) seçeneğiyle PSE'yi daha az denemeyle bulma, ekran yenileme hızını ölçüp gösterme ve PSE için basit bootstrap güven aralığı.
