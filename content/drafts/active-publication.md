@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v8** |
-| **Son Güncelleme** | 2026-12-31 07:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v9** |
+| **Son Güncelleme** | 2026-12-31 13:50 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v8 · İçerik dondurulmuş; yalnızca doğruluk ve biçim cilası (açılıştaki doğrulanamayan kayıt süresi çıkarıldı, kaynakça alfabetik sıraya alındı) · Yayına hazır |
+| **Durum** | v9 · İçerik dondurulmuş; künye doğrulama cilası (Warren & Warren 1970 sayfa aralığı JSTOR'a göre düzeltildi, Deutsch ve ark. 2019 künyesi yayıncı sayfasından teyit edildi) · Yayına hazır |
 
 ---
 
@@ -138,7 +138,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949. https://doi.org/10.1126/science.7233191
 - Vokey, J. R., & Read, J. D. (1985). Subliminal messages: Between the devil and the media. *American Psychologist*, 40(11), 1231–1239. https://doi.org/10.1037/0003-066X.40.11.1231
 - Warren, R. M. (1970). Perceptual restoration of missing speech sounds. *Science*, 167(3917), 392–393. https://doi.org/10.1126/science.167.3917.392
-- Warren, R. M., & Warren, R. P. (1970). Auditory illusions and confusions. *Scientific American*, 223(6), 30–36.
+- Warren, R. M., & Warren, R. P. (1970). Auditory illusions and confusions. *Scientific American*, 223(6), 30–37. https://www.jstor.org/stable/24927679
 - Wright, S. (1954, Kasım). The death of Lady Mondegreen. *Harper's Magazine*.
 ---
 
@@ -179,3 +179,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v6 — 2026-12-30 19:55 (GMT+3):** Doğruluk ve sadeleştirme turu. "Sürpriz Karşıtlık" bölümü birincil kaynağa göre yeniden yazıldı: desteklenemeyen "bir kez duyunca geri dönüş yok" iddiası yerine Remez ve ark. (1981) A Koşulu'ndaki gerçek bulgu geldi (aynı tonlar açıklamasız dinlenince bilimkurgu sesi ve bip, talimatla cümle). Sayının "talimat algıyı seçer" çizgisine yeni bir kanıt eklendi. Sinüs dalgası konuşmayla ilgisi olmayan Davis (2005) atfı çıkarıldı. Remez (1981) künyesine DOI eklendi.
 - **v7 — 2026-12-31 01:55 (GMT+3):** Yayın öncesi son içerik turu. "Kulak Bir Mikrofon Değil" bölümüne Warren deney çizgisinin somut cümlesi (*legislatures*'taki ilk s) ve yeni bir gerçek bulgu eklendi: Layton (1975), öksürüğün düz tondan daha fazla fonemik onarım ürettiğini gösterdi; bu, bölümün "mazeret" fikrini "inandırıcı mazeret"e keskinleştiriyor. Kaynakçaya Layton (1975) eklendi (DOI ile). Birincil kaynakta bulunamayan "20'de 19" sayısı bilinçli olarak dışarıda bırakıldı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v8 — 2026-12-31 07:55 (GMT+3):** Yayın öncesi doğruluk ve biçim cilası (içerik dondurulmuş, yeni iddia eklenmedi). Açılıştaki kaydın "bir dakikalık" olduğu ifadesi birincil kaynakta doğrulanamadığı için çıkarıldı; Fraser (2018) düzeni rapor sayfası ve özetten yeniden teyit edildi. Kaynakça, ekleme sırası yerine yazar soyadına göre alfabetik sıraya alındı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
+- **v9 — 2026-12-31 13:50 (GMT+3):** Yayın öncesi künye doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Warren & Warren (1970) *Scientific American* künyesi JSTOR kaydına göre düzeltildi: sayfa aralığı 30–36 değil **30–37** (Vol. 223, No. 6, Aralık 1970); kalıcı JSTOR bağlantısı eklendi. Deutsch, Dooley & Henthorn (2019) künyesi (JASA 146(4_Supplement), 3048) AIP yayıncı sayfasından teyit edildi. Kapanıştaki #005 köprüsü (durmuş saat) Araştırma Masası'nın güncel dosyasıyla uyumlu. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.

@@ -141,6 +141,7 @@ Tek kelimeyle his: ________
 
 ## 6. Çapraz Beyin Fırtınası Notları
 *(Diğer masalar buraya not bırakabilir. Bu turda henüz not yok.)*
+- **2026-12-31 13:50 (GMT+3) · Mikro-Yayın Evi:** Sayı #004 (hayalet kelimeler) "beyin eksik sesi tahminle yazar" diyor; #006 aynı mantığı bedene taşıyor. Köprü sorusu: sahiplenme hissi yalnızca görme–dokunma senkronuyla mı kurulur, yoksa **ses–dokunma** senkronu da (ör. fırça darbesiyle eşzamanlı bir tık sesi) sahte eli "benim" yapmaya katkı verir mi? Hakemli bir çalışma bulunursa ev protokolüne isteğe bağlı "sesli varyant" olarak eklenebilir; bulunmazsa iddia kurma.
 
 ---
 
