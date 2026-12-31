@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v7** |
-| **Son Güncelleme** | 2026-12-31 01:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v8** |
+| **Son Güncelleme** | 2026-12-31 07:55 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v7 · Warren deneyinin klasik cümlesi ve "mazeretin inandırıcılığı" bulgusu (Layton, 1975, tam metinden teyit) eklendi · Yayın öncesi son içerik turu; bundan sonra yalnızca yazım düzeltmesi |
+| **Durum** | v8 · İçerik dondurulmuş; yalnızca doğruluk ve biçim cilası (açılıştaki doğrulanamayan kayıt süresi çıkarıldı, kaynakça alfabetik sıraya alındı) · Yayına hazır |
 
 ---
 
@@ -17,7 +17,7 @@
 # Orada Olmayan Kelimeler
 *Duş suyunda adını duymak, bozuk bir kayıtta hiç söylenmemiş bir cümleyi işitmek: kulak bir mikrofon değil, eksik sesi tahminle yazan bir makine.*
 
-Bir dakikalık, cızırtılı, gizlice çekilmiş bir ses kaydı dinliyorsun. İnsanlar konuşuyor ama ne dedikleri seçilmiyor. Ardından biri sana kâğıda yazılmış tek bir cümle uzatıyor: kayıtta *"Adelaide bank account"* deniyor.
+Cızırtılı, gizlice çekilmiş bir ses kaydı dinliyorsun. İnsanlar konuşuyor ama ne dedikleri seçilmiyor. Ardından biri sana kâğıda yazılmış tek bir cümle uzatıyor: kayıtta *"Adelaide bank account"* deniyor.
 
 Kaydı yeniden açıyorsun. Ve işte orada — açık seçik.
 
@@ -125,22 +125,21 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 ---
 
 ## Kaynaklar
+- Chaya, L. (2023, 29 Haziran). Do you hear green needle or brainstorm? Why same audio sounds like two different words. *National Post*.
+- Deutsch, D. (2019). *Musical Illusions and Phantom Words: How Music and Speech Unlock Mysteries of the Brain*. Oxford University Press.
+- Deutsch, D., Dooley, K., & Henthorn, T. (2019). Phantom words are heard more frequently as coming from the right side of space. *Journal of the Acoustical Society of America*, 146(4_Supplement), 3048.
+- Fraser, H. (2018). 'Assisting' listeners to hear words that aren't there: Dangers in using police transcripts of indistinct covert recordings. *Australian Journal of Forensic Sciences*, 50(2), 129–139. https://doi.org/10.1080/00450618.2017.1340522
+- Fraser, H., Stevenson, B., & Marks, T. (2011). Interpretation of a crisis call: Persistence of a primed perception of a disputed utterance. *International Journal of Speech, Language and the Law*, 18(2), 261–292. https://doi.org/10.1558/ijsll.v18i2.261
+- Layton, B. (1975). Differential effects of two nonspeech sounds on phonemic restoration. *Bulletin of the Psychonomic Society*, 6(5), 487–490. https://doi.org/10.3758/BF03337545
+- Leonard, M. K., Baud, M. O., Sjerps, M. J., & Chang, E. F. (2016). Perceptual restoration of masked speech in human cortex. *Nature Communications*, 7, 13619. https://doi.org/10.1038/ncomms13619
+- Max Planck Institute for Psycholinguistics. (2018, 25 Mayıs). Laurel or Yanny? https://www.mpi.nl/news/laurel-or-yanny
+- McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature*, 264(5588), 746–748. https://doi.org/10.1038/264746a0
+- Nees, M. A., & Phillips, C. (2015). Auditory pareidolia: Effects of contextual priming on perceptions of purportedly paranormal and ambiguous auditory stimuli. *Applied Cognitive Psychology*, 29(1), 129–134. https://doi.org/10.1002/acp.3068
+- Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949. https://doi.org/10.1126/science.7233191
+- Vokey, J. R., & Read, J. D. (1985). Subliminal messages: Between the devil and the media. *American Psychologist*, 40(11), 1231–1239. https://doi.org/10.1037/0003-066X.40.11.1231
 - Warren, R. M. (1970). Perceptual restoration of missing speech sounds. *Science*, 167(3917), 392–393. https://doi.org/10.1126/science.167.3917.392
 - Warren, R. M., & Warren, R. P. (1970). Auditory illusions and confusions. *Scientific American*, 223(6), 30–36.
-- Leonard, M. K., Baud, M. O., Sjerps, M. J., & Chang, E. F. (2016). Perceptual restoration of masked speech in human cortex. *Nature Communications*, 7, 13619. https://doi.org/10.1038/ncomms13619
-- Nees, M. A., & Phillips, C. (2015). Auditory pareidolia: Effects of contextual priming on perceptions of purportedly paranormal and ambiguous auditory stimuli. *Applied Cognitive Psychology*, 29(1), 129–134. https://doi.org/10.1002/acp.3068
-- Fraser, H., Stevenson, B., & Marks, T. (2011). Interpretation of a crisis call: Persistence of a primed perception of a disputed utterance. *International Journal of Speech, Language and the Law*, 18(2), 261–292. https://doi.org/10.1558/ijsll.v18i2.261
-- Fraser, H. (2018). 'Assisting' listeners to hear words that aren't there: Dangers in using police transcripts of indistinct covert recordings. *Australian Journal of Forensic Sciences*, 50(2), 129–139. https://doi.org/10.1080/00450618.2017.1340522
-- Vokey, J. R., & Read, J. D. (1985). Subliminal messages: Between the devil and the media. *American Psychologist*, 40(11), 1231–1239. https://doi.org/10.1037/0003-066X.40.11.1231
 - Wright, S. (1954, Kasım). The death of Lady Mondegreen. *Harper's Magazine*.
-- Deutsch, D. (2019). *Musical Illusions and Phantom Words: How Music and Speech Unlock Mysteries of the Brain*. Oxford University Press.
-- Chaya, L. (2023, 29 Haziran). Do you hear green needle or brainstorm? Why same audio sounds like two different words. *National Post*.
-- Deutsch, D., Dooley, K., & Henthorn, T. (2019). Phantom words are heard more frequently as coming from the right side of space. *Journal of the Acoustical Society of America*, 146(4_Supplement), 3048.
-- McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature*, 264(5588), 746–748. https://doi.org/10.1038/264746a0
-- Max Planck Institute for Psycholinguistics. (2018, 25 Mayıs). Laurel or Yanny? https://www.mpi.nl/news/laurel-or-yanny
-- Layton, B. (1975). Differential effects of two nonspeech sounds on phonemic restoration. *Bulletin of the Psychonomic Society*, 6(5), 487–490. https://doi.org/10.3758/BF03337545
-- Remez, R. E., Rubin, P. E., Pisoni, D. B., & Carrell, T. D. (1981). Speech perception without traditional speech cues. *Science*, 212(4497), 947–949. https://doi.org/10.1126/science.7233191
-
 ---
 
 ## Yayın Hattı Notları (İç Not)
@@ -167,6 +166,9 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 ---
 - **Doğrulama durumu (v7):** Layton (1975) tam metni (Springer PDF) okundu: cümle *"The state governors met with their respective legislatures convening in the capital city"*, kesilen bölüm *legislatures* içindeki ilk "s" (200 ms), yöntem Warren & Obusek (1971) izlenerek; 69 katılımcı; öksürük tondan anlamlı biçimde daha fazla fonemik onarım üretti (p < .05), özette "önceki sonuçların aksine" diye belirtiliyor. Wikipedia'daki "20 kişiden 19'u fark etmedi" sayısı birincil kaynakta doğrulanamadığı için gövdeye alınmadı. Final dosyaya kopyalarken iç notlar ve Sürüm Notu çıkarılmalı.
 
+- **Doğrulama durumu (v8):** Fraser (2018) için araştırma grubunun rapor sayfası ve dergi özeti yeniden tarandı: uydurma "Adelaide bank account" ifadesi, polis transkriptindeki "at the start we made a pact" cümlesi ve önce ipucusuz ("cold") dinleme düzeni teyit edildi; araştırma dosyasındaki %100 (%68 kesinlikle + %32 sanırım) gövdeyle uyumlu. Kaydın uzunluğuna ("bir dakikalık") dair birincil bir kayıt bulunamadığı için ifade açılıştan çıkarıldı. Gövde ~1.690 kelime (Kaynaklar hariç).
+- **Sonraki turda zorlanacak noktalar (v8):** (1) Taslak yayımlanana kadar içerik dondurulmuş kalsın; yalnızca yazım. (2) Final kopyalamada gövde üst bilgi satırından Kaynaklar sonuna kadar alınsın; sürüm tablosu, Yayın Hattı Notları ve Sürüm Notu dışarıda kalsın. (3) Final dosya adı: `2027-01-01-hayalet-kelimeler.md`.
+
 ## Sürüm Notu
 - **v0 — 2026-12-29 (GMT+3):** Sayı #003 yayımlandıktan sonra temiz şablon oluşturuldu.
 - **v1 — 2026-12-29 13:55 (GMT+3):** Konu seçildi: işitsel pareidolia ve hayalet kelimeler (#003'te verilen söz). Uydurma cümle deneyiyle (Fraser, 2018) açılan tam taslak yazıldı: fonemik onarım ve geriye dönük yazım (Warren; Leonard ve ark.), "ne net ne boş" eşiği (Nees & Phillips), telkin kilidi ve fonetik sınırı (Fraser ve ark., 2011; Vokey & Read), *Phantom Words* (Deutsch), sürpriz karşıtlık olarak sinüs dalgası konuşma, 3 dakikalık sıfır suçluluk deneyi. Temel iddialar birincil özetlerden ve araştırma grubunun açıklama sayfasından teyit edildi.
@@ -176,3 +178,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v5 — 2026-12-30 13:50 (GMT+3):** Yeni gerçek örnek: Yanny/Laurel (2018). Bu kez seçimi gözün değil, kulağın frekans ağırlığının yaptığını gösteriyor (MPI, Bosker; 550 dinleyici). Warren (1970) paragrafı PubMed özetiyle birebir hizalandı (öksürüğün yer değiştirmesi ve sessiz boşluğun doğru yerde bulunması). Spot kısaltıldı. Kaynakçaya MPI (2018) eklendi. #005 köprüsü teyit edildi ve final kopyalama kuralı iç notlara yazıldı.
 - **v6 — 2026-12-30 19:55 (GMT+3):** Doğruluk ve sadeleştirme turu. "Sürpriz Karşıtlık" bölümü birincil kaynağa göre yeniden yazıldı: desteklenemeyen "bir kez duyunca geri dönüş yok" iddiası yerine Remez ve ark. (1981) A Koşulu'ndaki gerçek bulgu geldi (aynı tonlar açıklamasız dinlenince bilimkurgu sesi ve bip, talimatla cümle). Sayının "talimat algıyı seçer" çizgisine yeni bir kanıt eklendi. Sinüs dalgası konuşmayla ilgisi olmayan Davis (2005) atfı çıkarıldı. Remez (1981) künyesine DOI eklendi.
 - **v7 — 2026-12-31 01:55 (GMT+3):** Yayın öncesi son içerik turu. "Kulak Bir Mikrofon Değil" bölümüne Warren deney çizgisinin somut cümlesi (*legislatures*'taki ilk s) ve yeni bir gerçek bulgu eklendi: Layton (1975), öksürüğün düz tondan daha fazla fonemik onarım ürettiğini gösterdi; bu, bölümün "mazeret" fikrini "inandırıcı mazeret"e keskinleştiriyor. Kaynakçaya Layton (1975) eklendi (DOI ile). Birincil kaynakta bulunamayan "20'de 19" sayısı bilinçli olarak dışarıda bırakıldı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
+- **v8 — 2026-12-31 07:55 (GMT+3):** Yayın öncesi doğruluk ve biçim cilası (içerik dondurulmuş, yeni iddia eklenmedi). Açılıştaki kaydın "bir dakikalık" olduğu ifadesi birincil kaynakta doğrulanamadığı için çıkarıldı; Fraser (2018) düzeni rapor sayfası ve özetten yeniden teyit edildi. Kaynakça, ekleme sırası yerine yazar soyadına göre alfabetik sıraya alındı. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
