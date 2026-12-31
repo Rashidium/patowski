@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v3
+- **Güncel Sürüm:** v4
 
 ## Sürüm Notları
 
@@ -12,3 +12,5 @@
   - **Sonraki tur önerisi (v3):** Hafif ses cilası (isteğe bağlı tik sesi, sessiz mod varsayılan), sayaç geçişlerinde requestAnimationFrame ile kare hizalı zamanlama ve sapma ölçümü (gerçek süre kaydı), sonuç grafiği (psikometrik eğri, SVG), sonuçları kopyalama ve deneme başına geri bildirim.
 - **v3 (2026-12-31 04:40 GMT+3) — Görsel/ses cilası, hata kontrolü, geri bildirim:** Sayaç zamanlaması setTimeout yerine requestAnimationFrame ile kare hizalı yapıldı; fiksasyonun kaybolması ve "1" rakamı aynı karede çiziliyor, her rakamın gerçek başlangıç anı kaydediliyor. İlk rakam ya da referans rakamlar hedeften 50 ms'den fazla saparsa deneme güvenilmez sayılıp sıraya geri konuyor; sonuçlarda ortalama zamanlama sapması raporlanıyor. Sonuçlara SVG psikometrik eğri (iki koşul renkli, %50 çizgisi ve PSE işaretleri) ve "Sonuçları kopyala" düğmesi (pano API'si + yedek yöntem) eklendi. Deneme başına geri bildirim satırı (yanıt, sıra, ölçülen süre), isteğe bağlı onay sesi (varsayılan kapalı; rakamlarda tik yok, nedeni sayfada açıklandı), genel hata yakalayıcı eklendi. JS sözdizimi `node --check` ile doğrulandı.
   - **Sonraki tur önerisi (v4):** Uyarlamalı merdiven (staircase) seçeneğiyle PSE'yi daha az denemeyle bulma, ekran yenileme hızını ölçüp gösterme ve PSE için basit bootstrap güven aralığı.
+- **v4 (2026-12-31 10:45 GMT+3) — Güven aralığı ve ekran ölçümü:** Sayfa açılınca ~90 karenin ortanca aralığından ekran yenileme hızı ölçülüp denetim satırında gösteriliyor; 45 Hz altında güç tasarrufu uyarısı veriliyor, zamanlama kalitesi notu ölçülen kare süresine göre yazılıyor. Her koşulun PSE'si için 600 yeniden örneklemeli bootstrap %95 güven aralığı (tabloda, kopyalanan özette ve grafikte %50 çizgisi üzerinde yarı saydam bant) ve kronostaz farkı için güven aralığı eklendi; aralık sıfırı içeriyorsa "şans eseri olabilir" yorumu çıkıyor, yeniden örneklemelerin çoğunda PSE tanımsızsa aralık gösterilmiyor. Bootstrap yöntemi sayfada açıklandı. JS sözdizimi `node --check` ile doğrulandı; bootstrap fonksiyonları node'da örnek veriyle sınandı.
+  - **Sonraki tur önerisi (v5):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iki iç içe merdiven) seçeneği ile daha az denemede PSE, ve sonuçlarda koşul sırası etkisine karşı "önce hangi koşul yapıldı" kaydı.
