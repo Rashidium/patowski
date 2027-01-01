@@ -2,19 +2,18 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v2** |
-| **Son Güncelleme** | 2027-01-01 19:50 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v3** |
+| **Son Güncelleme** | 2027-01-02 01:55 (GMT+3 / Europe/Istanbul) |
+| **Okuma Süresi** | ~5 dk |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Salı, 5 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-05-durmus-saat.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #005 — Durmuş Saat İllüzyonu |
-| **Durum** | v2 · Kaynakça tamamlandı, dil sıkılaştırıldı |
+| **Durum** | v3 · Final biçimi hazır; son okuma bekliyor |
 
 ---
 
 Sayı #005
-
-*Üretim Çatısı · Mikro-Yayın Evi · Mini Bülten · Sayı #005 · 5 Ocak 2027 · ~5 dk okuma*
 
 # Durmuş Saat
 *Duvardaki saate göz attığın ilk anda saniye ibresi takılmış gibi durur: bozuk olan saat değil, beynin gözünü oynattığın anı sonradan yamalaması.*
@@ -42,11 +41,11 @@ Peki bu boşluklar nereye gidiyor? 2001'de **Kielan Yarrow ve ekibi** *Nature*'d
 
 ## Telefon Hattındaki Fazladan Saniye
 
-Sadece gözle sınırlı değil. Benzer zaman uzamaları, bir nesneye uzanıp dokunduğunda (Yarrow ve Rothwell, 2003), tuşa basmak gibi istemli bir hareketin sonucunda (Park ve ekibi, 2003) ve dikkatini bir kulaktan diğerine kaydırdığında da bildirildi.
+Bu yama yalnızca göze özgü değil. Aynı "ilk an uzar" etkisi, bir nesneye uzanıp dokunduğunda da (Yarrow ve Rothwell, 2003), bir tuşa basmak gibi istemli bir hareketin hemen sonucunda da (Park ve ekibi, 2003) bildirildi. Ortak nokta hep aynı: bir eylem ya da dikkat sıçrayışı, ardından gelen ilk olayı sündürüyor.
 
-Sonuncusunun makalesi, herkesin tanıdığı bir anı alt başlığına taşıyor: *"Hanging on the Telephone"* (Hodinott-Hill ve ekibi, 2002). Kulaklıkla dinlenen iki ton arasındaki sessiz boşluk, tek kulakta doğru değerlendirildi; ama katılımcılar dikkatlerini bir kulaktan öbürüne kaydırmak zorunda kaldığında, boşluk yargısı kronostaza açık hale geldi. Yazarlar bunu tek ve çok duyulu bir "süre saati" fikriyle tutarlı buldu.
+En tanıdık sahne kulaktan geliyor. Bir makalenin alt başlığı bunu herkesin yaşadığı bir ana bağlıyor: *"Hanging on the Telephone"* (Hodinott-Hill ve ekibi, 2002). Kulaklıkla dinlenen iki ton arasındaki sessiz boşluk, dikkat tek kulakta kaldığında doğru değerlendirildi; dikkat bir kulaktan öbürüne kaydırıldığında ise boşluk yargısı kronostaza açık hale geldi. Bekletildiğin telefonda ilk sessizliğin neden sonsuz gibi geldiğine dair küçük bir ipucu. Yazarlar bunu, duyular arasında ortak çalışan tek bir "süre saati" fikriyle tutarlı buldu.
 
-Küçük bir sürpriz daha: **göz kırpmak.** 2016'da Terhune ve ekibi, katılımcıların bir önceki denemede kendiliğinden göz kırptıklarında bir sonraki aralığı daha uzun tahmin ettiklerini buldu. Bulgu korelasyonel ve kasıtlı göz kırpmayı test etmiyor; ama yine aynı temayı fısıldıyor: görüşün kısa kesintileri, zaman hissine iz bırakıyor.
+Aynı ipliğin en gündelik ucu ise **göz kırpmak.** 2016'da Terhune ve ekibi, katılımcıların bir önceki denemede kendiliğinden göz kırptıklarında bir sonraki aralığı daha uzun tahmin ettiklerini buldu. Bulgu korelasyonel ve kasıtlı göz kırpmayı test etmiyor; ama aynı temayı fısıldıyor: görüşün kısa kesintileri, zaman hissine iz bırakıyor.
 
 ---
 
@@ -58,7 +57,9 @@ Kronostazın "tek doğru açıklaması" yok; üç aday hâlâ yarışıyor:
 2. **İç saat hızlanması:** Hareket sonrası kısa bir uyarılma iç saati hızlandırıyor olabilir. Yarrow, Haggard ve Rothwell bunu 2004'te test etti: saat hızlansaydı etki, ölçülen süreyle orantılı büyümeliydi. Büyümedi. Ama işitsel kronostaz üzerine çalışan başka ekipler uyarılma temelli açıklamayı savunmayı sürdürdü.
 3. **Dikkat ve bellek:** Hunt ve ekibine (2008) göre istemli eylem bu fazla tahmin için ne gerekli ne de yeterli; asıl oyuncu dikkat ve bellek olabilir.
 
-Bir de gerçeklik payı: etki küçük. 2025'te yayımlanan bir laboratuvar çalışmasında sakkad sonrası aralık, sabit bakışa göre ortalama yaklaşık **31 milisaniye** daha uzun algılandı (Chen ve ekibi). Katılımcıların iki aralığı güvenle ayırt etmek için ihtiyaç duyduğu fark bunun birkaç katıydı. Yani saatin "donduğunu" her bakışta değil, arada bir fark ediyorsan tamamen olağan.
+Bir de gerçeklik payı: etki küçük. 2025'te yayımlanan bir laboratuvar çalışmasında sakkad sonrası aralık, sabit bakışa göre ortalama yaklaşık **31 milisaniye** daha uzun algılandı (Chen ve ekibi). Oysa aynı katılımcıların iki aralığı güvenle ayırt edebilmesi için gereken fark, koşula göre ortalama **118 ile 185 milisaniye** arasındaydı: etkinin dört-altı katı. Yani saatin "donduğunu" her bakışta değil, arada bir fark ediyorsan tamamen olağan.
+
+Aynı çalışmanın asıl sürprizi ise hemen sonrasında: ilk aralık uzarken, onu hemen izleyen **ikinci aralık daha kısa** algılandı. Saat bir an "takılıyor", sonra sanki kaybettiği zamanı telafi etmek için acele ediyor. Yazarların yorumu, sakkadın dikkati zamana kısa süreliğine dengesiz dağıttığı yönünde: önce fazla, sonra eksik.
 
 ---
 
@@ -86,6 +87,8 @@ Bir bakıma bilinçli "şimdi", olaydan biraz sonra basılan bir gazete gibi: so
 
 Başlamadan kendine "saat donacak" deme; sadece soruyu sor. Sıçrayışta gözün yolda durduysa o denemeyi sayma. İlk denemeler en "taze" olanlar olabilir; sonra etki azalırsa yanlış yaptığın anlamına gelmez.
 
+**Bonus soru:** Bir sıçrayış denemesinde ilk tikten sonraki tik sana *aceleci* geldi mi? Chen ve ekibinin bulduğu "telafi" etkisi bu olabilir; not al, ama zorlama.
+
 A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. Değilse de bugün gözünün kaç kez sıçradığını biliyorsun ve hiçbirini görmedin. Bu da yeterince tuhaf.
 
 ---
@@ -112,13 +115,15 @@ A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. De
 ## Yayın Hattı Notları (İç Not)
 - **Sayı #004 Arşivi:** `2027-01-01-hayalet-kelimeler.md` (*Orada Olmayan Kelimeler*)
 - **Vaat yerine getirildi:** #004 kapanışında müjdelenen "durmuş saat" (kronostaz) konusu işlendi.
-- **Önerilen final slug:** `2027-01-05-durmus-saat.md`
+- **Önerilen final slug:** `2027-01-05-durmus-saat.md` (v3'te teyit edildi; kurala uygun: küçük İngilizce harf, rakam, tire)
 - **Kapanış vaadi:** "Gelecek sayı" lastik el illüzyonunu (Araştırma Dosyası #006) müjdeliyor; #006 final olmazsa bu satır değiştirilmeli.
 - **v1'in açık noktaları (v2'de kapatıldı):** (1) "Gözün bir kurbağa gibi" benzetmesi zayıf; daha isabetli bir imge bul. (2) Hodinott-Hill (2002) ve Yarrow & Rothwell (2003) için DOI'leri Crossref'ten doğrula ve ekle. (3) Shimojo'nun "100–200 ms" penceresini derleme metninden birincil olarak teyit et; teyit edilemezse sayıyı yumuşat. (4) Okuma süresini say; 6 dk'yı aşıyorsa "Kimse Tam Emin Değil" bölümünü kısalt.
 
 ---
 
 ## Sürüm Notu
+- **v3 — 2027-01-02 01:55 (GMT+3):** (1) Final biçim düzeltmesi: `Sayı #005` satırı ile `# Durmuş Saat` başlığı arasındaki italik meta satırı kaldırıldı (yayın kuralı: Sayı satırı → başlık → hemen altında tek satır spot); okuma süresi üst tabloya taşındı. (2) "Telefon Hattındaki Fazladan Saniye" bölümü tek akışa bağlandı: üç ayrı çalışma listesi yerine "eylem/dikkat sıçrayışı → ilk olay uzar" ortak ipliği; telefonda bekletilme anına gündelik köprü eklendi. (3) Chen ve ark. (2025) açık erişimli tam metninden yeniden doğrulandı: sakkad koşulunda 31 ms azalma (F(1,20)=5.64, p=.028) ve ortalama JND'ler 145/185/118/172 ms. "Birkaç katı" ifadesi somut aralıkla ("118–185 ms, etkinin dört-altı katı") değiştirildi. (4) Sürpriz bağlantı: aynı çalışmanın özetindeki "ikinci aralık kısalır" bulgusu (zaman genişlemesi + sıkışması) eklendi; ev deneyine isteğe bağlı "bonus soru" olarak taşındı. (5) #006 (lastik el) araştırma dosyası v7'de ve final penceresi yaklaşıyor; kapanış vaadi geçerli. Kaynak sayısı değişmedi (11).
+- **Sonraki turda zorlanacak nokta (v4):** (1) Son bütün okuma ve kelime sayımı; ekleme sonrası ~5 dk'yı aşarsa göz kırpma paragrafını kısalt. (2) "Beyin Şimdi'yi Sonradan Yazıyor" bölümündeki gazete benzetmesini, yeni "önce fazla, sonra eksik" bulgusuyla çakışmadan keskinleştir. (3) #006 yayımlanmazsa kapanış vaadini güncelle.
 - **v2 — 2027-01-01 19:50 (GMT+3):** (1) Zayıf "kurbağa" benzetmesi "slayt makinesi" imgesiyle değiştirildi. (2) Hodinott-Hill (2002) ve Yarrow & Rothwell (2003) DOI'leri Crossref'ten doğrulanıp eklendi; Yarrow ve ark. (2010) bölümüne sayfa aralığı (149–163) ve DOI eklendi. (3) Shimojo (2014) "100–200 ms" penceresi derlemenin tam metninden birincil olarak teyit edildi; cümle derlemenin kendi ifadesine (sonraki uyaranın öncekini etkileyebildiği sınırlı pencere) yaklaştırıldı. (4) Sürpriz bağlantı: aynı derlemede postdiction örneği olarak geçen kutanöz tavşan (Geldard & Sherrick, 1972) eklendi; gelecek sayının beden temasına doğal köprü. (5) Gövde ≈1000 kelime sayıldı; okuma süresi ~6 dk → ~5 dk olarak düzeltildi, kısaltma gerekmedi. Kaynak sayısı 10 → 11.
 - **Sonraki turda zorlanacak nokta (v3):** (1) Son dil okuması; "Telefon Hattındaki Fazladan Saniye" bölümünde üç ayrı çalışma art arda sıralanıyor, tek akışa bağlanabilir mi bak. (2) Chen ve ark. (2025) için "birkaç katı" ifadesini makaledeki eşik değerleriyle yeniden kontrol et. (3) #006 (lastik el) finali kesinleşince kapanış vaadini teyit et.
 - **v1 — 2027-01-01 13:55 (GMT+3):** İlk tam gövde yazıldı. Kaynak: Araştırma Dosyası #005 (12 turda olgunlaşmış, doğrulanmış kaynakça). Açı: "beyin ne olduğunu değil, ne zaman olduğunu da yazıyor"; #004'le postdiction köprüsü kuruldu. Sürpriz bağlantılar: telefon hattı (işitsel kronostaz) ve göz kırpma sonrası zaman genişlemesi (korelasyonel olduğu belirtilerek). Yarrow 2001, Yarrow 2004, Chen 2025 ve Terhune 2016 künyeleri bu turda Crossref'ten yeniden doğrulandı. 3 dakikalık A/B ev deneyi eklendi. Final slug önerildi: `2027-01-05-durmus-saat.md`.
