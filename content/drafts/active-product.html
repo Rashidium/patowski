@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Durmuş Saat Testi (v9)</title>
-<meta name="description" content="Durmuş Saat Testi v9: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v9: nokta grafiğinde bir noktaya dokununca ya da klavyeyle seçince ilgili tur satırı vurgulanır (ve tersi), grafik ekran okuyucular için sayısal bir metin özetiyle betimlenir. v8'den korunan: turların kronostaz farklarını tek bakışta gösteren mini nokta grafiği (sıraya göre renkli, sıfır çizgisi, ortalama ve sıra dengeli tahmin işaretli, uç değer vurgusu). v7'den korunan: tur tablosunda tek tek tur silme ve tümünü temizleme, turlar arası yayılım (en düşük–en yüksek fark) ve tutarlılık yorumu; v6'dan korunan oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
+<title>Durmuş Saat Testi (v10)</title>
+<meta name="description" content="Durmuş Saat Testi v10: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v10: nokta grafiğinde ok tuşları, Home/End ile noktalar arasında soldan sağa gezinme; beynin sakkad sırasındaki boşluğu geriye dönük doldurmasını (geriye tarihleme) kısa bir zaman çizelgesi animasyonuyla anlatan bilim kutusu (hareket azaltma tercihine uyar). v9'dan korunan: nokta grafiğinde bir noktaya dokununca ya da klavyeyle seçince ilgili tur satırı vurgulanır (ve tersi), grafik ekran okuyucular için sayısal bir metin özetiyle betimlenir. v8'den korunan: turların kronostaz farklarını tek bakışta gösteren mini nokta grafiği (sıraya göre renkli, sıfır çizgisi, ortalama ve sıra dengeli tahmin işaretli, uç değer vurgusu). v7'den korunan: tur tablosunda tek tek tur silme ve tümünü temizleme, turlar arası yayılım (en düşük–en yüksek fark) ve tutarlılık yorumu; v6'dan korunan oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
 <style>
   :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
   *{box-sizing:border-box}
@@ -50,6 +50,15 @@
   .chk{display:flex;align-items:center;gap:6px;color:var(--sub);min-height:48px}
   .chk input{width:22px;height:22px}
   kbd{background:#222;border:1px solid #555;border-radius:4px;padding:0 4px;font-size:.85em}
+  .sci{max-width:760px;margin:4px 12px 10px;padding:8px 14px;border:1px solid #333;border-radius:10px;background:#0c0c0c}
+  .sci summary{cursor:pointer;color:var(--txt);min-height:40px;display:flex;align-items:center}
+  #tl{display:block;margin:6px auto;max-width:100%;height:auto}
+  #tl .ext{transform-box:fill-box;transform-origin:right center;transform:scaleX(0)}
+  #tl.play .ext{animation:grow 1.2s ease-out .9s forwards}
+  #tl .eye{transition:transform .9s ease-in-out}
+  #tl.play .eye{transform:translateX(150px)}
+  @keyframes grow{to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:reduce){#tl .ext{transform:scaleX(1)}#tl.play .ext{animation:none}#tl .eye,#tl.play .eye{transition:none}}
 </style>
 </head>
 <body>
@@ -79,7 +88,25 @@
   <div class="row"><button id="shorter">Daha kısa (←)</button><button id="longer">Daha uzun (→)</button></div>
 </div>
 <div id="result"></div>
-<p style="max-width:760px;padding:0 12px;font-size:.85rem;color:#888;text-align:center">Kısayollar: <kbd>Boşluk</kbd>/<kbd>Enter</kbd> başlat · <kbd>←</kbd>/<kbd>→</kbd> yanıt · <kbd>U</kbd> geri al · <kbd>Esc</kbd> iptal. Dokunmatikte deney alanına dokunarak da başlatabilirsin.</p>
+<details class="sci" id="sci"><summary>🔬 Bilim kutusu: Beyin kayıp zamanı nasıl "geri doldurur"?</summary>
+<p>Göz bir noktadan ötekine sıçrarken (sakkad, tipik olarak birkaç on milisaniye) görüntü bulanıklaşır ve beyin bu kısa aralıkta görsel girdiyi büyük ölçüde bastırır. Yine de biz görüşümüzde bir "kesinti" fark etmeyiz. Yaygın açıklamaya göre beyin, sakkad bitince gördüğü ilk sahneyi sanki <b>sakkadın başından beri oradaymış</b> gibi geriye dönük tarihler. Bu doldurma payı ilk rakamın süresine eklendiği için "1" uzun görünür. Yarrow ve ark. (2001) daha uzun sakkadlarda etkinin de büyüdüğünü raporlamıştır; bu, geriye tarihleme açıklamasıyla uyumludur.</p>
+<svg id="tl" viewBox="0 0 340 118" width="340" role="img" aria-label="Zaman çizelgesi: sakkad sırasında görüntü bastırılır; sakkad bitince görülen ilk rakamın başlangıcı sakkadın başına geri taşınır, bu yüzden ilk rakam daha uzun algılanır.">
+<text x="8" y="14" fill="#999" font-size="9">Göz</text>
+<g class="eye"><circle cx="40" cy="26" r="7" fill="#f55"/><circle cx="40" cy="26" r="2.5" fill="#000"/></g>
+<text x="8" y="58" fill="#999" font-size="9">Gerçek</text>
+<rect x="40" y="48" width="100" height="14" fill="#222" stroke="#444"/><text x="90" y="58" fill="#aaa" font-size="8" text-anchor="middle">+ işareti</text>
+<rect x="140" y="48" width="50" height="14" fill="#331" stroke="#664"/><text x="165" y="58" fill="#fc6" font-size="8" text-anchor="middle">sakkad</text>
+<rect x="190" y="48" width="100" height="14" fill="#123" stroke="#5af"/><text x="240" y="58" fill="#cde" font-size="8" text-anchor="middle">"1" (1000 ms)</text>
+<text x="8" y="90" fill="#999" font-size="9">Algı</text>
+<rect x="40" y="80" width="100" height="14" fill="#222" stroke="#444"/>
+<rect class="ext" x="140" y="80" width="50" height="14" fill="#5af" opacity=".55"/>
+<rect x="190" y="80" width="100" height="14" fill="#123" stroke="#5af"/><text x="215" y="90" fill="#cde" font-size="8" text-anchor="middle">"1" uzun görünür</text>
+<text x="8" y="112" fill="#777" font-size="8">Mavi yarı saydam parça: geriye dönük doldurulan süre (ölçek temsilidir).</text>
+</svg>
+<div class="row"><button id="tlPlay" type="button">Animasyonu oynat</button></div>
+<p><small>Not: Sabit Bakış koşulunda sakkad olmadığı için bu doldurma beklenmez; iki koşul arasındaki fark bu yüzden kronostazın kaba bir ölçüsüdür. Geriye tarihleme bir açıklama modelidir; mekanizma üzerine tartışma sürmektedir.</small></p>
+</details>
+<p style="max-width:760px;padding:0 12px;font-size:.85rem;color:#888;text-align:center">Kısayollar: <kbd>Boşluk</kbd>/<kbd>Enter</kbd> başlat · <kbd>←</kbd>/<kbd>→</kbd> yanıt · <kbd>U</kbd> geri al · <kbd>Esc</kbd> iptal · tur grafiğinde <kbd>←</kbd>/<kbd>→</kbd>, <kbd>Home</kbd>/<kbd>End</kbd> noktalar arası gezinme. Dokunmatikte deney alanına dokunarak da başlatabilirsin.</p>
 <script>
 "use strict";
 const DURS=[600,800,1000,1200,1400];
@@ -488,7 +515,25 @@ $("result").addEventListener("click",e=>{
 $("result").addEventListener("keydown",e=>{
   const t=e.target;if(!(t instanceof Element)||!t.matches("[data-rdot]"))return;
   if(e.key==="Enter"||e.key===" "||e.code==="Space"){e.preventDefault();e.stopPropagation();highlightRound(Number(t.getAttribute("data-rdot")),true);}
+  // v10: ok tuşları/Home/End ile noktalar arasında soldan sağa (değer sırasıyla) gezinme.
+  else if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key)){
+    e.preventDefault();e.stopPropagation();
+    const next=dotNeighbor(rounds.map(r=>r.diff),Number(t.getAttribute("data-rdot")),e.key);
+    const el=next==null?null:document.querySelector('.rdot[data-rdot="'+next+'"]');
+    if(el&&el.focus){el.focus();highlightRound(next,true);}
+  }
 });
+// v10: değerlere göre sıralı komşu nokta (eşit değerlerde tur sırası). Kenarda kalınca aynı nokta döner.
+function dotNeighbor(ds,i,key){
+  if(!ds.length||!Number.isInteger(i)||i<0||i>=ds.length)return null;
+  const ord=ds.map((d,k)=>k).sort((a,b)=>ds[a]-ds[b]||a-b),p=ord.indexOf(i);
+  if(key==="Home")return ord[0];
+  if(key==="End")return ord[ord.length-1];
+  const step=(key==="ArrowLeft"||key==="ArrowDown")?-1:1;
+  return ord[Math.min(ord.length-1,Math.max(0,p+step))];
+}
+$("tlPlay").onclick=()=>{const tl=$("tl");if(!tl)return;tl.classList.remove("play");void tl.getBoundingClientRect();tl.classList.add("play");};
+$("sci").addEventListener("toggle",()=>{if($("sci").open)$("tlPlay").click();});
 $("startSac").onclick=()=>startCondition("sac");
 $("startFix").onclick=()=>startCondition("fix");
 $("go").onclick=runTrial;
