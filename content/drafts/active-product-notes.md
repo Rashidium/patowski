@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v7
+- **Güncel Sürüm:** v8
 
 ## Sürüm Notları
 
@@ -20,3 +20,5 @@
   - **Sonraki tur önerisi (v7):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; alternatif olarak tur tablosuna tur silme düğmesi ve turlar arası farkların basit yayılım göstergesi (min–maks).
 - **v7 (2027-01-01 04:40 GMT+3) — Tur silme ve turlar arası yayılım:** "Bu oturumdaki turlar" tablosuna her tur için ✕ silme düğmesi ve 2+ turda "Tüm turları temizle" (onaylı) eklendi; olay yetkilendirmesiyle çalışıyor, koşul sürerken silme engelleniyor. Silmeden sonra oturum belleği, sıra dengeli tahmin ve başlangıç önerisi yeniden hesaplanıyor. 2+ turda en düşük–en yüksek fark ve aralık gösteriliyor; turların yön uyuşmazlığı / yakınlık (≤100 ms) / aynı yön ama dağınık durumlarına göre tutarlılık yorumu çıkıyor ve kopyalanan özete yayılım satırı ekleniyor. Başlık/özet v7'ye güncellendi. JS sözdizimi `node --check` ile doğrulandı.
   - **Sonraki tur önerisi (v8):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif olarak tur tablosunda farkları gösteren mini nokta grafiği (SVG).
+- **v8 (2027-01-01 10:35 GMT+3) — Turlar için mini nokta grafiği:** "Bu oturumdaki turlar" tablosunun altına her turu bir nokta olarak gösteren SVG eklendi: önce Sıçrayış yapılan turlar kırmızı, önce Sabit Bakış yapılanlar mavi; 0 ms kesikli çizgi (illüzyon yok), beyaz çizgi ortalama, yeşil üçgen sıra dengeli tahmin (iki sıra da varsa). Çakışan noktalar dikey istifleniyor; 3+ turda ortalamadan 2 standart sapmadan uzak tur sarı çerçeveyle "uç değer" olarak işaretleniyor ve silme kararının sonuca göre değil önceden yazılmış gerekçeye göre verilmesi hatırlatılıyor. Tek tur ve sıfır fark kenar durumları sınandı. Başlık/özet v8'e güncellendi. JS sözdizimi `node --check` ile doğrulandı; grafik fonksiyonu node'da örnek verilerle sınandı.
+  - **Sonraki tur önerisi (v9):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif: nokta grafiğinde noktaya dokununca ilgili tablo satırını vurgulama ve ekran okuyucu için grafik özet metni.

@@ -224,3 +224,6 @@ Tek kelimeyle his: ________
 
 - **2027-01-01 04:40 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v7'ye tur silme ve turlar arası yayılım eklenirken bir dürüstlük gerilimi çıktı: "kötü" turu silme hakkı, istenmeyen sonucu ayıklamaya (kiraz toplama) da kapı açar. Kural önerisi: turu sonucu görmeden önceki bir gerekçeyle sil (bölündüm, dikkatim dağıldı). Aynısı ev protokollerine "hariç tutma ölçütünü denemeden önce yaz" satırı olarak eklenebilir; ön kayıt mantığının mini hâli.
   - **→ v4'te işlendi:** Bölüm 3'e "Tur silme kuralı (önceden yaz)" kutusu, not kartına kural ve silinen tur satırı, Mikro-Ürün için ortak "Dürüst Deney Sözleşmesi" kartı eklendi.
+
+## Çapraz Beyin Fırtınası Notları
+- **2027-01-01 10:35 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v8'e tur nokta grafiği eklenirken: tek bir sayı (ortalama) yerine tüm turları nokta olarak göstermek, kullanıcının "etki gerçek mi?" sorusunu kendi gözüyle yanıtlamasını sağlıyor; noktalar sıfırın hep aynı tarafındaysa bu, p-değerinden daha sezgisel bir tekrarlanabilirlik kanıtı. Ama uç değeri görsel olarak vurgulamak onu silme isteğini de artırabilir; bu yüzden vurguya "silme kararını sonuca göre verme" notu eşlik etmeli. Ev protokollerinde de "tüm ham tekrarları göster" ilkesi eklenebilir.
