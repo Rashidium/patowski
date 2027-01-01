@@ -4,11 +4,11 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v1 (Tur 1 taslağı) |
+| **Sürüm** | v2 (Tur 2 taslağı) |
 | **Son Güncelleme** | 2027-01-01 |
 | **Önerilen Final Slug** | structured-outputs-constrained-decoding |
 | **Odak** | Structured outputs · constrained/guided decoding · JSON Schema · CFG grammar motorları (XGrammar, llguidance/Guidance, Outlines, llama.cpp GBNF) · tool calling güvenilirliği · çıktı token ekonomisi |
-| **Durum** | Taslak — Tur 2'de karşılaştırma tabloları, maliyet/gecikme hesabı ve hata modları eklenecek |
+| **Durum** | Taslak v2 — karşılaştırma tabloları, maliyet/gecikme hesabı ve hata modları eklendi; Tur 3'te kaynak doğrulama ve budama yapılacak |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** "Sadece geçerli JSON döndür" talimatı bir *rica*dır. Model çoğu zaman uyar, ama %1–5'lik hata oranı bile üretimde parse hatası, yeniden deneme, ekstra token ve kırık ajan adımı demektir.
@@ -82,13 +82,13 @@ Kritik nokta: maske hesabı **GPU'nun ileri geçişiyle paralel** CPU'da yapıla
 
 Bu şemada motor şunları garanti eder: tam olarak üç anahtar, bu sırayla; `kategori` yalnızca dört değerden biri; `oncelik` 1–3 arası tamsayı. `gerekce` alanı **önce** geldiği için model etiketi seçmeden önce kısa bir akıl yürütme yazar (bkz. §4).
 
-### 2.5 Nerede nasıl açılır? (Tur 2'de sürümlere göre doğrulanacak)
+### 2.5 Nerede nasıl açılır? (v2: güncel sürümlere göre güncellendi)
 
 | Ortam | Mekanizma |
 |---|---|
-| **OpenAI API** | `response_format: {type: "json_schema", strict: true}` veya function tanımında `strict: true`. Kısıtlar: tüm nesnelerde `additionalProperties: false`, tüm anahtarlar `required` (opsiyonel alan için `null` birleşimi). Her yeni şemanın ilk isteği, şemanın CFG'ye ön işlenmesi nedeniyle yavaştır. |
-| **vLLM** | OpenAI uyumlu sunucuda `json`, `regex`, `choice`, `grammar` kısıtları; arka uç olarak XGrammar, llguidance (guidance) ve Outlines. Parametre adı sürümler arasında `guided_*` → `structured_outputs` şeklinde evrildi. |
-| **SGLang** | XGrammar varsayılan arka uçlardan; JSON şema, regex ve EBNF desteği. |
+| **OpenAI API** | `response_format: {type: "json_schema", strict: true}` (Responses API'de `text.format`) veya function tanımında `strict: true`. Tüm nesnelerde `additionalProperties: false`, tüm anahtarlar `required` (opsiyonel alan için `null` birleşimi). Güncel dokümantasyon açıkça şunu söyler: kısıt yalnızca **tamamlanmış ve reddetme (refusal) olmayan** çıktıya uygulanır; uygulama yine de refusal'ı, yarım kalan (incomplete) yanıtı ve şemanın ifade edemediği iş kurallarını ele almalıdır. |
+| **vLLM** | `vllm serve` ile structured outputs varsayılan olarak açıktır. JSON için OpenAI uyumlu `response_format` (`json_schema`) ya da `extra_body={"structured_outputs": {"json": schema}}`; diğer modlar `choice`, `regex`, `grammar` (EBNF) ve `structural_tag`. Eski `guided_json` / `guided_regex` parametreleri v0.12.0'da kaldırıldı. Arka uçlar: `auto` (varsayılan), `xgrammar`, `guidance`, `outlines`. |
+| **SGLang** | XGrammar varsayılan arka uçlardan; JSON şema, regex ve EBNF. XGrammar-2 (2026) SGLang ve vLLM'e entegre edildi; tool calling gibi dinamik yapılar için etiketle tetiklenen yapı değiştirme (`TagDispatch`) sunar. |
 | **llama.cpp** | GBNF gramer dosyası veya doğrudan JSON şema (şema → GBNF dönüştürücü); sunucuda istek başına şema verilebilir. llguidance ile derleme seçeneği de mevcut. |
 
 ---
@@ -141,11 +141,108 @@ Aşağıdaki rakamlar **örnek hesaptır**, gerçek ölçüm değildir:
 
 ---
 
-## 5. Sonraki Tur İçin Derinleştirme Notları (Tur 2 → v2)
+## 5. Mimari Karşılaştırma (v2)
 
-- **Mimari karşılaştırma tablosu:** XGrammar vs llguidance vs Outlines vs llama.cpp GBNF — desteklenen kısıt türleri, JSON Schema kapsama oranları (JSONSchemaBench coverage tablosu), derleme süresi, batch uyumu, lisans ve entegre oldukları motorlar.
-- **vLLM/SGLang güncel parametreleri:** sürüme göre kesin API adları, varsayılan arka uç (`auto` seçimi), reasoning modelleriyle (düşünme bloğu bitene kadar kısıtı erteleme) birlikte kullanım.
-- **Maliyet/gecikme hesabı:** retry maliyeti, anahtar adı kısaltmanın token etkisi, fast-forward'un faturaya yansıması, şema ilk istek gecikmesi.
-- **Hata modları ve anti-pattern'ler:** tokenizer sınır sorunları (token healing), enum'da benzer önekler, etiket-önce şema, aşırı sıkı `pattern`, opsiyonel alan patlaması, sonsuz whitespace, refusal alanının ele alınmaması, speculative decoding ile etkileşim.
-- **Tool calling bağlantısı:** strict function calling, paralel tool call'larda kısıt, küçük lokal modellerde (Qwen3, Llama) tool call güvenilirliğine etkisi.
-- **Kaynak doğrulama (Tur 3):** OpenAI Structured Outputs duyurusu (Ağu 2024), XGrammar makalesi (arXiv 2411.15100), JSONSchemaBench (arXiv 2501.10868), Let Me Speak Freely? (arXiv 2408.02442), .txt "Say What You Mean" yanıtı, vLLM structured decoding blog yazısı (Oca 2025).
+### 5.1 Grammar motorları yan yana
+
+| Motor | Temsil | Derleme maliyeti | Öne çıkan fikir | Nerede çalışır? | En uygun senaryo |
+|---|---|---|---|---|---|
+| **XGrammar** | CFG + PDA, adaptif token mask cache | Düşük (JSONSchemaBench'te 0,1–0,3 sn) | Bağlamdan bağımsız token'ları önceden hesaplar | vLLM, SGLang, TensorRT-LLM, MLC | Yüksek throughput'lu sunucu, tekrar eden şemalar |
+| **XGrammar-2** | XGrammar + `TagDispatch`, JIT derleme, tekrar durumu sıkıştırma | Tool calling derlemesinde önceki motorlardan **6 kattan fazla** hızlı (makale iddiası) | İstek içinde yapı değiştirme: serbest metin → `<tool_call>` etiketi → JSON | SGLang, vLLM | Ajanlar, çoklu tool, reasoning + tool karışık çıktılar |
+| **llguidance (Guidance)** | CFG, tembel maske hesabı (Rust) | ~0 (JSONSchemaBench: 0,00 sn) | Zorunlu token'ları **fast-forward** eder | vLLM (`guidance`), llama.cpp, Transformers | Her istekte değişen dinamik şemalar, geniş JSON Schema kapsaması |
+| **Outlines** | Regex/FSM ağırlıklı, şemayı regex'e çevirir | Yüksek (JSONSchemaBench'te ~3,5–3,7 sn) | Önceden indekslenmiş FSM | vLLM (`outlines`), Transformers | Sabit, basit şema ve regex'ler; derleme önbelleğe alınabiliyorsa |
+| **llama.cpp GBNF** | Elle yazılan gramer veya şemadan dönüştürme | Düşük | Sıfır bağımlılık, CPU/edge dostu | llama.cpp ve türevleri | Lokal/edge, özel DSL grameri |
+| **Kapalı API'ler (OpenAI, Gemini)** | Sağlayıcıya özel | İlk yeni şema isteğinde ek gecikme | Kullanımı en kolay | Bulut | Desteklenen alt küme yetiyorsa en az operasyon yükü |
+
+### 5.2 Kapsama (coverage): "şemamı gerçekten destekliyor mu?"
+
+JSONSchemaBench üç ölçü tanımlar: **Declared** (motor şemayı hata vermeden kabul etti mi), **Empirical** (üretilen çıktılar gerçekten şemaya uydu mu) ve **Compliance Rate = Empirical / Declared** (kabul ettiği şemada sözünü ne kadar tuttu). Açık kaynak motorlar Llama-3.2-1B-Instruct ile, greedy decoding ve 40 sn derleme + 40 sn üretim zaman aşımıyla ölçüldü. Seçme satırlar:
+
+| Veri seti | LM only | Guidance | llama.cpp | Outlines | XGrammar | OpenAI |
+|---|---|---|---|---|---|---|
+| GlaiveAI (function calling) | 0,90 | **0,96** | 0,95 | 0,95 | 0,93 | 0,89 |
+| GitHub Easy | 0,65 | **0,86** | 0,75 | 0,59 | 0,79 | 0,29 |
+| Kubernetes | 0,56 | **0,91** | 0,76 | 0,57 | 0,07 | 0,21 |
+| GitHub Hard | 0,13 | **0,41** | 0,39 | 0,03 | 0,28 | 0,09 |
+| JSON Schema Store | 0,21 | 0,30 | **0,38** | 0,09 | 0,33 | 0,06 |
+
+*(Değerler empirical coverage; OpenAI sütunu farklı bir modelle ölçüldüğü için açık kaynak sütunlarla doğrudan kıyaslanamaz. OpenAI'nin compliance rate'i ise neredeyse her veri setinde 1,00: kabul ettiği şemaya tam uyuyor ama çok daha az şemayı kabul ediyor.)*
+
+Okuma kılavuzu:
+- **Kolay şemalarda** (function calling) tüm motorlar %90+; seçim hız ve operasyon kolaylığına göre yapılabilir.
+- **Gerçek dünya karmaşık şemalarında** fark büyür: makale, en iyi motorun en kötüsünün yaklaşık **iki katı** şema desteklediğini raporlar.
+- **Kapalı API'ler düşük kapsama, yüksek uyum** profilinde: "desteklemiyorum" diye reddeder, kabul ettiyse bozmaz. Üretimde bu, şemanı sağlayıcının alt kümesine göre *sadeleştirmen* gerektiği anlamına gelir.
+- Aynı makale kısıtlı üretimin alt görev doğruluğunu **%4'e kadar artırdığını** ve üretimi **%50'ye kadar hızlandırabildiğini** bildirir.
+
+### 5.3 Karar ağacı
+
+1. Bulut API kullanıyorsan ve şema sağlayıcının alt kümesine sığıyorsa → **sağlayıcının strict modu**. Sığmıyorsa şemayı düzleştir, `oneOf`/`patternProperties` gibi yapıları kaldır.
+2. Kendi sunucunda, şemalar sabit ve trafik yüksekse → **vLLM/SGLang + XGrammar** (derleme önbelleği sıcak kalır).
+3. Şemalar istek başına değişiyorsa (kullanıcı tanımlı form, dinamik tool listesi) → **llguidance** veya **XGrammar-2**; derleme süresi kritik.
+4. Lokal/edge, CPU veya tek GPU → **llama.cpp (GBNF veya llguidance)**.
+5. Karmaşık, özyinelemeli DSL (SQL alt kümesi, kendi konfig dili) → EBNF/CFG destekleyen motor; regex/FSM tabanlı yaklaşımlardan kaçın.
+
+---
+
+## 6. Maliyet ve Gecikme Hesabı (v2)
+
+Aşağıdaki hesaplar **örnek hesaptır**; birim fiyatlar ve oranlar varsayımdır, kendi fiyat listenle yeniden hesapla.
+
+### 6.1 Retry maliyeti: "rica" yaklaşımının gizli vergisi
+
+Varsayımlar: RAG destekli extraction çağrısı, 6.000 input token + 250 output token; input 1M token başına 2 $, output 1M token başına 8 $; günde 200.000 çağrı.
+
+| Kalem | Prompt ile rica (%4 format hatası, tam retry) | Strict / constrained |
+|---|---|---|
+| Çağrı başına temel maliyet | 6.000 × 2 $/1M + 250 × 8 $/1M = 0,012 $ + 0,002 $ = **0,014 $** | **0,014 $** |
+| Beklenen çağrı sayısı (1 + p + p² …) | 1 / (1 − 0,04) ≈ 1,042 | 1,000 |
+| Günlük maliyet | 200.000 × 0,014 $ × 1,042 ≈ **2.917 $** | 200.000 × 0,014 $ = **2.800 $** |
+| Fark | ≈ **117 $/gün ≈ 3.500 $/ay** | — |
+| p95 gecikme etkisi | Hatalı isteklerde gecikme ~2 katı; %4 oran p95'in hemen üstünde kuyruk yaratır | Kuyruk yok (derleme önbelleği sıcaksa) |
+
+Ders: retry maliyeti **input ağırlıklı** çağrılarda büyür. Prefix caching (Rehber #001) retry'ın input kısmını ucuzlatır ama sıfırlamaz; asıl çözüm hatayı üretmemek.
+
+### 6.2 Anahtar adlarının token maliyeti
+
+| Şema tasarımı | Örnek anahtarlar | Anahtarlar için yaklaşık output token |
+|---|---|---|
+| Uzun, açıklayıcı anahtarlar | `customer_support_ticket_category`, `estimated_resolution_priority_level`, `detailed_reasoning_explanation` | ~20–25 |
+| Kısa, anlamlı anahtarlar + alan açıklaması `description`'da | `kategori`, `oncelik`, `gerekce` | ~6–8 |
+
+Anlam kaybı olmaması için uzun açıklamayı şemanın `description` alanına (input tarafı, prefix cache'e girer ve ucuzdur) taşı; **çıktıda tekrarlanan** anahtar adını kısa tut. Output token'ı tipik fiyat listelerinde input'tan 3–5 kat pahalı olduğu için bu kaydırma iki kez kazandırır.
+
+### 6.3 Fast-forward ve gecikme
+
+- llguidance gibi motorlar zorunlu token dizilerini (`{"kategori": "`) model ileri geçişi yapmadan ekler. Self-hosted ortamda bu doğrudan **daha az ileri geçiş = daha düşük TPOT** demektir; JSONSchemaBench'teki llama.cpp ölçümünde TPOT'un kısıtsız üretimin altına inmesinin sebebi budur.
+- Bulut API'de faturaya yansıyıp yansımadığı sağlayıcıya bağlıdır ve genelde belgelenmez; maliyet modelinde **tüm çıktı token'larının faturalandığını** varsay.
+- **İlk istek cezası:** Kapalı API'lerde yeni bir şemanın ilk isteği ön işleme nedeniyle yavaştır; self-hosted'da derleme süresi (Outlines'ta saniyeler) aynı rolü oynar. Şemayı sabitle ve sürümle; dinamik üretilen şemalarda anahtar sırası bile değişse önbellek ıskalar.
+
+---
+
+## 7. Üretimde Hata Modları ve Anti-Pattern'ler (v2)
+
+| # | Hata modu / anti-pattern | Belirti | Kök neden | Çözüm |
+|---|---|---|---|---|
+| 1 | **Etiket-önce şema** | Geçerli JSON, ama sınıflandırma doğruluğu prompt'lu sürümden düşük | Model cevabı akıl yürütmeden önce üretmek zorunda | `gerekce` alanını ilk sıraya koy; kısa tut (`maxLength`) |
+| 2 | **Sınırsız whitespace döngüsü** | `finish_reason = "length"`, JSON kapanmamış, `max_tokens`'a kadar boşluk/satır sonu | Gramer `whitespace*` izin veriyor; kararsız model boşlukta takılıyor (özellikle görsel + şema gibi zor girdilerde) | Whitespace'i **sınırlı** tut (ör. en fazla 5 karakter), `max_tokens` ve `maxItems`/`maxLength` koy |
+| 3 | **Whitespace'i tamamen yasaklamak** | Anahtarlarda `"/name"`, `".first"`, değerlerde `":INV-77"`, eksi işaretinin kaybolması | BPE tokenizer `": "`, `", "` gibi birleşik token'ları yüksek olasılıkla kullanır; bunları maskelemek modeli tuhaf yedek token'lara iter | Kompakt çıktı istiyorsan boşlukları yasaklamak yerine sınırla; çıktıyı sonradan minify et |
+| 4 | **Tokenizer sınır sorunu (token healing)** | Prompt'un sonu ile çıktının başı arasında garip bölünmeler, kalite düşüşü | Prompt belirli bir karakterde bitince modelin doğal token'ı (ör. ` "` gibi baştaki boşluklu token) yasaklanmış olur | Prompt'u token sınırında bitir; token healing destekleyen motor kullan; etiketleri **başta boşluklu** token'lar olarak tasarla (Cornell çalışması: baştaki boşluk %5–10 doğruluk artışı) |
+| 5 | **Enum'da ortak önek** | Model "iade" demek isterken "iade_talebi" ile "iade_red" arasında erken dallanıyor | İlk token'lar aynı; ayrım geç token'larda, olasılık kütlesi bölünüyor | Enum değerlerini ilk token'da ayrışacak şekilde adlandır; ya da sayısal kod + açıklama kullan |
+| 6 | **Refusal'ı ele almamak** | Nadiren `refusal` alanı dolu, içerik boş; downstream kod `None` ile patlıyor | Kısıt yalnızca reddetme olmayan, tamamlanmış çıktıya uygulanır | Yanıtta önce `refusal` ve `incomplete` durumunu kontrol et, sonra parse et |
+| 7 | **Şemanın sessizce reddedilmesi / sadeleştirilmesi** | Sağlayıcı `400` döndürüyor ya da motor bazı kısıtları (`format`, `pattern`, `minItems`) yok sayıyor | Kapsama farkları (bkz. §5.2) | CI'da her şemayı hedef motora karşı test et; çıktıyı yine de bir JSON Schema doğrulayıcıdan geçir |
+| 8 | **Reasoning modelinde düşünmeyi kısıtlamak** | Düşünme bloğu kırpılıyor veya JSON düşünmenin içine sızıyor | Kısıt ilk token'dan itibaren uygulanırsa model `<think>` üretemez | Reasoning parser destekleyen sunucuda kısıtı düşünme bloğu bittikten sonra başlat; XGrammar-2 `TagDispatch` tarzı etiket tetiklemeli yapı kullan |
+| 9 | **Opsiyonel alan patlaması** | Derleme süresi saniyelere çıkıyor, bellek artıyor | Çok sayıda opsiyonel alan ve `anyOf`, otomatonda kombinatoryal dallanma | Opsiyonel alanı `null` birleşimiyle zorunlu yap; büyük şemayı ikiye böl |
+| 10 | **"Geçerli ama yanlış"** | Şema %100 uyuyor, değerler uydurma | Constrained decoding içeriği doğrulamaz | Alan açıklamaları + few-shot; iş kuralı doğrulaması; eval setinde anlamsal doğruluk ölç |
+
+### 7.1 Küçük lokal modellerde tool calling
+
+Küçük ve quantize modeller (ör. 1–8B Qwen/Llama) tool argümanlarında daha sık format hatası yapar; JSONSchemaBench'te "LM only" satırı zor veri setlerinde %13–40 aralığına düşer. Bu modellerde constrained decoding "iyi olur" değil **zorunludur**. Ancak #2 ve #3 satırlarındaki tokenizer etkileri de küçük modellerde en belirgindir: Cornell çalışması format kaynaklı farkların en büyük olduğu grubun laptop ölçeğindeki küçük modeller olduğunu raporlar.
+
+---
+
+## 8. Sonraki Tur İçin Notlar (Tur 3 → v3)
+
+- **Kaynak doğrulama:** OpenAI Structured Outputs duyurusu ve güncel kılavuz, XGrammar (arXiv 2411.15100), XGrammar-2 (arXiv 2601.04426), JSONSchemaBench (arXiv 2501.10868), Let Me Speak Freely? (arXiv 2408.02442) ve .txt yanıtı, Lost in Space (arXiv 2502.14969), vLLM structured outputs dokümantasyonu. §7'deki whitespace bulguları bir uygulayıcı blog raporuna dayanıyor; genel ilke olarak sun, sayıları "saha raporu" diye etiketle.
+- **Budama:** §3.3 ile §6 arasında tekrar eden token ekonomisi notlarını birleştir; §2.3 ile §5.1 arasındaki motor anlatımını sadeleştir.
+- **Finale ekle:** 10 maddelik "üretime almadan önce kontrol listesi" ve tek bir uçtan uca örnek (şema → vLLM isteği → refusal kontrolü → doğrulama).
+- **Kontrol:** Tüm örnek hesapların "örnek" etiketi taşıdığından ve hiçbir yerel yol/kişisel bilgi olmadığından emin ol.
