@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Durmuş Saat Testi (v8)</title>
-<meta name="description" content="Durmuş Saat Testi v8: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v8: turların kronostaz farklarını tek bakışta gösteren mini nokta grafiği (sıraya göre renkli, sıfır çizgisi, ortalama ve sıra dengeli tahmin işaretli, uç değer vurgusu). v7'den korunan: tur tablosunda tek tek tur silme ve tümünü temizleme, turlar arası yayılım (en düşük–en yüksek fark) ve tutarlılık yorumu; v6'dan korunan oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
+<title>Durmuş Saat Testi (v9)</title>
+<meta name="description" content="Durmuş Saat Testi v9: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v9: nokta grafiğinde bir noktaya dokununca ya da klavyeyle seçince ilgili tur satırı vurgulanır (ve tersi), grafik ekran okuyucular için sayısal bir metin özetiyle betimlenir. v8'den korunan: turların kronostaz farklarını tek bakışta gösteren mini nokta grafiği (sıraya göre renkli, sıfır çizgisi, ortalama ve sıra dengeli tahmin işaretli, uç değer vurgusu). v7'den korunan: tur tablosunda tek tek tur silme ve tümünü temizleme, turlar arası yayılım (en düşük–en yüksek fark) ve tutarlılık yorumu; v6'dan korunan oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
 <style>
   :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
   *{box-sizing:border-box}
@@ -38,6 +38,11 @@
   td,th{border:1px solid #444;padding:4px 8px;text-align:center}
   .tablewrap{overflow-x:auto;max-width:96vw}
   #result{max-width:760px;padding:0 12px 30px}
+  tr.hl td{background:#2a3a2a;outline:1px solid #6c6}
+  .rdot{cursor:pointer}
+  .rdot:focus{outline:none}
+  .rdot:focus .ring,.rdot.on .ring{stroke:#6c6;stroke-width:2}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #rchart{display:block;margin:6px auto;max-width:100%;height:auto;background:#0a0a0a;border:1px solid #333;border-radius:8px}
   #chart{display:block;margin:10px auto;max-width:100%;height:auto;background:#0a0a0a;border:1px solid #333;border-radius:8px}
   #feedback{min-height:1.4em;text-align:center;font-size:.85rem;color:#8c8}
@@ -386,7 +391,7 @@ function roundsDotSVG(list,bal){
   const x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
   const mean=ds.reduce((a,b)=>a+b,0)/ds.length;
   const sd=ds.length>2?Math.sqrt(ds.reduce((a,b)=>a+(b-mean)**2,0)/(ds.length-1)):0;
-  let g='<svg id="rchart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="img" aria-label="Turların kronostaz farkları nokta grafiği">';
+  let g='<svg id="rchart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="group" aria-label="Turların kronostaz farkları nokta grafiği" aria-describedby="rchartDesc">';
   g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y+'" y2="'+Y+'" stroke="#333"/>';
   g+='<line x1="'+x(0).toFixed(1)+'" x2="'+x(0).toFixed(1)+'" y1="14" y2="'+(Y+16)+'" stroke="#777" stroke-dasharray="3 3"/><text x="'+x(0).toFixed(1)+'" y="10" fill="#999" font-size="9" text-anchor="middle">0 ms</text>';
   g+='<line x1="'+x(mean).toFixed(1)+'" x2="'+x(mean).toFixed(1)+'" y1="'+(Y-14)+'" y2="'+(Y+14)+'" stroke="#eee" stroke-width="2"><title>Ortalama '+Math.round(mean)+' ms</title></line>';
@@ -394,20 +399,37 @@ function roundsDotSVG(list,bal){
   const seen={};
   list.forEach((r,i)=>{const k=Math.round(x(r.diff)/6);const off=(seen[k]=(seen[k]||0)+1)-1;
     const out=sd>0&&Math.abs(r.diff-mean)>2*sd;
-    g+='<circle cx="'+x(r.diff).toFixed(1)+'" cy="'+(Y-off*9)+'" r="5" fill="'+(r.first==="sac"?"#f55":"#5af")+'" stroke="'+(out?"#fc3":"#000")+'" stroke-width="'+(out?2:1)+'"><title>'+(i+1)+'. tur: '+r.diff+' ms'+(out?' (uç değer)':'')+'</title></circle>';});
+    const cx=x(r.diff).toFixed(1),cy=Y-off*9,lbl=(i+1)+'. tur: '+r.diff+' ms, önce '+condName(r.first)+(out?' (uç değer)':'');
+    // v9: görünmez geniş dokunma halkası + odaklanabilir grup; dokununca tablo satırı vurgulanır.
+    g+='<g class="rdot" data-rdot="'+i+'" tabindex="0" role="button" aria-label="'+lbl+'. Tablo satırını vurgula"><title>'+lbl+'</title><circle cx="'+cx+'" cy="'+cy+'" r="12" fill="transparent"/><circle class="ring" cx="'+cx+'" cy="'+cy+'" r="8" fill="none" stroke="none"/><circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+(r.first==="sac"?"#f55":"#5af")+'" stroke="'+(out?"#fc3":"#000")+'" stroke-width="'+(out?2:1)+'"/></g>';});
   g+='<text x="'+L+'" y="'+(H-6)+'" fill="#f55" font-size="9">● önce Sıçrayış</text><text x="'+(L+82)+'" y="'+(H-6)+'" fill="#5af" font-size="9">● önce Sabit Bakış</text><text x="'+(W-R)+'" y="'+(H-6)+'" fill="#aaa" font-size="9" text-anchor="end">| ort.'+(bal!=null?'  ▲ dengeli':'')+'</text>';
   return g+'</svg>';
+}
+// v9: grafiğin ekran okuyucu özeti (yalnızca sayılar; yorum görünür metinde).
+function roundsSummary(list,bal){
+  const ds=list.map(r=>r.diff);if(!ds.length)return "";
+  const pos=ds.filter(d=>d>0).length,neg=ds.filter(d=>d<0).length,m=Math.round(ds.reduce((a,b)=>a+b,0)/ds.length);
+  return "Grafik özeti: "+ds.length+" tur. En düşük "+Math.min(...ds)+" ms, en yüksek "+Math.max(...ds)+" ms, ortalama "+m+" ms. "+pos+" tur sıfırın üstünde (durmuş saat etkisi yönünde), "+neg+" tur altında"+(ds.length-pos-neg?", "+(ds.length-pos-neg)+" tur tam sıfırda":"")+"."+(bal!=null?" Sıra dengeli tahmin "+bal+" ms.":"")+" Noktalar Sekme tuşuyla gezilebilir; Enter ya da Boşluk ilgili tablo satırını vurgular.";
+}
+function highlightRound(i,fromDot){
+  document.querySelectorAll("tr.hl").forEach(el=>el.classList.remove("hl"));
+  document.querySelectorAll(".rdot.on").forEach(el=>el.classList.remove("on"));
+  const row=document.querySelector('tr[data-rrow="'+i+'"]'),dot=document.querySelector('.rdot[data-rdot="'+i+'"]');
+  if(!row)return;
+  row.classList.add("hl");if(dot)dot.classList.add("on");
+  if(fromDot&&row.scrollIntoView)row.scrollIntoView({block:"nearest",behavior:"smooth"});
+  const r=rounds[i];if(r)feedback((i+1)+". tur: "+r.diff+" ms (önce "+condName(r.first)+").");
 }
 function roundsBlock(){
   if(!rounds.length)return {h:"",lines:[]};
   const other=c=>c==="sac"?"fix":"sac";
   let h="<h3 style='font-size:1rem;text-align:center'>Bu oturumdaki turlar</h3><div class='tablewrap'><table><tr><th>Tur</th><th>Sıra</th><th>Kronostaz farkı</th><th>Sil</th></tr>";
-  rounds.forEach((r,i)=>{h+="<tr><td>"+(i+1)+"</td><td>"+condName(r.first)+" → "+condName(other(r.first))+"</td><td>"+r.diff+" ms</td><td><button type='button' data-delround='"+i+"' aria-label='"+(i+1)+". turu sil' style='padding:6px 12px;min-height:40px'>✕</button></td></tr>";});
+  rounds.forEach((r,i)=>{h+="<tr data-rrow='"+i+"'><td>"+(i+1)+"</td><td>"+condName(r.first)+" → "+condName(other(r.first))+"</td><td>"+r.diff+" ms</td><td><button type='button' data-delround='"+i+"' aria-label='"+(i+1)+". turu sil' style='padding:6px 12px;min-height:40px'>✕</button></td></tr>";});
   h+="</table></div>";
   {const sf0=rounds.filter(r=>r.first==="sac"),ff0=rounds.filter(r=>r.first==="fix"),m0=a=>a.reduce((x,y)=>x+y.diff,0)/a.length;
    const bal0=sf0.length&&ff0.length?Math.round((m0(sf0)+m0(ff0))/2):null;
-   h+=roundsDotSVG(rounds,bal0);
-   h+="<p><small>Her nokta bir tur. Kesikli çizgi 0 ms'dir (illüzyon yok); noktalar sağa, pozitif tarafa toplanıyorsa durmuş saat etkisi tekrar tekrar çıkıyor demektir. Beyaz çizgi ortalama"+(bal0!=null?", yeşil üçgen sıra dengeli tahmin":"")+". "+(rounds.length>2?"Sarı çerçeveli nokta, ortalamadan iki standart sapmadan uzak bir uç değerdir; silip silmeme kararını sonuca bakarak değil, o turda bölünüp bölünmediğine bakarak ver.":"3+ turda ortalamadan çok uzak düşen uç değerler sarı çerçeveyle işaretlenir.")+"</small></p>";}
+   h+=roundsDotSVG(rounds,bal0)+"<p id='rchartDesc' class='sr'>"+roundsSummary(rounds,bal0)+"</p>";
+   h+="<p><small>Her nokta bir tur. Kesikli çizgi 0 ms'dir (illüzyon yok); noktalar sağa, pozitif tarafa toplanıyorsa durmuş saat etkisi tekrar tekrar çıkıyor demektir. Bir noktaya dokun ya da tablo satırına tıkla: ikisi birlikte vurgulanır. Beyaz çizgi ortalama"+(bal0!=null?", yeşil üçgen sıra dengeli tahmin":"")+". "+(rounds.length>2?"Sarı çerçeveli nokta, ortalamadan iki standart sapmadan uzak bir uç değerdir; silip silmeme kararını sonuca bakarak değil, o turda bölünüp bölünmediğine bakarak ver.":"3+ turda ortalamadan çok uzak düşen uç değerler sarı çerçeveyle işaretlenir.")+"</small></p>";}
   if(rounds.length>1)h+="<div class='row'><button type='button' data-clearrounds='1'>Tüm turları temizle</button></div>";
   const lines=["Oturum turları: "+rounds.map((r,i)=>(i+1)+") "+condName(r.first)+" önce: "+r.diff+" ms").join("; ")];
   const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -451,12 +473,21 @@ function refreshSuggest(){if(rounds.length){suggest=rounds[rounds.length-1].firs
 $("result").addEventListener("click",e=>{
   const t=e.target;if(!(t instanceof Element))return;
   const del=t.closest("[data-delround]"),clr=t.closest("[data-clearrounds]");
-  if(!del&&!clr)return;
+  if(!del&&!clr){
+    const dot=t.closest("[data-rdot]"),row=t.closest("[data-rrow]");
+    if(dot)highlightRound(Number(dot.getAttribute("data-rdot")),true);
+    else if(row)highlightRound(Number(row.getAttribute("data-rrow")),false);
+    return;
+  }
   if(phase!=="idle"){feedback("Koşul sürerken tur silinemez; önce koşulu bitir ya da Esc ile iptal et.",true);return;}
   if(clr){if(!confirm("Bu oturumdaki tüm turlar silinsin mi?"))return;rounds=[];saveRounds();feedback("Tüm turlar silindi.");showResults();return;}
   const i=Number(del.getAttribute("data-delround"));
   if(!Number.isInteger(i)||i<0||i>=rounds.length)return;
   rounds.splice(i,1);saveRounds();refreshSuggest();feedback((i+1)+". tur silindi; ortalamalar yeniden hesaplandı.");showResults();
+});
+$("result").addEventListener("keydown",e=>{
+  const t=e.target;if(!(t instanceof Element)||!t.matches("[data-rdot]"))return;
+  if(e.key==="Enter"||e.key===" "||e.code==="Space"){e.preventDefault();e.stopPropagation();highlightRound(Number(t.getAttribute("data-rdot")),true);}
 });
 $("startSac").onclick=()=>startCondition("sac");
 $("startFix").onclick=()=>startCondition("fix");

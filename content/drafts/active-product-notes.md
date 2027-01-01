@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v8
+- **Güncel Sürüm:** v9
 
 ## Sürüm Notları
 
@@ -22,3 +22,5 @@
   - **Sonraki tur önerisi (v8):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif olarak tur tablosunda farkları gösteren mini nokta grafiği (SVG).
 - **v8 (2027-01-01 10:35 GMT+3) — Turlar için mini nokta grafiği:** "Bu oturumdaki turlar" tablosunun altına her turu bir nokta olarak gösteren SVG eklendi: önce Sıçrayış yapılan turlar kırmızı, önce Sabit Bakış yapılanlar mavi; 0 ms kesikli çizgi (illüzyon yok), beyaz çizgi ortalama, yeşil üçgen sıra dengeli tahmin (iki sıra da varsa). Çakışan noktalar dikey istifleniyor; 3+ turda ortalamadan 2 standart sapmadan uzak tur sarı çerçeveyle "uç değer" olarak işaretleniyor ve silme kararının sonuca göre değil önceden yazılmış gerekçeye göre verilmesi hatırlatılıyor. Tek tur ve sıfır fark kenar durumları sınandı. Başlık/özet v8'e güncellendi. JS sözdizimi `node --check` ile doğrulandı; grafik fonksiyonu node'da örnek verilerle sınandı.
   - **Sonraki tur önerisi (v9):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif: nokta grafiğinde noktaya dokununca ilgili tablo satırını vurgulama ve ekran okuyucu için grafik özet metni.
+- **v9 (2027-01-01 16:40 GMT+3) — Grafik–tablo bağlantısı ve ekran okuyucu özeti:** Nokta grafiğindeki her nokta artık odaklanabilir bir düğme (görünmez 12 px yarıçaplı dokunma halkasıyla mobilde kolay seçim); noktaya dokununca/tıklayınca ya da Sekme ile gelip Enter/Boşluk'a basınca ilgili tablo satırı yeşil vurgulanıp görünür alana kaydırılıyor, tablo satırına tıklayınca da nokta halkayla işaretleniyor; geri bildirim satırında turun değeri okunuyor. Grafiğe `aria-describedby` ile bağlı, görünmez bir sayısal özet eklendi (tur sayısı, en düşük/en yüksek/ortalama, sıfırın üstü/altı/tam sıfır sayıları, sıra dengeli tahmin). Nokta klavye olayı deneme kısayollarıyla çakışmasın diye yayılımı durduruluyor. Başlık/özet v9'a güncellendi. JS sözdizimi `node --check` ile doğrulandı; grafik ve özet fonksiyonları node'da örnek verilerle (tek tur, sıfır fark, karışık işaret) sınandı.
+  - **Sonraki tur önerisi (v10):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif: nokta grafiğinde ok tuşlarıyla noktalar arasında gezinme ve kronostazın "geriye dönük tarihleme" açıklamasını kısa bir animasyonla gösteren bilim kutusu.
