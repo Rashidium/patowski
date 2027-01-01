@@ -2,23 +2,20 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v4 |
+| **Sürüm** | v5 |
 | **Son Güncelleme** | 2027-01-01 (Cuma, Europe/Istanbul) |
 | **Önerilen Final Slug** | `lastik-el-illuzyonu` |
 | **Odak** | Gördüğün dokunuşla hissettiğin dokunuş aynı anda olunca beynin sahte bir eli kendi eli sanması. |
-| **Deney Süresi** | 5 dk (Solo Ayna Sürümü) · 8–12 dk (Partnerli Eldiven Sürümü) |
-| **Durum** | Taslak · 6 saatlik iterasyon döngüsünün dördüncü turu · final yayına hazır aday |
+| **Deney Süresi** | ≈5 dk (Solo Ayna Sürümü; uzanma testiyle ≈6–7 dk) · ≈10 dk (Partnerli Eldiven Sürümü, tüm isteğe bağlı adımlarla) |
+| **Durum** | Taslak · 6 saatlik iterasyon döngüsünün beşinci turu · final yayına hazır aday |
 
 > **30 Saniyelik Özet (TL;DR)**
-> - **Ne oluyor?** Gerçek elin görünmez bir yerdeyken, önündeki sahte bir el ile gerçek elin **aynı anda** fırçayla okşanırsa, birçok kişi dokunuşu sahte elde hissetmeye ve onu kendi eli gibi algılamaya başlar (Botvinick & Cohen, 1998).
-> - **Anahtar:** Zamanlama. Dokunuşlar senkron değilse sahiplenme hissi büyük ölçüde kaybolur (Tsakiris & Haggard, 2005; Rohde ve ark., 2011).
-> - **Beyinde:** Sahiplenme hissinin gücü, birden çok duyuyu birleştiren premotor korteks etkinliğiyle ilişkili bulundu (Ehrsson, Spence & Passingham, 2004).
-> - **Ne kadar sürer?** Klasik fırçalı sürümde Ehrsson ve ark. (2004) kendi makalelerinde illüzyonun başlamasının "tipik olarak yaklaşık 11 saniye" sürdüğünü yazıyor; ortalama 11,3 sn (SS ± 7,0) değeri Kalckert & Ehrsson (2017)'nin özetinden. Parmak hareketli sürümde ortalama yaklaşık 23 saniye; katılımcıların %90'ında yaklaşık 50 saniye içinde (Kalckert & Ehrsson, 2017, n = 117). Yani bir buçuk dakikalık tur çoğu kişi için yeterli.
-> - **Herkes aynı yoldan gitmiyor:** Ayna kutusu illüzyonunda 181 kişilik dört deneyde his kimi zaman aniden, kimi zaman yavaş yavaş, kimi zaman hemen geldi, kimi zaman hiç gelmedi (Fairchild, Liu & Medina, 2026).
-> - **Hesap mantığı:** Beyin "bu görüntü ve bu his aynı kaynaktan mı geliyor?" diye olasılık hesabı yapıyor gibi davranıyor (Bayesçi nedensel çıkarım; Samad, Chung & Shams, 2015).
-> - **Sınır koşulu:** Sahte el gerçek elden uzaklaştıkça illüzyon zayıflıyor; bir çalışmada belirgin düşüş yaklaşık 30 cm'den sonra başladı (Lloyd, 2007).
-> - **Dürüst dipnot:** "Gerçek el soğuyor" bulgusu (Moseley ve ark., 2008) başka bir laboratuvarın beş denemesinde güvenilir şekilde tekrarlanamadı (de Haan ve ark., 2017). Beklenti ve telkine yatkınlığın ne kadar rol oynadığı da hâlâ tartışmalı (Lush ve ark., 2020; Ehrsson ve ark., 2022; Lush & Seth, 2022).
-> - **Yeni kapı:** #001–#005 beynin dünyayı ve zamanı kurguladığını gösterdi; #006 beynin **"neresi benim?" sorusunu da kurguladığını** gösteriyor.
+> - **Ne oluyor?** Gerçek elin görünmezken önündeki sahte el ile gerçek elin **aynı anda** fırçalanırsa, birçok kişi dokunuşu sahte elde hisseder ve onu kendi eli gibi algılar (Botvinick & Cohen, 1998). Dokunuşlar senkron değilse his büyük ölçüde kaybolur (Tsakiris & Haggard, 2005).
+> - **Beyinde:** Sahiplenme hissi duyuları birleştiren premotor korteks etkinliğiyle ilişkili (Ehrsson, Spence & Passingham, 2004); beyin "bu görüntü ve bu his aynı kaynaktan mı?" diye olasılık hesabı yapıyor gibi davranıyor (Samad, Chung & Shams, 2015).
+> - **Ne kadar sürer?** Klasik fırçalı sürümde başlangıç "tipik olarak yaklaşık 11 saniye" (Ehrsson ve ark., 2004); parmak hareketli sürümde ortalama yaklaşık 23 saniye, katılımcıların %90'ında yaklaşık 50 saniye içinde (Kalckert & Ehrsson, 2017). Bir buçuk–iki dakikalık tur çoğu kişi için yeterli.
+> - **İki sınır:** Sahte el gerçek elden uzaklaştıkça his zayıflıyor, bir çalışmada belirgin düşüş yaklaşık 30 cm'den sonra (Lloyd, 2007); görüntü dokunuştan 300 ms'den fazla gecikince de zayıflıyor (Shimada, Fukuda & Hiraki, 2009).
+> - **Herkes aynı yoldan gitmiyor:** Ayna kutusu illüzyonunda 181 kişilik dört deneyde his kimi denemede aniden, kimi yavaş yavaş, kimi hemen geldi, kimi hiç gelmedi (Fairchild, Liu & Medina, 2026).
+> - **Dürüst dipnot:** "Gerçek el soğuyor" bulgusu (Moseley ve ark., 2008) başka bir laboratuvarda güvenilir şekilde tekrarlanamadı (de Haan ve ark., 2017); beklenti ve telkine yatkınlığın rolü hâlâ tartışmalı (Lush ve ark., 2020; Ehrsson ve ark., 2022; Lush & Seth, 2022).
 
 ---
 
@@ -30,11 +27,13 @@ Ama 1998'de *Nature*'da yayımlanan bir sayfalık bir rapor, bu kesinliğin iki 
 
 Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanıtlara göre her an güncellediği bir **tahmin**.
 
+#001–#005 beynin dünyayı ve zamanı kurguladığını gösterdi; #006 beynin **"neresi benim?" sorusunu da kurguladığını** gösteriyor.
+
 ---
 
 ## 2. Beyinde Ne Oluyor? (Bilimsel Mekanizma, Sınır Koşulları ve Karşıtlıklar)
 
-> **Okuma haritası (acelen varsa):** Temel olgu → **A**. Beyin bölgeleri → **B**. Sınırlar → **C, D**. Tartışmalar tek kutuda → **E**. Ayna sürümünün bilimi → **F**. Hesap modeli, ses ve süre → **G, H, I** (I'da klasik ve hareketli sürüm süreleri). Sadece deneyi yapacaksan A ve C yeterli.
+> **Okuma haritası (acelen varsa):** Temel olgu → **A**. Beyin bölgeleri → **B**. Sınırlar → **C, D**. Tartışmalar tek kutuda → **E**. Ayna sürümünün bilimi → **F**. Hesap modeli, ses ve süre → **G, H, I** (I'da klasik ve hareketli sürüm süreleri). Zaman penceresi ve hayalet kelimelerle köprü → **J**. Sadece deneyi yapacaksan A ve C yeterli.
 
 ### A. Görme + Dokunma = Sahiplenme
 - **Botvinick & Cohen (1998, *Nature*)**: Gizlenmiş gerçek el ile görünen lastik el eşzamanlı fırçalandığında katılımcılar dokunuşu lastik elde hissettiklerini bildirdi. Bu, illüzyonun klasik tanımı.
@@ -64,7 +63,7 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 ### F. Ayna Sürümünün Bilimi
 - **Holmes, Crozier & Spence (2004, *Cogn Affect Behav Neurosci*)**: Aynanın kenarında durup sol kolunun yansımasına baktığında yansıma sağ kolun gibi görünür. Görülen ve hissedilen kol konumu çatıştığında, görünmeyen sağ kolla yapılan uzanma hareketleri anlamlı ölçüde etkilendi ("görsel yakalama").
 - **Medina, Khurana & Coslett (2015, *Consciousness and Cognition*)**: 69 katılımcı. Sol el aynaya dayalı, gizli sağ el aynadan 0, 6 veya 12 inç (yaklaşık 0, 15, 30 cm) uzakta; iki el senkron vuruş, asenkron vuruş ya da hareketsiz. Senkron ve hareketsiz koşullarda gizli elin konumunun yansımaya doğru kayması, görsel yakalama ve sahiplenme puanlarıyla ilişkiliydi; asenkron ve hareketsiz koşullarda ise "elimi hissetmiyorum" türü (*deafferans*) puanlarla ilişkiliydi. Evdeki solo sürüm bu senkron/asenkron vuruş düzeninin sade bir kopyası.
-- **Fairchild, Liu & Medina (2026, *iScience*)**: Dört deney, 181 kişi, algılanan el konumu tekrar tekrar ölçüldü. Görme ile konum duyusu daha uyumlu olduğunda illüzyon güçlendi; ama illüzyon tek bir yoldan ilerlemedi: **ani sıçrama, kademeli kayma, anında başlama veya hiç illüzyon yok**. Bu yollar kişiler arasında eşit dağılmıyordu. Yazarlar bunu, beynin farklı nedensel çıkarım stratejileri kullanıyor olabileceğiyle açıklıyor (bir olasılık, kesinleşmiş değil).
+- **Fairchild, Liu & Medina (2026, *iScience*)**: Dört deney, 181 kişi, algılanan el konumu tekrar tekrar ölçüldü. Görme ile konum duyusu daha uyumlu olduğunda illüzyon güçlendi; ama illüzyon tek bir yoldan ilerlemedi: **ani sıçrama, kademeli kayma, anında başlama veya hiç illüzyon yok**. Bu yollar kişiler arasında eşit dağılmıyordu. Yollar tek tek denemeler düzeyinde sınıflandırıldı; senkron vuruş, manipüle edildiği her deneyde daha fazla "ani" deneme üretti. Yazarlar bunu üç farklı nedensel çıkarım stratejisiyle açıklamayı öneriyor: olasılıkları harmanlayan bir strateji kademeli kaymaya, bir eşik aşılınca "tek kaynak" kararına geçen bir strateji ani sıçramaya, olasılığa göre bazen bir bazen öbür açıklamayı seçen bir strateji ise "hemen" ve "hiç" yollarına uyuyor (bir olasılık, kesinleşmiş değil). Dört yolun genel oranları metinde tek bir sayı olarak verilmediğinden burada oran vermiyoruz.
 - **Sayı notu:** Ayna sürümü için fırçalı sürümdeki gibi doğrulanmış bir "ortalama kaç saniye" değeri bulamadık; bu yüzden solo protokolde süre vaadi yok.
 
 ### G. Hesaplamalı Açıklama: Beyin Bir Olasılık Hesabı Yapıyor
@@ -83,6 +82,13 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 - **Dikkat:** Bu iki sayı küçük laboratuvar örneklemlerinden geliyor ve farklı şeyleri ölçüyor (sahiplenme ≠ dokunuşun yer değiştirmesi). "Herkeste 11 saniye" diye sunma; "laboratuvarda ortalama, bazen daha hızlı, bazen hiç" diye sun.
 - **Pratik çıkarım:** Bu yüzden ev protokolündeki turlar 90 saniye ile 2 dakika arası. Bir dakika geçip hâlâ bir şey hissetmiyorsan bu da veri; zorlamak gerekmiyor.
 
+### J. Çok Duyulu Zaman Penceresi (Hayalet Kelimelerle Köprü)
+- **Shimada, Fukuda & Hiraki (2009, *PLoS One*)**: Sahte elin görüntüsü bir video düzeneğiyle dokunuştan farklı sürelerde geciktirildi. 300 ms'den kısa gecikmelerde illüzyon, daha uzun gecikmelere göre anlamlı ölçüde daha güçlüydü; kayma ölçümü de aynı deseni gösterdi.
+- **van Wassenhove, Grant & Poeppel (2007, *Neuropsychologia*)**: 43 katılımcıyla McGurk etkisi (dudak hareketinin duyulan heceyi değiştirmesi) ses–görüntü kaymasıyla test edildi. Kaynaşık algı yaklaşık −30 ms (ses önde) ile +170 ms (ses geride) arasında yaygındı; yazarlar yaklaşık **200 ms'lik asimetrik** bir birleştirme penceresi öneriyor.
+- **Sade hali:** Beyin iki duyuyu "tek olay" sayarken küçük bir zaman toleransı tanıyor; bu tolerans hem konuşmada hem bedende birkaç yüz milisaniye mertebesinde. #004'teki hayalet kelimeler ile lastik el aynı soruyu soruyor: "Bunlar birlikte mi oldu?"
+- **Dikkat:** İki çalışma farklı duyu çiftlerini ve farklı ölçümleri kullanıyor; sayıları birebir karşılaştırıp "aynı pencere" demek doğru olmaz. Söylenebilecek olan, ikisinin de saniyenin altında kalan sınırlı bir pencereye işaret ettiği.
+- **Pratik çıkarım:** Ev protokolündeki asenkron turda fırçaların **yaklaşık yarım saniye** kaydırılmasının nedeni bu: 500 ms, Shimada ve ark.'nın bildirdiği 300 ms sınırının rahatça üstünde.
+
 ---
 
 ## 3. Kişisel Algı Deneyi Protokolü (5–15 Dakika · ADHD Dostu · Sıfır Suçluluk)
@@ -95,10 +101,12 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 > 5. **Hiçbir şey hissetmemek de sonuç.** Laboratuvarlarda da herkes yaşamıyor; "hiç illüzyon yok" bilimsel olarak kayıtlı bir yol (Fairchild ve ark., 2026).
 
 > **Tur silme kuralı (önceden yaz, 10 sn):** Bir turu yalnızca **puanına bakmadan önce** bildiğin bir nedenle sil: bölündüm, telefon çaldı, gerçek elimi gördüm, ritim bozuldu. "Puan hoşuma gitmedi" bir neden değil. Kuralı deneyden önce not kartına yaz; bu, bilimdeki ön kaydın (*preregistration*) cep boyu hali ve istenmeyen sonuçları fark etmeden ayıklamanı (kiraz toplama) önler. Silinen tur ayıp değil, sadece not edilir.
+>
+> **Tüm ham turları yaz:** Her turun puanını, silinenler dahil, yapıldığı sırayla not kartına yaz; ortalama tek başına yanıltabilir. Birden çok tur yaptıysan puanları bir çizgi üzerine nokta olarak koy: noktalar hep aynı tarafta (senkron > asenkron) toplanıyorsa bu, tek bir farktan daha ikna edici. Aykırı bir noktayı görmek onu silme isteği uyandırabilir; silme kararı yalnızca önceden yazdığın kurala göre verilir.
 
 > **Altın kural:** Hissetmezsen deney başarısız olmadı. Araştırmalarda da herkes illüzyonu aynı güçte yaşamıyor. "Hiçbir şey olmadı" da geçerli, ilginç bir veri.
 
-### Sürüm 1 — Solo Ayna Sürümü (≈5 dk · Partner gerekmez)
+### Sürüm 1 — Solo Ayna Sürümü (≈5 dk · uzanma testiyle ≈6–7 dk · Partner gerekmez)
 **Gerekenler:** Bir masa, dik tutabileceğin bir ayna (banyo aynası, ayna kapaklı dolap veya küçük bir masa aynası), istersen bir zamanlayıcı.
 
 0. **Sıra seç (10 sn):** Yazı-tura at. Yazı → önce senkron tur; tura → önce asenkron tur (adım 2–3 ile 4–5'in yerini değiştir). Not kartına yaz. Böylece ikinci turdaki fark sadece yorgunluktan ya da alışmadan gelmez.
@@ -111,7 +119,8 @@ Yani beden sahipliği, beynin sabit bir gerçeği değil, duyulardan gelen kanı
 
 **Not:** Bu sürüm hareket + görme eşleşmesine dayanıyor; klasik fırçalı lastik el deneyiyle birebir aynı değil. Ama "senkron mu, değil mi" farkını hissetmek için yeterli ve Medina ve ark. (2015)'in laboratuvarda kullandığı senkron/asenkron vuruş düzenine yakın (bkz. F). Süre vaadi yok: his aniden, yavaşça, hemen ya da hiç gelebilir; dördü de normal.
 
-### Sürüm 2 — Partnerli Eldiven Sürümü (≈8–12 dk · Klasik deneye en yakın)
+### Sürüm 2 — Partnerli Eldiven Sürümü (≈10 dk · Klasik deneye en yakın)
+> **Süre sayımı (v5):** 10 sn + 2 dk + 30 sn (isteğe bağlı) + 2 dk + 30 sn + 1 dk + 2 dk + 30 sn + 1 dk (isteğe bağlı) ≈ **9 dk 40 sn**. Sesli varyant ek süre getirmiyor. İsteğe bağlı adımları atlarsan ≈8 dk.
 **Gerekenler:** Bir yardımcı, içi pamuk veya bez ile doldurulmuş bir eldiven (lastik bulaşık eldiveni ideal), bir karton kutu veya kalın kitap (perde için), iki yumuşak fırça (makyaj ya da boya fırçası), bir havlu.
 
 0. **Sıra seç (10 sn):** Yazı-tura ile hangi turun (senkron/asenkron) önce geleceğini belirle ve not kartına yaz.
@@ -147,6 +156,7 @@ Uzanma testi sütunu (senkron / asenkron): __ / __
 Gün 2 (ters sıra) farkı d2 (isteğe bağlı): __
 His kaç saniyede başladı (tahmini): __   ·   Nasıl geldi: Ani / Yavaş / Hemen / Hiç
 Tur silme kuralım (önceden): ________   ·   Silinen tur ve nedeni: __
+Tüm ham turlar, sırayla (silinenler dahil): S __ · A __ · S __ · A __
 Tek kelimeyle his: ________
 ```
 
@@ -162,6 +172,7 @@ Tek kelimeyle his: ________
 - **İkinci sayı kancası:** "Yaklaşık 11 saniye: Laboratuvarda bir lastik elin 'senin' gibi hissettirmeye başlaması için bildirilen ortalama süre (klasik fırçalı sürüm)." (Ehrsson ve ark., 2004) — Kanca kullanılırken "ortalama" kelimesi düşürülmesin.
 - **Sayı kancası:** "Ortalama 23 saniye: Beynin bir eldiveni sahiplenmesi için gereken süre (hareketli sürümde)." (Kalckert & Ehrsson, 2017)
 - **Dört yol kancası:** "Aynı illüzyon, dört farklı beyin: kimi aniden kapılıyor, kimi yavaş yavaş, kimi anında, kimi hiç. Sen hangisisin?" (Fairchild, Liu & Medina, 2026) — Kişilik testi gibi sunma; "bir oturumda gözlediğin yol" diye sun.
+- **Zaman penceresi kancası:** "Beynin 'aynı anda' dediği şey aslında saniyenin küçük bir kesri kadar esnek: dudakla ses arasında da, fırçayla dokunuş arasında da." (van Wassenhove ve ark., 2007; Shimada ve ark., 2009) — Tek bir ortak sayı verme; iki ayrı çalışma olarak sun.
 - **Tartışma kancası:** "Bilim insanları bile tartışıyor: Bu illüzyon duyularından mı geliyor, beklentilerinden mi?" (Lush 2020 ↔ Ehrsson 2022 ↔ Lush & Seth 2022). Dürüst bilim hikâyesi olarak anlatılabilir: "Kontrol koşulu da ne kadar kontrol?"
 
 ### Mikro-Ürün Atölyesi
@@ -172,6 +183,8 @@ Tek kelimeyle his: ________
 - **İki günlük ABBA kartı:** Gün 1 ve Gün 2 farklarını yazıp "sıradan arınmış fark" ile "sıra payı"nı tek satırda hesaplatan doldurmalı kart (Durmuş Saat Testi'ndeki ABBA hesabıyla aynı şablon; iki ürün ortak bir "Kendi Deneyini Dengele" sayfası paylaşabilir).
 - **"Dürüst Deney Sözleşmesi" mini kartı:** Deneyden önce doldurulan üç satır: sıra (yazı-tura), tur silme kuralı, tek kelimelik beklenti. Durmuş Saat Testi ile ortak şablon olabilir; iki ürünü bağlayan bir "Kendi Deneyini Dürüst Tut" serisi.
 - **Dört yol etiketi:** Not kartına ani / yavaş / hemen / hiç kutucukları; toplu oturumlarda (atölye, sınıf) dağılımı tahtaya çizmek için eğlenceli bir grup etkinliği.
+- **Tur nokta grafiği kartı:** Her turu bir nokta olarak işaretlenen yatay çizgi (solda asenkron, sağda senkron puan farkı). Köşede sabit not: "Silme kararını noktaya bakarak verme." Durmuş Saat Testi'nin nokta grafiğiyle aynı görsel dil; "Kendi Deneyini Dürüst Tut" serisine üçüncü kart.
+- **Gecikme metronomu (ileri sürüm fikri):** Ritim uygulamasına 0 / 150 / 300 / 500 ms kaydırma seçenekleri; kullanıcı kendi "his kaybolma eşiğini" kabaca arar. Shimada ve ark. (2009)'un 300 ms bulgusundan esinli; ev koşullarında insan eliyle bu kadar ince zamanlama tutmak zor, bu yüzden yalnızca ses ipucu olarak düşünülmeli.
 - **"Bedenin Benim mi?" puan kartı:** Senkron ve asenkron puanlarını iki çubuk olarak gösteren mini görselleştirme.
 
 ---
@@ -196,7 +209,9 @@ Tek kelimeyle his: ________
 - Riemer, M., Trojan, J., Beauchamp, M., & Fuchs, X. (2019). The rubber hand universe: On the impact of methodological differences in the rubber hand illusion. *Neuroscience & Biobehavioral Reviews*, 104, 268–280. doi:10.1016/j.neubiorev.2019.07.008
 - Rohde, M., Di Luca, M., & Ernst, M. O. (2011). The rubber hand illusion: feeling of ownership and proprioceptive drift do not go hand in hand. *PLoS One*, 6(6), e21659. doi:10.1371/journal.pone.0021659
 - Samad, M., Chung, A. J., & Shams, L. (2015). Perception of body ownership is driven by Bayesian sensory inference. *PLoS One*, 10(2), e0117178. doi:10.1371/journal.pone.0117178
+- Shimada, S., Fukuda, K., & Hiraki, K. (2009). Rubber hand illusion under delayed visual feedback. *PLoS One*, 4(7), e6185. doi:10.1371/journal.pone.0006185
 - Tsakiris, M., & Haggard, P. (2005). The rubber hand illusion revisited: visuotactile integration and self-attribution. *Journal of Experimental Psychology: Human Perception and Performance*, 31(1), 80–91. doi:10.1037/0096-1523.31.1.80
+- van Wassenhove, V., Grant, K. W., & Poeppel, D. (2007). Temporal window of integration in auditory-visual speech perception. *Neuropsychologia*, 45(3), 598–607. doi:10.1016/j.neuropsychologia.2006.01.001
 
 ---
 
@@ -210,6 +225,11 @@ Tek kelimeyle his: ________
 - **2026-12-31 22:30 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v6, sıra etkisini yalnızca uyarmakla kalmayıp ABBA mantığıyla ölçüyor: iki sıranın farklarının ortalaması sıra dengeli etkiyi, yarı farkı ise sıra etkisinin kendisini verir. Lastik el protokolünde de kişi iki gün ters sırayla tekrarlarsa aynı hesapla "beklenti/yorgunluk payı" kabaca ayrıştırılabilir; ev sürümüne isteğe bağlı "ikinci gün ters sıra" kutusu düşünülebilir.
   - **→ v3'te işlendi:** Bölüm 3'e "İkinci Gün Ters Sıra (ABBA Mantığı)" kutusu, not kartına d2 satırı ve Mikro-Ürün için ortak ABBA kartı fikri eklendi.
 - **2027-01-01 07:50 (GMT+3) · Mikro-Yayın Evi:** Sayı #004'teki McGurk etkisi (dudak hareketi duyulan heceyi değiştiriyor) ile lastik el aynı soruyu soruyor: beyin iki duyuyu hangi zaman penceresinde "tek olay" diye birleştiriyor? Köprü sorusu: fırça asenkronluğu sahiplenmeyi söndürdüğü gibi, ses–görüntü kayması da McGurk'ü söndürüyor mu ve iki pencere birbirine benziyor mu? McGurk'ün zamanlama toleransını ölçen hakemli bir çalışma doğrulanırsa dosyaya tek paragraflık "çok duyulu zaman penceresi" kutusu eklenebilir; doğrulanamazsa sayı verme.
+  - **→ v5'te işlendi:** van Wassenhove, Grant & Poeppel (2007) ve Shimada, Fukuda & Hiraki (2009) PubMed + Crossref'ten doğrulandı; yeni J bölümü "Çok Duyulu Zaman Penceresi" eklendi, iki pencerenin birebir karşılaştırılamayacağı uyarısıyla. Mikro-Yayın için zaman penceresi kancası eklendi.
+- **2027-01-01 04:40 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v7'ye tur silme ve turlar arası yayılım eklenirken bir dürüstlük gerilimi çıktı: "kötü" turu silme hakkı, istenmeyen sonucu ayıklamaya (kiraz toplama) da kapı açar. Kural önerisi: turu sonucu görmeden önceki bir gerekçeyle sil (bölündüm, dikkatim dağıldı). Aynısı ev protokollerine "hariç tutma ölçütünü denemeden önce yaz" satırı olarak eklenebilir; ön kayıt mantığının mini hâli.
+  - **→ v4'te işlendi:** Bölüm 3'e "Tur silme kuralı (önceden yaz)" kutusu, not kartına kural ve silinen tur satırı, Mikro-Ürün için ortak "Dürüst Deney Sözleşmesi" kartı eklendi.
+- **2027-01-01 10:35 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v8'e tur nokta grafiği eklenirken: tek bir sayı (ortalama) yerine tüm turları nokta olarak göstermek, kullanıcının "etki gerçek mi?" sorusunu kendi gözüyle yanıtlamasını sağlıyor; noktalar sıfırın hep aynı tarafındaysa bu, p-değerinden daha sezgisel bir tekrarlanabilirlik kanıtı. Ama uç değeri görsel olarak vurgulamak onu silme isteğini de artırabilir; bu yüzden vurguya "silme kararını sonuca göre verme" notu eşlik etmeli. Ev protokollerinde de "tüm ham tekrarları göster" ilkesi eklenebilir.
+  - **→ v5'te işlendi:** Bölüm 3'e "Tüm ham turları yaz" ilkesi (nokta dizisi + silme uyarısı), not kartına sıralı ham tur satırı, Mikro-Ürün için tur nokta grafiği kartı eklendi.
 ---
 
 ## 7. Sürüm Notları
@@ -221,9 +241,9 @@ Tek kelimeyle his: ________
 - **Sonraki turda zorlanacak nokta:** (1) Bölüm 2 hâlâ uzun; final için E–G tartışmalarını tek bir "Bilim kavgası" kutusunda sıkıştırmayı dene. (2) Solo ayna sürümü için de hakemli bir başlama süresi veya etki büyüklüğü ara (Holmes ve ark. 2004 dışında); bulunamazsa sayı verme. (3) Kalckert & Ehrsson 2017'deki 11,3 sn özetini mümkünse Ehrsson 2004'ün kendi metninden birincil olarak doğrula. (4) Perşembe/Pazartesi final yayın penceresine hazırlık: başlık, Odak ve slug son kez gözden geçirilsin.
 - **v4 (2027-01-01):** v3'ün dört açık noktası işlendi. (1) Eski E, F, G tek bir "Bilim Kavgası Kutusu"nda (yeni E) birleştirildi; bölüm harfleri yeniden düzenlendi (eski H→F, I→G, J→H, K→I) ve tüm iç göndermeler güncellendi. (2) Solo ayna sürümü için iki yeni hakemli kaynak doğrulandı (Crossref + PubMed/yayıncı): Medina, Khurana & Coslett (2015, n = 69, senkron/asenkron vuruş) ve Fairchild, Liu & Medina (2026, N = 181, dört farklı illüzyon yolu). Ayna sürümü için doğrulanmış bir başlama süresi bulunamadı; sayı verilmedi, yerine "ani / yavaş / hemen / hiç" gözlem satırı kondu. (3) Ehrsson ve ark. (2004) makale metninden "tipik olarak yaklaşık 11 saniye" ifadesi birincil olarak doğrulandı; 11,3 ± 7,0 kesin değeri birincil metinde görülemediği için ikincil kaynağa atfı korundu. (4) Final hazırlığı: Odak cümlesi kısaltıldı, başlık ve slug (`lastik-el-illuzyonu`) uygun bulundu. Çapraz not işlendi: önceden yazılan tur silme kuralı. Kaynak sayısı 18 → 20; kaynakça alfabetik sıraya düzeltildi.
 - **Sonraki turda zorlanacak nokta:** (1) Final yayın penceresi (Pazartesi 11:00, GMT+3) için son okuma: TL;DR hâlâ 8 madde; 6'ya indirmeyi dene. (2) Fairchild ve ark. (2026) tam metninden dört yolun yaklaşık oranlarını doğrulamayı dene; doğrulanamazsa oran verme. (3) Partnerli sürümde toplam sürenin (isteğe bağlı adımlarla) gerçekten 12 dakikayı aşmadığını adım adım say. (4) Sonraki dosya (#007) için aday konu listesi başlat: beden algısı çizgisini sürdüren ya da tamamen farklı bir alana geçen 2–3 aday.
-
-- **2027-01-01 04:40 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v7'ye tur silme ve turlar arası yayılım eklenirken bir dürüstlük gerilimi çıktı: "kötü" turu silme hakkı, istenmeyen sonucu ayıklamaya (kiraz toplama) da kapı açar. Kural önerisi: turu sonucu görmeden önceki bir gerekçeyle sil (bölündüm, dikkatim dağıldı). Aynısı ev protokollerine "hariç tutma ölçütünü denemeden önce yaz" satırı olarak eklenebilir; ön kayıt mantığının mini hâli.
-  - **→ v4'te işlendi:** Bölüm 3'e "Tur silme kuralı (önceden yaz)" kutusu, not kartına kural ve silinen tur satırı, Mikro-Ürün için ortak "Dürüst Deney Sözleşmesi" kartı eklendi.
-
-## Çapraz Beyin Fırtınası Notları
-- **2027-01-01 10:35 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v8'e tur nokta grafiği eklenirken: tek bir sayı (ortalama) yerine tüm turları nokta olarak göstermek, kullanıcının "etki gerçek mi?" sorusunu kendi gözüyle yanıtlamasını sağlıyor; noktalar sıfırın hep aynı tarafındaysa bu, p-değerinden daha sezgisel bir tekrarlanabilirlik kanıtı. Ama uç değeri görsel olarak vurgulamak onu silme isteğini de artırabilir; bu yüzden vurguya "silme kararını sonuca göre verme" notu eşlik etmeli. Ev protokollerinde de "tüm ham tekrarları göster" ilkesi eklenebilir.
+- **v5 (2027-01-01):** v4'ün dört açık noktası işlendi. (1) TL;DR 8 maddeden 6'ya indirildi; "Yeni kapı" cümlesi Bölüm 1'e taşındı, mesafe ve gecikme sınırları tek maddede birleşti. (2) Fairchild ve ark. (2026) tam metni (PMC) tarandı: dört yolun genel oranları metinde tek bir sayı olarak verilmiyor, bu yüzden oran verilmedi; bunun yerine doğrulanan iki ayrıntı eklendi (yollar deneme düzeyinde sınıflandırılmış; senkron vuruş her deneyde daha fazla ani deneme üretmiş) ve yazarların önerdiği üç çıkarım stratejisi sade dille F'ye yazıldı. (3) Partnerli sürüm adım adım sayıldı: tüm isteğe bağlı adımlarla ≈9 dk 40 sn, atlanınca ≈8 dk; başlık ve özet tablosu "≈10 dk" olarak düzeltildi, solo sürüm "uzanma testiyle ≈6–7 dk" notu aldı. (4) #007 aday listesi başlatıldı (aşağıda). Çapraz notlar işlendi: çok duyulu zaman penceresi (yeni J; Shimada 2009, van Wassenhove 2007) ve "tüm ham turları göster" ilkesi. Bölüm 6'nın dışına düşmüş bir not ve yinelenen başlık tek bölümde toplandı. Kaynak sayısı 20 → 22.
+- **#007 için aday konular (kaynaklar Crossref'te bulundu, içerik doğrulaması #007 v1'de yapılacak):**
+  - *Beden değiştirme illüzyonu* (Petkova & Ehrsson, 2008, *PLoS One*, doi:10.1371/journal.pone.0003832): lastik elden tüm bedene; beden çizgisini sürdürür ama ev protokolü zor (kamera gerekir).
+  - *Kutanöz tavşan* (Geldard & Sherrick, 1972, *Science*, doi:10.1126/science.178.4057.178): dokunmada zaman ve mekân birbirine karışıyor; partnerle 5 dakikada denenebilir, J'deki zaman penceresi fikrinin doğal devamı. **Şu an en güçlü aday.**
+  - *Dikkat körlüğü / görünmez goril* (Simons & Chabris, 1999, *Perception*, doi:10.1068/p281059): bedenden tamamen farklı bir alana geçiş; video tabanlı ev deneyi kolay ama etki çok bilindiği için "tuhaflık" kancası zayıf olabilir.
+- **Sonraki turda zorlanacak nokta:** (1) Final yayın penceresi (Pazartesi 11:00, GMT+3) öncesi son dil okuması: Bölüm 2 yeni J ile yine uzadı; J'yi 3 maddeye indirmeyi dene. (2) TL;DR'deki Shimada 300 ms ifadesini tam metinden (hangi gecikmelerin test edildiği, örneklem büyüklüğü) doğrula ve gerekirse J'ye ekle. (3) Fairchild 2026 şekillerinden (Figure 3 vb.) yol oranları okunabiliyorsa yalnızca "yaklaşık" ifadesiyle ve şekil numarası belirterek ekle; okunamıyorsa dokunma. (4) #007 adayları arasından kutanöz tavşanın birincil makalesini ve ev protokolü uygulanabilirliğini ön kontrol et.
