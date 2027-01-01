@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v6
+- **Güncel Sürüm:** v7
 
 ## Sürüm Notları
 
@@ -18,3 +18,5 @@
   - **Sonraki tur önerisi (v6):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneğiyle daha az denemede PSE ve ters sıra tekrarında iki turun farklarını otomatik birleştirme (sayfa içi oturum belleği).
 - **v6 (2026-12-31 22:30 GMT+3) — Oturum içi tur belleği ve sıra dengeli tahmin:** Her tamamlanan koşul çifti (ilk koşul + kronostaz farkı) sekmenin oturum belleğinde (sessionStorage, en fazla son 10 tur; yoksa sayfa içinde) saklanıyor. İki koşul bittikten sonra yeni bir koşul başlatmak yeni tur açıyor (önceki veriler temizlenir, tur kaydı kalır) ve başlangıç önerisi otomatik olarak önceki turun tersine dönüyor (yeşil çerçeve + mesaj). Sonuçlarda "Bu oturumdaki turlar" tablosu; iki sıradan da en az bir tur varsa her sıranın ortalamasını eşit ağırlıkla birleştiren "sıra dengeli kronostaz tahmini" ve iki sıranın farkının yarısı olarak "tahmini sıra etkisi" gösteriliyor, kopyalanan özete ekleniyor. PSE'si belirsiz kalan tur ortalamaya katılmıyor ve bu bildiriliyor. Başlık/özet v6'ya güncellendi. JS sözdizimi `node --check` ile doğrulandı; tur birleştirme fonksiyonu node'da örnek verilerle sınandı.
   - **Sonraki tur önerisi (v7):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; alternatif olarak tur tablosuna tur silme düğmesi ve turlar arası farkların basit yayılım göstergesi (min–maks).
+- **v7 (2027-01-01 04:40 GMT+3) — Tur silme ve turlar arası yayılım:** "Bu oturumdaki turlar" tablosuna her tur için ✕ silme düğmesi ve 2+ turda "Tüm turları temizle" (onaylı) eklendi; olay yetkilendirmesiyle çalışıyor, koşul sürerken silme engelleniyor. Silmeden sonra oturum belleği, sıra dengeli tahmin ve başlangıç önerisi yeniden hesaplanıyor. 2+ turda en düşük–en yüksek fark ve aralık gösteriliyor; turların yön uyuşmazlığı / yakınlık (≤100 ms) / aynı yön ama dağınık durumlarına göre tutarlılık yorumu çıkıyor ve kopyalanan özete yayılım satırı ekleniyor. Başlık/özet v7'ye güncellendi. JS sözdizimi `node --check` ile doğrulandı.
+  - **Sonraki tur önerisi (v8):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif olarak tur tablosunda farkları gösteren mini nokta grafiği (SVG).

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Durmuş Saat Testi (v6)</title>
-<meta name="description" content="Durmuş Saat Testi v6: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v6: oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
+<title>Durmuş Saat Testi (v7)</title>
+<meta name="description" content="Durmuş Saat Testi v7: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v7: tur tablosunda tek tek tur silme ve tümünü temizleme, turlar arası yayılım (en düşük–en yüksek fark) ve tutarlılık yorumu; v6'dan korunan oturum içi tur belleği; ters sırayla tekrarlanan turların kronostaz farkları otomatik birleştirilip sıra dengeli tahmin ve tahmini sıra etkisi gösterilir, sonraki tur için ters başlangıç koşulu önerilir. Korunanlar: koşul sırası kaydı, rastgele önerilen başlangıç koşulu ve sıra etkisi (alıştırma/yorgunluk) uyarısı; ekran yenileme hızı ölçümü ve düşük kare hızı uyarısı, PSE ve kronostaz farkı için bootstrap %95 güven aralığı, grafikte güven aralığı bantları; kare hizalı zamanlama, SVG psikometrik eğri, sonuçları kopyalama ve hata yakalama korunur.">
 <style>
   :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
   *{box-sizing:border-box}
@@ -327,7 +327,7 @@ function showResults(){
   }
   let h="<div class='tablewrap'><table><tr><th>İlk rakam</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
   const out={},res={};
-  const lines=["Durmuş Saat Testi (v6) sonuçları"],boots={};
+  const lines=["Durmuş Saat Testi (v7) sonuçları"],boots={};
   for(const c of conds){
     const r=pse(data[c]);out[c]=r.pse;res[c]=r;
     boots[c]=bootPSE(data[c]);r.ci=r.pse===null?null:bootCI(boots[c]);
@@ -379,11 +379,21 @@ function showResults(){
 function roundsBlock(){
   if(!rounds.length)return {h:"",lines:[]};
   const other=c=>c==="sac"?"fix":"sac";
-  let h="<h3 style='font-size:1rem;text-align:center'>Bu oturumdaki turlar</h3><div class='tablewrap'><table><tr><th>Tur</th><th>Sıra</th><th>Kronostaz farkı</th></tr>";
-  rounds.forEach((r,i)=>{h+="<tr><td>"+(i+1)+"</td><td>"+condName(r.first)+" → "+condName(other(r.first))+"</td><td>"+r.diff+" ms</td></tr>";});
+  let h="<h3 style='font-size:1rem;text-align:center'>Bu oturumdaki turlar</h3><div class='tablewrap'><table><tr><th>Tur</th><th>Sıra</th><th>Kronostaz farkı</th><th>Sil</th></tr>";
+  rounds.forEach((r,i)=>{h+="<tr><td>"+(i+1)+"</td><td>"+condName(r.first)+" → "+condName(other(r.first))+"</td><td>"+r.diff+" ms</td><td><button type='button' data-delround='"+i+"' aria-label='"+(i+1)+". turu sil' style='padding:6px 12px;min-height:40px'>✕</button></td></tr>";});
   h+="</table></div>";
+  if(rounds.length>1)h+="<div class='row'><button type='button' data-clearrounds='1'>Tüm turları temizle</button></div>";
   const lines=["Oturum turları: "+rounds.map((r,i)=>(i+1)+") "+condName(r.first)+" önce: "+r.diff+" ms").join("; ")];
   const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  if(rounds.length>1){
+    const ds=rounds.map(r=>r.diff),lo=Math.min(...ds),hi=Math.max(...ds),span=hi-lo;
+    const signs=new Set(ds.map(d=>d>0?1:d<0?-1:0));
+    const note=signs.size>1?"Turlar farkın yönünde bile anlaşamıyor; tek bir turun sonucu büyük olasılıkla gürültü. Daha fazla deneme (20) ile tekrarlamak işe yarar."
+      :span<=100?"Turlar birbirine oldukça yakın; ölçüm bu oturumda tutarlı görünüyor."
+      :"Turlar aynı yönde ama aralarında belirgin fark var; ortalama, tek turdan daha güvenilir.";
+    h+="<p><small><b>Turlar arası yayılım:</b> en düşük "+lo+" ms, en yüksek "+hi+" ms (aralık "+span+" ms). "+note+" Dikkatsiz ya da bölünmüş bir turu yukarıdaki ✕ ile silebilirsin; ortalamalar hemen yeniden hesaplanır.</small></p>";
+    lines.push("Turlar arası yayılım: "+lo+" … "+hi+" ms (aralık "+span+" ms)");
+  }
   const sf=rounds.filter(r=>r.first==="sac").map(r=>r.diff),ff=rounds.filter(r=>r.first==="fix").map(r=>r.diff);
   if(sf.length&&ff.length){
     const ms=mean(sf),mf=mean(ff),bal=Math.round((ms+mf)/2),oe=Math.round((ms-mf)/2);
@@ -410,6 +420,18 @@ function copyResults(){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(summaryText).then(ok,fallback);else fallback();
 }
 
+// Tur silme: sonuç alanında olay yetkilendirme; yalnızca deneme sürmüyorken.
+function refreshSuggest(){if(rounds.length){suggest=rounds[rounds.length-1].first==="sac"?"fix":"sac";markSuggest();}}
+$("result").addEventListener("click",e=>{
+  const t=e.target;if(!(t instanceof Element))return;
+  const del=t.closest("[data-delround]"),clr=t.closest("[data-clearrounds]");
+  if(!del&&!clr)return;
+  if(phase!=="idle"){feedback("Koşul sürerken tur silinemez; önce koşulu bitir ya da Esc ile iptal et.",true);return;}
+  if(clr){if(!confirm("Bu oturumdaki tüm turlar silinsin mi?"))return;rounds=[];saveRounds();feedback("Tüm turlar silindi.");showResults();return;}
+  const i=Number(del.getAttribute("data-delround"));
+  if(!Number.isInteger(i)||i<0||i>=rounds.length)return;
+  rounds.splice(i,1);saveRounds();refreshSuggest();feedback((i+1)+". tur silindi; ortalamalar yeniden hesaplandı.");showResults();
+});
 $("startSac").onclick=()=>startCondition("sac");
 $("startFix").onclick=()=>startCondition("fix");
 $("go").onclick=runTrial;
