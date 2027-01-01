@@ -4,11 +4,9 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v3 (Tur 3 — final adayı) |
-| **Son Güncelleme** | 2027-01-01 |
-| **Önerilen Final Slug** | structured-outputs-constrained-decoding |
+| **Yayın Tarihi** | 2027-01-01 |
 | **Odak** | Structured outputs · constrained/guided decoding · JSON Schema · CFG grammar motorları (XGrammar, llguidance/Guidance, Outlines, llama.cpp GBNF) · tool calling güvenilirliği · çıktı token ekonomisi |
-| **Durum** | Final adayı v3 — birincil kaynaklar doğrulandı, tekrarlar budandı, uçtan uca örnek ve üretim kontrol listesi eklendi |
+| **Seviye** | Orta–İleri · LLM uygulama ve inference altyapısı mühendisliği |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** "Sadece geçerli JSON döndür" talimatı bir *rica*dır. Model çoğu zaman uyar, ama %1–5'lik hata oranı bile üretimde parse hatası, yeniden deneme, ekstra token ve kırık ajan adımı demektir.
@@ -285,7 +283,25 @@ Akışın dört katmanı: **(1)** motor yapıyı zorlar, **(2)** `finish_reason`
 
 ---
 
-## 9. Üretime Almadan Önce Kontrol Listesi
+## 9. Ne Zaman Kullanmalı, Ne Zaman Kaçınmalı?
+
+**Kullan:**
+- Çıktıyı bir program parse ediyorsa: tool call argümanları, extraction kayıtları, sınıflandırma etiketleri, ajan planları, UI bileşenleri.
+- Çok adımlı ajan zincirlerinde: adım başına küçük format hatası bile zincirin tamamını kırar (§1).
+- Küçük veya quantize lokal modellerde (1–8B): kısıtsız format uyumu gerçek şemalarda belirgin biçimde düşer (§7.1).
+- Input ağırlıklı, pahalı çağrılarda: her retry tüm bağlamı yeniden faturalar (§6.1).
+- Self-hosted sunucuda gecikme kritikse: fast-forward destekleyen motorla TPOT düşebilir (§3.2, §6.3).
+
+**Kaçın veya dikkatli kullan:**
+- Çıktı insan okuru için serbest metinse (özet, açıklama, yaratıcı yazı): kısıt fayda getirmez, yalnızca karmaşıklık ekler.
+- Uzun akıl yürütme gerektiren görevlerde kısıtı ilk token'dan başlatmak: önce serbest düşünme (veya `gerekce` alanı), sonra yapı (§4, §7 #8).
+- Şema sağlayıcının veya motorun desteklediği alt kümeye sığmıyorsa: reddedilen ya da sessizce yok sayılan kısıtlar yanlış güven verir; şemayı sadeleştir ve bağımsız doğrulayıcı kullan (§5.2).
+- Her istekte değişen şemalar + yüksek derleme maliyetli motor (ör. Outlines): derleme süresi TTFT'yi saniyelere çıkarabilir; düşük derleme maliyetli motor seç (§5.3).
+- "Geçerli JSON = doğru cevap" varsayımı: constrained decoding içeriği doğrulamaz; anlamsal eval şarttır (§7 #10).
+
+---
+
+## 10. Üretim Kontrol Listesi
 
 1. **Seviyeyi seç:** Downstream kod parse ediyorsa "rica" değil strict/constrained mod kullan.
 2. **Akıl yürütme önce:** `gerekce`/`reasoning` alanı cevap alanlarından önce ve `maxLength` ile sınırlı.
@@ -300,14 +316,16 @@ Akışın dört katmanı: **(1)** motor yapıyı zorlar, **(2)** `finish_reason`
 
 ---
 
-## 10. Kaynaklar
+## Doğrulanmış Kaynaklar
 
-- OpenAI — *Introducing Structured Outputs in the API* (Ağustos 2024) ve Structured Outputs kılavuzu: şema takibi eval'i (%40'ın altı / %93 / %100), `strict` modu, refusal ve desteklenen şema alt kümesi.
-- Dong ve ark. — *XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models*, arXiv 2411.15100 (2024): bağlamdan bağımsız/bağlama bağlı token ayrımı, 100 kata kadar hızlanma.
-- MLC blogu — *Achieving Efficient, Flexible, and Portable Structured Generation with XGrammar* (Kasım 2024): H100 + Llama-3 ile JSON şemada 14 kata, CFG'de 80 kata kadar uçtan uca fark.
-- vLLM blogu — *Structured Decoding in vLLM: a gentle introduction* (Ocak 2025): XGrammar ile yük altında TPOT'ta 5 kata kadar iyileşme; güncel parametreler için vLLM structured outputs dokümantasyonu.
-- *XGrammar-2: Dynamic and Efficient Structured Generation Engine for Agentic LLMs*, arXiv 2601.04426 (2026): `TagDispatch`, Cross-Grammar Cache, 6 kattan hızlı derleme.
-- Geng ve ark. — *JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models*, arXiv 2501.10868 (2025): 10 bin gerçek şema; %50'ye kadar hızlanma, en iyi motorun en kötünün ~2 katı şema desteklemesi, alt görevlerde %4'e kadar doğruluk artışı.
-- Tam ve ark. — *Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models*, arXiv 2408.02442 (EMNLP 2024 Industry) ve .txt ekibinin yeniden analizi.
-- *Lost in Space: Finding the Right Tokens for Structured Output*, arXiv 2502.14969 (2025): baştaki boşluklu token'larla %5–10 doğruluk artışı, en büyük etkinin küçük modellerde olması.
-- Uygulayıcı saha raporları: whitespace döngüsü ve whitespace yasağının yan etkileri (§7, #2–#3).
+- OpenAI — *Introducing Structured Outputs in the API* (Ağustos 2024): şema takibi eval'i (%40'ın altı / %93 / %100), `strict` modu, refusal ve desteklenen şema alt kümesi: https://openai.com/index/introducing-structured-outputs-in-the-api/
+- Dong ve ark. (2024) — *XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models* (arXiv:2411.15100): https://arxiv.org/abs/2411.15100
+- MLC blogu — *Achieving Efficient, Flexible, and Portable Structured Generation with XGrammar* (Kasım 2024): https://blog.mlc.ai/2024/11/22/achieving-efficient-flexible-portable-structured-generation-with-xgrammar
+- vLLM blogu — *Structured Decoding in vLLM: a gentle introduction* (Ocak 2025): https://blog.vllm.ai/2025/01/14/struct-decode-intro.html
+- vLLM dokümantasyonu — Structured Outputs (güncel parametreler ve arka uçlar): https://docs.vllm.ai/en/latest/features/structured_outputs.html
+- *XGrammar-2: Dynamic and Efficient Structured Generation Engine for Agentic LLMs* (arXiv:2601.04426, 2026): https://arxiv.org/abs/2601.04426
+- Geng ve ark. (2025) — *JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models* (arXiv:2501.10868): https://arxiv.org/abs/2501.10868
+- Tam ve ark. (2024) — *Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models* (arXiv:2408.02442, EMNLP 2024 Industry): https://arxiv.org/abs/2408.02442
+- .txt ekibi — *Say What You Mean: A Response to 'Let Me Speak Freely'*: https://blog.dottxt.ai/say-what-you-mean.html
+- *Lost in Space: Finding the Right Tokens for Structured Output* (arXiv:2502.14969, 2025): https://arxiv.org/abs/2502.14969
+- Whitespace döngüsü ve whitespace yasağının yan etkilerine ilişkin notlar (§7, #2–#3) uygulayıcı saha raporlarına dayanır; genel ilke olarak geçerlidir, kesin oranlar model ve motora göre değişir.
