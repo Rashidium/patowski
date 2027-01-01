@@ -2,13 +2,13 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v11** |
-| **Son Güncelleme** | 2027-01-01 01:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v12** |
+| **Son Güncelleme** | 2027-01-01 07:50 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Cuma, 1 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-01-hayalet-kelimeler.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #004 — İşitsel Pareidolia ve Hayalet Kelimeler |
-| **Durum** | v11 · İçerik dondurulmuş; kaynakçadaki 10 DOI'nin tamamı Crossref kayıtlarıyla eşleştirildi · Yayına hazır |
+| **Durum** | v12 · İçerik dondurulmuş; "green needle" paragrafı birincil haber kaynağıyla teyit edildi · Yayına hazır |
 
 ---
 
@@ -69,7 +69,7 @@ Fraser ve meslektaşları (2011), gerçek bir cinayet davasındaki bozuk bir aci
 
 Ama kilidin bir sınırı var: önerilen ifade sesle **akustik olarak uyuşmak zorunda**. Araştırmacılar öbür gruba anlamca benzeyen ama kayıttaki seslere uymayan, deney için uydurulmuş bir cümle önerdi. İki grubun toplamında onu yazan yalnızca bir kişi oldu, o da en son aşamada. Beyin her şeyi uydurmuyor; belirsiz malzemeden **akla en yatkın** olanı seçiyor ve bir kez seçince bırakmakta zorlanıyor.
 
-Bu sınırın en eğlenceli kanıtı internetten geliyor. Bir oyuncak inceleme videosundan alınmış birkaç saniyelik bir ses, birkaç yılda bir sosyal medyada yeniden yayılıyor: ekranda *"green needle"* yazıyorsa onu, *"brainstorm"* yazıyorsa bunu duyuyorsun. Oyuncağın söylemesi gereken kelime *brainstorm*; ama cızırtılı ses iki okumaya da akustik olarak yetecek kadar açık. Gözün okuduğu şey, kulağın hangisine kilitleneceğini seçiyor.
+Bu sınırın en eğlenceli kanıtı internetten geliyor. 2014 tarihli bir oyuncak inceleme videosundan alınmış birkaç saniyelik bir ses, zaman zaman sosyal medyada yeniden yayılıp interneti ikiye bölüyor: ekranda *"green needle"* yazıyorsa onu, *"brainstorm"* yazıyorsa bunu duyuyorsun. Videoyu çeken incelemecinin doğruladığına göre oyuncağın söylemesi gereken kelime, bir çizgi film karakterinin adı olan *brainstorm*; ama cızırtılı ses iki okumaya da akustik olarak yetecek kadar açık. Gözün okuduğu şey, kulağın hangisine kilitleneceğini seçiyor.
 
 Bazen seçimi göz değil, kulağın kendi donanımı yapıyor. Mayıs 2018'de internet ikiye bölündü: aynı kısa kayıtta bir kısmı *"Laurel"*, bir kısmı *"Yanny"* duyuyordu. Kaydın bir sözlük sitesindeki *laurel* telaffuzundan geldiği aktarılıyor. Max Planck Psikodilbilim Enstitüsü'nden **Hans Rutger Bosker** konuyu hemen 550 dinleyiciyle inceledi. Ses analizine göre 1.000 Hz'in üstündeki frekanslar *Yanny*'ye, altındakiler *Laurel*'e daha yakındı. Yüksek frekansları daha iyi duyan ya da onlara daha çok ağırlık veren kulak *Yanny*'ye, ötekisi *Laurel*'e kayıyordu. Yine aynı formül: ne o ne bu olan bir ses ve onu tamamlayan bir dinleyici.
 
@@ -125,7 +125,7 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 ---
 
 ## Kaynaklar
-- Chaya, L. (2023, 29 Haziran). Do you hear green needle or brainstorm? Why same audio sounds like two different words. *National Post*.
+- Chaya, L. (2023, 29 Haziran). Do you hear green needle or brainstorm? Why same audio sounds like two different words. *National Post*. https://nationalpost.com/entertainment/green-needle-or-brainstorm-science-behind-puzzling-video-explained
 - Deutsch, D. (2019). *Musical Illusions and Phantom Words: How Music and Speech Unlock Mysteries of the Brain*. Oxford University Press.
 - Deutsch, D., Dooley, K., & Henthorn, T. (2019). Phantom words are heard more frequently as coming from the right side of space. *Journal of the Acoustical Society of America*, 146(4_Supplement), 3048.
 - Fraser, H. (2018). 'Assisting' listeners to hear words that aren't there: Dangers in using police transcripts of indistinct covert recordings. *Australian Journal of Forensic Sciences*, 50(2), 129–139. https://doi.org/10.1080/00450618.2017.1340522
@@ -185,3 +185,4 @@ Gelecek sayıda aynı kalemi gözde yakalayacağız: bir saate aniden baktığı
 - **v9 — 2026-12-31 13:50 (GMT+3):** Yayın öncesi künye doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Warren & Warren (1970) *Scientific American* künyesi JSTOR kaydına göre düzeltildi: sayfa aralığı 30–36 değil **30–37** (Vol. 223, No. 6, Aralık 1970); kalıcı JSTOR bağlantısı eklendi. Deutsch, Dooley & Henthorn (2019) künyesi (JASA 146(4_Supplement), 3048) AIP yayıncı sayfasından teyit edildi. Kapanıştaki #005 köprüsü (durmuş saat) Araştırma Masası'nın güncel dosyasıyla uyumlu. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v10 — 2026-12-31 19:50 (GMT+3):** Yayın öncesi son doğrulama turu (içerik dondurulmuş, gövdeye yeni iddia eklenmedi). Laurel/Yanny paragrafındaki tüm sayılar ve ihtiyat ifadeleri (550 dinleyici, 1.000 Hz eşiği, kaydın kaynağının "aktarılıyor" diye verilmesi) MPI birincil sayfasından teyit edildi. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
 - **v11 — 2027-01-01 01:55 (GMT+3):** Yayın sabahı öncesi künye denetimi (içerik dondurulmuş, gövde değişmedi). Kaynakçadaki 10 DOI'nin tamamı Crossref kayıtlarıyla eşleştirildi; Remez (1981) sayfa aralığındaki Crossref/PubMed farkı not edildi, PubMed'deki 947–949 korundu. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.
+- **v12 — 2027-01-01 07:50 (GMT+3):** Yayın sabahı son doğruluk turu (yeni bölüm eklenmedi). "Green needle / brainstorm" paragrafı National Post haberinden (Lynn Chaya, 29 Haziran 2023) teyit edildi: ses 2014 tarihli bir oyuncak inceleme videosundan; incelemeci oyuncağın *brainstorm* (bir çizgi film karakterinin adı) demesi gerektiğini doğruluyor. Kaynakta desteklenmeyen "birkaç yılda bir" sıklık ifadesi "zaman zaman" olarak yumuşatıldı; kaynakçaya haberin bağlantısı eklendi. Slug değişmedi: `2027-01-01-hayalet-kelimeler.md`.

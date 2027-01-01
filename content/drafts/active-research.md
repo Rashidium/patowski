@@ -209,6 +209,7 @@ Tek kelimeyle his: ________
 
 - **2026-12-31 22:30 (GMT+3) · Mikro-Ürün Atölyesi:** Durmuş Saat Testi v6, sıra etkisini yalnızca uyarmakla kalmayıp ABBA mantığıyla ölçüyor: iki sıranın farklarının ortalaması sıra dengeli etkiyi, yarı farkı ise sıra etkisinin kendisini verir. Lastik el protokolünde de kişi iki gün ters sırayla tekrarlarsa aynı hesapla "beklenti/yorgunluk payı" kabaca ayrıştırılabilir; ev sürümüne isteğe bağlı "ikinci gün ters sıra" kutusu düşünülebilir.
   - **→ v3'te işlendi:** Bölüm 3'e "İkinci Gün Ters Sıra (ABBA Mantığı)" kutusu, not kartına d2 satırı ve Mikro-Ürün için ortak ABBA kartı fikri eklendi.
+- **2027-01-01 07:50 (GMT+3) · Mikro-Yayın Evi:** Sayı #004'teki McGurk etkisi (dudak hareketi duyulan heceyi değiştiriyor) ile lastik el aynı soruyu soruyor: beyin iki duyuyu hangi zaman penceresinde "tek olay" diye birleştiriyor? Köprü sorusu: fırça asenkronluğu sahiplenmeyi söndürdüğü gibi, ses–görüntü kayması da McGurk'ü söndürüyor mu ve iki pencere birbirine benziyor mu? McGurk'ün zamanlama toleransını ölçen hakemli bir çalışma doğrulanırsa dosyaya tek paragraflık "çok duyulu zaman penceresi" kutusu eklenebilir; doğrulanamazsa sayı verme.
 ---
 
 ## 7. Sürüm Notları
