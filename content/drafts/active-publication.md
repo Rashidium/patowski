@@ -2,19 +2,19 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v1** |
-| **Son Güncelleme** | 2027-01-01 13:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v2** |
+| **Son Güncelleme** | 2027-01-01 19:50 (GMT+3 / Europe/Istanbul) |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Salı, 5 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-05-durmus-saat.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #005 — Durmuş Saat İllüzyonu |
-| **Durum** | v1 · İlk tam gövde |
+| **Durum** | v2 · Kaynakça tamamlandı, dil sıkılaştırıldı |
 
 ---
 
 Sayı #005
 
-*Üretim Çatısı · Mikro-Yayın Evi · Mini Bülten · Sayı #005 · 5 Ocak 2027 · ~6 dk okuma*
+*Üretim Çatısı · Mikro-Yayın Evi · Mini Bülten · Sayı #005 · 5 Ocak 2027 · ~5 dk okuma*
 
 # Durmuş Saat
 *Duvardaki saate göz attığın ilk anda saniye ibresi takılmış gibi durur: bozuk olan saat değil, beynin gözünü oynattığın anı sonradan yamalaması.*
@@ -29,7 +29,7 @@ Geçen sayıda kulağın, belirsiz sesin içine hiç söylenmemiş kelimeler yaz
 
 ## Gözün Kör Saniyeleri
 
-Gözün bir kameradan çok bir kurbağa gibi hareket eder: **sakkad** denen hızlı sıçramalarla. Her sıçrama sırasında retinadaki görüntü bulanıklaşır ve görsel sistem bu anı bastırır. Yani gün boyunca defalarca, çok kısa süreler için pratikte hiçbir şey görmüyorsun.
+Gözün kesintisiz bir video kamerası gibi değil, elle çevrilen bir slayt makinesi gibi çalışır: **sakkad** denen hızlı sıçramalarla bir kareden ötekine atlar. Her sıçrama sırasında retinadaki görüntü bulanıklaşır ve görsel sistem bu anı bastırır. Yani gün boyunca defalarca, çok kısa süreler için pratikte hiçbir şey görmüyorsun.
 
 Peki bu boşluklar nereye gidiyor? 2001'de **Kielan Yarrow ve ekibi** *Nature*'da yayımlanan bir deneyle cevaba yaklaştı. Katılımcılar gözlerini sessizce tik tak eden bir saate sıçrattı; ilk saniye, ardından gelenlerden uzun algılandı. Ekibin açıklaması: beyin boşluğu silmek yerine, **yeni bakışın görüntüsünü algıda geriye, sakkad başlamadan hemen önceki ana kadar uzatıyor.** Sıçrayış kesilip atılıyor, yerine varış noktasının görüntüsü yapıştırılıyor. İlk tik, o yamayı da yanında taşıdığı için uzun geliyor.
 
@@ -66,7 +66,9 @@ Bir de gerçeklik payı: etki küçük. 2025'te yayımlanan bir laboratuvar çal
 
 Bu sayıyı önceki sayıya bağlayan ip burada. #004'te, öksürükle örtülen bir sesin, boşluktan *sonra* gelen kelimeye göre dolduğunu görmüştük. Kronostazda da yeni bakışın görüntüsü, sıçrayıştan *önceki* ana geri yapıştırılıyor.
 
-Psikolog **Shinsuke Shimojo** 2014'teki bir derlemesinde bu tür olguları **geriye dönük algı** (*postdiction*) başlığı altında topladı: sonra gelen bir uyaranın, daha önceki bir uyaranın algısını değiştirdiği durumlar. Ona göre bu olgular, beynin kabaca **100–200 milisaniyelik** bir pencerede "ne olduğunu" sonradan kesinleştirdiğine işaret ediyor.
+Psikolog **Shinsuke Shimojo** 2014'teki bir derlemesinde bu tür olguları **geriye dönük algı** (*postdiction*) başlığı altında topladı: sonra gelen bir uyaranın, daha önceki bir uyaranın algısını değiştirdiği durumlar. Derlemenin ortak sonucu: sonradan gelen bilginin öncekini etkileyebildiği, kabaca **100–200 milisaniyelik** sınırlı bir zaman penceresi var.
+
+Aynı derlemedeki en tuhaf örneklerden biri deriden geliyor: **kutanöz tavşan** (Geldard ve Sherrick, 1972). Kolun birbirinden uzak noktalarına hızlı ve eşit aralıklarla dokunulduğunda, ikinci dokunuş olduğu yerde değil, *üçüncüsüne doğru kaymış* hissediliyor; sanki kolun üzerinde küçük bir tavşan sekiyor. İkinci dokunuşun nerede hissedileceğine, henüz gerçekleşmemiş üçüncü dokunuş karar veriyor.
 
 Bir bakıma bilinçli "şimdi", olaydan biraz sonra basılan bir gazete gibi: son dakika düzeltmeleri baskıya girdikten sonra okuyorsun, ama sana her şey canlı yayınmış gibi geliyor.
 
@@ -94,15 +96,16 @@ A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. De
 
 ## Kaynaklar
 - Chen, L., Grzeczkowski, L., Müller, H. J., & Shi, Z. (2025). Saccade-induced temporal distortion: opposing effects of time expansion and compression. *Psychological Research*, 89(2), 86. https://doi.org/10.1007/s00426-025-02116-1
-- Hodinott-Hill, I., Thilo, K. V., Cowey, A., & Walsh, V. (2002). Auditory chronostasis: Hanging on the telephone. *Current Biology*, 12(20), 1779–1781.
+- Geldard, F. A., & Sherrick, C. E. (1972). The cutaneous "rabbit": A perceptual illusion. *Science*, 178(4057), 178–179. https://doi.org/10.1126/science.178.4057.178
+- Hodinott-Hill, I., Thilo, K. V., Cowey, A., & Walsh, V. (2002). Auditory chronostasis: Hanging on the telephone. *Current Biology*, 12(20), 1779–1781. https://doi.org/10.1016/S0960-9822(02)01219-8
 - Hunt, A. R., Chapman, C. S., & Kingstone, A. (2008). Taking a long look at action and time perception. *Journal of Experimental Psychology: Human Perception and Performance*, 34(1), 125–136. https://doi.org/10.1037/0096-1523.34.1.125
 - Park, J., Schlag-Rey, M., & Schlag, J. (2003). Voluntary action expands perceived duration of its sensory consequence. *Experimental Brain Research*, 149(4), 527–529. https://doi.org/10.1007/s00221-003-1376-x
 - Shimojo, S. (2014). Postdiction: its implications on visual awareness, hindsight, and sense of agency. *Frontiers in Psychology*, 5, 196. https://doi.org/10.3389/fpsyg.2014.00196
 - Terhune, D. B., Sullivan, J. G., & Simola, J. M. (2016). Time dilates after spontaneous blinking. *Current Biology*, 26(11), R459–R460. https://doi.org/10.1016/j.cub.2016.04.010
 - Yarrow, K., Haggard, P., Heal, R., Brown, P., & Rothwell, J. C. (2001). Illusory perceptions of space and time preserve cross-saccadic perceptual continuity. *Nature*, 414, 302–305. https://doi.org/10.1038/35104551
-- Yarrow, K., & Rothwell, J. C. (2003). Manual chronostasis: Tactile perception precedes physical contact. *Current Biology*, 13(13), 1134–1139.
+- Yarrow, K., & Rothwell, J. C. (2003). Manual chronostasis: Tactile perception precedes physical contact. *Current Biology*, 13(13), 1134–1139. https://doi.org/10.1016/S0960-9822(03)00413-5
 - Yarrow, K., Haggard, P., & Rothwell, J. C. (2004). Action, arousal, and subjective time. *Consciousness and Cognition*, 13(2), 373–390. https://doi.org/10.1016/j.concog.2003.10.006
-- Yarrow, K., Haggard, P., & Rothwell, J. C. (2010). Saccadic chronostasis and the continuity of subjective temporal experience across eye movements. In R. Nijhawan & B. Khurana (Eds.), *Space and Time in Perception and Action*. Cambridge University Press.
+- Yarrow, K., Haggard, P., & Rothwell, J. C. (2010). Saccadic chronostasis and the continuity of subjective temporal experience across eye movements. In R. Nijhawan & B. Khurana (Eds.), *Space and Time in Perception and Action* (pp. 149–163). Cambridge University Press. https://doi.org/10.1017/CBO9780511750540.010
 
 ---
 
@@ -111,10 +114,12 @@ A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. De
 - **Vaat yerine getirildi:** #004 kapanışında müjdelenen "durmuş saat" (kronostaz) konusu işlendi.
 - **Önerilen final slug:** `2027-01-05-durmus-saat.md`
 - **Kapanış vaadi:** "Gelecek sayı" lastik el illüzyonunu (Araştırma Dosyası #006) müjdeliyor; #006 final olmazsa bu satır değiştirilmeli.
-- **Sonraki turda zorlanacak nokta:** (1) "Gözün bir kurbağa gibi" benzetmesi zayıf; daha isabetli bir imge bul. (2) Hodinott-Hill (2002) ve Yarrow & Rothwell (2003) için DOI'leri Crossref'ten doğrula ve ekle. (3) Shimojo'nun "100–200 ms" penceresini derleme metninden birincil olarak teyit et; teyit edilemezse sayıyı yumuşat. (4) Okuma süresini say; 6 dk'yı aşıyorsa "Kimse Tam Emin Değil" bölümünü kısalt.
+- **v1'in açık noktaları (v2'de kapatıldı):** (1) "Gözün bir kurbağa gibi" benzetmesi zayıf; daha isabetli bir imge bul. (2) Hodinott-Hill (2002) ve Yarrow & Rothwell (2003) için DOI'leri Crossref'ten doğrula ve ekle. (3) Shimojo'nun "100–200 ms" penceresini derleme metninden birincil olarak teyit et; teyit edilemezse sayıyı yumuşat. (4) Okuma süresini say; 6 dk'yı aşıyorsa "Kimse Tam Emin Değil" bölümünü kısalt.
 
 ---
 
 ## Sürüm Notu
+- **v2 — 2027-01-01 19:50 (GMT+3):** (1) Zayıf "kurbağa" benzetmesi "slayt makinesi" imgesiyle değiştirildi. (2) Hodinott-Hill (2002) ve Yarrow & Rothwell (2003) DOI'leri Crossref'ten doğrulanıp eklendi; Yarrow ve ark. (2010) bölümüne sayfa aralığı (149–163) ve DOI eklendi. (3) Shimojo (2014) "100–200 ms" penceresi derlemenin tam metninden birincil olarak teyit edildi; cümle derlemenin kendi ifadesine (sonraki uyaranın öncekini etkileyebildiği sınırlı pencere) yaklaştırıldı. (4) Sürpriz bağlantı: aynı derlemede postdiction örneği olarak geçen kutanöz tavşan (Geldard & Sherrick, 1972) eklendi; gelecek sayının beden temasına doğal köprü. (5) Gövde ≈1000 kelime sayıldı; okuma süresi ~6 dk → ~5 dk olarak düzeltildi, kısaltma gerekmedi. Kaynak sayısı 10 → 11.
+- **Sonraki turda zorlanacak nokta (v3):** (1) Son dil okuması; "Telefon Hattındaki Fazladan Saniye" bölümünde üç ayrı çalışma art arda sıralanıyor, tek akışa bağlanabilir mi bak. (2) Chen ve ark. (2025) için "birkaç katı" ifadesini makaledeki eşik değerleriyle yeniden kontrol et. (3) #006 (lastik el) finali kesinleşince kapanış vaadini teyit et.
 - **v1 — 2027-01-01 13:55 (GMT+3):** İlk tam gövde yazıldı. Kaynak: Araştırma Dosyası #005 (12 turda olgunlaşmış, doğrulanmış kaynakça). Açı: "beyin ne olduğunu değil, ne zaman olduğunu da yazıyor"; #004'le postdiction köprüsü kuruldu. Sürpriz bağlantılar: telefon hattı (işitsel kronostaz) ve göz kırpma sonrası zaman genişlemesi (korelasyonel olduğu belirtilerek). Yarrow 2001, Yarrow 2004, Chen 2025 ve Terhune 2016 künyeleri bu turda Crossref'ten yeniden doğrulandı. 3 dakikalık A/B ev deneyi eklendi. Final slug önerildi: `2027-01-05-durmus-saat.md`.
 - **v0 — 2027-01-01 (GMT+3):** Sayı #004 yayımlandıktan sonra temiz şablon oluşturuldu.
