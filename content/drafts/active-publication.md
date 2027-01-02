@@ -2,14 +2,14 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v3** |
-| **Son Güncelleme** | 2027-01-02 01:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v4** |
+| **Son Güncelleme** | 2027-01-02 07:55 (GMT+3 / Europe/Istanbul) |
 | **Okuma Süresi** | ~5 dk |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Salı, 5 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-05-durmus-saat.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #005 — Durmuş Saat İllüzyonu |
-| **Durum** | v3 · Final biçimi hazır; son okuma bekliyor |
+| **Durum** | v4 · Final biçimi hazır; son okuma bekliyor |
 
 ---
 
@@ -31,6 +31,8 @@ Geçen sayıda kulağın, belirsiz sesin içine hiç söylenmemiş kelimeler yaz
 Gözün kesintisiz bir video kamerası gibi değil, elle çevrilen bir slayt makinesi gibi çalışır: **sakkad** denen hızlı sıçramalarla bir kareden ötekine atlar. Her sıçrama sırasında retinadaki görüntü bulanıklaşır ve görsel sistem bu anı bastırır. Yani gün boyunca defalarca, çok kısa süreler için pratikte hiçbir şey görmüyorsun.
 
 Peki bu boşluklar nereye gidiyor? 2001'de **Kielan Yarrow ve ekibi** *Nature*'da yayımlanan bir deneyle cevaba yaklaştı. Katılımcılar gözlerini sessizce tik tak eden bir saate sıçrattı; ilk saniye, ardından gelenlerden uzun algılandı. Ekibin açıklaması: beyin boşluğu silmek yerine, **yeni bakışın görüntüsünü algıda geriye, sakkad başlamadan hemen önceki ana kadar uzatıyor.** Sıçrayış kesilip atılıyor, yerine varış noktasının görüntüsü yapıştırılıyor. İlk tik, o yamayı da yanında taşıdığı için uzun geliyor.
+
+Ekibin özetindeki en çarpıcı cümle belki de şu: bu yama *her göz hareketinde* yapılıyor; biz onu yalnızca dışarıda saat gibi bir zaman referansı olduğunda fark ediyoruz. Saat bozulmuyor, yalnızca beynin her gün yaptığı sessiz montajın tanığı oluyor.
 
 İki ayrıntı bu açıklamayı güçlendiriyor:
 
@@ -55,7 +57,7 @@ Kronostazın "tek doğru açıklaması" yok; üç aday hâlâ yarışıyor:
 
 1. **Geriye tarihleme:** Beyin yeni görüntünün başlangıcını geriye yazıyor (Yarrow ve ekibi, 2001).
 2. **İç saat hızlanması:** Hareket sonrası kısa bir uyarılma iç saati hızlandırıyor olabilir. Yarrow, Haggard ve Rothwell bunu 2004'te test etti: saat hızlansaydı etki, ölçülen süreyle orantılı büyümeliydi. Büyümedi. Ama işitsel kronostaz üzerine çalışan başka ekipler uyarılma temelli açıklamayı savunmayı sürdürdü.
-3. **Dikkat ve bellek:** Hunt ve ekibine (2008) göre istemli eylem bu fazla tahmin için ne gerekli ne de yeterli; asıl oyuncu dikkat ve bellek olabilir.
+3. **Dikkat ve bellek:** Hunt ve ekibi (2008), göz hareketine bağlı zaman bozulmasının başka tepki türlerindekinden ayrışmadığını ve istemli eylemin bu fazla tahmin için ne gerekli ne de yeterli olduğunu bildirdi; asıl oyuncu dikkat ve bellek olabilir. İlginç gerilim şu: Yarrow ekibinin 2001 bulgusuna göre illüzyon, sakkada eşlik eden uzamsal dikkat kaymasına bağlı görünmüyordu. Aynı saat, iki farklı hikâye.
 
 Bir de gerçeklik payı: etki küçük. 2025'te yayımlanan bir laboratuvar çalışmasında sakkad sonrası aralık, sabit bakışa göre ortalama yaklaşık **31 milisaniye** daha uzun algılandı (Chen ve ekibi). Oysa aynı katılımcıların iki aralığı güvenle ayırt edebilmesi için gereken fark, koşula göre ortalama **118 ile 185 milisaniye** arasındaydı: etkinin dört-altı katı. Yani saatin "donduğunu" her bakışta değil, arada bir fark ediyorsan tamamen olağan.
 
@@ -122,6 +124,8 @@ A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. De
 ---
 
 ## Sürüm Notu
+- **v4 — 2027-01-02 07:55 (GMT+3):** (1) Yarrow ve ark. (2001) ile Hunt ve ark. (2008) özetleri PubMed'den (PMID 11713528, 18248144) yeniden doğrulandı. (2) Sürpriz bağlantı: Yarrow özetindeki "yama her göz hareketinde oluyor, yalnızca dış bir zaman referansı varken fark ediliyor" bulgusu "Gözün Kör Saniyeleri" bölümüne eklendi. (3) "Kimse Tam Emin Değil" 3. madde keskinleştirildi: Hunt (2008) "sakkad bozulması diğer tepkilerden ayrışmıyor" bulgusu eklendi ve Yarrow (2001) "uzamsal dikkat kaymasına bağlı görünmüyor" bulgusuyla açık gerilim olarak sunuldu. (4) Kapanış vaadi araştırma masasıyla teyit edildi (Dosya #006 — Lastik El İllüzyonu). Slug değişmedi: `2027-01-05-durmus-saat.md`. Kaynak sayısı değişmedi (11).
+- **Sonraki turda zorlanacak nokta (v5):** (1) Baştan sona son dil okuması ve kelime sayımı (~5 dk hedefi; v4 yaklaşık 70 kelime ekledi). (2) 55°/22° karşılaştırmasını Nature tam metninden yeniden kontrol et. (3) Ev deneyinde saat başlangıcını rastgele faza kaydırma önerisi (araştırma notu) için hakemli kaynak bulunursa tek cümle ekle; bulunmazsa ekleme.
 - **v3 — 2027-01-02 01:55 (GMT+3):** (1) Final biçim düzeltmesi: `Sayı #005` satırı ile `# Durmuş Saat` başlığı arasındaki italik meta satırı kaldırıldı (yayın kuralı: Sayı satırı → başlık → hemen altında tek satır spot); okuma süresi üst tabloya taşındı. (2) "Telefon Hattındaki Fazladan Saniye" bölümü tek akışa bağlandı: üç ayrı çalışma listesi yerine "eylem/dikkat sıçrayışı → ilk olay uzar" ortak ipliği; telefonda bekletilme anına gündelik köprü eklendi. (3) Chen ve ark. (2025) açık erişimli tam metninden yeniden doğrulandı: sakkad koşulunda 31 ms azalma (F(1,20)=5.64, p=.028) ve ortalama JND'ler 145/185/118/172 ms. "Birkaç katı" ifadesi somut aralıkla ("118–185 ms, etkinin dört-altı katı") değiştirildi. (4) Sürpriz bağlantı: aynı çalışmanın özetindeki "ikinci aralık kısalır" bulgusu (zaman genişlemesi + sıkışması) eklendi; ev deneyine isteğe bağlı "bonus soru" olarak taşındı. (5) #006 (lastik el) araştırma dosyası v7'de ve final penceresi yaklaşıyor; kapanış vaadi geçerli. Kaynak sayısı değişmedi (11).
 - **Sonraki turda zorlanacak nokta (v4):** (1) Son bütün okuma ve kelime sayımı; ekleme sonrası ~5 dk'yı aşarsa göz kırpma paragrafını kısalt. (2) "Beyin Şimdi'yi Sonradan Yazıyor" bölümündeki gazete benzetmesini, yeni "önce fazla, sonra eksik" bulgusuyla çakışmadan keskinleştir. (3) #006 yayımlanmazsa kapanış vaadini güncelle.
 - **v2 — 2027-01-01 19:50 (GMT+3):** (1) Zayıf "kurbağa" benzetmesi "slayt makinesi" imgesiyle değiştirildi. (2) Hodinott-Hill (2002) ve Yarrow & Rothwell (2003) DOI'leri Crossref'ten doğrulanıp eklendi; Yarrow ve ark. (2010) bölümüne sayfa aralığı (149–163) ve DOI eklendi. (3) Shimojo (2014) "100–200 ms" penceresi derlemenin tam metninden birincil olarak teyit edildi; cümle derlemenin kendi ifadesine (sonraki uyaranın öncekini etkileyebildiği sınırlı pencere) yaklaştırıldı. (4) Sürpriz bağlantı: aynı derlemede postdiction örneği olarak geçen kutanöz tavşan (Geldard & Sherrick, 1972) eklendi; gelecek sayının beden temasına doğal köprü. (5) Gövde ≈1000 kelime sayıldı; okuma süresi ~6 dk → ~5 dk olarak düzeltildi, kısaltma gerekmedi. Kaynak sayısı 10 → 11.
