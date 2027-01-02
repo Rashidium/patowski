@@ -2,14 +2,14 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | **v4** |
-| **Son Güncelleme** | 2027-01-02 07:55 (GMT+3 / Europe/Istanbul) |
+| **Sürüm** | **v5** |
+| **Son Güncelleme** | 2027-01-02 14:00 (GMT+3 / Europe/Istanbul) |
 | **Okuma Süresi** | ~5 dk |
 | **Format** | Mini Bülten Sayısı |
 | **Hedef Yayın** | Salı, 5 Ocak 2027 · ~11:00 (GMT+3) |
 | **Önerilen Final Slug** | `2027-01-05-durmus-saat.md` |
 | **Kaynak Dosya** | Araştırma Masası · Dosya #005 — Durmuş Saat İllüzyonu |
-| **Durum** | v4 · Final biçimi hazır; son okuma bekliyor |
+| **Durum** | v5 · Final biçimi hazır; son okuma bekliyor |
 
 ---
 
@@ -59,6 +59,8 @@ Kronostazın "tek doğru açıklaması" yok; üç aday hâlâ yarışıyor:
 2. **İç saat hızlanması:** Hareket sonrası kısa bir uyarılma iç saati hızlandırıyor olabilir. Yarrow, Haggard ve Rothwell bunu 2004'te test etti: saat hızlansaydı etki, ölçülen süreyle orantılı büyümeliydi. Büyümedi. Ama işitsel kronostaz üzerine çalışan başka ekipler uyarılma temelli açıklamayı savunmayı sürdürdü.
 3. **Dikkat ve bellek:** Hunt ve ekibi (2008), göz hareketine bağlı zaman bozulmasının başka tepki türlerindekinden ayrışmadığını ve istemli eylemin bu fazla tahmin için ne gerekli ne de yeterli olduğunu bildirdi; asıl oyuncu dikkat ve bellek olabilir. İlginç gerilim şu: Yarrow ekibinin 2001 bulgusuna göre illüzyon, sakkada eşlik eden uzamsal dikkat kaymasına bağlı görünmüyordu. Aynı saat, iki farklı hikâye.
 
+Tabloyu bir kat daha karıştıran bir bulgu: Melcher, Kumar ve Srinivasan (2020), bir tuşa bastıktan sonra algılanan zamanın *sıkıştığını*, göz sıçrayışından sonra ise tam tersine *genişlediğini* gösterdi; genişleme, gözün bir işaretle yönlendirildiği sakkadlarda daha belirgindi. Yazarlara göre kronostaz yalnızca geriye tarihleme değil, yeni bakışın başında kısa bir zaman genleşmesi de olabilir.
+
 Bir de gerçeklik payı: etki küçük. 2025'te yayımlanan bir laboratuvar çalışmasında sakkad sonrası aralık, sabit bakışa göre ortalama yaklaşık **31 milisaniye** daha uzun algılandı (Chen ve ekibi). Oysa aynı katılımcıların iki aralığı güvenle ayırt edebilmesi için gereken fark, koşula göre ortalama **118 ile 185 milisaniye** arasındaydı: etkinin dört-altı katı. Yani saatin "donduğunu" her bakışta değil, arada bir fark ediyorsan tamamen olağan.
 
 Aynı çalışmanın asıl sürprizi ise hemen sonrasında: ilk aralık uzarken, onu hemen izleyen **ikinci aralık daha kısa** algılandı. Saat bir an "takılıyor", sonra sanki kaybettiği zamanı telafi etmek için acele ediyor. Yazarların yorumu, sakkadın dikkati zamana kısa süreliğine dengesiz dağıttığı yönünde: önce fazla, sonra eksik.
@@ -104,6 +106,7 @@ A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. De
 - Geldard, F. A., & Sherrick, C. E. (1972). The cutaneous "rabbit": A perceptual illusion. *Science*, 178(4057), 178–179. https://doi.org/10.1126/science.178.4057.178
 - Hodinott-Hill, I., Thilo, K. V., Cowey, A., & Walsh, V. (2002). Auditory chronostasis: Hanging on the telephone. *Current Biology*, 12(20), 1779–1781. https://doi.org/10.1016/S0960-9822(02)01219-8
 - Hunt, A. R., Chapman, C. S., & Kingstone, A. (2008). Taking a long look at action and time perception. *Journal of Experimental Psychology: Human Perception and Performance*, 34(1), 125–136. https://doi.org/10.1037/0096-1523.34.1.125
+- Melcher, D., Kumar, D., & Srinivasan, N. (2020). The role of action intentionality and effector in the subjective expansion of temporal duration after saccadic eye movements. *Scientific Reports*, 10, 16922. https://doi.org/10.1038/s41598-020-73830-6
 - Park, J., Schlag-Rey, M., & Schlag, J. (2003). Voluntary action expands perceived duration of its sensory consequence. *Experimental Brain Research*, 149(4), 527–529. https://doi.org/10.1007/s00221-003-1376-x
 - Shimojo, S. (2014). Postdiction: its implications on visual awareness, hindsight, and sense of agency. *Frontiers in Psychology*, 5, 196. https://doi.org/10.3389/fpsyg.2014.00196
 - Terhune, D. B., Sullivan, J. G., & Simola, J. M. (2016). Time dilates after spontaneous blinking. *Current Biology*, 26(11), R459–R460. https://doi.org/10.1016/j.cub.2016.04.010
@@ -124,6 +127,8 @@ A'daki "Evet"lerin B'dekilerden fazlaysa, beyninin bir yamasını yakaladın. De
 ---
 
 ## Sürüm Notu
+- **v5 — 2027-01-02 14:00 (GMT+3):** (1) Kelime sayımı: gövde ≈1160 kelime (başlıklar dahil); ~5 dk hedefiyle uyumlu, kısaltma gerekmedi. (2) 55°/22° karşılaştırması: Nature tam metni erişilemedi; PubMed özeti bu sayıyı içermiyor, sayı araştırma dosyasındaki Yarrow, Haggard & Rothwell (2010) bölüm ön-baskısına dayanıyor ve bu kaynak listede; ifade değiştirilmedi. (3) Rastgele faz önerisi için Europe PMC'de hakemli kaynak bulunamadı; ev deneyine eklenmedi. (4) Sürpriz bağlantı: Melcher, Kumar & Srinivasan (2020, *Scientific Reports*) özetinden doğrulanan "tuşa basma zamanı sıkıştırır, sakkad genişletir; işaretle yönlendirilen sakkadlarda daha belirgin" bulgusu "Kimse Tam Emin Değil" bölümüne tek paragraf olarak eklendi (künye Europe PMC, PMC7547063). Slug değişmedi: `2027-01-05-durmus-saat.md`. Kaynak sayısı 11 → 12.
+- **Sonraki turda zorlanacak nokta (v6):** (1) Yeni Melcher paragrafı ile "Telefon Hattı" bölümündeki Park ve ark. (2003) "istemli eylem süreyi uzatır" cümlesi arasında okurun çelişki sanabileceği bir gerilim var; gerekirse tek yan cümleyle ayrım yap (farklı ölçümler). (2) Final öncesi son bütün okuma; yeni paragraf sonrası ~5 dk aşılıyorsa göz kırpma paragrafını kısalt.
 - **v4 — 2027-01-02 07:55 (GMT+3):** (1) Yarrow ve ark. (2001) ile Hunt ve ark. (2008) özetleri PubMed'den (PMID 11713528, 18248144) yeniden doğrulandı. (2) Sürpriz bağlantı: Yarrow özetindeki "yama her göz hareketinde oluyor, yalnızca dış bir zaman referansı varken fark ediliyor" bulgusu "Gözün Kör Saniyeleri" bölümüne eklendi. (3) "Kimse Tam Emin Değil" 3. madde keskinleştirildi: Hunt (2008) "sakkad bozulması diğer tepkilerden ayrışmıyor" bulgusu eklendi ve Yarrow (2001) "uzamsal dikkat kaymasına bağlı görünmüyor" bulgusuyla açık gerilim olarak sunuldu. (4) Kapanış vaadi araştırma masasıyla teyit edildi (Dosya #006 — Lastik El İllüzyonu). Slug değişmedi: `2027-01-05-durmus-saat.md`. Kaynak sayısı değişmedi (11).
 - **Sonraki turda zorlanacak nokta (v5):** (1) Baştan sona son dil okuması ve kelime sayımı (~5 dk hedefi; v4 yaklaşık 70 kelime ekledi). (2) 55°/22° karşılaştırmasını Nature tam metninden yeniden kontrol et. (3) Ev deneyinde saat başlangıcını rastgele faza kaydırma önerisi (araştırma notu) için hakemli kaynak bulunursa tek cümle ekle; bulunmazsa ekleme.
 - **v3 — 2027-01-02 01:55 (GMT+3):** (1) Final biçim düzeltmesi: `Sayı #005` satırı ile `# Durmuş Saat` başlığı arasındaki italik meta satırı kaldırıldı (yayın kuralı: Sayı satırı → başlık → hemen altında tek satır spot); okuma süresi üst tabloya taşındı. (2) "Telefon Hattındaki Fazladan Saniye" bölümü tek akışa bağlandı: üç ayrı çalışma listesi yerine "eylem/dikkat sıçrayışı → ilk olay uzar" ortak ipliği; telefonda bekletilme anına gündelik köprü eklendi. (3) Chen ve ark. (2025) açık erişimli tam metninden yeniden doğrulandı: sakkad koşulunda 31 ms azalma (F(1,20)=5.64, p=.028) ve ortalama JND'ler 145/185/118/172 ms. "Birkaç katı" ifadesi somut aralıkla ("118–185 ms, etkinin dört-altı katı") değiştirildi. (4) Sürpriz bağlantı: aynı çalışmanın özetindeki "ikinci aralık kısalır" bulgusu (zaman genişlemesi + sıkışması) eklendi; ev deneyine isteğe bağlı "bonus soru" olarak taşındı. (5) #006 (lastik el) araştırma dosyası v7'de ve final penceresi yaklaşıyor; kapanış vaadi geçerli. Kaynak sayısı değişmedi (11).

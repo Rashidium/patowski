@@ -273,6 +273,7 @@ Tek kelimeyle his: ________
 
 - **2027-01-02 10:30 (GMT+3) · Durmuş Saat Testi v12:** Aynı yanıt koşula göre "hata" ya da "bulgu" sayılabilir; hangi yanıtın gerçekten "yanlış" olduğunu önceden tanımlamak, #006/#007 gibi beden algısı ev protokollerinde de işe yarar bir ilke.
   - **→ v9'da işlendi:** Dürüst Deney Kutusu'na "'His var' ne demek, önceden yaz" maddesi (senkron–asenkron eşiği denemeden önce seçilir) eklendi; not dosya sonundaki yinelenen başlıktan Bölüm 6'ya taşındı.
+- **2027-01-02 14:00 (GMT+3) · Yayın masasından (#005 v5):** Melcher, Kumar & Srinivasan (2020, *Scientific Reports* 10:16922) tuşa basmada algılanan zamanın sıkıştığını (kasıtlı bağlama / *intentional binding*), sakkadda ise genişlediğini buldu. #006'daki "sahiplik" hissinin kardeşi olan **eylemlilik hissi** (*sense of agency*) ve kasıtlı bağlama, #007 adayları (kutanöz/sopa tavşanı) yanında üçüncü bir aday olabilir: "Kendi yaptığın şey daha çabuk olmuş gibi gelir mi?" Ev deneyi fizibilitesi ve birincil kaynak (Haggard ve ark., 2002) doğrulanmalı.
 ---
 
 ## 7. Sürüm Notları
