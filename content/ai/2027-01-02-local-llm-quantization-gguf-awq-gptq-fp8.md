@@ -4,11 +4,9 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v3 (Tur 3 — final adayı) |
-| **Son Güncelleme** | 2027-01-02 |
-| **Önerilen Final Slug** | local-llm-quantization-gguf-awq-gptq-fp8 |
+| **Yayın Tarihi** | 2027-01-02 |
 | **Odak** | Post-training quantization (PTQ) · weight-only vs weight+activation · GGUF k-quant ve imatrix · AWQ · GPTQ · Marlin · FP8 (W8A8) · NVFP4 · KV cache quantization · Qwen/Llama aileleri · vLLM ve llama.cpp |
-| **Durum** | Final adayı — Tur 3: kaynaklar birincil belgelerden doğrulandı, tekrarlar budandı; 18:00 finaline hazır |
+| **Seviye** | Orta–İleri · lokal/self-hosted inference ve LLM altyapısı mühendisliği |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** 8B parametreli bir model BF16'da yalnızca ağırlıklar için ~16 GB ister; üstüne KV cache binince 16–24 GB'lık tüketici GPU'ları hızla doluyor. LLM decode aşaması hesaplama değil **bellek bant genişliği** sınırlıdır: her token için tüm ağırlıklar bellekten okunur.
@@ -197,7 +195,7 @@ Varsayım: Qwen2.5-32B sınıfı dense model, kullanıcı başına 16K token ba�
 
 1. **Donanım nedir?**
    - CPU / Apple Silicon / karışık CPU+GPU → **GGUF** (llama.cpp, Ollama, LM Studio).
-   - NVIDIA Blackwell + yüksek eşzamanlılık → **NVFP4** (doğrula) veya FP8.
+   - NVIDIA Blackwell + yüksek eşzamanlılık → **NVFP4** (kendi iş yükünde ölçerek) veya FP8.
    - NVIDIA Hopper/Ada + vLLM/SGLang, çok kullanıcı → **FP8 W8A8 + FP8 KV cache**.
    - NVIDIA Ampere (A100, RTX 30xx) + vLLM → **W4A16 (GPTQ/AWQ, Marlin)** veya **INT8 W8A8**.
 2. **Eşzamanlılık?** Tek kullanıcı/ajan → weight-only 4 bit. Yüksek batch → W8A8.
@@ -212,24 +210,47 @@ Varsayım: Qwen2.5-32B sınıfı dense model, kullanıcı başına 16K token ba�
 - H100/L40S sunucu → FP8 W8A8 + `kv_cache_dtype="fp8"` (kalibre).
 
 ---
+## 8. Ne Zaman Kullanmalı, Ne Zaman Kaçınmalı?
 
-## 8. Final İçin Kontrol Listesi
+**Kullan:**
+- Model + hedef bağlam VRAM'e 16 bitte sığmıyorsa veya CPU'ya taşıyorsa.
+- Tek kullanıcılı / ajan tipi, decode ağırlıklı iş yüklerinde (bant genişliği sınırlı) daha yüksek token/s istiyorsan → 4 bit weight-only.
+- Yüksek eşzamanlılıklı sunucuda Hopper/Ada/Blackwell varsa → FP8 W8A8 (veya ölçerek NVFP4) ile throughput ve $/1M token'ı düşürmek için.
+- Uzun bağlamda eşzamanlı oturum sayısını artırmak için → önce KV cache'i FP8 / q8_0'a indir.
+- Model sahibinin resmi quantized checkpoint'i (AWQ/GPTQ/FP8) varsa → düşük riskli, hızlı kazanım.
 
-1. Donanımına uygun formatı Bölüm 7'den seç.
-2. Resmi quantized checkpoint varsa onu al; yoksa 16 bit kaynaktan (GGUF için `--imatrix` ile) quantize et.
-3. Kendi görev setinle BF16'ya karşı eval yap: kod, JSON şema uyumu, uzun bağlam, hedef dil.
-4. KV cache'i önce FP8 / q8_0'a indir; 4 bit KV'yi yalnızca uzun bağlam eval'i geçerse kullan.
-5. Aynı GPU'da eşzamanlı oturum sayısını ve $/1M token'ı Bölüm 4.4 formülüyle hesapla.
+**Kaçın (veya ölçmeden kullanma):**
+- ≤3B küçük modellerde 4 bit ve herhangi bir modelde 3 bit altı — özellikle Qwen3 gibi yoğun ön eğitimli yeni nesillerde.
+- Kod, matematik, uzun bağlam ve tool calling'in kritik olduğu işlerde görev bazlı eval yapılmadan.
+- Zaten quantize edilmiş bir modeli yeniden quantize etmek (Q8 → Q4).
+- Donanımın desteklemediği formatlar (Ampere'de FP8/NVFP4 gibi).
+- Yalnızca TTFT/prefill sorunu varsa: weight-only quantization bunu çözmez; prefix caching (Rehber #001) daha doğru kaldıraçtır.
+- Kalibrasyonsuz FP8 KV cache veya doğrulanmamış 4 bit KV cache ile uzun bağlam üretimi.
 
 ---
 
-## Kaynaklar (Tur 3'te birincil kaynaklardan doğrulandı)
+## 9. Üretim Kontrol Listesi
 
-- Kurtic vd., "Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization, ACL 2025 — arXiv:2411.02355
-- Zheng vd., An Empirical Study of Qwen3 Quantization, 2025 — arXiv:2505.02214
-- Lin vd., AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration — arXiv:2306.00978
-- Frantar vd., GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers — arXiv:2210.17323
-- Frantar vd., MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models — arXiv:2408.11743 (IST-DASLab/marlin)
-- llama.cpp `llama-quantize` dokümantasyonu (ggml-org/llama.cpp, tools/quantize/README) — bpw, boyut ve hız tablosu
-- vLLM dokümantasyonu, "Quantized KV Cache" (docs.vllm.ai)
-- NVIDIA Technical Blog, "Introducing NVFP4 for Efficient and Accurate Low-Precision Inference", Haziran 2025
+1. **Format seçimi:** Donanım ve eşzamanlılığa göre Bölüm 7'deki karar akışından format seçildi.
+2. **Kaynak model:** Resmi quantized checkpoint kullanılıyor; yoksa 16 bit kaynaktan (GGUF için `--imatrix` ile) quantize edildi, requantize yok.
+3. **Kalibrasyon verisi:** imatrix/AWQ/GPTQ kalibrasyonunda hedef dil (ör. Türkçe) ve alan metni var.
+4. **Eval:** Kendi görev setinle BF16'ya karşı karşılaştırma yapıldı: kod, JSON şema uyumu (Rehber #004), uzun bağlam "needle" testi, hedef dil.
+5. **Chat template:** Quantized model BF16 ile aynı template/tokenizer ile karşılaştırıldı.
+6. **KV cache:** Önce FP8 / q8_0; FP8 KV için kalibre ölçekler; 4 bit KV yalnızca uzun bağlam eval'i geçerse.
+7. **MoE bellek hesabı:** Bellek toplam parametreyle, hız aktif parametreyle planlandı.
+8. **Kapasite ve maliyet:** Aynı GPU'da eşzamanlı oturum sayısı ve $/1M token Bölüm 4.4 formülüyle hesaplandı ve ölçümle doğrulandı.
+9. **Gözlem:** Üretimde kalite regresyonu için örneklem bazlı sürekli eval ve p95 gecikme izleniyor.
+
+---
+
+## Doğrulanmış Kaynaklar
+
+- Kurtic ve ark. — *"Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization* (ACL 2025, arXiv:2411.02355): https://arxiv.org/abs/2411.02355
+- Zheng ve ark. (2025) — *An Empirical Study of Qwen3 Quantization* (arXiv:2505.02214): https://arxiv.org/abs/2505.02214
+- Lin ve ark. — *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration* (arXiv:2306.00978): https://arxiv.org/abs/2306.00978
+- Frantar ve ark. — *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers* (arXiv:2210.17323): https://arxiv.org/abs/2210.17323
+- Frantar ve ark. — *MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models* (arXiv:2408.11743): https://arxiv.org/abs/2408.11743
+- llama.cpp — `llama-quantize` dokümantasyonu (bpw, boyut ve hız tablosu): https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md
+- vLLM dokümantasyonu — *Quantized KV Cache*: https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache.html
+- NVIDIA Technical Blog — *Introducing NVFP4 for Efficient and Accurate Low-Precision Inference* (Haziran 2025): https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
+- Bölüm 4.4'teki kapasite ve maliyet rakamları hesap örneğidir, ölçüm değildir; Türkçe kalibrasyon önerisi (§6, #4) yayımlanmış bir ölçüme değil genel ilkeye dayanır.
