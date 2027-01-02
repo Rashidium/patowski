@@ -3,10 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yeni Prototip (taslak bekleniyor)</title>
-<meta name="description" content="Mikro-Ürün Atölyesi: bir sonraki prototip döngüsü için boş başlangıç taslağı.">
+<title>Fırça Metronomu (v1)</title>
+<meta name="description" content="Fırça Metronomu v1: Lastik el illüzyonunu bir yardımcıyla evde denemek için tek dosyalık ritim aracı. Yardımcına gerçek eli ve sahte eli ne zaman fırçalayacağını iki farklı tonla söyler; senkron turda tonlar aynı anda, asenkron turda yaklaşık 1 saniye kaymış çalar. Yazı-tura ile tur sırası, önceden yazılan 'his var' eşiği, iki cümlelik 0–10 puanlama ve senkron–asenkron fark özeti içerir. Teşhis aracı değil, merak deneyi.">
+<style>
+:root{--bg:#101114;--panel:#1a1c22;--line:#2e313a;--txt:#eee;--sub:#aab;--real:#4fb3ff;--fake:#ff9f43;--ok:#5fd38a;--warn:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+h2{font-size:1.1rem;margin:.2em 0 .5em}
+.sub{color:var(--sub);font-size:.92rem}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:#2a2e38;color:var(--txt);cursor:pointer}
+button.primary{background:#3a6df0;border-color:#3a6df0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hidden{display:none}
+.pads{display:flex;gap:16px;justify-content:center;margin:14px 0}
+.pad{flex:1;max-width:220px;height:120px;border-radius:14px;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;transition:background .08s}
+.pad small{font-weight:400;color:var(--sub)}
+.pad.real.on{background:var(--real);color:#000}
+.pad.fake.on{background:var(--fake);color:#000}
+.big{font-size:2rem;font-weight:700;text-align:center}
+label.rate{display:block;margin:10px 0}
+input[type=range]{width:100%}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.verdict{font-size:1.1rem;font-weight:700}
+</style>
 </head>
 <body>
-<p>Bir sonraki prototip henüz başlamadı.</p>
+<main>
+<h1>Fırça Metronomu</h1>
+<p class="sub">Lastik el illüzyonu için yardımcı ritmi. Sen sadece sahte ele bakıyorsun; yardımcın ekrandaki iki tonu takip ederek iki fırçayla gerçek elini ve sahte eli fırçalıyor.</p>
+
+<section id="s-setup">
+<h2>1 · Kurulum</h2>
+<ol class="sub">
+<li>Gerçek elini bir kartonun arkasına sakla, sahte eli (pamukla doldurulmuş eldiven) bir karış yanına koy, kol bağlantısını havluyla ört.</li>
+<li>Yardımcın ekranı görsün ve sesi açsın. <b style="color:var(--real)">Pes ton = gerçek el</b>, <b style="color:var(--fake)">tiz ton = sahte el</b>.</li>
+<li>Her tonda parmağın aynı noktasını yavaşça fırçalasın (yaklaşık 2 saniyede 5–6 cm).</li>
+</ol>
+<div class="row">
+<label>Tur süresi
+<select id="dur"><option value="60">60 sn</option><option value="90">90 sn</option><option value="120" selected>120 sn</option></select></label>
+<label>"His var" eşiği: senkron puan asenkrondan en az
+<select id="thr"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> fazlaysa</label>
+</div>
+<p class="sub">Eşiği denemeden önce seç; sonradan değiştirilemez. Böylece düşük bir puanı sonradan "dikkatim dağıldı" diye açıklama tuzağına düşmezsin.</p>
+<div class="row"><button id="coin" class="primary">Yazı-tura at ve sırayı belirle</button><span id="orderTxt" class="sub"></span></div>
+</section>
+
+<section id="s-round" class="hidden">
+<h2 id="roundTitle">Tur</h2>
+<p class="sub" id="roundHint"></p>
+<div class="pads">
+<div class="pad real" id="padReal">GERÇEK EL<small>pes ton</small></div>
+<div class="pad fake" id="padFake">SAHTE EL<small>tiz ton</small></div>
+</div>
+<div class="big" id="timer">--</div>
+<div class="row" style="justify-content:center"><button id="startRound" class="primary">Turu başlat</button><button id="stopRound" disabled>Durdur</button></div>
+</section>
+
+<section id="s-rate" class="hidden">
+<h2>Puanla (0 = hiç, 10 = tamamen)</h2>
+<label class="rate">(a) "Dokunuşu sahte elde hissediyorum." <b id="vA">5</b><input type="range" id="rA" min="0" max="10" value="5"></label>
+<label class="rate">(b) "Sahte el benim elim gibi geliyor." <b id="vB">5</b><input type="range" id="rB" min="0" max="10" value="5"></label>
+<label class="sub"><input type="checkbox" id="drop"> Bu turu sil (yalnızca puana bakmadan önce bildiğin bir nedenle: bölündüm, gerçek elimi gördüm, ritim bozuldu)</label>
+<div class="row" style="margin-top:10px"><button id="saveRate" class="primary">Kaydet</button></div>
+</section>
+
+<section id="s-result" class="hidden">
+<h2>Sonuç</h2>
+<p class="verdict" id="verdict"></p>
+<table><thead><tr><th>Sıra</th><th>Tur</th><th>(a)</th><th>(b)</th><th>Ort.</th><th>Durum</th></tr></thead><tbody id="log"></tbody></table>
+<p class="sub">Tek bir oturum ölçüm değil, deneyimdir. Hiçbir şey hissetmemek de laboratuvarlarda kayıtlı, normal bir sonuç.</p>
+<div class="row"><button id="again">Yeni oturum</button></div>
+</section>
+
+<section>
+<h2>Neden işe yarıyor?</h2>
+<p class="sub">Gizlenmiş gerçek el ile görünen sahte el aynı anda fırçalanınca birçok kişi dokunuşu sahte elde hisseder (Botvinick &amp; Cohen, 1998). Dokunuşlar kayınca his büyük ölçüde kaybolur; bir çalışmada yaklaşık 300 ms kayma hissi bozmazken yaklaşık 600 ms'de anlamlı illüzyon kalmadı (Shimada, Fukuda &amp; Hiraki, 2009). Bu yüzden asenkron turda tonlar yaklaşık 1 saniye arayla çalıyor.</p>
+</section>
+</main>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var ASYNC_LAG = 1000, PERIOD = 2000;
+var order = [], idx = 0, results = [], ac = null, timers = [], tick = null, endAt = 0, running = false;
+
+function tone(freq, when){
+  if(!ac) return;
+  var t = ac.currentTime + Math.max(0, when)/1000;
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.4, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.3);
+}
+function flash(el, delay){
+  timers.push(setTimeout(function(){ el.classList.add("on"); timers.push(setTimeout(function(){ el.classList.remove("on"); }, 350)); }, delay));
+}
+function beat(){
+  var lag = order[idx] === "async" ? ASYNC_LAG : 0;
+  tone(220, 0); flash($("padReal"), 0);
+  tone(660, lag); flash($("padFake"), lag);
+}
+function clearAll(){ timers.forEach(clearTimeout); timers = []; if(tick){ clearInterval(tick); tick = null; } $("padReal").classList.remove("on"); $("padFake").classList.remove("on"); }
+
+$("coin").onclick = function(){
+  var heads = Math.random() < 0.5;
+  order = heads ? ["sync","async"] : ["async","sync"];
+  $("orderTxt").textContent = (heads ? "Yazı: önce senkron" : "Tura: önce asenkron") + " · eşik " + $("thr").value;
+  $("thr").disabled = true; $("dur").disabled = true; $("coin").disabled = true;
+  idx = 0; results = []; showRound();
+};
+function showRound(){
+  $("s-round").classList.remove("hidden"); $("s-rate").classList.add("hidden");
+  var sync = order[idx] === "sync";
+  $("roundTitle").textContent = "Tur " + (idx+1) + "/2 · " + (sync ? "Senkron" : "Asenkron");
+  $("roundHint").textContent = sync ? "İki ton aynı anda çalar: iki fırça aynı anda, aynı yönde." : "Önce pes ton (gerçek el), yaklaşık 1 sn sonra tiz ton (sahte el).";
+  $("timer").textContent = $("dur").value + " sn";
+  $("startRound").disabled = false;
+}
+$("startRound").onclick = function(){
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if(ac.state === "suspended") ac.resume(); } catch(e){ ac = null; }
+  running = true; $("startRound").disabled = true; $("stopRound").disabled = false;
+  endAt = Date.now() + Number($("dur").value) * 1000;
+  var next = Date.now();
+  tick = setInterval(function(){
+    var now = Date.now(), left = Math.ceil((endAt - now)/1000);
+    $("timer").textContent = Math.max(0, left) + " sn";
+    if(now >= endAt){ finishRound(); return; }
+    if(now >= next && endAt - now > ASYNC_LAG){ beat(); next += PERIOD; }
+  }, 50);
+};
+$("stopRound").onclick = function(){ finishRound(); };
+function finishRound(){
+  if(!running) return; running = false; clearAll();
+  $("stopRound").disabled = true; $("timer").textContent = "Bitti";
+  $("rA").value = 5; $("rB").value = 5; $("vA").textContent = "5"; $("vB").textContent = "5"; $("drop").checked = false;
+  $("s-rate").classList.remove("hidden");
+}
+$("rA").oninput = function(){ $("vA").textContent = this.value; };
+$("rB").oninput = function(){ $("vB").textContent = this.value; };
+$("saveRate").onclick = function(){
+  results.push({ kind: order[idx], a: Number($("rA").value), b: Number($("rB").value), drop: $("drop").checked });
+  idx++;
+  if(idx < order.length) showRound(); else showResult();
+};
+function showResult(){
+  $("s-round").classList.add("hidden"); $("s-rate").classList.add("hidden"); $("s-result").classList.remove("hidden");
+  var rows = "", s = null, as = null;
+  results.forEach(function(r, i){
+    var avg = (r.a + r.b)/2;
+    if(!r.drop){ if(r.kind === "sync") s = avg; else as = avg; }
+    rows += "<tr><td>" + (i+1) + "</td><td>" + (r.kind === "sync" ? "Senkron" : "Asenkron") + "</td><td>" + r.a + "</td><td>" + r.b + "</td><td>" + avg.toFixed(1) + "</td><td>" + (r.drop ? "silindi" : "sayıldı") + "</td></tr>";
+  });
+  $("log").innerHTML = rows;
+  var thr = Number($("thr").value), v;
+  if(s === null || as === null) v = "Bir tur silindiği için karşılaştırma yok. Silinen tur da kayıtlı bir veri; yarın tekrar deneyebilirsin.";
+  else {
+    var d = s - as;
+    v = "Fark (senkron − asenkron): " + (d > 0 ? "+" : "") + d.toFixed(1) + " → önceden seçtiğin eşik " + thr + " · " + (d >= thr ? "kuralına göre: his VAR." : "kuralına göre: his yok. Bu da kayıtlı bir yol.");
+  }
+  $("verdict").textContent = v;
+}
+$("again").onclick = function(){
+  clearAll(); running = false; order = []; idx = 0; results = [];
+  ["thr","dur","coin"].forEach(function(id){ $(id).disabled = false; });
+  $("orderTxt").textContent = "";
+  ["s-round","s-rate","s-result"].forEach(function(id){ $(id).classList.add("hidden"); });
+};
+</script>
 </body>
 </html>
