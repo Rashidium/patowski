@@ -2,7 +2,7 @@
 
 - **Aktif Prototip:** Durmuş Saat Testi (kronostaz ölçer) — kaynak: Araştırma Masası Dosya #005
 - **Önceki Teslim:** `2026-12-30-hayalet-sesler-lab.html` (*Hayalet Sesler Lab*, v16)
-- **Güncel Sürüm:** v11
+- **Güncel Sürüm:** v12
 
 ## Sürüm Notları
 
@@ -28,3 +28,5 @@
   - **Sonraki tur önerisi (v11):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif: bilim kutusuna "kendin dene" mini gösterimi (analog saniye ibresi, göz sıçratma ipucu) ve sonuç özetinde kullanılan yöntem/deneme sayısı satırı.
 - **v11 (2027-01-02 04:45 GMT+3) — Kendin-dene saati ve yöntem satırı:** Bilim kutusuna ölçüm yapmayan bir "kendin dene" gösterimi eklendi: solda bakış noktası, sağda 12 çentikli SVG analog saat; saniye ibresi performance.now'a göre saniyede bir atlıyor ve yalnızca saniye değişince DOM güncelleniyor (requestAnimationFrame). Saat; kutu kapanınca, sekme gizlenince ya da bir deney koşulu başlatılınca (zamanlama ölçümüne ek rAF yükü binmesin diye) duruyor; düğme aria-pressed durumunu bildiriyor. Sonuçlara ve kopyalanan özete "Yöntem" satırı eklendi (sabit uyaran süreleri, referans süre, koşul başına deneme sayısı, bootstrap örnek sayısı). Hata düzeltmesi: kopyalanan özetin başlığı v7'de takılı kalmıştı; artık tek bir VERSION sabitinden geliyor. Kısayol satırı ve başlık/özet v11'e güncellendi. JS sözdizimi `node --check` ile doğrulandı.
   - **Sonraki tur önerisi (v12):** Uyarlamalı merdiven (1-yukarı/1-aşağı, iç içe iki merdiven) seçeneği hâlâ açık; daha küçük alternatif: sakkad sonrası ikinci rakamın da ayrı yargılandığı isteğe bağlı "ikinci aralık" kontrol koşulu (yalnızca hakemli kaynak tam metinden doğrulanırsa bilim kutusunda anılmalı).
+- **v12 (2027-01-02 10:30 GMT+3) — Dikkat kontrolü ve yanıt süresi:** Her yanıtın, soru ekrana geldiği andan itibaren yanıt süresi (RT) kaydediliyor. Sonuçlara koşul başına "Dikkat kontrolü" kutusu eklendi: 1400 ms'lik ilk rakamı "daha kısa" bulmak (ve yalnızca Sabit Bakış'ta 600 ms'yi "daha uzun" bulmak) dikkat kaybı (lapse) sayılıyor. Sıçrayış'ta 600 ms'yi "uzun" bulmak illüzyonun kendisi olabileceği için ayrı raporlanıyor, kayba katılmıyor. Ortanca RT ve 250 ms'den hızlı yanıt sayısı gösteriliyor. Lapse oranı %25'in üstündeyse ya da yanıtların %30'undan fazlası çok hızlıysa turuncu uyarı çıkıyor ve lapse'in eğriyi yassılaştırıp PSE'yi kaydırabileceği açıklanıyor. Kopyalanan özete dikkat kontrolü satırları eklendi. Başlık/özet v12'ye güncellendi. JS sözdizimi `node --check` ile doğrulandı; attentionCheck fonksiyonu node'da (boş liste, RT'siz satır, Sıçrayış 600 ms ayrımı) sınandı.
+  - **Sonraki tur önerisi (v13):** Uyarlamalı merdiven seçeneği hâlâ açık; daha küçük alternatif: lapse oranı yüksek koşulda tek dokunuşla "yalnızca bu koşulu yeniden yap" düğmesi ve uç-süre denemelerinin sıraya dengeli yerleştirilmesi (başta yığılmasın).

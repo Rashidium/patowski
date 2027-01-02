@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Durmuş Saat Testi (v11)</title>
-<meta name="description" content="Durmuş Saat Testi v11: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v11: bilim kutusunda ölçüm yapmayan bir kendin-dene analog saniye ibresi gösterimi, sonuç özetinde yöntem ve deneme sayısı satırı, kopyalanan özette doğru sürüm etiketi.">
+<title>Durmuş Saat Testi (v12)</title>
+<meta name="description" content="Durmuş Saat Testi v12: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v12: uç sürelerdeki kolay denemelerle dikkat kontrolü (lapse oranı), yanıt süresi kaydı ve çok hızlı yanıt uyarısı.">
 <style>
   :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
   *{box-sizing:border-box}
@@ -118,7 +118,7 @@
 "use strict";
 const DURS=[600,800,1000,1200,1400];
 const REF=1000;
-const VERSION="v11";
+const VERSION="v12";
 const LOCK_MS=250;
 const MAX_DEV=50; // ms: ilk rakamın gerçek süresi hedeften bu kadar saparsa deneme tekrarlanır
 const $=id=>document.getElementById(id);
@@ -134,7 +134,7 @@ let pairDone=false; // iki koşul tamamlandıysa bir sonraki başlangıç yeni t
 let suggest=rounds.length?(rounds[rounds.length-1].first==="sac"?"fix":"sac"):(Math.random()<0.5?"sac":"fix");
 let frameMs=null; // ölçülen kare süresi (ms)
 const BOOT=600; // bootstrap yeniden örnekleme sayısı
-let cond=null,queue=[],total=0,current=null,phase="idle",rafId=0,lastAct=0,history=[],lastMeasured=null,devs=[];
+let cond=null,queue=[],total=0,current=null,phase="idle",rafId=0,lastAct=0,history=[],lastMeasured=null,devs=[],answerT0=0;
 const touch=matchMedia("(pointer:coarse)").matches;
 let actx=null;
 
@@ -254,14 +254,15 @@ function trialDone(actual,refs){
     return;
   }
   lastMeasured=actual;devs.push(dev);
-  phase="answer";
+  phase="answer";answerT0=performance.now();
   $("answer").style.display="block";$("msg").innerHTML="İlk rakam daha kısa mı, daha uzun mu göründü?";
   setHint("");updateProgress();
 }
 
 function answer(longer){
   if(phase!=="answer"||locked())return;
-  data[cond].push({d:current,actual:Math.round(lastMeasured),longer:longer});history.push(current);
+  const rt=answerT0?Math.round(performance.now()-answerT0):null;answerT0=0;
+  data[cond].push({d:current,actual:Math.round(lastMeasured),longer:longer,rt:rt});history.push(current);
   const n=data[cond].length;
   feedback("Yanıt kaydedildi ("+n+"/"+total+"): "+(longer?"daha uzun":"daha kısa")+" · ilk rakamın ölçülen süresi "+Math.round(lastMeasured)+" ms");
   beep(longer?660:440);
@@ -358,6 +359,20 @@ function chartSVG(res){
   return g+'</svg>';
 }
 
+// v12: dikkat kontrolü. 1400 ms'lik ilk rakam 1000 ms'lik referanstan %40 uzun; "daha kısa" yanıtı büyük olasılıkla dikkat kaybı ya da yanlış tuştur.
+// 600 ms'yi "daha uzun" bulmak Sabit Bakış'ta da kayıp sayılır; Sıçrayış'ta ise illüzyonun kendisi olabileceği için ayrı raporlanır, kayba katılmaz.
+const FAST_RT=250;
+function attentionCheck(rows,c){
+  let n=0,err=0,sac600=0,sac600n=0;const rts=[];let fast=0;
+  for(const x of rows){
+    if(x.d===1400){n++;if(!x.longer)err++;}
+    if(x.d===600){if(c==="fix"){n++;if(x.longer)err++;}else{sac600n++;if(x.longer)sac600++;}}
+    if(typeof x.rt==="number"&&x.rt>=0){rts.push(x.rt);if(x.rt<FAST_RT)fast++;}
+  }
+  rts.sort((a,b)=>a-b);
+  const med=rts.length?(rts.length%2?rts[(rts.length-1)/2]:(rts[rts.length/2-1]+rts[rts.length/2])/2):null;
+  return {n,err,rate:n?err/n:null,sac600,sac600n,med,fast,nrt:rts.length};
+}
 let summaryText="";
 function showResults(){
   const conds=["sac","fix"].filter(c=>data[c].length);
@@ -404,6 +419,15 @@ function showResults(){
     h+="<p><small>Zamanlama kalitesi: ilk rakamın ölçülen süresi hedeften ortalama "+mad.toFixed(1)+" ms saptı (ekran yenileme hızına bağlı; "+(frameMs?"bu ekranda bir kare ≈ "+frameMs.toFixed(1)+" ms":"60 Hz'de bir kare ≈ 16,7 ms")+"; ortalama sapmanın yarım kare civarında olması normaldir). "+MAX_DEV+" ms'den fazla sapan denemeler otomatik tekrarlandı.</small></p>";
     lines.push("Ortalama zamanlama sapması: "+mad.toFixed(1)+" ms"+(frameMs?" | ekran ≈ "+Math.round(1000/frameMs)+" Hz":""));
   }
+  {let ah="",warn=false;
+   for(const c of conds){const a=attentionCheck(data[c],c);
+     if(a.rate===null&&a.med===null)continue;
+     const txt=condName(c)+": uç sürelerde tutarsız yanıt "+(a.rate===null?"–":a.err+"/"+a.n+" (%"+Math.round(a.rate*100)+")")+(a.med!==null?"; ortanca yanıt süresi "+Math.round(a.med)+" ms":"")+(a.fast?"; "+a.fast+" yanıt "+FAST_RT+" ms'den hızlı":"")+(c==="sac"&&a.sac600n?"; 600 ms'yi daha uzun bulma "+a.sac600+"/"+a.sac600n+" (illüzyon olabilir, kayba sayılmadı)":"");
+     ah+="<li>"+txt+"</li>";lines.push("Dikkat kontrolü – "+txt);
+     if((a.rate!==null&&a.n>=2&&a.rate>0.25)||(a.nrt&&a.fast/a.nrt>0.3))warn=true;}
+   if(ah)h+="<div style='border-left:3px solid "+(warn?"#fb6":"#555")+";padding:0 10px;margin:8px 0"+(warn?";color:#fb6":"")+"'><p><small><b>Dikkat kontrolü</b></small></p><ul><small>"+ah+"</small></ul><p><small>"+(warn
+     ?"Uyarı: uç sürelerde tutarsız ya da çok hızlı yanıtların oranı yüksek. Bu tür dikkat kayıpları psikometrik eğriyi yassılaştırıp PSE'yi %50 çizgisine doğru çekebilir; dinlenip koşulu yeniden yapmak sonucu daha güvenilir kılar."
+     :"1400 ms'lik rakamı referanstan \"kısa\" bulmak (ve Sabit Bakış'ta 600 ms'yi \"uzun\" bulmak) dikkat kaybı ya da yanlış tuş belirtisidir. Bu oranın düşük olması yanıtlarının tutarlı olduğunu gösterir. Psikofizikte bu tür kolay denemelere \"lapse\" denetimi denir. Yanıt süresi yalnızca bilgi içindir; yargının kendisini etkilemez.")+"</small></p></div>";}
   {const meth="Yöntem: sabit uyaranlar; ilk rakam "+DURS.join("/")+" ms, referans rakamlar "+REF+" ms; "+conds.map(c=>condName(c)+" "+data[c].length+" deneme").join(", ")+"; güven aralığı "+BOOT+" bootstrap örneği";
    h+="<p><small>"+meth+".</small></p>";lines.push(meth);}
   {const rs=roundsBlock();h+=rs.h;for(const l of rs.lines)lines.push(l);}
