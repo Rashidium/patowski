@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Durmuş Saat Testi (v12)</title>
+<meta name="description" content="Durmuş Saat Testi v12: Kronostaz (durmuş zaman) illüzyonunu evde ölçen tek dosyalık deney. Gözünü aniden bir sayaca çevirdiğinde ilk rakam normalden uzun mu görünüyor? Sıçrayış ve sabit bakış koşullarında sabit uyaran yöntemiyle öznel eşitlik noktası (PSE) tahmin edilir. v12: uç sürelerdeki kolay denemelerle dikkat kontrolü (lapse oranı), yanıt süresi kaydı ve çok hızlı yanıt uyarısı.">
+<style>
+  :root{--bg:#111;--panel:#000;--line:#333;--accent:#f55;--txt:#eee;--sub:#ccc}
+  *{box-sizing:border-box}
+  html,body{touch-action:manipulation}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;align-items:center;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  header{max-width:760px;padding:14px 16px 4px;text-align:center}
+  h1{font-size:1.5rem;margin:.3em 0}
+  p{line-height:1.45;color:var(--sub)}
+  #stage{position:relative;width:min(760px,96vw);height:260px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;user-select:none;-webkit-user-select:none;cursor:pointer;outline:none}
+  #stage:focus-visible{border-color:#888}
+  #fix{position:absolute;top:50%;left:12%;transform:translate(-50%,-50%);font-size:44px;color:var(--accent);transition:opacity .05s}
+  #fix.gone{opacity:0}
+  #clock{position:absolute;top:50%;left:82%;transform:translate(-50%,-50%);font-size:96px;font-variant-numeric:tabular-nums;color:#fff;min-width:1.2em;text-align:center}
+  #hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.8rem;color:#777;pointer-events:none}
+  @media (orientation:portrait) and (max-width:700px){
+    #stage{height:min(62vh,460px)}
+    #fix{top:14%;left:50%}
+    #clock{top:78%;left:50%;font-size:min(26vw,110px)}
+  }
+  #msg{min-height:3em;text-align:center;max-width:760px;padding:0 12px}
+  #progress{width:min(760px,96vw);height:6px;background:#222;border-radius:3px;overflow:hidden;margin:2px 0 8px;display:none}
+  #bar{height:100%;width:0;background:#6c6;transition:width .2s}
+  .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;padding:0 8px}
+  button,select{font-size:1rem;padding:12px 18px;min-height:48px;border-radius:10px;border:1px solid #555;background:#222;color:var(--txt);cursor:pointer}
+  button:hover{background:#333}
+  button:disabled{opacity:.4;cursor:default}
+  #answer{display:none}
+  #answer button{flex:1 1 40%;min-height:64px;font-size:1.1rem}
+  label{color:var(--sub);align-self:center}
+  table{border-collapse:collapse;margin:10px auto;font-size:.9rem}
+  td,th{border:1px solid #444;padding:4px 8px;text-align:center}
+  .tablewrap{overflow-x:auto;max-width:96vw}
+  #result{max-width:760px;padding:0 12px 30px}
+  tr.hl td{background:#2a3a2a;outline:1px solid #6c6}
+  .rdot{cursor:pointer}
+  .rdot:focus{outline:none}
+  .rdot:focus .ring,.rdot.on .ring{stroke:#6c6;stroke-width:2}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #rchart{display:block;margin:6px auto;max-width:100%;height:auto;background:#0a0a0a;border:1px solid #333;border-radius:8px}
+  #chart{display:block;margin:10px auto;max-width:100%;height:auto;background:#0a0a0a;border:1px solid #333;border-radius:8px}
+  #feedback{min-height:1.4em;text-align:center;font-size:.85rem;color:#8c8}
+  #feedback.warn{color:#fb6}
+  .chk{display:flex;align-items:center;gap:6px;color:var(--sub);min-height:48px}
+  .chk input{width:22px;height:22px}
+  kbd{background:#222;border:1px solid #555;border-radius:4px;padding:0 4px;font-size:.85em}
+  .sci{max-width:760px;margin:4px 12px 10px;padding:8px 14px;border:1px solid #333;border-radius:10px;background:#0c0c0c}
+  .sci summary{cursor:pointer;color:var(--txt);min-height:40px;display:flex;align-items:center}
+  .demo{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:520px;margin:8px auto;padding:8px;border:1px dashed #444;border-radius:8px}
+  .demo .dot{font-size:1.6rem;color:#fc6;padding:0 8px}
+  #clk{width:120px;height:120px;flex:0 0 auto}
+  #tl{display:block;margin:6px auto;max-width:100%;height:auto}
+  #tl .ext{transform-box:fill-box;transform-origin:right center;transform:scaleX(0)}
+  #tl.play .ext{animation:grow 1.2s ease-out .9s forwards}
+  #tl .eye{transition:transform .9s ease-in-out}
+  #tl.play .eye{transform:translateX(150px)}
+  @keyframes grow{to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:reduce){#tl .ext{transform:scaleX(1)}#tl.play .ext{animation:none}#tl .eye,#tl.play .eye{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Durmuş Saat Testi</h1>
+  <p>Gözünü aniden bir saate çevirdiğinde saniye ibresi ilk anda donmuş gibi görünebilir. Buna <b>kronostaz</b> denir. Bu test, ilk rakamın sana ne kadar uzun göründüğünü iki koşulda ölçer: gözünü sıçratarak (<b>Sıçrayış</b>) ve zaten sayaca bakarken (<b>Sabit Bakış</b>).</p>
+</header>
+<div id="stage" tabindex="0" role="button" aria-label="Deney alanı: denemeyi başlatmak için dokun"><div id="fix">+</div><div id="clock">–</div><div id="hint"></div></div>
+<div id="progress"><div id="bar"></div></div>
+<div id="feedback" aria-live="polite"></div>
+<div id="msg" aria-live="polite">Başlamak için deneme sayısını ve bir koşulu seç.</div>
+<div id="controls" class="row">
+  <label for="reps">Deneme:</label>
+  <select id="reps"><option value="2">10 (hızlı)</option><option value="3" selected>15</option><option value="4">20 (daha güvenilir)</option></select>
+  <label class="chk"><input type="checkbox" id="sound"> Onay sesi</label>
+  <span id="hz" style="align-self:center;color:#888;font-size:.85rem">Ekran ölçülüyor…</span>
+  <button id="startSac">Sıçrayış koşulu</button>
+  <button id="startFix">Sabit Bakış koşulu</button>
+</div>
+<div id="trialCtl" class="row" style="display:none">
+  <button id="go">Deneme başlat (Boşluk)</button>
+  <button id="undo" disabled>Son yanıtı geri al (U)</button>
+  <button id="abort">Koşulu iptal et (Esc)</button>
+</div>
+<div id="answer">
+  <p style="text-align:center">İlk rakam (1), sonraki rakamlara göre nasıl göründü?</p>
+  <div class="row"><button id="shorter">Daha kısa (←)</button><button id="longer">Daha uzun (→)</button></div>
+</div>
+<div id="result"></div>
+<details class="sci" id="sci"><summary>🔬 Bilim kutusu: Beyin kayıp zamanı nasıl "geri doldurur"?</summary>
+<p>Göz bir noktadan ötekine sıçrarken (sakkad, tipik olarak birkaç on milisaniye) görüntü bulanıklaşır ve beyin bu kısa aralıkta görsel girdiyi büyük ölçüde bastırır. Yine de biz görüşümüzde bir "kesinti" fark etmeyiz. Yaygın açıklamaya göre beyin, sakkad bitince gördüğü ilk sahneyi sanki <b>sakkadın başından beri oradaymış</b> gibi geriye dönük tarihler. Bu doldurma payı ilk rakamın süresine eklendiği için "1" uzun görünür. Yarrow ve ark. (2001) daha uzun sakkadlarda etkinin de büyüdüğünü raporlamıştır; bu, geriye tarihleme açıklamasıyla uyumludur.</p>
+<svg id="tl" viewBox="0 0 340 118" width="340" role="img" aria-label="Zaman çizelgesi: sakkad sırasında görüntü bastırılır; sakkad bitince görülen ilk rakamın başlangıcı sakkadın başına geri taşınır, bu yüzden ilk rakam daha uzun algılanır.">
+<text x="8" y="14" fill="#999" font-size="9">Göz</text>
+<g class="eye"><circle cx="40" cy="26" r="7" fill="#f55"/><circle cx="40" cy="26" r="2.5" fill="#000"/></g>
+<text x="8" y="58" fill="#999" font-size="9">Gerçek</text>
+<rect x="40" y="48" width="100" height="14" fill="#222" stroke="#444"/><text x="90" y="58" fill="#aaa" font-size="8" text-anchor="middle">+ işareti</text>
+<rect x="140" y="48" width="50" height="14" fill="#331" stroke="#664"/><text x="165" y="58" fill="#fc6" font-size="8" text-anchor="middle">sakkad</text>
+<rect x="190" y="48" width="100" height="14" fill="#123" stroke="#5af"/><text x="240" y="58" fill="#cde" font-size="8" text-anchor="middle">"1" (1000 ms)</text>
+<text x="8" y="90" fill="#999" font-size="9">Algı</text>
+<rect x="40" y="80" width="100" height="14" fill="#222" stroke="#444"/>
+<rect class="ext" x="140" y="80" width="50" height="14" fill="#5af" opacity=".55"/>
+<rect x="190" y="80" width="100" height="14" fill="#123" stroke="#5af"/><text x="215" y="90" fill="#cde" font-size="8" text-anchor="middle">"1" uzun görünür</text>
+<text x="8" y="112" fill="#777" font-size="8">Mavi yarı saydam parça: geriye dönük doldurulan süre (ölçek temsilidir).</text>
+</svg>
+<div class="row"><button id="tlPlay" type="button">Animasyonu oynat</button></div>
+<h3 style="font-size:1rem;margin:14px 0 4px">Kendin dene: analog saniye ibresi</h3>
+<p>Saati başlat, gözünü soldaki <span style="color:#fc6">●</span> noktasına dik ve birkaç saniye bekle. Sonra gözünü aniden saate çevir: ibre, sıçradıktan sonra gördüğün ilk konumda sanki bir an fazladan asılı kalıyor mu? Ardından doğrudan saate bakarak birkaç tikle karşılaştır. Bu gösterim ölçüm yapmaz; sayısal sonuç için yukarıdaki deneyi kullan.</p>
+<div class="demo" aria-label="Kendin dene gösterimi: solda bakış noktası, sağda saniyede bir atlayan analog saniye ibresi"><span class="dot" aria-hidden="true">●</span><svg id="clk" viewBox="-50 -50 100 100" role="img" aria-label="Analog saat, saniye ibresi saniyede bir atlar"><circle r="46" fill="#111" stroke="#555"/><g id="clkTicks"></g><line id="hand" x1="0" y1="8" x2="0" y2="-40" stroke="#f55" stroke-width="2" stroke-linecap="round"/><circle r="3" fill="#f55"/></svg></div>
+<div class="row"><button id="clkBtn" type="button" aria-pressed="false">Saati başlat</button></div>
+<p><small>Not: Sabit Bakış koşulunda sakkad olmadığı için bu doldurma beklenmez; iki koşul arasındaki fark bu yüzden kronostazın kaba bir ölçüsüdür. Geriye tarihleme bir açıklama modelidir; mekanizma üzerine tartışma sürmektedir.</small></p>
+</details>
+<p style="max-width:760px;padding:0 12px;font-size:.85rem;color:#888;text-align:center">Kısayollar: <kbd>Boşluk</kbd>/<kbd>Enter</kbd> başlat · <kbd>←</kbd>/<kbd>→</kbd> yanıt · <kbd>U</kbd> geri al · <kbd>Esc</kbd> iptal · bilim kutusunda kendin-dene saati · tur grafiğinde <kbd>←</kbd>/<kbd>→</kbd>, <kbd>Home</kbd>/<kbd>End</kbd> noktalar arası gezinme. Dokunmatikte deney alanına dokunarak da başlatabilirsin.</p>
+<script>
+"use strict";
+const DURS=[600,800,1000,1200,1400];
+const REF=1000;
+const VERSION="v12";
+const LOCK_MS=250;
+const MAX_DEV=50; // ms: ilk rakamın gerçek süresi hedeften bu kadar saparsa deneme tekrarlanır
+const $=id=>document.getElementById(id);
+const data={sac:[],fix:[]};
+let order=[]; // koşulların tamamlanma sırası (sıra etkisi kaydı)
+const RKEY="durmus-saat-turlar"; // yalnızca bu sekmenin oturum belleği
+let rounds=[];
+try{rounds=JSON.parse(sessionStorage.getItem(RKEY)||"[]");if(!Array.isArray(rounds))rounds=[];
+  rounds=rounds.filter(r=>r&&(r.first==="sac"||r.first==="fix")&&typeof r.diff==="number"&&isFinite(r.diff)).slice(-10);}catch(err){rounds=[];}
+function saveRounds(){try{sessionStorage.setItem(RKEY,JSON.stringify(rounds));}catch(err){/* oturum belleği yoksa yalnızca bu sayfada tut */}}
+let pairDone=false; // iki koşul tamamlandıysa bir sonraki başlangıç yeni tur açar
+// Sıra etkisini dengelemek için önerilen başlangıç: önceki turun tersi, ilk turda rastgele.
+let suggest=rounds.length?(rounds[rounds.length-1].first==="sac"?"fix":"sac"):(Math.random()<0.5?"sac":"fix");
+let frameMs=null; // ölçülen kare süresi (ms)
+const BOOT=600; // bootstrap yeniden örnekleme sayısı
+let cond=null,queue=[],total=0,current=null,phase="idle",rafId=0,lastAct=0,history=[],lastMeasured=null,devs=[],answerT0=0;
+const touch=matchMedia("(pointer:coarse)").matches;
+let actx=null;
+
+$("msg").innerHTML="Başlamak için deneme sayısını ve bir koşulu seç. Sıra etkisini dengelemek için bu sefer önerilen başlangıç: <b>"+condName(suggest)+"</b>"+(rounds.length?" (önceki turun tersi)":"")+".";
+function markSuggest(){$("startSac").style.borderColor=suggest==="sac"?"#6c6":"";$("startFix").style.borderColor=suggest==="fix"?"#6c6":"";}
+markSuggest();
+
+window.addEventListener("error",e=>{
+  $("feedback").className="warn";
+  $("feedback").textContent="Beklenmeyen bir hata oluştu: "+(e.message||"bilinmiyor")+". Sayfayı yenileyip tekrar deneyebilirsin.";
+});
+
+// Ekran yenileme hızı: yükleme sonrası ~90 karenin ortanca aralığı.
+(function measureHz(){
+  const ts=[];
+  const tick=now=>{ts.push(now);if(ts.length<90){requestAnimationFrame(tick);return;}
+    const d=[];for(let i=1;i<ts.length;i++)d.push(ts[i]-ts[i-1]);d.sort((a,b)=>a-b);
+    frameMs=d[Math.floor(d.length/2)];
+    if(!(frameMs>0)){$("hz").textContent="";frameMs=null;return;}
+    const hz=Math.round(1000/frameMs);
+    $("hz").textContent="Ekran ≈ "+hz+" Hz (kare ≈ "+frameMs.toFixed(1)+" ms)";
+    if(hz<45)feedback("Ekran yenileme hızı düşük ölçüldü (≈"+hz+" Hz). Güç tasarrufu modunu kapatmak ya da başka sekmeleri kapatmak zamanlamayı iyileştirebilir.",true);
+  };
+  requestAnimationFrame(tick);
+})();
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function locked(){const n=performance.now();if(n-lastAct<LOCK_MS)return true;lastAct=n;return false;}
+function stopLoop(){if(rafId)cancelAnimationFrame(rafId);rafId=0;}
+function setHint(t){$("hint").textContent=t;}
+function feedback(t,warn){$("feedback").className=warn?"warn":"";$("feedback").textContent=t;}
+function condName(c){return c==="sac"?"Sıçrayış":"Sabit Bakış";}
+function dropOrder(c){order=order.filter(x=>x!==c);}
+
+// Ses yalnızca yanıt onayı için: sayaç rakamlarında tik çalmak süre yargısına işitsel bir ipucu ekler.
+function beep(freq){
+  if(!$("sound").checked)return;
+  try{
+    if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();}
+    if(actx.state==="suspended")actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+    o.frequency.value=freq;o.type="sine";
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.08,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.1);
+  }catch(err){/* ses desteklenmiyorsa sessizce geç */}
+}
+
+function updateProgress(){
+  const done=total-queue.length-(phase==="running"||phase==="answer"?1:0);
+  $("bar").style.width=(total?Math.max(0,done)/total*100:0)+"%";
+  $("undo").disabled=history.length===0;
+}
+function baseMsg(){
+  return cond==="sac"
+    ?"Gözünü kırmızı <b>+</b> işaretine dik. Hazır olunca başlat: <b>+ kaybolduğu anda gözünü sayaca sıçrat</b>."
+    :"Gözünü doğrudan sayaca dik ve orada tut. Hazır olunca başlat.";
+}
+function showReady(){
+  phase="ready";
+  $("trialCtl").style.display="flex";$("answer").style.display="none";
+  $("fix").classList.remove("gone");
+  $("msg").innerHTML=baseMsg()+"<br><small>Kalan deneme: "+queue.length+" / "+total+"</small>";
+  setHint(touch?"Başlatmak için buraya dokun":"Başlatmak için Boşluk");
+  updateProgress();
+}
+
+function startCondition(c){
+  if(phase==="running"||phase==="answer")return;
+  const reps=parseInt($("reps").value,10)||3;
+  const newRound=pairDone;
+  if(pairDone){data.sac=[];data.fix=[];order=[];devs=[];pairDone=false;}
+  cond=c;queue=[];for(let r=0;r<reps;r++)queue=queue.concat(DURS);shuffle(queue);
+  total=queue.length;history=[];data[c]=[];dropOrder(c);
+  $("controls").style.display="none";$("progress").style.display="block";$("result").innerHTML="";
+  $("fix").style.visibility=c==="sac"?"visible":"hidden";
+  $("clock").textContent="–";feedback(newRound?"Yeni tur başladı; önceki turun farkı oturum belleğinde saklı.":"");
+  showReady();
+  $("stage").focus({preventScroll:true});
+}
+
+// Kare hizalı zamanlama: her rakam, hedef sınırı geçen ilk karede çizilir ve gerçek başlangıç anı kaydedilir.
+function runTrial(){
+  if(phase!=="ready"||queue.length===0||locked())return;
+  phase="running";current=queue.pop();
+  $("trialCtl").style.display="none";setHint("");feedback("");
+  const seq=[current,REF,REF,REF];
+  const bounds=[0];for(const d of seq)bounds.push(bounds[bounds.length-1]+d);
+  const end=bounds[seq.length];
+  const onsets=[];let t0=null,shown=-1;
+  const step=now=>{
+    if(t0===null){t0=now;if(cond==="sac")$("fix").classList.add("gone");}
+    const el=now-t0;
+    let idx=seq.length;
+    for(let i=0;i<seq.length;i++){if(el<bounds[i+1]){idx=i;break;}}
+    if(idx!==shown){
+      shown=idx;onsets.push(now);
+      $("clock").textContent=idx<seq.length?String(idx+1):"–";
+    }
+    if(idx<seq.length){rafId=requestAnimationFrame(step);return;}
+    rafId=0;
+    const actual=onsets[1]-onsets[0];
+    const refs=[];for(let i=1;i<seq.length;i++)refs.push(onsets[i+1]-onsets[i]);
+    trialDone(actual,refs);
+  };
+  rafId=requestAnimationFrame(step);
+  updateProgress();
+}
+
+function trialDone(actual,refs){
+  const dev=actual-current;
+  const refDev=Math.max.apply(null,refs.map(r=>Math.abs(r-REF)));
+  if(Math.abs(dev)>MAX_DEV||refDev>MAX_DEV){
+    // Tarayıcı kare atladı (ör. arka plan işi); deneme güvenilmez, sıraya geri konur.
+    queue.unshift(current);current=null;
+    showReady();
+    feedback("Zamanlama kaydı ("+Math.round(dev)+" ms sapma) güvenilmez çıktı; deneme sıraya geri kondu.",true);
+    return;
+  }
+  lastMeasured=actual;devs.push(dev);
+  phase="answer";answerT0=performance.now();
+  $("answer").style.display="block";$("msg").innerHTML="İlk rakam daha kısa mı, daha uzun mu göründü?";
+  setHint("");updateProgress();
+}
+
+function answer(longer){
+  if(phase!=="answer"||locked())return;
+  const rt=answerT0?Math.round(performance.now()-answerT0):null;answerT0=0;
+  data[cond].push({d:current,actual:Math.round(lastMeasured),longer:longer,rt:rt});history.push(current);
+  const n=data[cond].length;
+  feedback("Yanıt kaydedildi ("+n+"/"+total+"): "+(longer?"daha uzun":"daha kısa")+" · ilk rakamın ölçülen süresi "+Math.round(lastMeasured)+" ms");
+  beep(longer?660:440);
+  current=null;lastMeasured=null;
+  if(queue.length===0)finishCondition();else showReady();
+}
+
+function undo(){
+  if(phase!=="ready"||history.length===0||locked())return;
+  data[cond].pop();queue.push(history.pop());
+  showReady();
+  feedback("Son yanıt geri alındı; o deneme tekrar sorulacak.");
+}
+
+function abortCondition(){
+  if(!cond||phase==="idle")return;
+  stopLoop();
+  dropOrder(cond);
+  data[cond]=[];history=[];queue=[];cond=null;phase="idle";current=null;
+  $("clock").textContent="–";$("fix").classList.remove("gone");$("fix").style.visibility="visible";
+  $("trialCtl").style.display="none";$("answer").style.display="none";$("progress").style.display="none";
+  $("controls").style.display="flex";setHint("");feedback("");
+  $("msg").textContent="Koşul iptal edildi; o koşulun verisi silindi.";
+  showResults();
+}
+
+function pse(rows){
+  const p=DURS.map(d=>{const r=rows.filter(x=>x.d===d);return r.length?r.filter(x=>x.longer).length/r.length:null;});
+  for(let i=0;i<DURS.length-1;i++){
+    const a=p[i],b=p[i+1];
+    if(a===null||b===null)continue;
+    if(a===0.5)return {p,pse:DURS[i]};
+    if(a<0.5&&b>=0.5)return {p,pse:DURS[i]+(0.5-a)/(b-a)*(DURS[i+1]-DURS[i])};
+  }
+  if(p[DURS.length-1]===0.5)return {p,pse:DURS[DURS.length-1]};
+  return {p,pse:null};
+}
+
+// Bootstrap: her süre düzeyinde yanıtlar yerine koyarak yeniden örneklenir, PSE yeniden hesaplanır.
+function resample(rows){
+  const out=[];
+  for(const d of DURS){const r=rows.filter(x=>x.d===d);for(let i=0;i<r.length;i++)out.push(r[Math.floor(Math.random()*r.length)]);}
+  return out;
+}
+function pct(a,q){const i=(a.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);}
+function bootCI(samples){
+  const v=samples.filter(x=>x!==null).sort((a,b)=>a-b);
+  if(v.length<BOOT*0.8)return null; // örneklerin çoğunda PSE tanımsızsa aralık anlamsız
+  return [pct(v,0.025),pct(v,0.975)];
+}
+function bootPSE(rows){const s=[];for(let b=0;b<BOOT;b++)s.push(pse(resample(rows)).pse);return s;}
+
+function finishCondition(){
+  phase="idle";
+  $("controls").style.display="flex";$("trialCtl").style.display="none";$("answer").style.display="none";
+  $("progress").style.display="none";$("fix").classList.remove("gone");setHint("");
+  dropOrder(cond);order.push(cond);
+  const other=cond==="sac"?"fix":"sac";
+  $("msg").textContent=data[other].length?"İki koşul da tamamlandı. Sonuçlar aşağıda.":"Koşul tamamlandı. Şimdi diğer koşulu dene ve sonuçları karşılaştır.";
+  if(order.length===2&&data.sac.length&&data.fix.length){
+    pairDone=true;
+    const a=pse(data.fix).pse,s=pse(data.sac).pse;
+    if(a!==null&&s!==null){rounds.push({first:order[0],diff:Math.round(a-s)});rounds=rounds.slice(-10);saveRounds();}
+    else $("msg").textContent+=" PSE'lerden biri belirsiz kaldığı için bu tur oturum ortalamasına eklenmedi.";
+    suggest=order[0]==="sac"?"fix":"sac";markSuggest();
+    $("msg").textContent+=" Sıra etkisini dengelemek için bir sonraki turu önce "+condName(suggest)+" ile başlat; iki sıranın sonucu otomatik birleştirilir.";
+  }
+  beep(880);
+  cond=null;
+  showResults();
+}
+
+const COLORS={sac:"#f55",fix:"#5cf"};
+function chartSVG(res){
+  const W=520,H=280,L=46,R=14,T=14,B=40;
+  const x=d=>L+(d-600)/800*(W-L-R), y=p=>T+(1-p)*(H-T-B);
+  let g='<svg id="chart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="img" aria-label="Psikometrik eğri: ilk rakam süresine göre daha uzun yanıt oranı">';
+  g+='<line x1="'+L+'" y1="'+y(0.5)+'" x2="'+(W-R)+'" y2="'+y(0.5)+'" stroke="#555" stroke-dasharray="4 4"/>';
+  g+='<line x1="'+x(REF)+'" y1="'+T+'" x2="'+x(REF)+'" y2="'+(H-B)+'" stroke="#333"/>';
+  for(const d of DURS)g+='<text x="'+x(d)+'" y="'+(H-B+16)+'" fill="#999" font-size="11" text-anchor="middle">'+d+'</text>';
+  for(const p of [0,0.5,1])g+='<text x="'+(L-6)+'" y="'+(y(p)+4)+'" fill="#999" font-size="11" text-anchor="end">'+(p*100)+'%</text>';
+  g+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" fill="#aaa" font-size="11" text-anchor="middle">İlk rakamın süresi (ms)</text>';
+  g+='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#666"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#666"/>';
+  for(const c in res){
+    const r=res[c],col=COLORS[c];
+    const pts=DURS.map((d,i)=>r.p[i]===null?null:[x(d),y(r.p[i])]).filter(Boolean);
+    if(pts.length>1)g+='<polyline fill="none" stroke="'+col+'" stroke-width="2" points="'+pts.map(q=>q.join(",")).join(" ")+'"/>';
+    for(const q of pts)g+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="'+col+'"/>';
+    if(r.ci){const a=Math.max(600,r.ci[0]),b=Math.min(1400,r.ci[1]);if(b>a)g+='<rect x="'+x(a)+'" y="'+(y(0.5)-4)+'" width="'+(x(b)-x(a))+'" height="8" fill="'+col+'" opacity="0.3"/>';}
+    if(r.pse!==null)g+='<line x1="'+x(r.pse)+'" y1="'+y(0.5)+'" x2="'+x(r.pse)+'" y2="'+(H-B)+'" stroke="'+col+'" stroke-dasharray="2 3"/>';
+  }
+  let ly=T+8;
+  for(const c in res){g+='<rect x="'+(L+10)+'" y="'+(ly-8)+'" width="10" height="10" fill="'+COLORS[c]+'"/><text x="'+(L+26)+'" y="'+(ly+1)+'" fill="#ddd" font-size="12">'+condName(c)+'</text>';ly+=16;}
+  return g+'</svg>';
+}
+
+// v12: dikkat kontrolü. 1400 ms'lik ilk rakam 1000 ms'lik referanstan %40 uzun; "daha kısa" yanıtı büyük olasılıkla dikkat kaybı ya da yanlış tuştur.
+// 600 ms'yi "daha uzun" bulmak Sabit Bakış'ta da kayıp sayılır; Sıçrayış'ta ise illüzyonun kendisi olabileceği için ayrı raporlanır, kayba katılmaz.
+const FAST_RT=250;
+function attentionCheck(rows,c){
+  let n=0,err=0,sac600=0,sac600n=0;const rts=[];let fast=0;
+  for(const x of rows){
+    if(x.d===1400){n++;if(!x.longer)err++;}
+    if(x.d===600){if(c==="fix"){n++;if(x.longer)err++;}else{sac600n++;if(x.longer)sac600++;}}
+    if(typeof x.rt==="number"&&x.rt>=0){rts.push(x.rt);if(x.rt<FAST_RT)fast++;}
+  }
+  rts.sort((a,b)=>a-b);
+  const med=rts.length?(rts.length%2?rts[(rts.length-1)/2]:(rts[rts.length/2-1]+rts[rts.length/2])/2):null;
+  return {n,err,rate:n?err/n:null,sac600,sac600n,med,fast,nrt:rts.length};
+}
+let summaryText="";
+function showResults(){
+  const conds=["sac","fix"].filter(c=>data[c].length);
+  if(!conds.length){
+    const rs=roundsBlock();
+    $("result").innerHTML=rs.h?rs.h+"<div class='row'><button id='copy'>Sonuçları kopyala</button></div>":"";
+    summaryText=rs.lines.join("\n");if(rs.h)$("copy").onclick=copyResults;return;
+  }
+  let h="<div class='tablewrap'><table><tr><th>İlk rakam</th>"+DURS.map(d=>"<th>"+d+" ms</th>").join("")+"<th>PSE</th></tr>";
+  const out={},res={};
+  const lines=["Durmuş Saat Testi ("+VERSION+") sonuçları"],boots={};
+  for(const c of conds){
+    const r=pse(data[c]);out[c]=r.pse;res[c]=r;
+    boots[c]=bootPSE(data[c]);r.ci=r.pse===null?null:bootCI(boots[c]);
+    h+="<tr><td>"+condName(c)+"</td>"+r.p.map(v=>"<td>"+(v===null?"–":Math.round(v*100)+"%")+"</td>").join("")+
+       "<td>"+(r.pse===null?"belirsiz":Math.round(r.pse)+" ms"+(r.ci?"<br><small>%95 GA "+Math.round(r.ci[0])+"–"+Math.round(r.ci[1])+"</small>":""))+"</td></tr>";
+    lines.push(condName(c)+": "+DURS.map((d,i)=>d+"ms="+(r.p[i]===null?"-":Math.round(r.p[i]*100)+"%")).join(", ")+" | PSE="+(r.pse===null?"belirsiz":Math.round(r.pse)+" ms"+(r.ci?" (%95 GA "+Math.round(r.ci[0])+"-"+Math.round(r.ci[1])+")":""))+" | n="+data[c].length);
+  }
+  h+="</table></div>"+chartSVG(res)+"<p><small>Hücreler ve noktalar: ilk rakamı \"daha uzun\" bulduğun denemelerin yüzdesi. Kesikli dikey çizgiler PSE'yi, %50 çizgisi üzerindeki yarı saydam bantlar PSE'nin %95 bootstrap güven aralığını gösterir.</small></p>";
+  h+="<p><b>PSE</b> (öznel eşitlik noktası): ilk rakamın sana sonraki 1000 ms'lik rakamlarla eşit göründüğü süre. PSE ne kadar düşükse, ilk rakam o kadar <i>uzamış</i> algılanıyor demektir; eğri sola kayar.</p>";
+  if(out.sac!=null&&out.fix!=null){
+    const diff=Math.round(out.fix-out.sac);
+    h+="<p>Sabit Bakış PSE − Sıçrayış PSE = <b>"+diff+" ms</b>. "+(diff>0
+      ?"Gözünü sıçrattığında ilk rakam daha uzun görünmüş: kronostaz yönünde bir sonuç."
+      :"Bu turda kronostaz yönünde bir fark görünmedi. Deneme sayısını artırmak ya da gözü + kaybolur kaybolmaz sıçratmak sonucu değiştirebilir.")+"</p>";
+    const ds=[];for(let b=0;b<BOOT;b++){const a=boots.fix[b],s=boots.sac[b];ds.push(a!==null&&s!==null?a-s:null);}
+    const dci=bootCI(ds);
+    if(dci){
+      h+="<p><small>Farkın %95 bootstrap güven aralığı: "+Math.round(dci[0])+" … "+Math.round(dci[1])+" ms. "+(dci[0]>0
+        ?"Aralık sıfırın üstünde: bu veriyle etki gürültüden ayırt edilebiliyor."
+        :"Aralık sıfırı içeriyor: fark bu deneme sayısıyla şans eseri de çıkmış olabilir; daha fazla denemeyle tekrar etmek güveni artırır.")+"</small></p>";
+    }else h+="<p><small>Fark için güven aralığı hesaplanamadı (yeniden örneklemelerin çoğunda PSE tanımsız kaldı); daha fazla deneme gerekli.</small></p>";
+    lines.push("Kronostaz tahmini (Sabit PSE - Sıçrayış PSE): "+diff+" ms"+(dci?" (%95 GA "+Math.round(dci[0])+" ile "+Math.round(dci[1])+")":""));
+    if(order.length===2){
+      const first=order[0],second=order[1];
+      h+="<p><small><b>Koşul sırası:</b> önce "+condName(first)+", sonra "+condName(second)+". İkinci koşulda alıştırma (sayaca alışma) ya da yorgunluk yargıları kaydırabilir. Bu bir sıra etkisidir ve kronostazla karışabilir. Deneyi bir kez de ters sırayla (önce "+condName(second)+") tekrarlayıp iki farkın ortalamasını almak bu etkiyi büyük ölçüde dengeler; sayfa iki sıranın sonucunu aşağıdaki tur tablosunda otomatik birleştirir.</small></p>";
+      lines.push("Koşul sırası: "+condName(first)+" -> "+condName(second));
+    }
+  }else if(conds.some(c=>out[c]==null)){
+    h+="<p><small>PSE \"belirsiz\" ise yanıtların 600–1400 ms aralığında %50 çizgisini düzgün geçmedi; daha fazla denemeyle tekrar dene.</small></p>";
+  }
+  if(devs.length){
+    const mad=devs.reduce((a,b)=>a+Math.abs(b),0)/devs.length;
+    h+="<p><small>Zamanlama kalitesi: ilk rakamın ölçülen süresi hedeften ortalama "+mad.toFixed(1)+" ms saptı (ekran yenileme hızına bağlı; "+(frameMs?"bu ekranda bir kare ≈ "+frameMs.toFixed(1)+" ms":"60 Hz'de bir kare ≈ 16,7 ms")+"; ortalama sapmanın yarım kare civarında olması normaldir). "+MAX_DEV+" ms'den fazla sapan denemeler otomatik tekrarlandı.</small></p>";
+    lines.push("Ortalama zamanlama sapması: "+mad.toFixed(1)+" ms"+(frameMs?" | ekran ≈ "+Math.round(1000/frameMs)+" Hz":""));
+  }
+  {let ah="",warn=false;
+   for(const c of conds){const a=attentionCheck(data[c],c);
+     if(a.rate===null&&a.med===null)continue;
+     const txt=condName(c)+": uç sürelerde tutarsız yanıt "+(a.rate===null?"–":a.err+"/"+a.n+" (%"+Math.round(a.rate*100)+")")+(a.med!==null?"; ortanca yanıt süresi "+Math.round(a.med)+" ms":"")+(a.fast?"; "+a.fast+" yanıt "+FAST_RT+" ms'den hızlı":"")+(c==="sac"&&a.sac600n?"; 600 ms'yi daha uzun bulma "+a.sac600+"/"+a.sac600n+" (illüzyon olabilir, kayba sayılmadı)":"");
+     ah+="<li>"+txt+"</li>";lines.push("Dikkat kontrolü – "+txt);
+     if((a.rate!==null&&a.n>=2&&a.rate>0.25)||(a.nrt&&a.fast/a.nrt>0.3))warn=true;}
+   if(ah)h+="<div style='border-left:3px solid "+(warn?"#fb6":"#555")+";padding:0 10px;margin:8px 0"+(warn?";color:#fb6":"")+"'><p><small><b>Dikkat kontrolü</b></small></p><ul><small>"+ah+"</small></ul><p><small>"+(warn
+     ?"Uyarı: uç sürelerde tutarsız ya da çok hızlı yanıtların oranı yüksek. Bu tür dikkat kayıpları psikometrik eğriyi yassılaştırıp PSE'yi %50 çizgisine doğru çekebilir; dinlenip koşulu yeniden yapmak sonucu daha güvenilir kılar."
+     :"1400 ms'lik rakamı referanstan \"kısa\" bulmak (ve Sabit Bakış'ta 600 ms'yi \"uzun\" bulmak) dikkat kaybı ya da yanlış tuş belirtisidir. Bu oranın düşük olması yanıtlarının tutarlı olduğunu gösterir. Psikofizikte bu tür kolay denemelere \"lapse\" denetimi denir. Yanıt süresi yalnızca bilgi içindir; yargının kendisini etkilemez.")+"</small></p></div>";}
+  {const meth="Yöntem: sabit uyaranlar; ilk rakam "+DURS.join("/")+" ms, referans rakamlar "+REF+" ms; "+conds.map(c=>condName(c)+" "+data[c].length+" deneme").join(", ")+"; güven aralığı "+BOOT+" bootstrap örneği";
+   h+="<p><small>"+meth+".</small></p>";lines.push(meth);}
+  {const rs=roundsBlock();h+=rs.h;for(const l of rs.lines)lines.push(l);}
+  h+="<div class='row'><button id='copy'>Sonuçları kopyala</button></div>";
+  h+="<p><small>Arka plan: Yarrow ve ark. (2001, <i>Nature</i>) laboratuvarda sakkadın hemen ardından görülen ilk sayacın belirgin biçimde uzun algılandığını gösterdi; beyin sakkad sırasındaki bulanık boşluğu yeni görüntüyü geriye doğru uzatarak dolduruyor olabilir. Bu tarayıcı sürümünde göz hareketi ölçülmüyor; sayaç başlattığın anda (+ kaybolurken) başlıyor, bu yüzden etki laboratuvardakinden küçük ya da gürültülü çıkabilir. Dikey telefon ekranında sıçrayış mesafesi kısa olduğundan etki daha da küçük olabilir; mümkünse yatay ekran veya bilgisayar kullan.</small></p>";
+  h+="<p><small>Güven aralığı nasıl hesaplanıyor? Her süre düzeyindeki yanıtların "+BOOT+" kez yerine koyarak yeniden örneklenip PSE'nin her seferinde yeniden bulunmasıyla (bootstrap). Bu, az denemeyle ölçülen bir PSE'nin ne kadar oynak olabileceğini gösterir; 10 denemelik hızlı turda aralığın geniş çıkması beklenir.</small></p>";
+  h+="<p><small>Neden rakamlarda tik sesi yok? Süre yargısında kulak genellikle gözden daha belirleyicidir; her rakamla bir tik çalmak, görsel bir illüzyonu ölçerken işitsel bir zaman cetveli eklerdi. Bu yüzden isteğe bağlı ses yalnızca yanıt onayında çalar.</small></p>";
+  $("result").innerHTML=h;
+  summaryText=lines.join("\n");
+  $("copy").onclick=copyResults;
+}
+
+// Oturum turları: her tamamlanan koşul çifti {ilk koşul, kronostaz farkı} olarak saklanır.
+// İki sıra da varsa her sıranın ortalaması eşit ağırlıkla birleştirilir (sıra dengeli tahmin);
+// iki sıranın farkının yarısı, koşulların sırasının sonucu ne kadar kaydırdığının kaba tahminidir.
+// v8: turların kronostaz farkları için mini nokta grafiği (SVG). Sıfır çizgisi = illüzyon yok.
+function roundsDotSVG(list,bal){
+  const W=320,H=92,L=18,R=18,Y=44;
+  const ds=list.map(r=>r.diff);if(!ds.length)return "";
+  let lo=Math.min(0,...ds),hi=Math.max(0,...ds);if(bal!=null){lo=Math.min(lo,bal);hi=Math.max(hi,bal);}
+  const pad=Math.max(20,(hi-lo)*0.12);lo-=pad;hi+=pad;
+  const x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+  const mean=ds.reduce((a,b)=>a+b,0)/ds.length;
+  const sd=ds.length>2?Math.sqrt(ds.reduce((a,b)=>a+(b-mean)**2,0)/(ds.length-1)):0;
+  let g='<svg id="rchart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="group" aria-label="Turların kronostaz farkları nokta grafiği" aria-describedby="rchartDesc">';
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y+'" y2="'+Y+'" stroke="#333"/>';
+  g+='<line x1="'+x(0).toFixed(1)+'" x2="'+x(0).toFixed(1)+'" y1="14" y2="'+(Y+16)+'" stroke="#777" stroke-dasharray="3 3"/><text x="'+x(0).toFixed(1)+'" y="10" fill="#999" font-size="9" text-anchor="middle">0 ms</text>';
+  g+='<line x1="'+x(mean).toFixed(1)+'" x2="'+x(mean).toFixed(1)+'" y1="'+(Y-14)+'" y2="'+(Y+14)+'" stroke="#eee" stroke-width="2"><title>Ortalama '+Math.round(mean)+' ms</title></line>';
+  if(bal!=null)g+='<polygon points="'+x(bal).toFixed(1)+','+(Y+18)+' '+(x(bal)-5).toFixed(1)+','+(Y+26)+' '+(x(bal)+5).toFixed(1)+','+(Y+26)+'" fill="#6c6"><title>Sıra dengeli tahmin '+bal+' ms</title></polygon>';
+  const seen={};
+  list.forEach((r,i)=>{const k=Math.round(x(r.diff)/6);const off=(seen[k]=(seen[k]||0)+1)-1;
+    const out=sd>0&&Math.abs(r.diff-mean)>2*sd;
+    const cx=x(r.diff).toFixed(1),cy=Y-off*9,lbl=(i+1)+'. tur: '+r.diff+' ms, önce '+condName(r.first)+(out?' (uç değer)':'');
+    // v9: görünmez geniş dokunma halkası + odaklanabilir grup; dokununca tablo satırı vurgulanır.
+    g+='<g class="rdot" data-rdot="'+i+'" tabindex="0" role="button" aria-label="'+lbl+'. Tablo satırını vurgula"><title>'+lbl+'</title><circle cx="'+cx+'" cy="'+cy+'" r="12" fill="transparent"/><circle class="ring" cx="'+cx+'" cy="'+cy+'" r="8" fill="none" stroke="none"/><circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+(r.first==="sac"?"#f55":"#5af")+'" stroke="'+(out?"#fc3":"#000")+'" stroke-width="'+(out?2:1)+'"/></g>';});
+  g+='<text x="'+L+'" y="'+(H-6)+'" fill="#f55" font-size="9">● önce Sıçrayış</text><text x="'+(L+82)+'" y="'+(H-6)+'" fill="#5af" font-size="9">● önce Sabit Bakış</text><text x="'+(W-R)+'" y="'+(H-6)+'" fill="#aaa" font-size="9" text-anchor="end">| ort.'+(bal!=null?'  ▲ dengeli':'')+'</text>';
+  return g+'</svg>';
+}
+// v9: grafiğin ekran okuyucu özeti (yalnızca sayılar; yorum görünür metinde).
+function roundsSummary(list,bal){
+  const ds=list.map(r=>r.diff);if(!ds.length)return "";
+  const pos=ds.filter(d=>d>0).length,neg=ds.filter(d=>d<0).length,m=Math.round(ds.reduce((a,b)=>a+b,0)/ds.length);
+  return "Grafik özeti: "+ds.length+" tur. En düşük "+Math.min(...ds)+" ms, en yüksek "+Math.max(...ds)+" ms, ortalama "+m+" ms. "+pos+" tur sıfırın üstünde (durmuş saat etkisi yönünde), "+neg+" tur altında"+(ds.length-pos-neg?", "+(ds.length-pos-neg)+" tur tam sıfırda":"")+"."+(bal!=null?" Sıra dengeli tahmin "+bal+" ms.":"")+" Noktalar Sekme tuşuyla gezilebilir; Enter ya da Boşluk ilgili tablo satırını vurgular.";
+}
+function highlightRound(i,fromDot){
+  document.querySelectorAll("tr.hl").forEach(el=>el.classList.remove("hl"));
+  document.querySelectorAll(".rdot.on").forEach(el=>el.classList.remove("on"));
+  const row=document.querySelector('tr[data-rrow="'+i+'"]'),dot=document.querySelector('.rdot[data-rdot="'+i+'"]');
+  if(!row)return;
+  row.classList.add("hl");if(dot)dot.classList.add("on");
+  if(fromDot&&row.scrollIntoView)row.scrollIntoView({block:"nearest",behavior:"smooth"});
+  const r=rounds[i];if(r)feedback((i+1)+". tur: "+r.diff+" ms (önce "+condName(r.first)+").");
+}
+function roundsBlock(){
+  if(!rounds.length)return {h:"",lines:[]};
+  const other=c=>c==="sac"?"fix":"sac";
+  let h="<h3 style='font-size:1rem;text-align:center'>Bu oturumdaki turlar</h3><div class='tablewrap'><table><tr><th>Tur</th><th>Sıra</th><th>Kronostaz farkı</th><th>Sil</th></tr>";
+  rounds.forEach((r,i)=>{h+="<tr data-rrow='"+i+"'><td>"+(i+1)+"</td><td>"+condName(r.first)+" → "+condName(other(r.first))+"</td><td>"+r.diff+" ms</td><td><button type='button' data-delround='"+i+"' aria-label='"+(i+1)+". turu sil' style='padding:6px 12px;min-height:40px'>✕</button></td></tr>";});
+  h+="</table></div>";
+  {const sf0=rounds.filter(r=>r.first==="sac"),ff0=rounds.filter(r=>r.first==="fix"),m0=a=>a.reduce((x,y)=>x+y.diff,0)/a.length;
+   const bal0=sf0.length&&ff0.length?Math.round((m0(sf0)+m0(ff0))/2):null;
+   h+=roundsDotSVG(rounds,bal0)+"<p id='rchartDesc' class='sr'>"+roundsSummary(rounds,bal0)+"</p>";
+   h+="<p><small>Her nokta bir tur. Kesikli çizgi 0 ms'dir (illüzyon yok); noktalar sağa, pozitif tarafa toplanıyorsa durmuş saat etkisi tekrar tekrar çıkıyor demektir. Bir noktaya dokun ya da tablo satırına tıkla: ikisi birlikte vurgulanır. Beyaz çizgi ortalama"+(bal0!=null?", yeşil üçgen sıra dengeli tahmin":"")+". "+(rounds.length>2?"Sarı çerçeveli nokta, ortalamadan iki standart sapmadan uzak bir uç değerdir; silip silmeme kararını sonuca bakarak değil, o turda bölünüp bölünmediğine bakarak ver.":"3+ turda ortalamadan çok uzak düşen uç değerler sarı çerçeveyle işaretlenir.")+"</small></p>";}
+  if(rounds.length>1)h+="<div class='row'><button type='button' data-clearrounds='1'>Tüm turları temizle</button></div>";
+  const lines=["Oturum turları: "+rounds.map((r,i)=>(i+1)+") "+condName(r.first)+" önce: "+r.diff+" ms").join("; ")];
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  if(rounds.length>1){
+    const ds=rounds.map(r=>r.diff),lo=Math.min(...ds),hi=Math.max(...ds),span=hi-lo;
+    const signs=new Set(ds.map(d=>d>0?1:d<0?-1:0));
+    const note=signs.size>1?"Turlar farkın yönünde bile anlaşamıyor; tek bir turun sonucu büyük olasılıkla gürültü. Daha fazla deneme (20) ile tekrarlamak işe yarar."
+      :span<=100?"Turlar birbirine oldukça yakın; ölçüm bu oturumda tutarlı görünüyor."
+      :"Turlar aynı yönde ama aralarında belirgin fark var; ortalama, tek turdan daha güvenilir.";
+    h+="<p><small><b>Turlar arası yayılım:</b> en düşük "+lo+" ms, en yüksek "+hi+" ms (aralık "+span+" ms). "+note+" Dikkatsiz ya da bölünmüş bir turu yukarıdaki ✕ ile silebilirsin; ortalamalar hemen yeniden hesaplanır.</small></p>";
+    lines.push("Turlar arası yayılım: "+lo+" … "+hi+" ms (aralık "+span+" ms)");
+  }
+  const sf=rounds.filter(r=>r.first==="sac").map(r=>r.diff),ff=rounds.filter(r=>r.first==="fix").map(r=>r.diff);
+  if(sf.length&&ff.length){
+    const ms=mean(sf),mf=mean(ff),bal=Math.round((ms+mf)/2),oe=Math.round((ms-mf)/2);
+    h+="<p><b>Sıra dengeli kronostaz tahmini: "+bal+" ms</b> (önce Sıçrayış yapılan "+sf.length+" turun ortalaması "+Math.round(ms)+" ms, önce Sabit Bakış yapılan "+ff.length+" turun ortalaması "+Math.round(mf)+" ms; iki sıraya eşit ağırlık verildi).</p>";
+    h+="<p><small>Tahmini sıra etkisi: ±"+Math.abs(oe)+" ms. Bu, iki sıradaki farkların ayrılığının yarısıdır: sıfıra yakınsa hangi koşulla başladığın sonucu pek değiştirmemiş; büyükse alıştırma ya da yorgunluk sonucu kaydırıyor demektir ve tek turluk sonuçlara temkinli bakmak gerekir. Sıra dengeli tahmin bu kaymayı iki yönde eşit sayıp birbirine götürür.</small></p>";
+    lines.push("Sıra dengeli kronostaz tahmini: "+bal+" ms | tahmini sıra etkisi: ±"+Math.abs(oe)+" ms");
+  }else{
+    const need=sf.length?"fix":"sac";
+    h+="<p><small>Sıra dengeli tahmin için bir turu da önce "+condName(need)+" ile tamamla; iki sıranın farkları burada otomatik birleştirilecek.</small></p>";
+  }
+  h+="<p><small>Turlar yalnızca bu sekmenin oturum belleğinde tutulur (en fazla son 10 tur); sekme kapanınca silinir ve hiçbir yere gönderilmez.</small></p>";
+  return {h,lines};
+}
+
+function copyResults(){
+  const ok=()=>feedback("Sonuçlar panoya kopyalandı.");
+  const fallback=()=>{
+    try{
+      const ta=document.createElement("textarea");ta.value=summaryText;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();const r=document.execCommand("copy");ta.remove();
+      r?ok():feedback("Kopyalama desteklenmiyor; sonuçları elle seçebilirsin.",true);
+    }catch(err){feedback("Kopyalama desteklenmiyor; sonuçları elle seçebilirsin.",true);}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(summaryText).then(ok,fallback);else fallback();
+}
+
+// Tur silme: sonuç alanında olay yetkilendirme; yalnızca deneme sürmüyorken.
+function refreshSuggest(){if(rounds.length){suggest=rounds[rounds.length-1].first==="sac"?"fix":"sac";markSuggest();}}
+$("result").addEventListener("click",e=>{
+  const t=e.target;if(!(t instanceof Element))return;
+  const del=t.closest("[data-delround]"),clr=t.closest("[data-clearrounds]");
+  if(!del&&!clr){
+    const dot=t.closest("[data-rdot]"),row=t.closest("[data-rrow]");
+    if(dot)highlightRound(Number(dot.getAttribute("data-rdot")),true);
+    else if(row)highlightRound(Number(row.getAttribute("data-rrow")),false);
+    return;
+  }
+  if(phase!=="idle"){feedback("Koşul sürerken tur silinemez; önce koşulu bitir ya da Esc ile iptal et.",true);return;}
+  if(clr){if(!confirm("Bu oturumdaki tüm turlar silinsin mi?"))return;rounds=[];saveRounds();feedback("Tüm turlar silindi.");showResults();return;}
+  const i=Number(del.getAttribute("data-delround"));
+  if(!Number.isInteger(i)||i<0||i>=rounds.length)return;
+  rounds.splice(i,1);saveRounds();refreshSuggest();feedback((i+1)+". tur silindi; ortalamalar yeniden hesaplandı.");showResults();
+});
+$("result").addEventListener("keydown",e=>{
+  const t=e.target;if(!(t instanceof Element)||!t.matches("[data-rdot]"))return;
+  if(e.key==="Enter"||e.key===" "||e.code==="Space"){e.preventDefault();e.stopPropagation();highlightRound(Number(t.getAttribute("data-rdot")),true);}
+  // v10: ok tuşları/Home/End ile noktalar arasında soldan sağa (değer sırasıyla) gezinme.
+  else if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key)){
+    e.preventDefault();e.stopPropagation();
+    const next=dotNeighbor(rounds.map(r=>r.diff),Number(t.getAttribute("data-rdot")),e.key);
+    const el=next==null?null:document.querySelector('.rdot[data-rdot="'+next+'"]');
+    if(el&&el.focus){el.focus();highlightRound(next,true);}
+  }
+});
+// v10: değerlere göre sıralı komşu nokta (eşit değerlerde tur sırası). Kenarda kalınca aynı nokta döner.
+function dotNeighbor(ds,i,key){
+  if(!ds.length||!Number.isInteger(i)||i<0||i>=ds.length)return null;
+  const ord=ds.map((d,k)=>k).sort((a,b)=>ds[a]-ds[b]||a-b),p=ord.indexOf(i);
+  if(key==="Home")return ord[0];
+  if(key==="End")return ord[ord.length-1];
+  const step=(key==="ArrowLeft"||key==="ArrowDown")?-1:1;
+  return ord[Math.min(ord.length-1,Math.max(0,p+step))];
+}
+// v11: kendin-dene saati. performance.now'a göre saniye hesaplanır; ibre yalnızca saniye değişince güncellenir.
+(function(){
+  const g=$("clkTicks");if(g){let t="";for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=i%3?40:36;t+='<line x1="'+(Math.sin(a)*r1).toFixed(2)+'" y1="'+(-Math.cos(a)*r1).toFixed(2)+'" x2="'+(Math.sin(a)*44).toFixed(2)+'" y2="'+(-Math.cos(a)*44).toFixed(2)+'" stroke="#888" stroke-width="'+(i%3?1:2)+'"/>';}g.innerHTML=t;}
+  let raf=0,t0=0,last=-1;
+  const hand=$("hand"),btn=$("clkBtn");if(!hand||!btn)return;
+  const loop=now=>{const sec=Math.floor((now-t0)/1000);if(sec!==last){last=sec;hand.setAttribute("transform","rotate("+((sec%60)*6)+")");}raf=requestAnimationFrame(loop);};
+  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;btn.textContent="Saati başlat";btn.setAttribute("aria-pressed","false");};
+  const start=()=>{if(raf)return;t0=performance.now();last=-1;raf=requestAnimationFrame(loop);btn.textContent="Saati durdur";btn.setAttribute("aria-pressed","true");};
+  btn.onclick=()=>{raf?stop():start();};
+  $("sci").addEventListener("toggle",()=>{if(!$("sci").open)stop();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  window.__clockStop=stop;
+})();
+$("tlPlay").onclick=()=>{const tl=$("tl");if(!tl)return;tl.classList.remove("play");void tl.getBoundingClientRect();tl.classList.add("play");};
+$("sci").addEventListener("toggle",()=>{if($("sci").open)$("tlPlay").click();});
+$("startSac").onclick=()=>{window.__clockStop&&window.__clockStop();startCondition("sac");};
+$("startFix").onclick=()=>{window.__clockStop&&window.__clockStop();startCondition("fix");};
+$("go").onclick=runTrial;
+$("undo").onclick=undo;
+$("abort").onclick=abortCondition;
+$("shorter").onclick=()=>answer(false);
+$("longer").onclick=()=>answer(true);
+$("stage").addEventListener("pointerdown",e=>{if(phase==="ready"){e.preventDefault();runTrial();}});
+document.addEventListener("keydown",e=>{
+  if(e.repeat){if(["Space","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();return;}
+  const tag=(e.target&&e.target.tagName)||"";
+  if(e.code==="Space"||e.code==="Enter"||e.code==="NumpadEnter"){
+    if(tag==="SELECT"||tag==="INPUT"||(tag==="BUTTON"&&phase!=="ready"&&phase!=="running"&&phase!=="answer"))return;
+    if(phase==="ready"){e.preventDefault();runTrial();}
+    else if(phase==="running"||phase==="answer")e.preventDefault();
+  }
+  else if(e.key==="ArrowLeft"){if(phase==="answer"){e.preventDefault();answer(false);}}
+  else if(e.key==="ArrowRight"){if(phase==="answer"){e.preventDefault();answer(true);}}
+  else if(e.key==="u"||e.key==="U")undo();
+  else if(e.key==="Escape")abortCondition();
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&phase==="running"){
+    stopLoop();queue.push(current);current=null;$("clock").textContent="–";
+    showReady();feedback("Sekme gizlendiği için deneme iptal edildi ve sıraya geri kondu.",true);
+  }
+});
+</script>
+</body>
+</html>
