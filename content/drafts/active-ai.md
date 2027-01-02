@@ -4,11 +4,11 @@
 
 | Alan | Değer |
 |---|---|
-| **Sürüm** | v2 (Tur 2 taslağı) |
+| **Sürüm** | v3 (Tur 3 — final adayı) |
 | **Son Güncelleme** | 2027-01-02 |
 | **Önerilen Final Slug** | local-llm-quantization-gguf-awq-gptq-fp8 |
 | **Odak** | Post-training quantization (PTQ) · weight-only vs weight+activation · GGUF k-quant ve imatrix · AWQ · GPTQ · Marlin · FP8 (W8A8) · NVFP4 · KV cache quantization · Qwen/Llama aileleri · vLLM ve llama.cpp |
-| **Durum** | Taslak — Tur 2: karşılaştırma tabloları, maliyet/kapasite hesabı, hata modları eklendi; Tur 3'te kaynak doğrulama ve budama |
+| **Durum** | Final adayı — Tur 3: kaynaklar birincil belgelerden doğrulandı, tekrarlar budandı; 18:00 finaline hazır |
 
 > **30 Saniyelik Özet (TL;DR)**
 > - **Sorun:** 8B parametreli bir model BF16'da yalnızca ağırlıklar için ~16 GB ister; üstüne KV cache binince 16–24 GB'lık tüketici GPU'ları hızla doluyor. LLM decode aşaması hesaplama değil **bellek bant genişliği** sınırlıdır: her token için tüm ağırlıklar bellekten okunur.
@@ -75,13 +75,13 @@ Q8_0'da 32 ağırlıklık her blok 32 bayt int8 + 2 bayt fp16 ölçek = 34 bayt 
 | Format | Tip | Tipik bpw | Donanım | Motor | Kalibrasyon | Güçlü yanı | Zayıf yanı |
 |---|---|---|---|---|---|---|---|
 | **GGUF Q4_K_M / Q5_K_M** | Weight-only, karışık | 4,89 / 5,70 | CPU, Apple Silicon, NVIDIA/AMD tüketici GPU | llama.cpp, Ollama, LM Studio | Opsiyonel (imatrix önerilir) | Tek dosya, her yerde çalışır, CPU offload | Yüksek eşzamanlılıkta vLLM/SGLang kadar verimli değil |
-| **AWQ (W4A16)** | Weight-only | ~4,25 (g128) | NVIDIA (Ampere+), Marlin ile hızlı | vLLM, SGLang, TGI | Küçük set, hızlı | Aşırı uyuma dayanıklı, hazır checkpoint bol | Yüksek batch'te avantaj azalır |
-| **GPTQ (W4A16)** | Weight-only | ~4,25 (g128) | NVIDIA (Ampere+), Marlin ile hızlı | vLLM, SGLang, TGI | Orta (Hessian) | Doğru ayarda AWQ'yu geçebilir (Give Me BF16) | Kalibrasyon verisi seçimine duyarlı |
+| **AWQ (W4A16)** | Weight-only | ~4,16 (g128) | NVIDIA (Ampere+), Marlin ile hızlı | vLLM, SGLang, TGI | Küçük set, hızlı | Aşırı uyuma dayanıklı, hazır checkpoint bol | Yüksek batch'te avantaj azalır |
+| **GPTQ (W4A16)** | Weight-only | ~4,16 (g128) | NVIDIA (Ampere+), Marlin ile hızlı | vLLM, SGLang, TGI | Orta (Hessian) | Doğru ayarda AWQ'yu geçebilir (Give Me BF16) | Kalibrasyon verisi seçimine duyarlı |
 | **INT8 W8A8** | Ağırlık + aktivasyon | 8 | Ampere ve sonrası | vLLM, TensorRT-LLM | Gerekli (SmoothQuant + GPTQ) | FP8'i olmayan GPU'da batch throughput | %1–3 doğruluk kaybı riski |
 | **FP8 W8A8** | Ağırlık + aktivasyon | 8 | Hopper, Ada, Blackwell | vLLM, SGLang, TensorRT-LLM | Minimal (dinamik ölçek bile yeter) | Pratikte kayıpsız, prefill hızlı | Ağırlık belleği 4 bitin ~2 katı |
 | **NVFP4** | Ağırlık + aktivasyon (W4A4) | ~4,5 | Yalnızca Blackwell | TensorRT-LLM, vLLM | Gerekli | 4 bit bellek + 4 bit tensor çekirdek hesabı | Yeni ekosistem, model başına ölç |
 
-*bpw değerleri: GGUF için llama.cpp resmi tablosu; AWQ/GPTQ ~4,25 değeri g128 grup ölçeğinin (her 128 ağırlığa 16 bit ölçek + sıfır noktası) yaklaşık hesabıdır, Tur 3'te netleştirilecek.*
+*bpw değerleri: GGUF için llama.cpp resmi tablosu. AWQ/GPTQ için ~4,16 bir hesaptır: 4 bit ağırlık + her 128 ağırlıklık gruba 16 bit ölçek ve 4 bit paketli sıfır noktası → 4 + 20/128 ≈ 4,16. Embedding ve çıkış katmanı genelde 16 bitte kaldığı için dosya başına ortalama biraz daha yüksek çıkar.*
 
 ### 3.1 GGUF k-quant merdiveni (llama.cpp resmi tablosu, Llama-3.1-8B)
 
@@ -99,7 +99,6 @@ Okuma rehberi:
 - **Üretim hızı** bpw düştükçe artıyor (F16 29 t/s → Q8_0 51 → Q4_K_M 72): bant genişliği sezgisinin doğrudan kanıtı.
 - **Prompt işleme** neredeyse sabit, hatta F16'da en yüksek: prefill hesaplama sınırlıdır ve dequantize ek iş getirir. Uzun prompt'lu RAG iş yüklerinde 4 bit size prefill'de hız kazandırmaz.
 - Q3 ve altında hız artışı durur, kalite ise hızla düşer; bu bölge "son çare"dir.
-- Aynı tabloya göre 70B için Q4_K_M 43,1 GB, 405B için 249,1 GB.
 
 *Not: Tablo llama.cpp dokümantasyonunun ölçümüdür; donanımınızda mutlak sayılar farklı olur, oranlar yol göstericidir.*
 
@@ -118,6 +117,8 @@ Formül: `bellek ≈ parametre sayısı × bpw / 8`
 | 32B | ~64 GB | ~32–34 GB | ~19,6 GB | ~18 GB |
 | 70B | ~140 GB | ~70–74 GB | ~42,8 GB | ~39 GB |
 
+Sağlama: llama.cpp dokümantasyonu 70B için Q4_K_M dosyasını **43,1 GB**, 405B için **249,1 GB** olarak veriyor; formül gerçeğe yakın çalışıyor.
+
 ### 4.2 Decode hızı — bant genişliği sezgisi
 
 Tek istekli decode'da üst sınır kabaca: `token/s ≈ bellek bant genişliği / okunan ağırlık baytı`.
@@ -130,13 +131,13 @@ Ağırlıkları küçülttükten sonra uzun bağlam ve eşzamanlılıkta darboğ
 
 KV cache boyutu: `token başına bayt = 2 (K+V) × katman × KV head × head_dim × bayt`
 
-Örnek: Qwen2.5-32B yapılandırması (64 katman, 8 KV head, head_dim 128):
+Örnek: Qwen2.5-32B yapılandırması (model kartındaki config: 64 katman, 40 attention head, 8 KV head, hidden 5120 → head_dim 128):
 - BF16 KV: 2 × 64 × 8 × 128 × 2 = **256 KiB/token** → 32K token = **8 GiB**
 - FP8 KV: **128 KiB/token** → 32K token = **4 GiB**
 
 Motor seçenekleri:
 - **vLLM:** `kv_cache_dtype="fp8"` (veya `fp8_e4m3` / `fp8_e5m2`). Varsayılanda ölçekler 1,0'dır; dokümantasyon doğruluk için **llm-compressor ile kalibre edilmiş ölçekleri** önerir. Blackwell ve MLA modelleri (DeepSeek-V3 gibi) için NVFP4 KV seçenekleri de geliyor.
-- **llama.cpp:** `-ctk q8_0 -ctv q8_0` ile K ve V cache ayrı ayrı quantize edilir (V cache quantization için flash attention açık olmalı).
+- **llama.cpp:** `-ctk q8_0 -ctv q8_0` ile K ve V cache ayrı ayrı quantize edilir V cache quantization flash attention gerektirir; flash attention kapalıysa llama.cpp "V cache quantization requires flash attention" hatası verir.
 
 Kural: **K cache V cache'ten daha hassastır**; önce q8_0/FP8 ile başla, 4 bit KV'yi yalnızca uzun bağlam eval'i ile doğrulayarak dene.
 
@@ -163,9 +164,10 @@ Varsayım: Qwen2.5-32B sınıfı dense model, kullanıcı başına 16K token ba�
 |---|---|---|---|
 | Give Me BF16… (ACL 2025) | Llama-3.1 8B/70B/405B | W8A8-FP (FP8) | Pratikte kayıpsız |
 | Give Me BF16… | Llama-3.1 ailesi | W8A8-INT | %1–3 kayıp (iyi ayarlanmışsa) |
-| Give Me BF16… | Llama-3.1 ailesi | W4A16-INT | Leaderboard V1 ortalama ~%99,4 geri kazanım; en zayıf görev TruthfulQA |
+| Give Me BF16… | Llama-3.1 ailesi | W4A16-INT | Leaderboard V1 ortalama %99,36 geri kazanım (8 bit: %99,75); en zayıf görev TruthfulQA, 8B'de %96,88 |
+| Give Me BF16… | Llama-3.1 ailesi | 8 bit / 4 bit, kod görevleri | %99,9 / %98,9 geri kazanım |
 | Give Me BF16… | Llama-3.1 ailesi | GPTQ vs AWQ | Basit bir GPTQ varyantı gerçek dünya görevlerinde AWQ'yu geçti |
-| NVIDIA teknik blog (2025) | DeepSeek-R1-0528 | NVFP4 | FP8'e göre ≤%1 kayıp |
+| NVIDIA teknik blog (2025) | DeepSeek-R1-0528 | NVFP4 | FP8'e göre ≤%1 kayıp; bellek FP16'ya göre ~3,5×, FP8'e göre ~1,8× küçük |
 | Qwen3 çalışması (2025) | Qwen3-14B | 4-bit GPTQ | MMLU'da ~%1 düşüş |
 | Qwen3 çalışması | Qwen3-0.6B | 4-bit GPTQ | MMLU'da ~%10 düşüş |
 | Qwen3 çalışması | Qwen3 ailesi | w4a8 / ≤3 bit | Belirgin bozulma; Llama 3'e göre daha hassas |
@@ -181,7 +183,7 @@ Varsayım: Qwen2.5-32B sınıfı dense model, kullanıcı başına 16K token ba�
 | 1 | **Quantize edilmişi yeniden quantize etmek** (Q8 → Q4) | Beklenenden kötü kalite, garip tekrarlar | Her zaman 16/32 bit kaynaktan quantize et; llama.cpp bunu ancak `--allow-requantize` ile izin verir ve kalite düşüşü konusunda uyarır |
 | 2 | **Yalnızca perplexity'ye bakmak** | Perplexity farkı küçük ama kod/matematik/tool calling bozuk | Görev bazlı eval: kendi prompt setin, JSON şema uyumu (Rehber #004), uzun bağlam "needle" testi |
 | 3 | **Küçük modelde 4 bit** (≤3B) | %5–10 doğruluk kaybı, talimat takibi zayıflar | Q6_K / Q8_0 veya FP8; küçük model zaten az bellek ister |
-| 4 | **Dile uymayan kalibrasyon verisi** | İngilizce'de iyi, Türkçe'de belirgin kötü | imatrix/AWQ/GPTQ kalibrasyonuna hedef dil ve alan metni kat; hedef dilde eval yap |
+| 4 | **Dile uymayan kalibrasyon verisi** (öneri düzeyinde) | İngilizce'de iyi, Türkçe'de zayıf çıktı riski | Türkçe için yayımlanmış ölçüm bulunamadı; tedbir olarak imatrix/AWQ/GPTQ kalibrasyonuna hedef dil ve alan metni kat ve mutlaka hedef dilde eval yap |
 | 5 | **Chat template / tokenizer uyuşmazlığı** | Model "saçmalıyor", quantization suçlanıyor | Önce aynı template'le BF16 ile karşılaştır; GGUF içindeki template'i doğrula |
 | 6 | **Yüksek batch'te W4A16'da ısrar** | GPU doygun ama throughput FP8'in gerisinde | Continuous batching'de FP8 W8A8; Marlin avantajı ~16–32 token batch'e kadar |
 | 7 | **Kalibrasyonsuz FP8 KV cache** | Uzun bağlamda sessiz kalite kaybı | llm-compressor ile kalibre edilmiş KV ölçekleri; uzun bağlam eval'i |
@@ -191,7 +193,7 @@ Varsayım: Qwen2.5-32B sınıfı dense model, kullanıcı başına 16K token ba�
 
 ---
 
-## 7. Karar Akışı (v2)
+## 7. Karar Akışı
 
 1. **Donanım nedir?**
    - CPU / Apple Silicon / karışık CPU+GPU → **GGUF** (llama.cpp, Ollama, LM Studio).
@@ -211,18 +213,17 @@ Varsayım: Qwen2.5-32B sınıfı dense model, kullanıcı başına 16K token ba�
 
 ---
 
-## 8. Tur 3 İçin Notlar
+## 8. Final İçin Kontrol Listesi
 
-- [ ] AWQ/GPTQ g128 bpw değerini resmi kaynaktan doğrula (ölçek + zero-point bit sayısı).
-- [ ] "Give Me BF16" geri kazanım yüzdelerini makalenin tablosundan tekrar kontrol et.
-- [ ] llama.cpp V cache quantization + flash attention şartını güncel dokümantasyonla doğrula.
-- [ ] Qwen2.5-32B yapılandırma değerlerini model kartından teyit et.
-- [ ] Kapasite tablosunu sadeleştir; gereksiz tekrarları (Bölüm 4.1 ve 3.1) birleştir.
-- [ ] Türkçe kalibrasyon etkisine dair yayımlanmış kanıt bulunamazsa iddiayı "öneri" düzeyinde bırak.
+1. Donanımına uygun formatı Bölüm 7'den seç.
+2. Resmi quantized checkpoint varsa onu al; yoksa 16 bit kaynaktan (GGUF için `--imatrix` ile) quantize et.
+3. Kendi görev setinle BF16'ya karşı eval yap: kod, JSON şema uyumu, uzun bağlam, hedef dil.
+4. KV cache'i önce FP8 / q8_0'a indir; 4 bit KV'yi yalnızca uzun bağlam eval'i geçerse kullan.
+5. Aynı GPU'da eşzamanlı oturum sayısını ve $/1M token'ı Bölüm 4.4 formülüyle hesapla.
 
 ---
 
-## Kaynaklar (v2 — Tur 3'te doğrulanacak)
+## Kaynaklar (Tur 3'te birincil kaynaklardan doğrulandı)
 
 - Kurtic vd., "Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization, ACL 2025 — arXiv:2411.02355
 - Zheng vd., An Empirical Study of Qwen3 Quantization, 2025 — arXiv:2505.02214
